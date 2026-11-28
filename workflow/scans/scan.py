@@ -121,11 +121,15 @@ def main():
             blocking.append(("partial/opaque/unsafe", loc, 0, f"{n} ({c['kind']}{', unsafe/partial' if c['uns'] else ''})"))
     # ---- statements.jsonl against the Lean environment (reported) ----
     names = a.names or os.path.join(L, "NAMES.tsv")
-    nm = {}
+    nm, nmt = {}, {}
     if os.path.exists(names):
         for r_ in csv.reader(io.open(names, encoding="utf-8"), delimiter="\t"):
             if len(r_) >= 3 and r_[0] != "hol4" and not r_[0].startswith("#"):
-                nm[r_[0]] = (r_[1].replace("«", "").replace("»", ""), r_[2])
+                v = (r_[1].replace("«", "").replace("»", ""), r_[2])
+                if r_[2] == "type":
+                    nmt[r_[0]] = v          # a HOL4 type may share its name with a constant
+                else:
+                    nm.setdefault(r_[0], v) if r_[2] in ("lib", "ctor") else nm.__setitem__(r_[0], v)
     else:
         info.append(("NO-NAMES", names, 0, "NAMES.tsv missing: statement/type-variable comparison skipped"))
     if nm and os.path.exists(a.statements):
@@ -142,10 +146,11 @@ def main():
                 k = ("type", key)
             else:
                 continue
-            if key not in nm:
+            tab = nmt if k[0] == "type" else nm
+            if key not in tab:
                 info.append(("UNMAPPED-" + k[0].upper(), r_["thy"], 0, key))
                 continue
-            ln = nm[key][0]
+            ln = tab[key][0]
             c = C.get(ln)
             if c is None:
                 info.append(("MISSING-" + k[0].upper(), r_["thy"], 0, f"{key} -> {ln}"))

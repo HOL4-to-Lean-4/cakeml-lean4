@@ -152,8 +152,12 @@ def main():
                 continue
             exp = len(r_["type_vars"]) if k[0] != "type" else r_["arity"]
             if k[0] == "thm" or k[0] == "const":
-                if c["nb"] != exp:
+                if c["nb"] < exp:   # fewer type binders than HOL4 type variables: lost polymorphism, V-P (DECISIONS item 12c)
+                    blocking.append(("TYVARS-LOST", c["mod"], 0, f"{key} -> {ln}: HOL4 {exp} type variable(s), Lean {c['nb']} type binder(s)"))
+                elif c["nb"] != exp:
                     info.append(("TYVARS", c["mod"], 0, f"{key} -> {ln}: HOL4 {exp} type variable(s), Lean {c['nb']} type binder(s)"))
+            elif c["nb"] < exp:
+                blocking.append(("TYVARS-LOST", c["mod"], 0, f"type {key} -> {ln}: HOL4 arity {exp}, Lean {c['nb']} binder(s)"))
             elif c["nb"] != exp:
                 info.append(("TYVARS", c["mod"], 0, f"type {key} -> {ln}: HOL4 arity {exp}, Lean {c['nb']} binder(s)"))
             if k[0] == "thm":

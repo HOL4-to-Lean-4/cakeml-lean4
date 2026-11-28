@@ -32,7 +32,8 @@ def lean_check(t, f):
     src = f["lean_check"]
     if BAD.search(src):
         return "rejected (uses sorry/admit/axiom/native_decide)"
-    L = os.path.join(W, "translate_" + t, "merged", "lean"); d = os.path.join(L, "Ground"); os.makedirs(d, exist_ok=True)
+    b, _, rn = t.partition("_r")
+    L = os.path.join(W, "translate_" + b, ("repair" + rn) if rn else "merged", "lean"); d = os.path.join(L, "Ground"); os.makedirs(d, exist_ok=True)
     fn = os.path.join(d, re.sub(r"\W", "_", f["uid"]) + ".lean"); io.open(fn, "w", encoding="utf-8").write(src)
     try:
         r = subprocess.run(["lake", "env", "lean", fn], cwd=L, capture_output=True, text=True, timeout=120)

@@ -70,3 +70,14 @@ Reviews: `candle-hol4-lean4-study/plan/v3/reuse_rule_astra_2026-11-27.md` and `r
     translations and across error classes (fixed seed). Settles open decision 6 above and plan v3.4, "Open", item 6.
 15. **Pilot before milestone 1** (author): `namespace` and `namespaceProps` (manifest/pilot) go through every
     step once with both translators, to test the launch scripts, the ledger and the isolation.
+16. **Milestone 1 tie-breaks** (author, 29 November): of the 14 findings the check script could not settle,
+    the 2 on the Opus translation and 7 on Sonnet are rejected; 5 on Sonnet (`ptree_Plist_thm`,
+    `ptree_ModPath_StructName`, `ptree_ModPath_LongidT`, `lexer_fun.toplevel_semi_dex_non0`,
+    `mlstring.translate_aux_thm`) are accepted. No third repair round is needed on the Opus translation.
+17. **Astra writes witness checks** (author, 29 November, changes plan v3.4): for findings that Neon did not
+    sample and the fixed check script cannot settle, Astra writes a HOL4 or Lean check; the script runs it,
+    and only findings still unsettled go to the author. From milestone 2.
+18. **Astra audits the definitions after stage 1** (author, 29 November, changes plan v3.4): before the
+    translators write the theorem statements (stage 2), Astra audits the stage-1 definitions and
+    datatypes, and accepted findings are repaired first. From milestone 2; milestone 1 is not retranslated.
+19. **Repairs stay with Opus** (author, 29 November): Astra audits and does not draft repairs.

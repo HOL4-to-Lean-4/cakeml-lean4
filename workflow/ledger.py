@@ -13,7 +13,8 @@ INPUT is one of
   * a codex / gateway `*.meta.json` (as written by tools/astra_gateway: requested_model, reported_model, usage
     {input_tokens, cached_input_tokens, output_tokens, reasoning_output_tokens}, seconds, utc). Codex counts cached
     tokens inside input_tokens: the uncached part is written.
-Start/end default to --start/--end, else the file's mtime minus the duration. A row is skipped if the ledger already has
+Start/end default to --start/--end, else the file's mtime minus the duration. With --merge all inputs give one row (a session and its resumes; total_cost_usd is cumulative within a
+session, so a session's cost is its largest value). A row is skipped if the ledger already has
 the same (arm, phase, workflow, run), so re-running is safe. Columns not known from the input are left empty; usd_billed is empty
 unless --usd-billed (subscription calls are not billed per token)."""
 import argparse, csv, datetime, io, json, os, sys
@@ -45,12 +46,13 @@ def from_claude(objs, path):
     if not res:
         return None
     tot = {k: 0 for k in ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")}
-    cost, dur, models = 0.0, 0, []
+    dur, models, sess_cost = 0, [], {}
     for r in res:
+        sid = r.get("session_id", "") or id(r)
+        sess_cost[sid] = max(sess_cost.get(sid, 0.0), r.get("total_cost_usd", 0) or 0)
         u = r.get("usage") or {}
         for k in tot:
             tot[k] += u.get(k, 0) or 0
-        cost += r.get("total_cost_usd", 0) or 0
         dur += r.get("duration_ms", 0) or 0
         for m in (r.get("modelUsage") or {}):
             if m not in models:
@@ -61,6 +63,7 @@ def from_claude(objs, path):
                 m = (o.get("message") or {}).get("model")
                 if m and m != "<synthetic>" and m not in models:
                     models.append(m)
+    cost = sum(sess_cost.values())  # total_cost_usd of a resumed session is cumulative: take its largest value
     notes = f"session={res[-1].get('session_id', '')};turns={sum(r.get('num_turns', 0) or 0 for r in res)};subtype={res[-1].get('subtype', '')}"
     if any(r.get("is_error") for r in res):
         notes += ";is_error"
@@ -102,21 +105,24 @@ def main():
     ap.add_argument("--notes", default="")
     ap.add_argument("--ledger", default=os.path.join(REPO, "ledger", "costs.csv"))
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--merge", action="store_true", help="write one row for all inputs (e.g. a session and its resumes)")
     a = ap.parse_args()
     rows = list(csv.reader(io.open(a.ledger, encoding="utf-8", newline="")))
     H = rows[0]
     ai, phi, wi, ri = H.index("arm"), H.index("phase"), H.index("workflow"), H.index("run")
     have = {(r[ai], r[phi], r[wi], r[ri]) for r in rows[1:] if len(r) > ri}
     new = []
-    for p in a.inputs:
-        objs = load_json_any(p)
+    groups = [a.inputs] if a.merge else [[p] for p in a.inputs]
+    for grp in groups:
+        p = grp[-1]
+        objs = [o for q in grp for o in load_json_any(q)]
         d = from_claude(objs, p) or (from_codex_meta(objs[0]) if objs else None)
         if d is None:
             sys.exit(f"{p}: neither a Claude Code result nor a codex/gateway meta.json")
         mt = os.path.getmtime(p)
         end = a.end or d.get("utc") or iso(mt)
-        start = a.start or iso(mt - d["seconds"])
-        wf = a.workflow if len(a.inputs) == 1 else f"{a.workflow}-{os.path.splitext(os.path.basename(p))[0]}"
+        start = a.start or iso((os.path.getmtime(grp[0]) if a.merge else mt) - d["seconds"])
+        wf = a.workflow if (len(a.inputs) == 1 or a.merge) else f"{a.workflow}-{os.path.splitext(os.path.basename(p))[0]}"
         if (a.arm, a.phase, wf, a.run) in have:
             print("skip (already in ledger):", wf, a.run)
             continue

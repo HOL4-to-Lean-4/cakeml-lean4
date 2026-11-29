@@ -1,0 +1,39 @@
+# Handover for the next milestone
+
+Start each milestone in a fresh session or thread and read only this file, `plan/DECISIONS.md` and
+`workflow/README.md` first. Earlier run logs are in `runs/` and `ledger/costs.csv`; read them only when needed.
+
+## Setup in a new cloud session
+- Study repo `candle-hol4-lean4-study`: `sh scripts/setup_cloud.sh` (HOL4, Poly/ML, Lean 4.28.0 via elan, codex).
+- Upstream CakeML and HOL4 at the pins of `manifest/milestone1/PINS.md` in `~/upstream/` (CakeML built with Holmake).
+- Work folders: `~/work/cakeml_m<N>/` (not in git). Raw transcripts go to the private raw repository.
+- Astra: `candle-hol4-lean4-study/tools/astra_gateway/codex_astra.sh` uses the GPT_HH gateway first and falls back
+  to SSS if GPT_HH is unset or does not answer (author, 29 Nov). Never print the keys.
+- Git: clones start on a session branch; push with `git push origin HEAD:main`, commit as the author (see project memory).
+
+## Steps of a milestone (plan v3.4, section "Phase 2", with DECISIONS 9-19)
+1. Manifest: `workflow/export/run_export.sh`, then `manifest/milestone<N>/` (theories.tsv, statements.jsonl, PINS.md).
+2. Stage 1 (definitions): `mk_translate_ws.py stage1` for Sonnet and Opus, `drive_part.sh` (resumes after usage limits).
+3. **Astra audits the stage-1 definitions** (DECISIONS 18, new from milestone 2): `mk_audit_units.py` on the
+   stage-1 workspaces with `--batch-small 300`; accepted findings are repaired before stage 2.
+4. Stage 2 (statements) in parts A-D, then merge (`mk_translate_ws.py merge`).
+5. Scans: `workflow/scans/scan.py` on both translations (TYVARS-LOST is blocking).
+6. Astra audit of both translations: `mk_audit_units.py ... --batch-small 300`, `run_audit.sh`.
+7. Neon sample: `workflow/audit/neon_sample.py` (DECISIONS 14), hand-off through the shared folder
+   `neon_reviews/<folder>/` and a message to the Neon thread.
+8. Settle findings: `workflow/ground/ground.py` (fixed HOL4/Lean checks); **Astra writes witness checks** for
+   findings still open (DECISIONS 17, new from milestone 2; brief still to write); the author breaks the rest.
+9. Repairs (Opus only, at most 3 rounds), each followed by `mk_audit_units.py --changed-since PREV` (delta
+   re-audit of the changed declarations only) and the scans.
+10. Prove the Opus translation: `mk_prove_parts.py` (4 parts, preflight must pass), `drive_part.sh` per part.
+11. Merge proofs, `scan.py --phase proved`, statement comparison, transcript scan; ledger (`ledger.py --merge`
+    per resumed session: cost is cumulative within a session); records in `runs/milestone<N>/`; push.
+
+## Watching long jobs (author, 29 Nov)
+No polling turns. Start a background wait that uses no tokens (`while pgrep -f drive_part.sh ...; do sleep 60; done`,
+2-hour limit) and let its end wake the session. For usage-limit waits longer than that, schedule a wake-up at the
+reset time; `drive_translate.sh` reads the reset time itself. A model is not needed for checks (Haiku 5.5 if one is).
+
+## Open at the end of milestone 1
+See `runs/milestone1/RESULTS.md` once written: Astra prover test on parts B and C (52 theorems), the Claude-only
+baseline proving run of the unrepaired Opus translation, and the close-out records.

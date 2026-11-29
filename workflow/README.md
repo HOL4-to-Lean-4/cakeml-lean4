@@ -61,3 +61,10 @@ by constant set and type-variable count, not by term: a real term-level comparis
 - The proof-text detection is heuristic (exact lines, 60-character windows, vocabulary); the strong guarantee is the allowlist construction of the
   prover workspace. A Lean program run by the prover could read files outside its workspace if the permission settings were weaker than assumed:
   scan the transcripts as Phase 1 did.
+
+## Added 29 November 2026
+- `mk_prove_parts.py`: one prover workspace per part, each denied the others (`--baseline` for an unrepaired translation).
+- `run_astra_prover.sh`: Astra as prover (test on milestone 1 parts B and C) in a private mount namespace that hides
+  the HOL4 sources, other workspaces, transcripts and the shared folder.
+- `audit/mk_audit_units.py --changed-since PREV` (delta re-audit after a repair) and `--batch-small LINES`
+  (small modules share one call; `audit/split_batches.py` splits the answers; `run_audit.sh` calls it).

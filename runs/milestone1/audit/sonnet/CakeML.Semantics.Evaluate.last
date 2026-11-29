@@ -1,0 +1,32 @@
+{
+  "module": "CakeML.Semantics.Evaluate",
+  "checked": 21,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "evaluate.fix_clock",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Evaluate.lean:13",
+      "hol4": "hol4/export/evaluate.txt:293",
+      "class": "V-P",
+      "explanation": "HOL4 gives the two states independent FFI type parameters. Only their natural-number clocks are compared, and the returned state retains the second state's type. Lean uses `state F` for both. For example, HOL4 accepts a clock bound from a `bool state` applied to a `num state`, while the corresponding Lean application is ill-typed.",
+      "repair": "def fix_clock {F G α : Type} (s : state F) : state G × α → state G × α\n  | (s', res) => ({ s' with clock := if s'.clock ≤ s.clock then s'.clock else s.clock }, res)",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "∀s : bool state. ∀t : num state. fix_clock s (t,()) = (t with clock := if t.clock ≤ s.clock then t.clock else s.clock, ())"
+    },
+    {
+      "id": "F2",
+      "declaration": "evaluate.fix_clock_IMP",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Evaluate.lean:341",
+      "hol4": "hol4/cakeml/semantics/evaluateScript.sml:63",
+      "class": "V-P",
+      "explanation": "The local HOL4 theorem bounds the output clock even when the bounding state and the output state have different FFI types. Lean quantifies a single `F` for `s`, the state in `x`, and `s1`. Even after generalizing `fix_clock`, this theorem statement would still omit the mixed-type instances.",
+      "repair": "theorem fix_clock_IMP {F G α : Type} :\n    ∀ (s : state F) (x : state G × α) (s1 : state G) (res : α),\n      fix_clock s x = (s1, res) → s1.clock ≤ s.clock := by\n  rintro s ⟨t, a⟩ s1 res h\n  have hc := congrArg (fun p : state G × α => p.1.clock) h\n  change (if t.clock ≤ s.clock then t.clock else s.clock) = s1.clock at hc\n  split at hc <;> omega",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "∀s : bool state. ∀x : num state # unit. ∀s1 : num state. fix_clock s x = (s1,()) ⇒ s1.clock ≤ s.clock"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "module": "CakeML.Basis.Pure.Mllist",
+  "checked": 68,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "mllist.collate",
+      "kind": "definition",
+      "lean": "lean/CakeML/Basis/Pure/Mllist.lean:202",
+      "hol4": "hol4/export/mllist.txt:206",
+      "class": "V-P",
+      "explanation": "HOL4 gives the two lists independent element types. For example, it accepts a comparator of type num → bool → ordering on the lists [0] and [T]. Lean requires both lists to have element type α, so it loses this instance.",
+      "repair": "def collate {α β : Type} (f : α → β → ordering) : List α → List β → ordering\n  | [], [] => .EQUAL\n  | [], _ :: _ => .LESS\n  | _ :: _, [] => .GREATER\n  | h1 :: t1, h2 :: t2 => if f h1 h2 = .EQUAL then collate f t1 t2 else f h1 h2",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "∀f : num -> bool -> ordering. mllist$collate f [0] [T] = f 0 T"
+    },
+    {
+      "id": "F2",
+      "declaration": "mllist.list_compare_def",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Basis/Pure/Mllist.lean:237",
+      "hol4": "hol4/export/mllist.txt:121",
+      "class": "V-P",
+      "explanation": "HOL4 saves all four equations for a comparator with independent argument types. Its cons/cons equation can compare a numeric head with a Boolean head. Lean uses α for both heads and both list element types throughout. The repaired statement requires the imported HOL.list_compare to accept a comparator of type α → β → ordering.",
+      "repair": "theorem list_compare_def {α β : Type} (cmp : α → β → ordering) :\n    list_compare cmp [] [] = .EQUAL ∧\n    (∀ (y : β) (ys : List β), list_compare cmp [] (y :: ys) = .LESS) ∧\n    (∀ (x : α) (xs : List α), list_compare cmp (x :: xs) [] = .GREATER) ∧\n    (∀ (x : α) (y : β) (xs : List α) (ys : List β),\n      list_compare cmp (x :: xs) (y :: ys) =\n        match cmp x y with\n        | .LESS => .LESS\n        | .EQUAL => list_compare cmp xs ys\n        | .GREATER => .GREATER) := by\n  simp [list_compare]",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "∀cmp : num -> bool -> ordering. ternaryComparisons$list_compare cmp [0] [T] = cmp 0 T"
+    }
+  ]
+}

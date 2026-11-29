@@ -1,0 +1,19 @@
+{
+  "module": "CakeML.Semantics.TypeSystem",
+  "checked": 91,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "typeSystem.build_ctor_tenv",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/TypeSystem.lean:327",
+      "hol4": "hol4/export/typeSystem.txt:1425",
+      "class": "V-P",
+      "explanation": "HOL4 leaves five types independently polymorphic: the module key of the result namespace, the constructor key, the value copied from `tvs`, the ignored `tn`, and the identity copied from `id`. Lean fixes them to `modN`, `conN`, `List tvarN`, `mlstring`, and `Nat`. For example, HOL4 accepts a Boolean identity and stores it in the constructor entry. Lean requires a natural number even for a single constructor with no arguments.",
+      "repair": "def build_ctor_tenv {M C P N I : Type} (tenvT : tenv_abbrev) :\n    List (P × N × List (C × List ast_t)) → List I →\n    «namespace».«namespace» M C (P × List t × I)\n  | (tvs, _, ctors) :: tds, i :: ids =>\n    nsAppend (build_ctor_tenv tenvT tds ids)\n      (alist_to_ns (REVERSE (MAP (fun (c : C × List ast_t) =>\n        (c.1, (tvs, MAP (type_name_subst tenvT) c.2, i))) ctors)))\n  | _, _ => alist_to_ns []",
+      "confidence": 1.0,
+      "lean_check": null,
+      "hol4_check": "∀tenvT. (build_ctor_tenv tenvT [(T,F,[(T,[])])] [F] : (bool,bool,bool # t list # bool) namespace) = alist_to_ns [(T,T,[],F)]"
+    }
+  ]
+}

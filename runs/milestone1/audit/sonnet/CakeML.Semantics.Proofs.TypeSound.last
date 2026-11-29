@@ -1,0 +1,84 @@
+{
+  "module": "CakeML.Semantics.Proofs.TypeSound",
+  "checked": 63,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "typeSound.type_env_conv_thm",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSound.lean:98",
+      "hol4": "hol4/cakeml/semantics/proofs/typeSoundScript.sml:316",
+      "class": "V-P",
+      "explanation": "HOL4 permits a map of type K →₀ (A × list B × C). Its type_ctor checks only the map lookup and the length of the middle component. Lean fixes K to stamp, A to List tvarN, B to t, and C to Nat. For example, the HOL4 lookup conclusion applies to numeric map keys and Boolean list elements. The Lean theorem cannot be instantiated at those types.",
+      "repair": "private def type_ctor_poly {I K A B C : Type} (table : fmap K (A × List B × C)) (_ : I) (entry : Nat × K) (sigData : A × List B × C) : Prop :=\n  FLOOKUP table entry.2 = some sigData ∧ LENGTH sigData.2.1 = entry.1\n\ntheorem type_env_conv_thm {M N K A B C δ γ : Type} [Nonempty γ]\n    (ctMap : fmap K (A × List B × C))\n    (envC : «namespace».«namespace» M N (Nat × K))\n    (tenvC : «namespace».«namespace» M N (A × List B × C)) :\n    nsAll2 (type_ctor_poly ctMap) envC tenvC →\n    ∀ (cn : «namespace».id M N) (tvs : A) (ts : List B) (tn : δ) (ti : C),\n      (nsLookup tenvC cn = some (tvs, ts, ti) →\n        ∃ (cn' : γ) (key : K), nsLookup envC cn = some (LENGTH ts, key) ∧\n          FLOOKUP ctMap key = some (tvs, ts, ti)) ∧\n      (nsLookup tenvC cn = none → nsLookup envC cn = none) := by sorry",
+      "confidence": 0.99,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F2",
+      "declaration": "typeSound.type_ctor_nsAll2_before_open",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSound.lean:263",
+      "hol4": "hol4/cakeml/semantics/proofs/typeSoundScript.sml:1483",
+      "class": "V-P",
+      "explanation": "The HOL4 opening theorem uses type_ctor at its polymorphic type. Opening a namespace constrains the module-name type through the path but imposes no further constraint on the constructor-map keys or payloads. Lean retains polymorphic namespace names while restricting the map to CakeML stamps and typing triples. For example, HOL4 also covers opening related namespaces whose runtime entries are arity–numeric-key pairs.",
+      "repair": "theorem type_ctor_nsAll2_before_open {M N K A B C : Type}\n    (ctMap : fmap K (A × List B × C))\n    (envC : «namespace».«namespace» M N (Nat × K))\n    (tenvC openedT : «namespace».«namespace» M N (A × List B × C)) (path : List M) :\n    nsAll2 (type_ctor_poly ctMap) envC tenvC ∧ nsOpen path tenvC = some openedT →\n    ∃ openedE : «namespace».«namespace» M N (Nat × K),\n      nsOpen path envC = some openedE ∧ nsAll2 (type_ctor_poly ctMap) openedE openedT := by sorry",
+      "confidence": 0.99,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F3",
+      "declaration": "typeSound.nsOpen_add_tenvE",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSound.lean:284",
+      "hol4": "hol4/cakeml/semantics/proofs/typeSoundScript.sml:1549",
+      "class": "V-P",
+      "explanation": "HOL4 add_tenvE binds variable names at the root of a namespace, leaving the module-name type polymorphic. Thus the equality holds, for example, for a numeric module path [0]. Lean fixes the path to List modN and the namespace to tenv_val, whose module names are mlstring.",
+      "repair": "private def add_tenvE_poly {M : Type} : tenv_val_exp → «namespace».«namespace» M varN (Nat × t) → «namespace».«namespace» M varN (Nat × t)\n  | .Empty, env => env\n  | .Bind_tvar _ rest, env => add_tenvE_poly rest env\n  | .Bind_name x tvs ty rest, env => nsBind x (tvs, ty) (add_tenvE_poly rest env)\n\ntheorem nsOpen_add_tenvE {M : Type} (path : List M) (tenvE : tenv_val_exp)\n    (tenvV : «namespace».«namespace» M varN (Nat × t)) :\n    nsOpen path (add_tenvE_poly tenvE tenvV) = nsOpen path tenvV := by sorry",
+      "confidence": 0.99,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F4",
+      "declaration": "typeSound.nsLookup_add_tenvE_mask_append",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSound.lean:293",
+      "hol4": "hol4/cakeml/semantics/proofs/typeSoundScript.sml:1573",
+      "class": "V-P",
+      "explanation": "In HOL4 the mask inspects short variable names, so it leaves the module-name type of the namespaces and lookup identifier unconstrained. The equality covers a qualified identifier with a numeric module component. Lean requires both namespaces to be tenv_val and the identifier to have module components of type modN.",
+      "repair": "theorem nsLookup_add_tenvE_mask_append {M : Type} (tenvE : tenv_val_exp)\n    (base opened : «namespace».«namespace» M varN (Nat × t)) (i : «namespace».id M varN) :\n    nsLookup (add_tenvE_poly (tveMask (fun n => IS_SOME (nsLookup opened (.Short n))) tenvE) (nsAppend opened base)) i =\n    nsLookup (nsAppend opened (add_tenvE_poly tenvE base)) i := by sorry",
+      "confidence": 0.99,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F5",
+      "declaration": "typeSound.nsLookupMod_add_tenvE_none",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSound.lean:298",
+      "hol4": "hol4/cakeml/semantics/proofs/typeSoundScript.sml:1586",
+      "class": "V-P",
+      "explanation": "HOL4 states the module-lookup failure equivalence for a path over any module-name type. Both add_tenvE and nsLookupMod admit a namespace with numeric module names, for example. Lean's base : tenv_val and path : List modN exclude that instance.",
+      "repair": "theorem nsLookupMod_add_tenvE_none {M : Type} (tenvE : tenv_val_exp)\n    (base : «namespace».«namespace» M varN (Nat × t)) (path : List M) :\n    nsLookupMod (add_tenvE_poly tenvE base) path = none ↔ nsLookupMod base path = none := by sorry",
+      "confidence": 0.99,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F6",
+      "declaration": "typeSound.nsAll2_add_tenvE_mask_append",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSound.lean:301",
+      "hol4": "hol4/cakeml/semantics/proofs/typeSoundScript.sml:1595",
+      "class": "V-P",
+      "explanation": "HOL4 allows the relation R to inspect identifiers over any module-name type shared by the namespaces. For example, R can inspect a numeric component of a qualified identifier. Lean generalizes the value type V but fixes the module-name type to modN throughout R, env, opened, and base.",
+      "repair": "theorem nsAll2_add_tenvE_mask_append {M V : Type} (R : «namespace».id M varN → V → Nat × t → Prop)\n    (env : «namespace».«namespace» M varN V) (opened base : «namespace».«namespace» M varN (Nat × t))\n    (tenvE : tenv_val_exp) :\n    nsAll2 R env (add_tenvE_poly (tveMask (fun n => IS_SOME (nsLookup opened (.Short n))) tenvE) (nsAppend opened base)) ↔\n    nsAll2 R env (nsAppend opened (add_tenvE_poly tenvE base)) := by sorry",
+      "confidence": 0.99,
+      "lean_check": null,
+      "hol4_check": null
+    }
+  ]
+}

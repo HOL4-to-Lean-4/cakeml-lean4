@@ -1,0 +1,110 @@
+{
+  "module": "CakeML.Semantics.SemanticPrimitives",
+  "checked": 139,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "semanticPrimitives.store_ffi",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/SemanticPrimitives.lean:608",
+      "hol4": "hol4/cakeml/semantics/semanticPrimitivesScript.sml:894",
+      "class": "V-P",
+      "explanation": "HOL4 orders type-abbreviation parameters by variable name, as implemented in hol4/HOL4-src/parse/type_grammar.sml:282. Thus `'ffi` comes before `'v` even though the store appears first in the product. HOL4's `(num,int) store_ffi` has an integer store and a natural-number FFI state. Lean's `store_ffi Nat Int` has a natural-number store and an integer FFI state.",
+      "repair": "abbrev store_ffi (φ α : Type) : Type := store α × ffi_state φ",
+      "confidence": 1,
+      "lean_check": "import CakeML.Semantics.SemanticPrimitives\nopen semanticPrimitives\nexample : store_ffi Nat Int = (store Nat × ffi.ffi_state Int) := rfl",
+      "hol4_check": "∀p : (num,int) store_ffi. (FST p : int store) = FST p"
+    },
+    {
+      "id": "F2",
+      "declaration": "semanticPrimitives.thunk_op",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/SemanticPrimitives.lean:647",
+      "hol4": "hol4/export/semanticPrimitives.txt:389",
+      "class": "V-P",
+      "explanation": "HOL4's successful branches construct only `Rval`, leaving the exception payload type in `(v,'a) result` polymorphic. A caller can instantiate that type with `num`. Lean fixes it to `v` in `result v v`.",
+      "repair": "def thunk_op {φ ε : Type} : List (store_v v) × ffi_state φ → ast.thunk_op → List v →\n    Option ((List (store_v v) × ffi_state φ) × result v ε)",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "∀s (t : num ffi_state). thunk_op (s,t) ForceThunk [] = (NONE : ((v store # num ffi_state) # (v,num) result) option)"
+    },
+    {
+      "id": "F3",
+      "declaration": "semanticPrimitives.con_arity",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/SemanticPrimitives.lean:674",
+      "hol4": "hol4/export/semanticPrimitives.txt:4669",
+      "class": "V-P",
+      "explanation": "HOL4 fixes the namespace payload to `num # stamp` but leaves the module and constructor key types independently polymorphic. It can look up a numeric constructor key in a namespace with integer module keys. Lean requires `mlstring` for both.",
+      "repair": "def con_arity {m n : Type} (envC : «namespace» m n (Nat × stamp)) (cn : id m n) : Nat :=\n  match nsLookup envC cn with\n  | none => 0\n  | some (arity, _) => arity",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "con_arity (Bind [] [] : (int,num,num # stamp) namespace) (Short (0:num)) = 0"
+    },
+    {
+      "id": "F4",
+      "declaration": "semanticPrimitives.index_witness_length",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/SemanticPrimitives.lean:826",
+      "hol4": "hol4/export/semanticPrimitives.txt:1983",
+      "class": "V-P",
+      "explanation": "HOL4 accepts an `'a store` independently of the witness type `v`. For example, location zero in a store containing `Varray [7:num]` yields `SOME 256`. Lean requires the array elements to have type `v`, so it excludes this input.",
+      "repair": "def index_witness_length {α : Type} (s : List (store_v α)) : v → Option Nat",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "index_witness_length [Varray [(7:num)]] (Loc T 0) = SOME 256"
+    },
+    {
+      "id": "F5",
+      "declaration": "semanticPrimitives.unsafe_index_bound",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/SemanticPrimitives.lean:836",
+      "hol4": "hol4/export/semanticPrimitives.txt:384",
+      "class": "V-P",
+      "explanation": "HOL4 preserves the polymorphic store parameter of `index_witness_length`. With a natural-number array at location zero, a singleton location witness can therefore produce `SOME (SOME 256)`. Lean accepts only stores of `v`.",
+      "repair": "def unsafe_index_bound {α : Type} (s : List (store_v α)) : List v → Option (Option Nat)",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "unsafe_index_bound [Varray [(7:num)]] [Loc T 0] = SOME (SOME 256)"
+    },
+    {
+      "id": "F6",
+      "declaration": "semanticPrimitives.do_unsafe_index_arith",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/SemanticPrimitives.lean:841",
+      "hol4": "hol4/export/semanticPrimitives.txt:2262",
+      "class": "V-P",
+      "explanation": "HOL4 uses the store only to obtain the witness bound. For example, it can add two integer literals using an array of naturals as the bound witness. Lean fixes the store element type to `v` independently of the arithmetic operands.",
+      "repair": "def do_unsafe_index_arith {α : Type} (s : List (store_v α)) (a : arith) (vs : List v) : Option (Sum v v) :=",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "do_unsafe_index_arith [Varray [(7:num)]] Add [Litv (IntLit 1); Litv (IntLit 2); Loc T 0] = SOME (INR (Litv (IntLit 3)))"
+    },
+    {
+      "id": "F7",
+      "declaration": "semanticPrimitives.do_unsafe_index_test",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/SemanticPrimitives.lean:856",
+      "hol4": "hol4/export/semanticPrimitives.txt:2224",
+      "class": "V-P",
+      "explanation": "HOL4 can compare two integer literals with a witness pointing to a natural-number array. The store payload type is independent of the tested values. Lean requires a `List (store_v v)` and excludes that instantiation.",
+      "repair": "def do_unsafe_index_test {α : Type} (s : List (store_v α)) (tst : test) (vs : List v) : Option Prop :=",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "do_unsafe_index_test [Varray [(7:num)]] (Compare Lt) [Litv (IntLit 1); Litv (IntLit 2); Loc T 0] = SOME T"
+    },
+    {
+      "id": "F8",
+      "declaration": "semanticPrimitives.do_if",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/SemanticPrimitives.lean:1247",
+      "hol4": "hol4/export/semanticPrimitives.txt:2430",
+      "class": "V-P",
+      "explanation": "HOL4 selects between two inputs of any common type and returns an option of that type. For example, `do_if (Boolv T) (1:num) 2` returns `SOME 1`. Lean requires both alternatives to be expressions and returns `Option exp`.",
+      "repair": "def do_if {α : Type} (x : v) (e1 e2 : α) : Option α :=\n  if x = Boolv True then some e1 else if x = Boolv False then some e2 else none",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "do_if (Boolv T) (1:num) 2 = SOME 1"
+    }
+  ]
+}

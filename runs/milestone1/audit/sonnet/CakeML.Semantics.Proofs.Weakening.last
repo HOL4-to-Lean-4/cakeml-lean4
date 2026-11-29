@@ -1,0 +1,19 @@
+{
+  "module": "CakeML.Semantics.Proofs.Weakening",
+  "checked": 45,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "weakening.type_tenv_ctor_weakening",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/Weakening.lean:189",
+      "hol4": "hol4/export/weakening.txt:60",
+      "class": "V-P",
+      "explanation": "The saved HOL4 theorem has six independent type variables. Besides the two namespace name types, it permits a constructor map of type `fmap K (A × List B × C)`. Lean fixes `K` to `stamp`, `A` to `List tvarN`, `B` to `t`, and `C` to `Nat`. For example, HOL4 permits Boolean map keys, an instance the Lean theorem cannot express.",
+      "repair": "theorem type_tenv_ctor_weakening {M N K A B C : Type} :\n    let ctor := fun (m : fmap K (A × List B × C)) (_ : «namespace».id M N)\n        (entry : Nat × K) (signature : A × List B × C) =>\n      FLOOKUP m entry.2 = some signature ∧ LENGTH signature.2.1 = entry.1\n    ∀ (ctMap : fmap K (A × List B × C)) (tenvC : «namespace» M N (A × List B × C))\n      (envC : «namespace» M N (Nat × K)) (ctMap' : fmap K (A × List B × C)),\n      weakCT ctMap' ctMap ∧ nsAll2 (ctor ctMap) envC tenvC →\n      nsAll2 (ctor ctMap') envC tenvC := by sorry",
+      "confidence": 1.0,
+      "lean_check": null,
+      "hol4_check": null
+    }
+  ]
+}

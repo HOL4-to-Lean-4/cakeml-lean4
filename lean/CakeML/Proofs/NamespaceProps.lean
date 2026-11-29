@@ -1,0 +1,2 @@
+-- Unused file, created by mistake at a wrong path and emptied (the allowed tools cannot delete
+-- files). It is not imported anywhere. The real module is CakeML/Semantics/Proofs/NamespaceProps.lean.

@@ -1,0 +1,19 @@
+{
+  "module": "CakeML.Semantics.Proofs.Weakening",
+  "checked": 45,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "weakening.type_tenv_ctor_weakening",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/Weakening.lean:216",
+      "hol4": "hol4/export/weakening.txt:60",
+      "class": "V-P",
+      "explanation": "HOL4 quantifies over six independent types. Lean preserves the two namespace name types but fixes the map key to stamp and the entry to List tvarN × List t × type_ident. HOL4’s type_ctor only looks up the key, compares the entry, and checks the length of its middle list. For example, the HOL4 theorem applies to Boolean keys with entries of type num # bool list # bool. The Lean theorem cannot be instantiated at those types.",
+      "repair": "theorem type_tenv_ctor_weakening {m n key params arg ident : Type} [Nonempty (params × List arg × ident)] (ctMap : fmap key (params × List arg × ident)) (tenvC : «namespace» m n (params × List arg × ident)) (envC : «namespace» m n (Nat × key)) (ctMap' : fmap key (params × List arg × ident)) :\n    let ctor := fun (cm : fmap key (params × List arg × ident)) (_ : «namespace».id m n) (c : Nat × key) (entry : params × List arg × ident) => FLOOKUP cm c.2 = some entry ∧ LENGTH entry.2.1 = c.1\n    weakCT ctMap' ctMap ∧ nsAll2 (ctor ctMap) envC tenvC → nsAll2 (ctor ctMap') envC tenvC := by\n  sorry",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "!(cm : (bool, num # bool list # bool) fmap) tenvC envC cm'. weakCT cm' cm /\\ nsAll2 (type_ctor cm) envC tenvC ==> nsAll2 (type_ctor cm') envC tenvC"
+    }
+  ]
+}

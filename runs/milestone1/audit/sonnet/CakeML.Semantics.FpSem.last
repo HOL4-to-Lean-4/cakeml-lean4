@@ -1,0 +1,19 @@
+{
+  "module": "CakeML.Semantics.FpSem",
+  "checked": 11,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "fpSem.fp_top_comp",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/FpSem.lean:55",
+      "hol4": "hol4/export/fpSem.txt:130",
+      "class": "V-P",
+      "explanation": "HOL4 gives the ignored argument the polymorphic type 'a. For example, fp_top_comp applied to the natural number 0 equals fpfma. Lean restricts the argument to fp_top, so the corresponding application to (0 : Nat) is ill-typed.",
+      "repair": "def fp_top_comp {α : Type u} (_ : α) : word64 → word64 → word64 → word64 := fpfma",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "fpSem$fp_top_comp (0:num) = fpSem$fpfma"
+    }
+  ]
+}

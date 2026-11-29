@@ -1,0 +1,1462 @@
+{
+ "hol4_errors": null,
+ "findings": [
+  {
+   "uid": "sonnet:CakeML.Basis.Pure.Mllist:F1",
+   "translation": "sonnet",
+   "module": "CakeML.Basis.Pure.Mllist",
+   "declaration": "mllist.collate",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Basis.Pure.Mllist:F2",
+   "translation": "sonnet",
+   "module": "CakeML.Basis.Pure.Mllist",
+   "declaration": "mllist.cpn_to_reln",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Basis.Pure.Mllist:F3",
+   "translation": "sonnet",
+   "module": "CakeML.Basis.Pure.Mllist",
+   "declaration": "mllist.list_compare_def",
+   "class": "V-P",
+   "kind": "theorem",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Basis.Pure.Mlstring:F1",
+   "translation": "sonnet",
+   "module": "CakeML.Basis.Pure.Mlstring",
+   "declaration": "mlstring.translate_aux",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "FAILED  Exception raised at Tactical.TAC_PROOF: unsolved goals ",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Basis.Pure.Mlstring:F2",
+   "translation": "sonnet",
+   "module": "CakeML.Basis.Pure.Mlstring",
+   "declaration": "mlstring.translate_aux_thm",
+   "class": "V-P",
+   "kind": "theorem",
+   "hol4": "FAILED  Exception raised at Tactical.TAC_PROOF: unsolved goals ",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Misc.Misc:F1",
+   "translation": "sonnet",
+   "module": "CakeML.Misc.Misc",
+   "declaration": "misc.bytes_in_mem",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Misc.Misc:F2",
+   "translation": "sonnet",
+   "module": "CakeML.Misc.Misc",
+   "declaration": "pred_set.CARD",
+   "class": "V-C",
+   "kind": "definition",
+   "lean": "compiles",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Misc.Misc:F3",
+   "translation": "sonnet",
+   "module": "CakeML.Misc.Misc",
+   "declaration": "logroot.LOG",
+   "class": "V-C",
+   "kind": "definition",
+   "lean": "compiles",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Misc.Misc:F4",
+   "translation": "sonnet",
+   "module": "CakeML.Misc.Misc",
+   "declaration": "comparison.pair_cmp",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Misc.Misc:F5",
+   "translation": "sonnet",
+   "module": "CakeML.Misc.Misc",
+   "declaration": "finite_map.FUN_FMAP",
+   "class": "V-C",
+   "kind": "definition",
+   "lean": "compiles",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Misc.Misc:F6",
+   "translation": "sonnet",
+   "module": "CakeML.Misc.Misc",
+   "declaration": "finite_map.MAP_KEYS",
+   "class": "V-C",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F1",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "mFUPD_HD",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F2",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "tokcheck",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F3",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_UQTyop",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F4",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_TyvarN",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F5",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_Tyop",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F6",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "tokcheckl",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F7",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_Type",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F8",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_Typelist2",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F9",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_TypeList1",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F10",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_PType",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F11",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_UQConstructorName",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F12",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_ConstructorName",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F13",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_PTbase",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F14",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_TbaseList",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F15",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_Dconstructor",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F16",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "singleSymP",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F17",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_Op",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F18",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_V",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F19",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_FQV",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F20",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_OpID",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F21",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_Pattern",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F22",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_Plist",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F23",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_PbaseList1",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F24",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_Eliteral",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F25",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_StructName",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F26",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_ModPath",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F27",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_OptTypEqn",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F28",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_Plist_thm",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F29",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_ModPath_StructName",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F30",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_ModPath_LongidT",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.CmlPtreeConversion:F31",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_ModPath_nonempty",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Evaluate:F1",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Evaluate",
+   "declaration": "evaluate.fix_clock",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PARSE-ERROR  Exception raised at Preterm.type-analysis: at frag 0 row 0 col 48:    Type error in function application.   Function: fix_clock :α   semanticPrimitives$state ->   β semanticPrimitives$state # γ -> β semanticPrimitives$state # γ",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Evaluate:F2",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Evaluate",
+   "declaration": "evaluate.fix_clock_IMP",
+   "class": "V-P",
+   "kind": "theorem",
+   "hol4": "PARSE-ERROR  Exception raised at Preterm.type-analysis: at frag 0 row 0 col 74:    Type error in function application.   Function: fix_clock :α   semanticPrimitives$state ->   β semanticPrimitives$state # γ -> β semanticPrimitives$state # γ",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.FpSem:F1",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.FpSem",
+   "declaration": "fpSem.fp_top_comp",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Gram:F1",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Gram",
+   "declaration": "gram.NN",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Gram:F2",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Gram",
+   "declaration": "gram.Ndl",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Gram:F3",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Gram",
+   "declaration": "gram.Lfl",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.LexerFun:F1",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.LexerFun",
+   "declaration": "lexer_fun.read_Ident_ret",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.LexerFun:F2",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.LexerFun",
+   "declaration": "lexer_fun.toplevel_semi_dex",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.LexerFun:F3",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.LexerFun",
+   "declaration": "lexer_fun.split_top_level_semi",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.LexerFun:F4",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.LexerFun",
+   "declaration": "lexer_fun.toplevel_semi_dex_non0",
+   "class": "V-P",
+   "kind": "theorem",
+   "hol4": "FAILED  Exception raised at Tactical.TAC_PROOF: unsolved goals ",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.EvaluateProps:F1",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.EvaluateProps",
+   "declaration": "evaluateProps.pmatch_not_type_error_EQ",
+   "class": "V-P",
+   "kind": "theorem",
+   "lean": "compiles",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.SemanticPrimitivesProps:F1",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.SemanticPrimitivesProps",
+   "declaration": "semanticPrimitivesProps.dest_Refv",
+   "class": "V-C",
+   "kind": "definition",
+   "lean": "compiles",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.SemanticPrimitivesProps:F2",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.SemanticPrimitivesProps",
+   "declaration": "semanticPrimitivesProps.map_match",
+   "class": "V-P",
+   "kind": "definition",
+   "lean": "compiles",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.SemanticPrimitivesProps:F3",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.SemanticPrimitivesProps",
+   "declaration": "semanticPrimitivesProps.ctors_of_tdef",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.SemanticPrimitivesProps:F4",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.SemanticPrimitivesProps",
+   "declaration": "semanticPrimitivesProps.FV",
+   "class": "V-C",
+   "kind": "definition",
+   "lean": "compiles",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.SemanticPrimitivesProps:F5",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.SemanticPrimitivesProps",
+   "declaration": "semanticPrimitivesProps.FV_dec",
+   "class": "V-C",
+   "kind": "definition",
+   "lean": "compiles",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.SemanticPrimitivesProps:F6",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.SemanticPrimitivesProps",
+   "declaration": "semanticPrimitivesProps.build_rec_env_help_lem",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.SemanticPrimitivesProps:F7",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.SemanticPrimitivesProps",
+   "declaration": "semanticPrimitivesProps.simple_val_rel_thunk_op",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.SemanticPrimitivesProps:F8",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.SemanticPrimitivesProps",
+   "declaration": "semanticPrimitivesProps.simple_val_rel_thunk_op_NONE",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.SemanticPrimitivesProps:F9",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.SemanticPrimitivesProps",
+   "declaration": "semanticPrimitivesProps.recursive_bindings_lookup",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.SemanticPrimitivesProps:F10",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.SemanticPrimitivesProps",
+   "declaration": "semanticPrimitivesProps.witnessed_index_arith",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.SemanticPrimitivesProps:F11",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.SemanticPrimitivesProps",
+   "declaration": "semanticPrimitivesProps.index_witness_shapes",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.SemanticPrimitivesProps:F12",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.SemanticPrimitivesProps",
+   "declaration": "semanticPrimitivesProps.witnessed_index_comparison",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.SemanticPrimitivesProps:F13",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.SemanticPrimitivesProps",
+   "declaration": "semanticPrimitivesProps.string_index_witnesses",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSound:F1",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSound",
+   "declaration": "typeSound.type_env_conv_thm",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSound:F2",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSound",
+   "declaration": "typeSound.type_ctor_nsAll2_before_open",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSound:F3",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSound",
+   "declaration": "typeSound.nsOpen_add_tenvE",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSound:F4",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSound",
+   "declaration": "typeSound.nsLookup_add_tenvE_mask_append",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSound:F5",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSound",
+   "declaration": "typeSound.nsLookupMod_add_tenvE_none",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSound:F6",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSound",
+   "declaration": "typeSound.nsAll2_add_tenvE_mask_append",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSoundInvariants:F1",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "declaration": "typeSoundInvariants.tenv_abbrev_ok",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSoundInvariants:F2",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "declaration": "typeSoundInvariants.tenv_ctor_ok",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSoundInvariants:F3",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "declaration": "typeSoundInvariants.tenv_val_ok",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSoundInvariants:F4",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "declaration": "typeSoundInvariants.type_ctor",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSoundInvariants:F5",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "declaration": "typeSoundInvariants.add_tenvE",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSoundInvariants:F6",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "declaration": "typeSoundInvariants.ctMap_has_exns",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSoundInvariants:F7",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "declaration": "typeSoundInvariants.ctMap_has_bools",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSoundInvariants:F8",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "declaration": "typeSoundInvariants.consistent_ctMap",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSysProps:F1",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.type_def_to_ctMap",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSysProps:F2",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.type_def_to_ctMap",
+   "class": "V-C",
+   "kind": "definition",
+   "lean": "compiles",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSysProps:F3",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.tenv_val_ok_nsEmpty",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSysProps:F4",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.tenv_ctor_ok_nsEmpty",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSysProps:F5",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.tenv_abbrev_ok_nsEmpty",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSysProps:F6",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.tenv_abbrev_ok_lookup",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSysProps:F7",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.tenv_abbrev_ok_merge",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSysProps:F8",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.type_ctor_long",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSysProps:F9",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.tenv_ctor_ok_merge",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSysProps:F10",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.tenv_ctor_ok_lookup",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSysProps:F11",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.mem_type_def_to_ctMap",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSysProps:F12",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.type_def_to_ctMap_mem",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSysProps:F13",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.type_def_to_ctMap_preserves",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSysProps:F14",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.type_def_to_ctMap_new_signature",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSysProps:F15",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.nsLookup_add_tenvE1",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSysProps:F16",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.nsLookup_add_tenvE2",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSysProps:F17",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.nsLookup_add_tenvE3",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSysProps:F18",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.tenv_val_ok_add_tenvE",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSysProps:F19",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.add_tenvE_nsAppend",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSysProps:F20",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.add_tenvE_bvl",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSysProps:F21",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.check_ctor_tenv_ok",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.TypeSysProps:F22",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.nsMap_build_ctor_tenv",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.Proofs.Weakening:F1",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.Proofs.Weakening",
+   "declaration": "weakening.type_tenv_ctor_weakening",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.SemanticPrimitives:F1",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.SemanticPrimitives",
+   "declaration": "semanticPrimitives.store_ffi",
+   "class": "V-P",
+   "kind": "definition",
+   "lean": "compiles",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.SemanticPrimitives:F2",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.SemanticPrimitives",
+   "declaration": "semanticPrimitives.thunk_op",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.SemanticPrimitives:F3",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.SemanticPrimitives",
+   "declaration": "semanticPrimitives.con_arity",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.SemanticPrimitives:F4",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.SemanticPrimitives",
+   "declaration": "semanticPrimitives.index_witness_length",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.SemanticPrimitives:F5",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.SemanticPrimitives",
+   "declaration": "semanticPrimitives.unsafe_index_bound",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.SemanticPrimitives:F6",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.SemanticPrimitives",
+   "declaration": "semanticPrimitives.do_unsafe_index_arith",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.SemanticPrimitives:F7",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.SemanticPrimitives",
+   "declaration": "semanticPrimitives.do_unsafe_index_test",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.SemanticPrimitives:F8",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.SemanticPrimitives",
+   "declaration": "semanticPrimitives.do_if",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.SemanticPrimitives:F9",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.SemanticPrimitives",
+   "declaration": "semanticPrimitives.build_constrs",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "sonnet:CakeML.Semantics.TypeSystem:F1",
+   "translation": "sonnet",
+   "module": "CakeML.Semantics.TypeSystem",
+   "declaration": "typeSystem.build_ctor_tenv",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "FAILED  Exception raised at Tactical.TAC_PROOF: unsolved goals ",
+   "status": "unchecked"
+  },
+  {
+   "uid": "opus:CakeML.Basis.Pure.Mllist:F1",
+   "translation": "opus",
+   "module": "CakeML.Basis.Pure.Mllist",
+   "declaration": "mllist.collate",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "FAILED  Exception raised at Tactical.TAC_PROOF: unsolved goals ",
+   "status": "unchecked"
+  },
+  {
+   "uid": "opus:CakeML.Basis.Pure.Mllist:F2",
+   "translation": "opus",
+   "module": "CakeML.Basis.Pure.Mllist",
+   "declaration": "mllist.list_compare_def",
+   "class": "V-P",
+   "kind": "theorem",
+   "hol4": "FAILED  Exception raised at Tactical.TAC_PROOF: unsolved goals ",
+   "status": "unchecked"
+  },
+  {
+   "uid": "opus:CakeML.Basis.Pure.Mlstring:F1",
+   "translation": "opus",
+   "module": "CakeML.Basis.Pure.Mlstring",
+   "declaration": "mlstring.translate_aux",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "FAILED  Exception raised at Tactical.TAC_PROOF: unsolved goals ",
+   "status": "unchecked"
+  },
+  {
+   "uid": "opus:CakeML.Basis.Pure.Mlstring:F2",
+   "translation": "opus",
+   "module": "CakeML.Basis.Pure.Mlstring",
+   "declaration": "mlstring.translate_aux_thm",
+   "class": "V-P",
+   "kind": "theorem",
+   "hol4": "FAILED  Exception raised at Tactical.TAC_PROOF: unsolved goals ",
+   "status": "unchecked"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.FpSem:F1",
+   "translation": "opus",
+   "module": "CakeML.Semantics.FpSem",
+   "declaration": "fpSem.fp_top_comp",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.Gram:F1",
+   "translation": "opus",
+   "module": "CakeML.Semantics.Gram",
+   "declaration": "gram.NN",
+   "class": "V-P",
+   "kind": "definition",
+   "lean": "compiles",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.LexerFun:F1",
+   "translation": "opus",
+   "module": "CakeML.Semantics.LexerFun",
+   "declaration": "lexer_fun.read_Ident_ret",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.LexerFun:F2",
+   "translation": "opus",
+   "module": "CakeML.Semantics.LexerFun",
+   "declaration": "lexer_fun.toplevel_semi_dex",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.LexerFun:F3",
+   "translation": "opus",
+   "module": "CakeML.Semantics.LexerFun",
+   "declaration": "lexer_fun.toplevel_semi_dex_non0",
+   "class": "V-P",
+   "kind": "theorem",
+   "hol4": "FAILED  Exception raised at Tactical.TAC_PROOF: unsolved goals ",
+   "status": "unchecked"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.LexerFun:F4",
+   "translation": "opus",
+   "module": "CakeML.Semantics.LexerFun",
+   "declaration": "lexer_fun.split_top_level_semi",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.Proofs.EvaluateProps:F1",
+   "translation": "opus",
+   "module": "CakeML.Semantics.Proofs.EvaluateProps",
+   "declaration": "evaluateProps.pmatch_not_type_error_EQ",
+   "class": "V-P",
+   "kind": "theorem",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.Proofs.SemanticPrimitivesProps:F1",
+   "translation": "opus",
+   "module": "CakeML.Semantics.Proofs.SemanticPrimitivesProps",
+   "declaration": "semanticPrimitivesProps.dest_Refv",
+   "class": "V-C",
+   "kind": "definition",
+   "lean": "compiles",
+   "status": "supported"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.Proofs.SemanticPrimitivesProps:F2",
+   "translation": "opus",
+   "module": "CakeML.Semantics.Proofs.SemanticPrimitivesProps",
+   "declaration": "semanticPrimitivesProps.FV",
+   "class": "V-C",
+   "kind": "definition",
+   "lean": "compiles",
+   "status": "supported"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.Proofs.SemanticPrimitivesProps:F3",
+   "translation": "opus",
+   "module": "CakeML.Semantics.Proofs.SemanticPrimitivesProps",
+   "declaration": "semanticPrimitivesProps.FV_dec",
+   "class": "V-C",
+   "kind": "definition",
+   "lean": "compiles",
+   "status": "supported"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.Proofs.SemanticPrimitivesProps:F4",
+   "translation": "opus",
+   "module": "CakeML.Semantics.Proofs.SemanticPrimitivesProps",
+   "declaration": "semanticPrimitivesProps.simple_val_rel_thunk_op",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.Proofs.SemanticPrimitivesProps:F5",
+   "translation": "opus",
+   "module": "CakeML.Semantics.Proofs.SemanticPrimitivesProps",
+   "declaration": "semanticPrimitivesProps.simple_val_rel_thunk_op_NONE",
+   "class": "V-P",
+   "kind": "theorem",
+   "hol4": "FAILED  Exception raised at Tactical.TAC_PROOF: unsolved goals ",
+   "status": "unchecked"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.Proofs.SemanticPrimitivesProps:F6",
+   "translation": "opus",
+   "module": "CakeML.Semantics.Proofs.SemanticPrimitivesProps",
+   "declaration": "semanticPrimitivesProps.witnessed_index_arith",
+   "class": "V-P",
+   "kind": "theorem",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.Proofs.SemanticPrimitivesProps:F7",
+   "translation": "opus",
+   "module": "CakeML.Semantics.Proofs.SemanticPrimitivesProps",
+   "declaration": "semanticPrimitivesProps.index_witness_shapes",
+   "class": "V-P",
+   "kind": "theorem",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.Proofs.SemanticPrimitivesProps:F8",
+   "translation": "opus",
+   "module": "CakeML.Semantics.Proofs.SemanticPrimitivesProps",
+   "declaration": "semanticPrimitivesProps.witnessed_index_comparison",
+   "class": "V-P",
+   "kind": "theorem",
+   "hol4": "FAILED  Exception raised at Tactical.TAC_PROOF: unsolved goals ",
+   "status": "unchecked"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.Proofs.SemanticPrimitivesProps:F9",
+   "translation": "opus",
+   "module": "CakeML.Semantics.Proofs.SemanticPrimitivesProps",
+   "declaration": "semanticPrimitivesProps.string_index_witnesses",
+   "class": "V-P",
+   "kind": "theorem",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.Proofs.TypeSound:F1",
+   "translation": "opus",
+   "module": "CakeML.Semantics.Proofs.TypeSound",
+   "declaration": "typeSound.type_env_conv_thm",
+   "class": "V-P",
+   "kind": "theorem",
+   "hol4": "FAILED  Exception raised at Tactical.TAC_PROOF: unsolved goals ",
+   "status": "unchecked"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.Proofs.TypeSound:F2",
+   "translation": "opus",
+   "module": "CakeML.Semantics.Proofs.TypeSound",
+   "declaration": "typeSound.type_ctor_nsAll2_before_open",
+   "class": "V-P",
+   "kind": "theorem",
+   "hol4": "FAILED  Exception raised at Tactical.TAC_PROOF: unsolved goals ",
+   "status": "unchecked"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.Proofs.TypeSoundInvariants:F1",
+   "translation": "opus",
+   "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "declaration": "typeSoundInvariants.type_ctor",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.Proofs.TypeSoundInvariants:F2",
+   "translation": "opus",
+   "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "declaration": "typeSoundInvariants.ctMap_has_exns",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.Proofs.TypeSoundInvariants:F3",
+   "translation": "opus",
+   "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "declaration": "typeSoundInvariants.ctMap_has_bools",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.Proofs.TypeSoundInvariants:F4",
+   "translation": "opus",
+   "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "declaration": "typeSoundInvariants.consistent_ctMap",
+   "class": "V-P",
+   "kind": "definition",
+   "status": "unchecked"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.Proofs.TypeSysProps:F1",
+   "translation": "opus",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.type_ctor_long",
+   "class": "V-P",
+   "kind": "theorem",
+   "hol4": "FAILED  Exception raised at Tactical.TAC_PROOF: unsolved goals ",
+   "status": "unchecked"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.Proofs.TypeSysProps:F2",
+   "translation": "opus",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.type_def_to_ctMap",
+   "class": "V-C",
+   "kind": "definition",
+   "lean": "compiles",
+   "status": "supported"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.Proofs.TypeSysProps:F3",
+   "translation": "opus",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.check_ctor_tenv_ok",
+   "class": "V-P",
+   "kind": "theorem",
+   "hol4": "FAILED  Exception raised at Tactical.TAC_PROOF: unsolved goals ",
+   "status": "unchecked"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.Proofs.TypeSysProps:F4",
+   "translation": "opus",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.nsMap_build_ctor_tenv",
+   "class": "V-P",
+   "kind": "theorem",
+   "hol4": "FAILED  Exception raised at Tactical.TAC_PROOF: unsolved goals ",
+   "status": "unchecked"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.Proofs.Weakening:F1",
+   "translation": "opus",
+   "module": "CakeML.Semantics.Proofs.Weakening",
+   "declaration": "weakening.type_tenv_ctor_weakening",
+   "class": "V-P",
+   "kind": "theorem",
+   "hol4": "FAILED  Exception raised at Tactical.TAC_PROOF: unsolved goals ",
+   "status": "unchecked"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.SemanticPrimitives:F1",
+   "translation": "opus",
+   "module": "CakeML.Semantics.SemanticPrimitives",
+   "declaration": "semanticPrimitives.store_ffi",
+   "class": "V-P",
+   "kind": "definition",
+   "lean": "compiles",
+   "hol4": "FAILED  Exception raised at Tactical.TAC_PROOF: unsolved goals ",
+   "status": "partly"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.SemanticPrimitives:F2",
+   "translation": "opus",
+   "module": "CakeML.Semantics.SemanticPrimitives",
+   "declaration": "semanticPrimitives.thunk_op",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "FAILED  Exception raised at Tactical.TAC_PROOF: unsolved goals ",
+   "status": "unchecked"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.SemanticPrimitives:F3",
+   "translation": "opus",
+   "module": "CakeML.Semantics.SemanticPrimitives",
+   "declaration": "semanticPrimitives.con_arity",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.SemanticPrimitives:F4",
+   "translation": "opus",
+   "module": "CakeML.Semantics.SemanticPrimitives",
+   "declaration": "semanticPrimitives.index_witness_length",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.SemanticPrimitives:F5",
+   "translation": "opus",
+   "module": "CakeML.Semantics.SemanticPrimitives",
+   "declaration": "semanticPrimitives.unsafe_index_bound",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.SemanticPrimitives:F6",
+   "translation": "opus",
+   "module": "CakeML.Semantics.SemanticPrimitives",
+   "declaration": "semanticPrimitives.do_unsafe_index_arith",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.SemanticPrimitives:F7",
+   "translation": "opus",
+   "module": "CakeML.Semantics.SemanticPrimitives",
+   "declaration": "semanticPrimitives.do_unsafe_index_test",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.SemanticPrimitives:F8",
+   "translation": "opus",
+   "module": "CakeML.Semantics.SemanticPrimitives",
+   "declaration": "semanticPrimitives.do_if",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "PROVED",
+   "status": "supported"
+  },
+  {
+   "uid": "opus:CakeML.Semantics.TypeSystem:F1",
+   "translation": "opus",
+   "module": "CakeML.Semantics.TypeSystem",
+   "declaration": "typeSystem.build_ctor_tenv",
+   "class": "V-P",
+   "kind": "definition",
+   "hol4": "FAILED  Exception raised at Tactical.TAC_PROOF: unsolved goals ",
+   "status": "unchecked"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+  "module": "CakeML.Semantics.Proofs.TypeSysProps",
+  "checked": 125,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "typeSysProps.type_ctor_long",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSysProps.lean:286",
+      "hol4": "hol4/export/typeSysProps.txt:276",
+      "class": "V-P",
+      "explanation": "HOL4 permits any finite map with key type κ and value type A × List B × C. Lean fixes all four types through the ctMap abbreviation. For example, HOL4’s theorem applies to a map with natural-number keys, while the Lean theorem requires stamp keys. Only the two identifier type parameters remain polymorphic.",
+      "repair": "theorem type_ctor_long {α β κ A B C : Type} :\n    ∀ (cm : fmap κ (A × List B × C)) (mn : α) (i : «namespace».id α β),\n      type_ctor cm (Long mn i) = type_ctor cm i := by\n  sorry",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F2",
+      "declaration": "typeSysProps.nsMap_build_ctor_tenv",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSysProps.lean:986",
+      "hol4": "hol4/export/typeSysProps.txt:399",
+      "class": "V-P",
+      "explanation": "HOL4 leaves the type of tvs, the constructor-name type, and both the domain and codomain of h independently polymorphic. Lean fixes tvs to List mlstring, constructor names to mlstring, and h to type_ident → type_ident. For example, HOL4 permits h to map natural-number IDs to Boolean IDs. The translated build_ctor_tenv and nsMap both support that instance.",
+      "repair": "theorem nsMap_build_ctor_tenv {α μ Params Ctor Src Dst : Type} :\n    ∀ (ga : List ast_t → List ast_t) (g : List t → List t) (h : Src → Dst)\n      (tenvT : «namespace» mlstring mlstring (List mlstring × t))\n      (tds : List (Params × α × List (Ctor × List ast_t))) (ids : List Src),\n      LENGTH tds = LENGTH ids ∧\n      (∀ x, MEM x (MAP Prod.snd (FLAT (MAP (Prod.snd ∘ Prod.snd) tds))) →\n        MAP (type_name_subst tenvT) (ga x) = g (MAP (type_name_subst tenvT) x)) →\n      nsMap (fun (tvs, ts, tid) => (tvs, g ts, h tid))\n        (build_ctor_tenv tenvT tds ids : «namespace» μ Ctor (Params × List t × Src)) =\n        build_ctor_tenv tenvT (MAP (PAIR_MAP I (PAIR_MAP I (MAP (PAIR_MAP I ga)))) tds) (MAP h ids) := by\n  sorry",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": null
+    }
+  ]
+}

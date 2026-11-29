@@ -1,0 +1,45 @@
+{
+  "module": "CakeML.Semantics.Gram",
+  "checked": 22,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "gram.NN",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Gram.lean:57",
+      "hol4": "hol4/cakeml/semantics/gramScript.sml:256",
+      "class": "V-P",
+      "explanation": "HOL4's `mkNT nt` fixes the nonterminal type to `MMLnonT` and leaves the terminal type of `NT (mkNT nt)` polymorphic. For example, `NN nV` can have terminal type `num`. Lean fixes the terminal type to `token`, excluding that instance.",
+      "repair": "abbrev NN {α : Type} (nt : MMLnonT) : symbol α MMLnonT := symbol.NT (mkNT nt)",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "(NN nV : (num,MMLnonT) symbol) = NT (mkNT nV)"
+    },
+    {
+      "id": "F2",
+      "declaration": "gram.Ndl",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Gram.lean:205",
+      "hol4": "hol4/export/gram.txt:1579",
+      "class": "V-P",
+      "explanation": "HOL4's `Ndl_def` retains both the terminal and nonterminal type variables. It can construct a node labelled `INL T` with no children in a tree over numeric terminals and Boolean nonterminals. Lean's `NT` and `mlptree` annotations fix those types to `MMLnonT` and `token`, respectively, excluding this input.",
+      "repair": "def Ndl {α β : Type} (n : inf β) (l : List (parsetree α β locs)) : parsetree α β locs := parsetree.Nd (n, unknown_loc) l",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "(Ndl (INL T) [] : (num,bool,locs) parsetree) = Nd (INL T,unknown_loc) []"
+    },
+    {
+      "id": "F3",
+      "declaration": "gram.Lfl",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Gram.lean:207",
+      "hol4": "hol4/export/gram.txt:8008",
+      "class": "V-P",
+      "explanation": "HOL4's `Lfl_def` accepts a symbol over any terminal and nonterminal types. For example, it accepts `TOK 0` in a grammar over numeric terminals and Boolean nonterminals. Lean requires `symbol token MMLnonT`, excluding that input.",
+      "repair": "def Lfl {α β : Type} (t : symbol α β) : parsetree α β locs := parsetree.Lf (t, unknown_loc)",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "(Lfl (TOK 0) : (num,bool,locs) parsetree) = Lf (TOK 0,unknown_loc)"
+    }
+  ]
+}

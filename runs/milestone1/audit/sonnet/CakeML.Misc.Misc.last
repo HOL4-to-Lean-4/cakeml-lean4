@@ -1,0 +1,84 @@
+{
+  "module": "CakeML.Misc.Misc",
+  "checked": 423,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "misc.bytes_in_mem",
+      "kind": "definition",
+      "lean": "lean/CakeML/Misc/Misc.lean:241",
+      "hol4": "hol4/export/misc.txt:1046",
+      "class": "V-P",
+      "explanation": "HOL4 gives the memory payload its own type variable. For example, a memory returning booleans can satisfy the predicate on the singleton list [T]. Lean fixes both the list elements and the memory results to BitVec 8. The HOL4 theorem bytes_in_mem_IMP specializes the payload to bytes, but the definition is polymorphic.",
+      "repair": "def bytes_in_mem {w : Nat} {β : Type} : BitVec w → _root_.List β → (BitVec w → β) → pred_set.set (BitVec w) → pred_set.set (BitVec w) → Prop\n  | _, [], _, _, _ => True\n  | a, b :: bs, m, md, k => IN a md ∧ ¬ IN a k ∧ m a = b ∧ bytes_in_mem (a + 1) bs m md k",
+      "confidence": 1.0,
+      "lean_check": null,
+      "hol4_check": "bytes_in_mem (0w : word32) [T] (K T) UNIV {}"
+    },
+    {
+      "id": "F2",
+      "declaration": "pred_set.CARD",
+      "kind": "definition",
+      "lean": "lean/CakeML/Misc/Misc.lean:276",
+      "hol4": "hol4/HOL4-src/pred_set/src/pred_setScript.sml:3434",
+      "class": "V-C",
+      "explanation": "Lean proves CARD (UNIV : set Nat) = ARB. Every CARD_REL derivation builds a finite set, so this input takes the fallback branch. HOL4's saved CARD_DEF specifies the empty set and insertion into a finite set. It leaves the cardinality assigned to each infinite set open.",
+      "repair": "private axiom cardOutside {α : Type} : pred_set.set α → Nat\n\ndef CARD {α : Type} (s : pred_set.set α) : Nat :=\n  if h : ∃ n, CARD_REL s n then Classical.choose h else cardOutside s",
+      "confidence": 1.0,
+      "lean_check": "import CakeML.Misc.Misc\n\nopen pred_set\n\nprivate theorem bounded {s : pred_set.set Nat} {n : Nat} (h : CARD_REL s n) :\n    ∃ b : Nat, ∀ k, s k → k ≤ b := by\n  induction h with\n  | empty => exact ⟨0, fun _ hk => False.elim hk⟩\n  | insert s n x _ _ ih =>\n    obtain ⟨b, hb⟩ := ih\n    refine ⟨b + x, ?_⟩\n    intro k hk\n    change k = x ∨ s k at hk\n    rcases hk with rfl | hk\n    · omega\n    · have := hb k hk\n      omega\n\nexample : CARD (UNIV : pred_set.set Nat) = (ARB : Nat) := by\n  have h : ¬ ∃ n, CARD_REL (UNIV : pred_set.set Nat) n := by\n    intro ⟨n, hn⟩\n    obtain ⟨b, hb⟩ := bounded hn\n    have := hb (b + 1) True.intro\n    omega\n  simp [CARD, h]",
+      "hol4_check": null
+    },
+    {
+      "id": "F3",
+      "declaration": "logroot.LOG",
+      "kind": "definition",
+      "lean": "lean/CakeML/Misc/Misc.lean:330",
+      "hol4": "hol4/HOL4-src/num/extra_theories/logrootScript.sml:290",
+      "class": "V-C",
+      "explanation": "Lean proves LOG 1 1 = ARB because no exponent p satisfies 1 < 1^(p+1). HOL4's saved specification constrains LOG a n when 1 < a and 0 < n. It permits LOG 1 1 to differ from ARB.",
+      "repair": "private axiom logOutside : Nat → Nat → Nat\n\ndef LOG (a n : Nat) : Nat :=\n  if h : ∃ p, a ^ p ≤ n ∧ n < a ^ (p + 1) then Classical.choose h else logOutside a n",
+      "confidence": 1.0,
+      "lean_check": "import CakeML.Misc.Misc\n\nexample : logroot.LOG 1 1 = (ARB : Nat) := by\n  simp [logroot.LOG]",
+      "hol4_check": null
+    },
+    {
+      "id": "F4",
+      "declaration": "comparison.pair_cmp",
+      "kind": "definition",
+      "lean": "lean/CakeML/Misc/Misc.lean:416",
+      "hol4": "hol4/HOL4-src/finite_maps/comparisonScript.sml:58",
+      "class": "V-P",
+      "explanation": "HOL4 aliases pair_cmp to pair_compare. Its defining equation at ternaryComparisonsScript.sml:25 allows c1 a x and c2 b y to compare independently typed arguments. For example, the two pairs can have types num × unit and bool × num. Lean requires both pairs to have the same type.",
+      "repair": "abbrev pair_cmp {α β γ δ : Type} (c1 : α → γ → ordering) (c2 : β → δ → ordering) (p : α × β) (q : γ × δ) : ordering :=\n  match c1 p.1 q.1 with\n  | .EQUAL => c2 p.2 q.2\n  | res => res",
+      "confidence": 0.99,
+      "lean_check": null,
+      "hol4_check": "pair_cmp (λ(n:num) (b:bool). Less) (λ(u:unit) (m:num). Equal) (0,()) (T,1) = Less"
+    },
+    {
+      "id": "F5",
+      "declaration": "finite_map.FUN_FMAP",
+      "kind": "definition",
+      "lean": "lean/CakeML/Misc/Misc.lean:444",
+      "hol4": "hol4/HOL4-src/finite_maps/finite_mapScript.sml:1585",
+      "class": "V-C",
+      "explanation": "On UNIV over Nat, Lean makes FUN_FMAP of the constant-zero function equal FUN_FMAP of the constant-one function. Finiteness is false, so both predicates passed to Classical.choose hold for every candidate map. Predicate extensionality makes the choices equal. HOL4 guards its specification by finiteness and permits the two results to differ.",
+      "repair": "private axiom funFmapOutside {α β : Type} : (α → β) → pred_set.set α → fmap α β\n\ndef FUN_FMAP {α β : Type} (f : α → β) (P : pred_set.set α) : fmap α β :=\n  if h : ∃ g : fmap α β, FDOM g = P ∧ ∀ x, P x → FLOOKUP g x = some (f x) then\n    Classical.choose h\n  else funFmapOutside f P",
+      "confidence": 1.0,
+      "lean_check": "import CakeML.Misc.Misc\n\nopen finite_map pred_set\nopen scoped Classical\n\nprivate noncomputable def pick (p : fmap Nat Nat → Prop) : fmap Nat Nat :=\n  if h : ∃ g, p g then Classical.choose h else FEMPTY\n\nexample (s : pred_set.set Nat) (hs : ¬ FINITE s) (f j : Nat → Nat) :\n    FUN_FMAP f s = FUN_FMAP j s := by\n  change pick (fun g => FINITE s → FDOM g = s ∧ ∀ x, s x → FLOOKUP g x = some (f x)) =\n    pick (fun g => FINITE s → FDOM g = s ∧ ∀ x, s x → FLOOKUP g x = some (j x))\n  apply congrArg pick\n  funext g\n  exact propext ⟨fun _ hf => (hs hf).elim, fun _ hf => (hs hf).elim⟩",
+      "hol4_check": null
+    },
+    {
+      "id": "F6",
+      "declaration": "finite_map.MAP_KEYS",
+      "kind": "definition",
+      "lean": "lean/CakeML/Misc/Misc.lean:449",
+      "hol4": "hol4/HOL4-src/finite_maps/finite_mapScript.sml:2635",
+      "class": "V-C",
+      "explanation": "Take two maps on keys {0,1}, one storing zeros and the other storing ones. Map both keys to 0. In Lean the witness predicates for the two output maps are extensionally equal. Each requires domain {0}, and the implication about values has a false injectivity premise. Classical.choose therefore yields equal output maps. HOL4's MAP_KEYS_def fixes the image domain in this case and lets the value at 0 differ between the two results.",
+      "repair": "axiom MAP_KEYS {α β γ : Type} (f : α → β) (fm : fmap α γ) : fmap β γ\n\naxiom MAP_KEYS_spec {α β γ : Type} (f : α → β) (fm : fmap α γ) :\n  FDOM (MAP_KEYS f fm) = pred_set.IMAGE f (FDOM fm) ∧\n    (pred_set.INJ f (FDOM fm) pred_set.UNIV →\n      ∀ x, FDOM fm x → FLOOKUP (MAP_KEYS f fm) (f x) = FLOOKUP fm x)",
+      "confidence": 1.0,
+      "lean_check": null,
+      "hol4_check": null
+    }
+  ]
+}

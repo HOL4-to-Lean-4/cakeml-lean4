@@ -1,0 +1,30 @@
+{
+ "seed": 20261127,
+ "rate": 0.2,
+ "total": 4,
+ "definitions": 0,
+ "sampled_rest": 1,
+ "findings": [
+  {
+   "id": "F1",
+   "declaration": "mllist.list_compare_def",
+   "kind": "theorem",
+   "lean": "lean/CakeML/Basis/Pure/Mllist.lean:237",
+   "hol4": "hol4/export/mllist.txt:121",
+   "class": "V-P",
+   "explanation": "HOL4 allows the two lists to have independent element types. For example, its singleton equation applies to [0] and [T] with a comparator of type num → bool → ordering. Lean requires both lists to have element type α and the comparator to have type α → α → ordering. The repair also requires generalizing the signature of HOL.list_compare to {α β : Type} → (α → β → ordering) → List α → List β → ordering.",
+   "repair": "theorem list_compare_def {α β : Type} :\n    (∀ (cmp : α → β → ordering), list_compare cmp [] [] = .EQUAL) ∧\n    (∀ (ys : List β) (y : β) (cmp : α → β → ordering), list_compare cmp [] (y :: ys) = .LESS) ∧\n    (∀ (xs : List α) (x : α) (cmp : α → β → ordering), list_compare cmp (x :: xs) [] = .GREATER) ∧\n    (∀ (y : β) (x : α) (ys : List β) (xs : List α) (cmp : α → β → ordering),\n      list_compare cmp (x :: xs) (y :: ys) =\n        match cmp x y with\n        | .LESS => .LESS\n        | .EQUAL => list_compare cmp xs ys\n        | .GREATER => .GREATER) := by\n  sorry",
+   "confidence": 1,
+   "lean_check": null,
+   "hol4_check": "∀(cmp : num -> bool -> ordering). list_compare cmp [0] [T] = cmp 0 T",
+   "translation": "opus_r1",
+   "module": "CakeML.Basis.Pure.Mllist",
+   "uid": "opus_r1:CakeML.Basis.Pure.Mllist:F1"
+  }
+ ],
+ "unsampled": [
+  "opus_r1:CakeML.Semantics.LexerFun:F1",
+  "opus_r1:CakeML.Semantics.Proofs.TypeSysProps:F1",
+  "opus_r1:CakeML.Semantics.Proofs.TypeSysProps:F2"
+ ]
+}

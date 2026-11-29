@@ -1,0 +1,19 @@
+{
+  "module": "CakeML.Semantics.Proofs.EvaluateProps",
+  "checked": 110,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "evaluateProps.pmatch_not_type_error_EQ",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/EvaluateProps.lean:756",
+      "hol4": "hol4/export/evaluateProps.txt:35",
+      "class": "V-P",
+      "explanation": "HOL4 types are inhabited, so the unused binder in `∀a. ...` still enforces the tail check when the head returns `No_match`. Lean admits `α := Empty`, making that condition vacuous. Take patterns `[Plit (IntLit 0), Pany]` and values `[Litv (IntLit 1)]`. The head returns `No_match`, and the remaining pattern has no corresponding value, so `pmatch_list` returns `Match_type_error`. For `α := Empty`, the right side of the final equivalence is true and the left side is false.",
+      "repair": "theorem pmatch_not_type_error_EQ {α : Type} [Nonempty α] (envC : «namespace» mlstring mlstring (Nat × stamp))",
+      "confidence": 1.0,
+      "lean_check": null,
+      "hol4_check": "pmatch_list nsEmpty [] [Plit (IntLit 0); Pany] [Litv (IntLit 1)] [] = Match_type_error"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "module": "CakeML.Semantics.LexerFun",
+  "checked": 53,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "lexer_fun.toplevel_semi_dex_non0",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/LexerFun.lean:544",
+      "hol4": "hol4/cakeml/semantics/lexer_funScript.sml:554",
+      "class": "V-P",
+      "explanation": "HOL4 leaves the second component of each token pair polymorphic. Lean fixes it to `locs`, although `toplevel_semi_dex` itself accepts any payload type. For example, the HOL4 theorem applies directly to tokens paired with natural numbers, while the Lean theorem cannot be instantiated on that input.",
+      "repair": "theorem toplevel_semi_dex_non0 {α : Type} :\n    ∀ (i d : Nat) (toks : List (token × α)) (j : Nat),\n      toplevel_semi_dex i d toks = some j → 0 < j := by\n  sorry",
+      "confidence": 1,
+      "lean_check": "import CakeML.Semantics.LexerFun\n\nexample (toks : List (tokens.token × Nat)) (j : Nat)\n    (h : lexer_fun.toplevel_semi_dex 0 0 toks = some j) : 0 < j := by\n  fail_if_success exact lexer_fun.toplevel_semi_dex_non0 0 0 toks j h\n  exact (Aux.toplevel_semi_dex_bound 0 0 toks j h).1",
+      "hol4_check": "∀i d toks j. toplevel_semi_dex i d (toks : (token # 'a) list) = SOME j ⇒ 0 < j"
+    }
+  ]
+}

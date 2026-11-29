@@ -1,0 +1,110 @@
+{
+  "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+  "checked": 40,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "typeSoundInvariants.tenv_abbrev_ok",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSoundInvariants.lean:19",
+      "hol4": "hol4/export/typeSoundInvariants.txt:208",
+      "class": "V-P",
+      "explanation": "HOL4 quantifies independently over the module-name and entry-name types. The predicate inspects only the stored type variables and type. Lean fixes both name types through tenv_abbrev, excluding, for example, a namespace with Nat module names and Bool entry names.",
+      "repair": "def tenv_abbrev_ok {M N : Type} (tenvT : «namespace».«namespace» M N (List tvarN × t)) : Prop :=\n  nsAll (fun _ p => check_freevars 0 p.1 p.2) tenvT",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F2",
+      "declaration": "typeSoundInvariants.tenv_ctor_ok",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSoundInvariants.lean:22",
+      "hol4": "hol4/export/typeSoundInvariants.txt:205",
+      "class": "V-P",
+      "explanation": "HOL4 leaves three types arbitrary: both namespace name types and the type of the ignored constructor-entry field tn. Lean fixes them to modN, conN, and Nat through tenv_ctor. Even with ordinary CakeML names, HOL4 accepts entries with a Boolean tn.",
+      "repair": "def tenv_ctor_ok {M N I : Type} (tenvC : «namespace».«namespace» M N (List tvarN × List t × I)) : Prop :=\n  nsAll (fun _ p => EVERY (check_freevars 0 p.1) p.2.1) tenvC",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F3",
+      "declaration": "typeSoundInvariants.tenv_val_ok",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSoundInvariants.lean:25",
+      "hol4": "hol4/export/typeSoundInvariants.txt:194",
+      "class": "V-P",
+      "explanation": "HOL4 requires a namespace containing pairs of a natural number and a type, with independent arbitrary types for module names and value names. Lean fixes the names to modN and varN through tenv_val, excluding namespaces with numeric value names.",
+      "repair": "def tenv_val_ok {M N : Type} (tenvV : «namespace».«namespace» M N (Nat × t)) : Prop :=\n  nsAll (fun _ p => check_freevars p.1 [] p.2) tenvV",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F4",
+      "declaration": "typeSoundInvariants.type_ctor",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSoundInvariants.lean:57",
+      "hol4": "hol4/export/typeSoundInvariants.txt:181",
+      "class": "V-P",
+      "explanation": "HOL4 has five independent type variables: the map key, the ignored argument, the first entry field, the element of the middle list, and the final entry field. Lean retains only the ignored argument's polymorphism. For example, HOL4 can check an entry (true, [0], false) at a numeric key.",
+      "repair": "def type_ctor {K X P A I : Type} (ctMap : fmap K (P × List A × I)) :\n    X → Nat × K → P × List A × I → Prop\n  | _, (n, key), (tvs, ts, ti) => FLOOKUP ctMap key = some (tvs, ts, ti) ∧ LENGTH ts = n",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F5",
+      "declaration": "typeSoundInvariants.add_tenvE",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSoundInvariants.lean:61",
+      "hol4": "hol4/export/typeSoundInvariants.txt:340",
+      "class": "V-P",
+      "explanation": "Binding x fixes the value-name type, but HOL4 leaves the module-name type arbitrary. Lean fixes it to modN in both the input and output. For example, HOL4's Empty equation returns the supplied namespace even when its module names are natural numbers.",
+      "repair": "def add_tenvE {M : Type} : tenv_val_exp → «namespace».«namespace» M varN (Nat × t) → «namespace».«namespace» M varN (Nat × t)\n  | .Empty, tenvV => tenvV\n  | .Bind_tvar _ tenvE, tenvV => add_tenvE tenvE tenvV\n  | .Bind_name x tvs ty tenvE, tenvV => nsBind x (tvs, ty) (add_tenvE tenvE tenvV)",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F6",
+      "declaration": "typeSoundInvariants.ctMap_has_exns",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSoundInvariants.lean:150",
+      "hol4": "hol4/export/typeSoundInvariants.txt:315",
+      "class": "V-P",
+      "explanation": "Both lists in each required exception entry are empty, so HOL4 leaves their element types independently polymorphic. Lean fixes them to tvarN and t through ctMap. HOL4 also accepts maps with range List Bool × List Nat × Nat.",
+      "repair": "def ctMap_has_exns {A B : Type} (ctMap : fmap stamp (List A × List B × Nat)) : Prop :=\n  FLOOKUP ctMap bind_stamp = some ([], [], Texn_num) ∧\n  FLOOKUP ctMap chr_stamp = some ([], [], Texn_num) ∧\n  FLOOKUP ctMap div_stamp = some ([], [], Texn_num) ∧\n  FLOOKUP ctMap subscript_stamp = some ([], [], Texn_num)",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F7",
+      "declaration": "typeSoundInvariants.ctMap_has_bools",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSoundInvariants.lean:163",
+      "hol4": "hol4/export/typeSoundInvariants.txt:321",
+      "class": "V-P",
+      "explanation": "The two Boolean constructor entries require empty lists, and the exclusion of other constructors only tests for an absent entry. HOL4 therefore permits arbitrary element types for both lists, including Nat for both. Lean fixes the element types to tvarN and t.",
+      "repair": "def ctMap_has_bools {A B : Type} (ctMap : fmap stamp (List A × List B × Nat)) : Prop :=\n  FLOOKUP ctMap (.TypeStamp (ml \"True\") bool_type_num 1) = some ([], [], Tbool_num) ∧\n  FLOOKUP ctMap (.TypeStamp (ml \"False\") bool_type_num 0) = some ([], [], Tbool_num) ∧\n  (∀ (cn : conN) (pos : Nat), (cn, pos) ≠ (ml \"True\", 1) ∧ (cn, pos) ≠ (ml \"False\", 0) →\n    FLOOKUP ctMap (.TypeStamp cn bool_type_num pos) = none)",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F8",
+      "declaration": "typeSoundInvariants.consistent_ctMap",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSoundInvariants.lean:172",
+      "hol4": "hol4/export/typeSoundInvariants.txt:333",
+      "class": "V-P",
+      "explanation": "HOL4 projects the third entry field into a set for the disjointness test. All three field types are arbitrary, with the third shared by type_ids. Only the stamp indices used in the bounds checks must be natural numbers. Lean fixes the entry to List tvarN × List t × Nat, excluding, for example, a map with Boolean identities and a set of reserved Booleans.",
+      "repair": "def consistent_ctMap {F A B I : Type} (st : state F) (type_ids : pred_set.set I)\n    (ctMap : fmap stamp (A × B × I)) : Prop :=\n  DISJOINT type_ids (FRANGE (o_f (fun (x : A × B × I) => x.2.2) ctMap)) ∧\n  ∀ (cn : conN) (i pos : Nat),\n    (FDOM ctMap (.TypeStamp cn i pos) → i < st.next_type_stamp) ∧\n    (FDOM ctMap (.ExnStamp i) → i < st.next_exn_stamp)",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": null
+    }
+  ]
+}

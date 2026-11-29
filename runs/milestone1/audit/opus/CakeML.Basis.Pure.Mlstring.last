@@ -1,0 +1,32 @@
+{
+  "module": "CakeML.Basis.Pure.Mlstring",
+  "checked": 179,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "mlstring.translate_aux",
+      "kind": "definition",
+      "lean": "lean/CakeML/Basis/Pure/Mlstring.lean:139",
+      "hol4": "hol4/export/mlstring.txt:15",
+      "class": "V-P",
+      "explanation": "HOL4 accepts a function from char to any result type and returns a list of that type. Lean fixes the result type to char. For example, HOL4 can apply translate_aux to ORD to produce a list of character codes. The corresponding Lean application is ill-typed.",
+      "repair": "def translate_aux {α : Type} (f : char → α) (s : mlstring) : Nat → Nat → List α\n  | _, 0 => []\n  | n, len + 1 => f (strsub s n) :: translate_aux f s (n + 1) len",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "∀s n. mlstring$translate_aux ORD s n 1 = [ORD (mlstring$strsub s n)]"
+    },
+    {
+      "id": "F2",
+      "declaration": "mlstring.translate_aux_thm",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Basis/Pure/Mlstring.lean:145",
+      "hol4": "hol4/cakeml/basis/pure/mlstringScript.sml:312",
+      "class": "V-P",
+      "explanation": "The local HOL4 theorem equates translate_aux with MAP for every result type of f. Lean quantifies only over f : char → char, so the theorem loses instances such as f = ORD. Its binder must also be generalized when the definition is repaired.",
+      "repair": "theorem translate_aux_thm {α : Type} :\n    ∀ (f : char → α) (s : mlstring) (n len : Nat),\n      n + len = strlen s → translate_aux f s n len = MAP f (DROP n (explode s)) := by\n  sorry",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "∀s n len. n + len = mlstring$strlen s ⇒ mlstring$translate_aux ORD s n len = MAP ORD (DROP n (mlstring$explode s))"
+    }
+  ]
+}

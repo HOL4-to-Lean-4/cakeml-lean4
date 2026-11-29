@@ -26,7 +26,7 @@ Start each milestone in a fresh session or thread and read only this file, `plan
 9. Repairs (Opus only, at most 3 rounds), each followed by `mk_audit_units.py --changed-since PREV` (delta
    re-audit of the changed declarations only) and the scans.
 10. Prove the Opus translation: `mk_prove_parts.py` (4 parts, preflight must pass), `drive_part.sh` per part.
-11. Merge proofs, `scan.py --phase proved`, statement comparison, transcript scan; ledger (`ledger.py --merge`
+11. Merge proofs, `scan.py --phase proved`, `check_proved.py` (statements and definitions unchanged), transcript scan; ledger (`ledger.py --merge`
     per resumed session: cost is cumulative within a session); records in `runs/milestone<N>/`; push.
 
 ## Watching long jobs (author, 29 Nov)
@@ -34,6 +34,8 @@ No polling turns. Start a background wait that uses no tokens (`while pgrep -f d
 2-hour limit) and let its end wake the session. For usage-limit waits longer than that, schedule a wake-up at the
 reset time; `drive_translate.sh` reads the reset time itself. A model is not needed for checks (Haiku 5.5 if one is).
 
-## Open at the end of milestone 1
-See `runs/milestone1/RESULTS.md` once written: Astra prover test on parts B and C (52 theorems), the Claude-only
-baseline proving run of the unrepaired Opus translation, and the close-out records.
+## State at the end of milestone 1 (29 Nov)
+Milestone 1 is done (`runs/milestone1/RESULTS.md`). Before milestone 2: write the Astra witness-check brief
+(DECISIONS 17), and decide with the author whether Astra keeps proving (it proved the 52 theorems of the milestone 1
+test). Prover briefs must ask for helper names `Aux.Part<X>.*` (part B and A helpers clashed in milestone 1), and
+`mk_translate_ws.py` stage 2 must allow writing `PROGRESS.tsv`.

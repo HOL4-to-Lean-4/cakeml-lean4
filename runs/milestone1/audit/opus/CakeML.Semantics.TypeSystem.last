@@ -1,0 +1,19 @@
+{
+  "module": "CakeML.Semantics.TypeSystem",
+  "checked": 82,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "typeSystem.build_ctor_tenv",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/TypeSystem.lean:320",
+      "hol4": "hol4/export/typeSystem.txt:1425",
+      "class": "V-P",
+      "explanation": "HOL4 has five independent type parameters. Lean retains only the type of the ignored type name. It fixes the copied `tvs` field to `List mlstring`, constructor keys and output module names to `mlstring`, and identities to `Nat`. For example, HOL4 accepts a Boolean `tvs` field and a Boolean identity and copies both into the constructor entry. That application is ill-typed in Lean.",
+      "repair": "def build_ctor_tenv {α params ctor stamp modName : Type} (tenvT : tenv_abbrev) :\n    List (params × α × List (ctor × List ast_t)) → List stamp →\n    «namespace» modName ctor (params × List t × stamp)\n  | [], [] => alist_to_ns []\n  | (tvs, _tn, ctors) :: tds, i :: ids =>\n    nsAppend (build_ctor_tenv tenvT tds ids)\n      (alist_to_ns (REVERSE (MAP (fun (cn, ts) => (cn, (tvs, MAP (type_name_subst tenvT) ts, i))) ctors)))\n  | _, _ => alist_to_ns []",
+      "confidence": 1.0,
+      "lean_check": null,
+      "hol4_check": "∀tenvT. (build_ctor_tenv tenvT [(T,F,[(0,[])])] [F] : (num,num,bool # t list # bool) namespace) = alist_to_ns [(0,T,[],F)]"
+    }
+  ]
+}

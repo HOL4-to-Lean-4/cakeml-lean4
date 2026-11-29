@@ -1,0 +1,44 @@
+{
+ "hol4_errors": null,
+ "findings": [
+  {
+   "uid": "opus_r1:CakeML.Basis.Pure.Mllist:F1",
+   "translation": "opus_r1",
+   "module": "CakeML.Basis.Pure.Mllist",
+   "declaration": "mllist.list_compare_def",
+   "class": "V-P",
+   "kind": "theorem",
+   "hol4": "FAILED  Exception raised at Tactical.TAC_PROOF: unsolved goals ",
+   "status": "unchecked"
+  },
+  {
+   "uid": "opus_r1:CakeML.Semantics.LexerFun:F1",
+   "translation": "opus_r1",
+   "module": "CakeML.Semantics.LexerFun",
+   "declaration": "lexer_fun.toplevel_semi_dex_non0",
+   "class": "V-P",
+   "kind": "theorem",
+   "lean": "compiles",
+   "hol4": "FAILED  Exception raised at Tactical.TAC_PROOF: unsolved goals ",
+   "status": "partly"
+  },
+  {
+   "uid": "opus_r1:CakeML.Semantics.Proofs.TypeSysProps:F1",
+   "translation": "opus_r1",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.type_ctor_long",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  },
+  {
+   "uid": "opus_r1:CakeML.Semantics.Proofs.TypeSysProps:F2",
+   "translation": "opus_r1",
+   "module": "CakeML.Semantics.Proofs.TypeSysProps",
+   "declaration": "typeSysProps.nsMap_build_ctor_tenv",
+   "class": "V-P",
+   "kind": "theorem",
+   "status": "unchecked"
+  }
+ ]
+}

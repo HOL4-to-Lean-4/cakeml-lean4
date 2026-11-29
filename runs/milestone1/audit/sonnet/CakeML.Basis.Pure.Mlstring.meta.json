@@ -1,0 +1,40 @@
+{
+ "requested_model": "gpt-6.2-astra",
+ "reported_model": "gpt-6.2-astra",
+ "probe": {
+  "requested_model": "gpt-6.2-astra",
+  "reported_model": "gpt-6.2-astra",
+  "response_id": "resp_0e8e653af96b9f66016b0ab246268487d1b8daeb79c5a2aba3",
+  "status": "completed",
+  "usage": {
+   "input_tokens": 16192,
+   "input_tokens_details": {
+    "cached_tokens": 14080,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 5,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 16197
+  },
+  "seconds": 5.0,
+  "gateway": "api.ssstoken.net",
+  "utc": "2026-11-28T10:51:52Z",
+  "answer": "OK"
+ },
+ "via": "codex exec + SSS gateway",
+ "usage": {
+  "input_tokens": 366905,
+  "cached_input_tokens": 307584,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2717,
+  "reasoning_output_tokens": 444
+ },
+ "seconds": 86,
+ "rc": 0
+}

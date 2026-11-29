@@ -1,0 +1,58 @@
+{
+  "module": "CakeML.Semantics.LexerFun",
+  "checked": 53,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "lexer_fun.read_Ident_ret",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/LexerFun.lean:176",
+      "hol4": "hol4/export/lexer_fun.txt:256",
+      "class": "V-P",
+      "explanation": "HOL4 returns new_loc and rest unchanged at two independent polymorphic types. For example, it accepts a natural number for new_loc and a Boolean for rest. Lean fixes those arguments and result components to locn and string.",
+      "repair": "def read_Ident_ret {α β : Type} (acc : List string) (n : string) (new_loc : α) (rest : β) : symbol × α × β :=\n  if NULL acc then (OtherS n, new_loc, rest) else (LongS (REVERSE acc) n, new_loc, rest)",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "read_Ident_ret [] \"x\" (7:num) T = (OtherS \"x\", 7, T)"
+    },
+    {
+      "id": "F2",
+      "declaration": "lexer_fun.toplevel_semi_dex",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/LexerFun.lean:531",
+      "hol4": "hol4/export/lexer_fun.txt:18",
+      "class": "V-P",
+      "explanation": "HOL4 ignores the second component of each token pair and permits any type there. It returns SOME 1 for the singleton list [(SemicolonT,T)] at index and depth zero. Lean requires a locs component, so this input cannot be expressed at its declared type.",
+      "repair": "def toplevel_semi_dex {α : Type} : Nat → Nat → List (token × α) → Option Nat\n  | _, _, [] => none\n  | i, d, (h, _) :: t =>\n    if h = SemicolonT ∧ d = 0 then some (i + 1)\n    else if h = LetT then toplevel_semi_dex (i + 1) (d + 1) t\n    else if h = StructT then toplevel_semi_dex (i + 1) (d + 1) t\n    else if h = SigT then toplevel_semi_dex (i + 1) (d + 1) t\n    else if h = LparT then toplevel_semi_dex (i + 1) (d + 1) t\n    else if h = EndT then toplevel_semi_dex (i + 1) (d - 1) t\n    else if h = RparT then toplevel_semi_dex (i + 1) (d - 1) t\n    else toplevel_semi_dex (i + 1) d t",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "toplevel_semi_dex 0 0 [(SemicolonT,T)] = SOME 1"
+    },
+    {
+      "id": "F3",
+      "declaration": "lexer_fun.toplevel_semi_dex_non0",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/LexerFun.lean:543",
+      "hol4": "hol4/cakeml/semantics/lexer_funScript.sml:553",
+      "class": "V-P",
+      "explanation": "The local HOL4 theorem asserts positivity of every returned index for token lists with arbitrary second-component type. Lean quantifies only over lists of token × locs, losing instances such as lists of token × bool.",
+      "repair": "theorem toplevel_semi_dex_non0 {α : Type} :\n    ∀ (i d : Nat) (toks : List (token × α)) (j : Nat),\n      toplevel_semi_dex i d toks = some j → 0 < j := by\n  sorry",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "∀i d (toks : (token # bool) list) j. toplevel_semi_dex i d toks = SOME j ⇒ 0 < j"
+    },
+    {
+      "id": "F4",
+      "declaration": "lexer_fun.split_top_level_semi",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/LexerFun.lean:560",
+      "hol4": "hol4/export/lexer_fun.txt:128",
+      "class": "V-P",
+      "explanation": "HOL4 preserves the arbitrary second component of each token pair when splitting the input. For example, [(SemicolonT,T)] yields [[(SemicolonT,T)]]. Lean fixes that component to locs in both the input and the returned chunks.",
+      "repair": "def split_top_level_semi {α : Type} (toks : List (token × α)) : List (List (token × α)) :=\n  match h : toplevel_semi_dex 0 0 toks with\n  | none => []\n  | some i => TAKE i toks :: split_top_level_semi (DROP i toks)\ntermination_by toks.length\ndecreasing_by\n  have hi := toplevel_semi_dex_non0 0 0 toks i h\n  cases toks with\n  | nil => simp [toplevel_semi_dex] at h\n  | cons x xs => simp [HOL.DROP] <;> omega",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "split_top_level_semi [(SemicolonT,T)] = [[(SemicolonT,T)]]"
+    }
+  ]
+}

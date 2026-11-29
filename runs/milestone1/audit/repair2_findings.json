@@ -1,0 +1,59 @@
+[
+ {
+  "id": "S1",
+  "source": "type-variable scan (script)",
+  "module": "CakeML.Basis.Pure.Mllist",
+  "declaration": "mllist.list_compare_def",
+  "class": "V-P",
+  "explanation": "Lost polymorphism: mllist$list_compare_def -> mllist.list_compare_def: HOL4 2 type variable(s), Lean 1 type binder(s). Make the Lean declaration as polymorphic as HOL4's (one type binder per HOL4 type variable).",
+  "repair": null
+ },
+ {
+  "id": "S2",
+  "source": "type-variable scan (script)",
+  "module": "CakeML.Semantics.Semantics",
+  "declaration": "semantics.semantics_t",
+  "class": "V-P",
+  "explanation": "Lost polymorphism: semantics$semantics -> semantics.semantics_t: HOL4 1 type variable(s), Lean 0 type binder(s). Make the Lean declaration as polymorphic as HOL4's (one type binder per HOL4 type variable).",
+  "repair": null
+ },
+ {
+  "id": "S3",
+  "source": "type-variable scan (script)",
+  "module": "CakeML.Semantics.Proofs.TypeSysProps",
+  "declaration": "typeSysProps.type_ctor_long",
+  "class": "V-P",
+  "explanation": "Lost polymorphism: typeSysProps$type_ctor_long -> typeSysProps.type_ctor_long: HOL4 6 type variable(s), Lean 2 type binder(s). Make the Lean declaration as polymorphic as HOL4's (one type binder per HOL4 type variable).",
+  "repair": null
+ },
+ {
+  "id": "S4",
+  "source": "type-variable scan (script)",
+  "module": "CakeML.Semantics.Proofs.TypeSysProps",
+  "declaration": "typeSysProps.nsMap_build_ctor_tenv",
+  "class": "V-P",
+  "explanation": "Lost polymorphism: typeSysProps$nsMap_build_ctor_tenv -> typeSysProps.nsMap_build_ctor_tenv: HOL4 6 type variable(s), Lean 2 type binder(s). Make the Lean declaration as polymorphic as HOL4's (one type binder per HOL4 type variable).",
+  "repair": null
+ },
+ {
+  "id": "S5",
+  "source": "type-variable scan (script)",
+  "module": "CakeML.Semantics.Proofs.Weakening",
+  "declaration": "weakening.type_tenv_ctor_weakening",
+  "class": "V-P",
+  "explanation": "Lost polymorphism: weakening$type_tenv_ctor_weakening -> weakening.type_tenv_ctor_weakening: HOL4 6 type variable(s), Lean 2 type binder(s). Make the Lean declaration as polymorphic as HOL4's (one type binder per HOL4 type variable).",
+  "repair": null
+ },
+ {
+  "id": "A1",
+  "declaration": "lexer_fun.toplevel_semi_dex_non0",
+  "kind": "theorem",
+  "lean": "lean/CakeML/Semantics/LexerFun.lean:544",
+  "hol4": "hol4/cakeml/semantics/lexer_funScript.sml:554",
+  "class": "V-P",
+  "explanation": "HOL4 leaves the second component of each token pair polymorphic. Lean fixes it to `locs`, although `toplevel_semi_dex` itself accepts any payload type. For example, the HOL4 theorem applies directly to tokens paired with natural numbers, while the Lean theorem cannot be instantiated on that input.",
+  "repair": "theorem toplevel_semi_dex_non0 {α : Type} :\n    ∀ (i d : Nat) (toks : List (token × α)) (j : Nat),\n      toplevel_semi_dex i d toks = some j → 0 < j := by\n  sorry",
+  "source": "Astra round 2, Lean check compiles",
+  "module": "CakeML.Semantics.LexerFun"
+ }
+]

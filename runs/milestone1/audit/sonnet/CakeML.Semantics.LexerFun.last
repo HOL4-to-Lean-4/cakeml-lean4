@@ -1,0 +1,58 @@
+{
+  "module": "CakeML.Semantics.LexerFun",
+  "checked": 56,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "lexer_fun.read_Ident_ret",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/LexerFun.lean:232",
+      "hol4": "hol4/export/lexer_fun.txt:256",
+      "class": "V-P",
+      "explanation": "HOL4 gives `new_loc` and `rest` independent type variables and returns both unchanged. For example, it accepts a natural number as `new_loc` and a boolean as `rest`. Lean fixes those arguments to `locn` and `string`, respectively.",
+      "repair": "def read_Ident_ret {α β : Type} (acc : List string) (n : string) (new_loc : α) (rest : β) :\n    symbol × α × β :=\n  if NULL acc then (.OtherS n, new_loc, rest) else (.LongS (REVERSE acc) n, new_loc, rest)",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "read_Ident_ret [] \"x\" (7:num) T = (OtherS \"x\", 7, T)"
+    },
+    {
+      "id": "F2",
+      "declaration": "lexer_fun.toplevel_semi_dex",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/LexerFun.lean:604",
+      "hol4": "hol4/export/lexer_fun.txt:18",
+      "class": "V-P",
+      "explanation": "HOL4 ignores the second component of each token pair and leaves its type polymorphic. For `[(SemicolonT, 7:num)]` at index and depth zero, HOL4 returns `SOME 1`. Lean requires the second component to have type `location.locs`, so it cannot accept this input.",
+      "repair": "def toplevel_semi_dex {α : Type} : Nat → Nat → List (token × α) → Option Nat\n  | _, _, [] => none\n  | i, d, (h, _) :: t =>\n    if h = .SemicolonT ∧ d = 0 then some (i + 1)\n    else if h = .LetT then toplevel_semi_dex (i + 1) (d + 1) t\n    else if h = .StructT then toplevel_semi_dex (i + 1) (d + 1) t\n    else if h = .SigT then toplevel_semi_dex (i + 1) (d + 1) t\n    else if h = .LparT then toplevel_semi_dex (i + 1) (d + 1) t\n    else if h = .EndT then toplevel_semi_dex (i + 1) (d - 1) t\n    else if h = .RparT then toplevel_semi_dex (i + 1) (d - 1) t\n    else toplevel_semi_dex (i + 1) d t",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "toplevel_semi_dex 0 0 [(SemicolonT, (7:num))] = SOME 1"
+    },
+    {
+      "id": "F3",
+      "declaration": "lexer_fun.split_top_level_semi",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/LexerFun.lean:626",
+      "hol4": "hol4/export/lexer_fun.txt:128",
+      "class": "V-P",
+      "explanation": "HOL4 splits lists of token pairs while preserving annotations of any type. A singleton semicolon annotated with a natural number yields a singleton chunk carrying that number. Lean fixes the annotation type to `location.locs` in both input and output. The termination lemma `toplevel_semi_dex_bounds` also needs the generic annotation type for the repaired definition.",
+      "repair": "theorem toplevel_semi_dex_bounds {α : Type} : ∀ (toks : List (token × α)) (i d j : Nat),\n    toplevel_semi_dex i d toks = some j → i < j ∧ j ≤ i + toks.length\n  | [], i, d, j, h => by simp [toplevel_semi_dex] at h\n  | (h0, l0) :: t, i, d, j, h => by\n    unfold toplevel_semi_dex at h\n    repeat' split at h\n    all_goals first\n      | (simp only [Option.some.injEq] at h; subst h; simp only [List.length_cons]; omega)\n      | (have := toplevel_semi_dex_bounds t _ _ j h; simp only [List.length_cons]; omega)\n\ndef split_top_level_semi {α : Type} (toks : List (token × α)) : List (List (token × α)) :=\n  match h : toplevel_semi_dex 0 0 toks with\n  | none => []\n  | some i => TAKE i toks :: split_top_level_semi (DROP i toks)\ntermination_by toks.length\ndecreasing_by\n  have := toplevel_semi_dex_bounds toks 0 0 i h\n  simp only [List.length_drop]\n  omega",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "split_top_level_semi [(SemicolonT, (7:num))] = [[(SemicolonT, 7)]]"
+    },
+    {
+      "id": "F4",
+      "declaration": "lexer_fun.toplevel_semi_dex_non0",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/LexerFun.lean:678",
+      "hol4": "hol4/cakeml/semantics/lexer_funScript.sml:553",
+      "class": "V-P",
+      "explanation": "The HOL4 theorem establishes positivity for every annotation type accepted by `toplevel_semi_dex`, including lists of token–number pairs. The Lean quantifier restricts `toks` to lists of token–location pairs, so the theorem states only one type instance.",
+      "repair": "theorem toplevel_semi_dex_non0 {α : Type} : ∀ (i d : Nat) (toks : List (token × α)) (j : Nat),\n    toplevel_semi_dex i d toks = some j → 0 < j := by\n  intro i d toks j h\n  exact Nat.lt_of_le_of_lt (Nat.zero_le i) (toplevel_semi_dex_bounds toks i d j h).1",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "∀i d (toks : (token # num) list) j. toplevel_semi_dex i d toks = SOME j ⇒ 0 < j"
+    }
+  ]
+}

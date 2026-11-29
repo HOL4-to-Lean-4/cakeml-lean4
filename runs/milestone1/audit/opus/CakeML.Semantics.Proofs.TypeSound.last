@@ -1,0 +1,32 @@
+{
+  "module": "CakeML.Semantics.Proofs.TypeSound",
+  "checked": 63,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "typeSound.type_env_conv_thm",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSound.lean:99",
+      "hol4": "hol4/cakeml/semantics/proofs/typeSoundScript.sml:316",
+      "class": "V-P",
+      "explanation": "HOL4 permits a map from any key type to triples A × list B × C. Its type_ctor relation checks the map lookup and the length of the middle list. Lean fixes the key to stamp and the triple to List tvarN × List t × type_ident. For example, the HOL4 lookup theorem applies to a Boolean-keyed map with Boolean triples of the form (b, bs, c), where bs is a Boolean list. The Lean theorem cannot be instantiated at that type.",
+      "repair": "theorem type_env_conv_thm {α β m n K A B C : Type} [Nonempty α] :\n    ∀ (cm : fmap K (A × List B × C)) (envC : «namespace» m n (Nat × K))\n      (tenvC : «namespace» m n (A × List B × C)),\n      nsAll2 (fun _ p q => FLOOKUP cm p.2 = some q ∧ LENGTH q.2.1 = p.1) envC tenvC →\n      ∀ (cn : «namespace».id m n) (tvs : A) (ts : List B) (tn : β) (ti : C),\n        (nsLookup tenvC cn = some (tvs, ts, ti) →\n          ∃ (cn' : α) (sp : K), nsLookup envC cn = some (LENGTH ts, sp) ∧\n            FLOOKUP cm sp = some (tvs, ts, ti)) ∧\n        (nsLookup tenvC cn = none → nsLookup envC cn = none) := by sorry",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "∀(cm : bool |-> (bool # bool list # bool)) envC tenvC. nsAll2 (type_ctor cm) envC tenvC ⇒ ∀cn a bs c. nsLookup tenvC cn = SOME (a,bs,c) ⇒ ∃k. nsLookup envC cn = SOME (LENGTH bs,k) ∧ FLOOKUP cm k = SOME (a,bs,c)"
+    },
+    {
+      "id": "F2",
+      "declaration": "typeSound.type_ctor_nsAll2_before_open",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSound.lean:312",
+      "hol4": "hol4/cakeml/semantics/proofs/typeSoundScript.sml:1483",
+      "class": "V-P",
+      "explanation": "HOL4 preserves the type_ctor relation across nsOpen for arbitrary map keys and entries of type A × list B × C. Lean retains polymorphism in the namespace names but fixes the map to ctMap. For example, HOL4 allows the opened value namespace to contain arity/Boolean pairs and the opened type namespace to contain Boolean/list-of-Boolean/Boolean triples. Lean requires arity/stamp pairs and CakeML type entries.",
+      "repair": "theorem type_ctor_nsAll2_before_open {m n K A B C : Type} (cm : fmap K (A × List B × C))\n    (envC : «namespace» m n (Nat × K)) (tenvC : «namespace» m n (A × List B × C))\n    (path : List m) (openedT : «namespace» m n (A × List B × C)) :\n    let relates := fun (_ : «namespace».id m n) (p : Nat × K) (q : A × List B × C) =>\n      FLOOKUP cm p.2 = some q ∧ LENGTH q.2.1 = p.1\n    nsAll2 relates envC tenvC ∧ nsOpen path tenvC = some openedT →\n      ∃ openedE, nsOpen path envC = some openedE ∧ nsAll2 relates openedE openedT := by sorry",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "∀(cm : bool |-> (bool # bool list # bool)) envC tenvC path openedT. nsAll2 (type_ctor cm) envC tenvC ∧ nsOpen path tenvC = SOME openedT ⇒ ∃openedE. nsOpen path envC = SOME openedE ∧ nsAll2 (type_ctor cm) openedE openedT"
+    }
+  ]
+}

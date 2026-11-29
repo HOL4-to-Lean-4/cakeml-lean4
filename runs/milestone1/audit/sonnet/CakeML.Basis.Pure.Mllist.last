@@ -1,0 +1,45 @@
+{
+  "module": "CakeML.Basis.Pure.Mllist",
+  "checked": 74,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "mllist.collate",
+      "kind": "definition",
+      "lean": "lean/CakeML/Basis/Pure/Mllist.lean:64",
+      "hol4": "hol4/export/mllist.txt:206",
+      "class": "V-P",
+      "explanation": "HOL4 accepts a comparator of type 'a → 'b → ordering and lists with those respective element types. Lean uses α for both. For example, HOL4 can collate [0n] with [T] using a num → bool → ordering comparator. The Lean declaration cannot express that application.",
+      "repair": "def collate {α β : Type} (f : α → β → ordering) : _root_.List α → _root_.List β → ordering\n  | [], [] => .EQUAL\n  | [], _ :: _ => .LESS\n  | _ :: _, [] => .GREATER\n  | h1 :: t1, h2 :: t2 => if f h1 h2 = .EQUAL then collate f t1 t2 else f h1 h2",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "mllist$collate (λn b. if b then LESS else GREATER) [0n] [T] = LESS"
+    },
+    {
+      "id": "F2",
+      "declaration": "mllist.cpn_to_reln",
+      "kind": "definition",
+      "lean": "lean/CakeML/Basis/Pure/Mllist.lean:70",
+      "hol4": "hol4/export/mllist.txt:189",
+      "class": "V-P",
+      "explanation": "HOL4 gives x1 and x2 independent types. Lean binds both as α, so it cannot turn a num → bool → ordering comparator into a relation between a number and a Boolean.",
+      "repair": "def cpn_to_reln {α β : Type} (f : α → β → ordering) (x1 : α) (x2 : β) : Prop := f x1 x2 = .LESS",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "mllist$cpn_to_reln (λn b. if b then LESS else GREATER) 0n T"
+    },
+    {
+      "id": "F3",
+      "declaration": "mllist.list_compare_def",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Basis/Pure/Mllist.lean:319",
+      "hol4": "hol4/export/mllist.txt:121",
+      "class": "V-P",
+      "explanation": "All four HOL4 equations allow the two lists to have different element types. The Lean theorem quantifies only over homogeneous comparators, so even its empty-list equation cannot be instantiated with a Nat → Bool → ordering comparator. The repaired statement requires the imported ternaryComparisons.list_compare to accept independent element types as well.",
+      "repair": "theorem list_compare_def {α β : Type} :\n    (∀ cmp : α → β → ordering, list_compare cmp [] [] = .EQUAL) ∧\n    (∀ (ys : _root_.List β) (y : β) (cmp : α → β → ordering), list_compare cmp [] (y :: ys) = .LESS) ∧\n    (∀ (xs : _root_.List α) (x : α) (cmp : α → β → ordering), list_compare cmp (x :: xs) [] = .GREATER) ∧\n    (∀ (y : β) (x : α) (ys : _root_.List β) (xs : _root_.List α) (cmp : α → β → ordering),\n      list_compare cmp (x :: xs) (y :: ys) =\n        (match cmp x y with\n         | .LESS => .LESS\n         | .EQUAL => list_compare cmp xs ys\n         | .GREATER => .GREATER)) := by\n  sorry",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "ternaryComparisons$list_compare (λn b. if b then EQUAL else GREATER) [0n] [T] = EQUAL"
+    }
+  ]
+}

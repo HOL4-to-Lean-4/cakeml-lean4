@@ -1,0 +1,58 @@
+{
+  "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+  "checked": 39,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "typeSoundInvariants.type_ctor",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSoundInvariants.lean:113",
+      "hol4": "hol4/export/typeSoundInvariants.txt:181",
+      "class": "V-P",
+      "explanation": "HOL4 has five independent type variables: the map key, the ignored argument, the first entry component, the element of the second component’s list, and the third component. Lean preserves only the ignored argument’s polymorphism. For example, HOL4 accepts a numeric key mapped to (true, [0], false) and checks that the supplied arity is 1. Lean’s ctMap type excludes this input.",
+      "repair": "def type_ctor {κ ι α β γ : Type} (cm : fmap κ (α × List β × γ)) : ι → Nat × κ → α × List β × γ → Prop\n  | _, (n, st), (tvs, ts, ti) => FLOOKUP cm st = some (tvs, ts, ti) ∧ LENGTH ts = n",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F2",
+      "declaration": "typeSoundInvariants.ctMap_has_exns",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSoundInvariants.lean:188",
+      "hol4": "hol4/export/typeSoundInvariants.txt:315",
+      "class": "V-P",
+      "explanation": "The two empty lists in each required exception entry have independent polymorphic element types in HOL4. For example, HOL4 can check a stamp map whose entries have type List Nat × List Nat × type_ident. Lean fixes the two element types to tvarN and t through ctMap.",
+      "repair": "def ctMap_has_exns {α β : Type} (cm : fmap stamp (List α × List β × type_ident)) : Prop :=\n  FLOOKUP cm bind_stamp = some ([], [], Texn_num) ∧\n  FLOOKUP cm chr_stamp = some ([], [], Texn_num) ∧\n  FLOOKUP cm div_stamp = some ([], [], Texn_num) ∧\n  FLOOKUP cm subscript_stamp = some ([], [], Texn_num)",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F3",
+      "declaration": "typeSoundInvariants.ctMap_has_bools",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSoundInvariants.lean:201",
+      "hol4": "hol4/export/typeSoundInvariants.txt:321",
+      "class": "V-P",
+      "explanation": "HOL4 allows the two empty lists in the True and False entries to have arbitrary, independent element types. The condition on other constructor stamps imposes no further constraint on those types. A stamp map with entries of type List Nat × List Nat × type_ident is therefore a valid input in HOL4. Lean’s ctMap annotation excludes it.",
+      "repair": "def ctMap_has_bools {α β : Type} (cm : fmap stamp (List α × List β × type_ident)) : Prop :=\n  FLOOKUP cm (TypeStamp (mlit \"True\") bool_type_num 1) = some ([], [], Tbool_num) ∧\n  FLOOKUP cm (TypeStamp (mlit \"False\") bool_type_num 0) = some ([], [], Tbool_num) ∧\n  (∀ cn pos, (cn, pos) ≠ (mlit \"True\", 1) ∧ (cn, pos) ≠ (mlit \"False\", 0) →\n    FLOOKUP cm (TypeStamp cn bool_type_num pos) = none)",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F4",
+      "declaration": "typeSoundInvariants.consistent_ctMap",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSoundInvariants.lean:210",
+      "hol4": "hol4/export/typeSoundInvariants.txt:333",
+      "class": "V-P",
+      "explanation": "HOL4 projects the third component of each map entry and compares it with elements of type_ids. All three component types are polymorphic, independently of the state’s FFI type. For example, HOL4 accepts a stamp map of numeric triples and a set of numbers. Lean fixes the components to List tvarN, List t, and type_ident, retaining only the FFI parameter.",
+      "repair": "def consistent_ctMap {φ α β γ : Type} [Nonempty γ] (st : state φ) (type_ids : set γ) (cm : fmap stamp (α × β × γ)) : Prop :=\n  DISJOINT type_ids (FRANGE (o_f (Prod.snd ∘ Prod.snd) cm)) ∧\n  ∀ cn i pos,\n    (IN (TypeStamp cn i pos) (FDOM cm) → i < st.next_type_stamp) ∧\n    (IN (ExnStamp i) (FDOM cm) → i < st.next_exn_stamp)",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": null
+    }
+  ]
+}

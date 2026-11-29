@@ -1,0 +1,58 @@
+{
+  "module": "CakeML.Semantics.Proofs.TypeSysProps",
+  "checked": 124,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "typeSysProps.type_ctor_long",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSysProps.lean:286",
+      "hol4": "hol4/export/typeSysProps.txt:276",
+      "class": "V-P",
+      "explanation": "HOL4 permits a map of type `fmap κ (σ × List τ × ι)`, with all four types independent of the two identifier-name types. Lean fixes the map to `ctMap`. For example, HOL4 permits natural-number keys and lists of natural numbers as constructor arguments. The Lean repair requires the corresponding polymorphic signature for `type_ctor`.",
+      "repair": "theorem type_ctor_long {m n κ σ τ ι : Type} :\n    ∀ (cm : fmap κ (σ × List τ × ι)) (mn : m) (i : id m n),\n      type_ctor cm (Long mn i) = type_ctor cm i := by sorry",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "∀(cm : (num, num # num list # num) fmap) mn i. type_ctor cm (Long mn i) = type_ctor cm i"
+    },
+    {
+      "id": "F2",
+      "declaration": "typeSysProps.type_def_to_ctMap",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSysProps.lean:810",
+      "hol4": "hol4/export/typeSysProps.txt:254",
+      "class": "V-C",
+      "explanation": "With no type definitions, Lean returns the same `ARB` for identifier lists `[0]` and `[0, 0]`, proving the two results equal. HOL4 saves equations for two empty lists and for two nonempty lists. Neither equation relates these two mismatched inputs. An opaque fallback that takes the actual arguments preserves that freedom.",
+      "repair": "private opaque type_def_to_ctMap_unmatched {α β γ : Type} :\n    «namespace» mlstring mlstring (List mlstring × t) → Nat →\n    List (α × β × List (conN × List ast_t)) → List γ → List (stamp × (α × List t × γ))\n\ndef type_def_to_ctMap {α β γ : Type} (tenvT : «namespace» mlstring mlstring (List mlstring × t)) :\n    Nat → List (α × β × List (conN × List ast_t)) → List γ → List (stamp × (α × List t × γ))\n  | _, [], [] => []\n  | next, (tvs, _, ctors) :: tds, i :: ids =>\n    type_def_to_ctMap tenvT (next + 1) tds ids ++\n      REVERSE (MAPi (fun pos (cn, ts) =>\n        (TypeStamp cn next pos, (tvs, MAP (type_name_subst tenvT) ts, i))) ctors)\n  | next, tds, ids => type_def_to_ctMap_unmatched tenvT next tds ids",
+      "confidence": 1,
+      "lean_check": "import CakeML.Semantics.Proofs.TypeSysProps\nopen mlstring «namespace» typeSystem typeSysProps\n\nexample (env : «namespace» mlstring mlstring (List mlstring × t)) :\n    type_def_to_ctMap (α := Unit) (β := Unit) (γ := Nat) env 0 [] [0] =\n    type_def_to_ctMap (α := Unit) (β := Unit) (γ := Nat) env 0 [] [0, 0] := by\n  simp only [type_def_to_ctMap]",
+      "hol4_check": null
+    },
+    {
+      "id": "F3",
+      "declaration": "typeSysProps.check_ctor_tenv_ok",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSysProps.lean:973",
+      "hol4": "hol4/export/typeSysProps.txt:545",
+      "class": "V-P",
+      "explanation": "HOL4 leaves both the element type of `tis` and the module-name type of the constructed namespace polymorphic. Lean fixes them to `type_ident` and `mlstring`, respectively. For example, the HOL4 theorem applies to `tis : unit list`. The Lean repair requires `build_ctor_tenv` to expose both type parameters.",
+      "repair": "theorem check_ctor_tenv_ok {ι μ : Type} :\n    ∀ (tenvT : «namespace» mlstring mlstring (List mlstring × t))\n      (tds : List (List tvarN × mlstring × List (conN × List ast_t))) (tis : List ι),\n      LENGTH tds = LENGTH tis ∧ check_ctor_tenv tenvT tds ∧ tenv_abbrev_ok tenvT →\n      tenv_ctor_ok (build_ctor_tenv tenvT tds tis : «namespace» μ conN (List tvarN × List t × ι)) := by sorry",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "∀tenvT tds (tis : unit list). LENGTH tds = LENGTH tis ∧ check_ctor_tenv tenvT tds ∧ tenv_abbrev_ok tenvT ⇒ tenv_ctor_ok (build_ctor_tenv tenvT tds tis)"
+    },
+    {
+      "id": "F4",
+      "declaration": "typeSysProps.nsMap_build_ctor_tenv",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/TypeSysProps.lean:982",
+      "hol4": "hol4/export/typeSysProps.txt:399",
+      "class": "V-P",
+      "explanation": "HOL4 allows `h` to change the identifier type, for example from `num` to `unit`. The carried `tvs` field, type-name field, constructor-name type and namespace module-name type are also independent parameters. Lean keeps only the type-name field polymorphic and requires `h : type_ident → type_ident`. The repair requires the polymorphic signature of `build_ctor_tenv`.",
+      "repair": "theorem nsMap_build_ctor_tenv {σ ν κ μ ι ο : Type} :\n    ∀ (ga : List ast_t → List ast_t) (g : List t → List t) (h : ι → ο)\n      (tenvT : «namespace» mlstring mlstring (List mlstring × t))\n      (tds : List (σ × ν × List (κ × List ast_t))) (ids : List ι),\n      LENGTH tds = LENGTH ids ∧\n      (∀ x, MEM x (MAP Prod.snd (FLAT (MAP (Prod.snd ∘ Prod.snd) tds))) →\n        MAP (type_name_subst tenvT) (ga x) = g (MAP (type_name_subst tenvT) x)) →\n      nsMap (fun (tvs, ts, tid) => (tvs, g ts, h tid))\n        (build_ctor_tenv tenvT tds ids : «namespace» μ κ (σ × List t × ι)) =\n      build_ctor_tenv tenvT (MAP (PAIR_MAP I (PAIR_MAP I (MAP (PAIR_MAP I ga)))) tds) (MAP h ids) := by sorry",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "∀tenvT tds (ids : num list). LENGTH tds = LENGTH ids ⇒ nsMap (λ(tvs,ts,i). (tvs,ts,())) (build_ctor_tenv tenvT tds ids) = build_ctor_tenv tenvT tds (MAP (λi. ()) ids)"
+    }
+  ]
+}

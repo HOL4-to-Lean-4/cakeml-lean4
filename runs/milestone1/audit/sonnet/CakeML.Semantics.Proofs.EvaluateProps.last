@@ -1,0 +1,19 @@
+{
+  "module": "CakeML.Semantics.Proofs.EvaluateProps",
+  "checked": 112,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "evaluateProps.pmatch_not_type_error_EQ",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/EvaluateProps.lean:664",
+      "hol4": "hol4/export/evaluateProps.txt:35",
+      "class": "V-P",
+      "explanation": "HOL4 types are inhabited, so the unused binder `∀a` still enforces the tail check when the head returns `No_match`. Lean allows `α := Empty`, making that check vacuous. Match `[Plit (IntLit 0), Pany]` against `[Litv (IntLit 1)]`. The head returns `No_match`, and the remaining pattern has no corresponding value, so the whole match returns `Match_type_error`. At `α := Empty` all three conditions on the right of the final equivalence hold, making the Lean equivalence false.",
+      "repair": "theorem pmatch_not_type_error_EQ {α : Type} [Nonempty α] (envC : env_ctor) (refs : List (store_v v)) (w : v)",
+      "confidence": 1,
+      "lean_check": "import CakeML.Semantics.Proofs.EvaluateProps\n\nopen ast semanticPrimitives\n\nexample : False := by\n  let c : env_ctor := «namespace».nsEmpty\n  let n := mlstring.ml \"\"\n  let p : pat := .Plit (.IntLit 0)\n  let w : v := .Litv (.IntLit 1)\n  have hne : lit.IntLit 0 ≠ lit.IntLit 1 := fun h => (by decide : (0 : Int) ≠ 1) (lit.IntLit.inj h)\n  have hh : pmatch c [] p w [] = .No_match := by\n    simp [p, w, pmatch, hne, lit_same_type]\n  have ht : pmatch_list c [] [p, .Pany] [w] [] = .Match_type_error := by\n    simp [pmatch_list, hh]\n  have h := evaluateProps.pmatch_not_type_error_EQ (α := Empty) c [] w [] n (.Short n) [] [] p [.Pany]\n  exact (h.2.2.2.2.2.2.2.mpr ⟨by simp [hh], fun a => Empty.elim a, by simp [hh]⟩) ht",
+      "hol4_check": "pmatch_list envC [] [Plit (IntLit 0); Pany] [Litv (IntLit 1)] [] = Match_type_error"
+    }
+  ]
+}

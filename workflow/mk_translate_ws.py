@@ -216,7 +216,7 @@ def stage1(a):
                     f.write(f"{base_sha[k]}  {k}\n")
             # copies of the files that may only grow, so check_frozen.py can test "append-only"
             shutil.rmtree(os.path.join(root, "BASE_APPEND"), ignore_errors=True)
-            for k in ("NAMES.tsv", "CONVENTIONS.md", "CakeML.lean", "PROGRESS.tsv"):
+            for k in ("NAMES.tsv", "CONVENTIONS.md", "CakeML.lean", "PROGRESS.tsv", "ALLOW_OPAQUE.txt"):
                 if k in base_sha:
                     os.makedirs(os.path.join(root, "BASE_APPEND"), exist_ok=True)
                     shutil.copy(os.path.join(base, k), os.path.join(root, "BASE_APPEND", k))

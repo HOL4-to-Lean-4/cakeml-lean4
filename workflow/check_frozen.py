@@ -10,7 +10,7 @@ the old content must be an exact prefix; for CakeML.lean every old line must sti
 New files are fine."""
 import hashlib, io, os, sys
 
-APPENDABLE = ("NAMES.tsv", "CONVENTIONS.md", "CakeML.lean", "PROGRESS.tsv")
+APPENDABLE = ("NAMES.tsv", "CONVENTIONS.md", "CakeML.lean", "PROGRESS.tsv", "ALLOW_OPAQUE.txt")
 
 
 def sha(p):

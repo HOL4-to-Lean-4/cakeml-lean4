@@ -4,6 +4,7 @@
 # The model comes from TRANSLATE_ROOT/meta.json. Permissions: only TRANSLATE_ROOT/settings_<WSDIR>.json if it exists (stage-2 parts), else TRANSLATE_ROOT/settings.json (--setting-sources "" ignores all
 # other settings); never --dangerously-skip-permissions. Not run by the preparation work: this starts a model call.
 set -euo pipefail
+export PATH="$HOME/.elan/bin:$PATH"   # lake for the model (first m2 start failed without it)
 R="$(cd "$1" && pwd)"; W="$2"; BR="$3"; OUT="$R/$4"
 MODEL="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['model'])" "$R/meta.json")"
 SET="$R/settings.json"; [ -f "$R/settings_$W.json" ] && SET="$R/settings_$W.json"   # stage-2 parts have their own

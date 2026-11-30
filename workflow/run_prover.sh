@@ -5,6 +5,7 @@
 # settings.json written by mk_prove_ws.py is the only permission source (--setting-sources "").
 # NOT run by the preparation work; the run itself is a model call.
 set -euo pipefail
+export PATH="$HOME/.elan/bin:$PATH"   # lake for the model (first m2 start failed without it)
 P="$(cd "$1" && pwd)"; HERE="$(cd "$(dirname "$0")" && pwd)"
 python3 "$HERE/preflight_prover.py" "$P/ws" || { echo "preflight failed: not starting"; exit 1; }
 cd "$P/ws"

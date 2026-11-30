@@ -2,6 +2,7 @@
 # Resume a translator run that stopped early (for example at a usage limit), in the same session and with the same settings.
 # usage: resume_translate.sh TRANSLATE_ROOT WSDIR OUTPREFIX TAG     (writes OUTPREFIX.TAG.jsonl/.err/.done; session id from OUTPREFIX.session)
 set -euo pipefail
+export PATH="$HOME/.elan/bin:$PATH"   # lake for the model (first m2 start failed without it)
 R="$(cd "$1" && pwd)"; W="$2"; OUT="$R/$3"; TAG="$4"
 MODEL="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['model'])" "$R/meta.json")"
 SID="$(cat "$OUT.session")"

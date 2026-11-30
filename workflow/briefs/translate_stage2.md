@@ -10,8 +10,9 @@ Changes versus the Phase 1 brief (candle-hol4-lean4-study/baselines/ts_runs_v2/r
 ====================================================================================================== -->
 # Translation task, stage 2 of 2: theorem statements (CakeML migration, milestone {{MILESTONE}})
 
-You are a translator. Your job is to translate the theorem statements of the HOL4 CakeML development (the closure of
-`semantics/proofs/typeSoundScript.sml`, {{NSCRIPTS}} scripts) into Lean 4. Stage 1 (already done by another run of the
+You are a translator. Your job is to translate the theorem statements of the HOL4 development of {{DESCRIPTION}}
+(`{{TARGET_SCRIPT}}` and the part of its closure not translated before, {{NSCRIPTS}} scripts) into Lean 4. `lean/` also holds
+the frozen translation of earlier milestones (`BASE_MODULES.tsv`): do not edit it. Stage 1 (already done by another run of the
 same model) translated the datatypes, definitions, inductive relations and HOL4 library constants into the Lean project in
 `lean/`, and wrote the naming and type conventions in `lean/CONVENTIONS.md` and the name table `lean/NAMES.tsv`.
 **Your stage: add the Lean statements of the theorems assigned to you below, each with proof `sorry`.** Other runs do
@@ -31,7 +32,7 @@ An audit will judge your statements against this contract.
   `hol4/export/`: saved statements as HOL4 prints them.
 - `TARGETS.tsv`: all declarations (kind, theory, name, script, line, attributes).
 - `ASSIGNMENT.tsv`: **your** theorems (theory, name, script, line, Lean file). Translate exactly these.
-- `lean/`: the Lean 4.28.0 Lake project (Batteries only, already built), with stage 1's files, `CONVENTIONS.md` and `NAMES.tsv`.
+- `lean/`: the Lean 4.28.0 Lake project (Batteries only, already built), with the base, stage 1's files, `CONVENTIONS.md` and `NAMES.tsv`.
 
 ## What to produce
 1. For each assigned theorem, a Lean `theorem` in the Lean file named in `ASSIGNMENT.tsv`, in HOL4 source order, after the

@@ -1,0 +1,10 @@
+{
+ "milestone": "milestone2",
+ "target_script": "candle/standard/semantics/holSoundnessScript.sml",
+ "target_theorem": "proves_sound",
+ "description": "the soundness of the Candle HOL Light kernel (theorem proves_sound)",
+ "base": [
+  "milestone1"
+ ],
+ "hol4_examples": []
+}

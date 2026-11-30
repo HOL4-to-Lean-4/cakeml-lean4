@@ -17,7 +17,7 @@ The old Phase 1 `prooftext.py` only printed a count; this one blocks."""
 import argparse, fnmatch, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import hol4proof
+import hol4proof, modules
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FORBIDDEN_NAME = ["*Script.sml", "*Theory.sml", "*Theory.sig", "*Theory.dat", "*Theory.ui", "*Theory.uo", "Holmakefile", "*.sml", "*.sig", "*.ML",
@@ -35,8 +35,9 @@ def main():
     ap.add_argument("--cakeml", default=os.environ.get("CAKEMLDIR", "/root/upstream/cakeml"))
     ap.add_argument("--holdir", default=os.environ.get("HOLDIR", "/root/upstream/HOL"))
     ap.add_argument("--manifest", action="append", help="theories.tsv (default: every manifest/*/theories.tsv of this repository)")
-    ap.add_argument("--statements", default=os.path.join(REPO, "manifest", "milestone1", "statements.jsonl"),
-                    help="statements.jsonl; hol4_statements/*.txt identical to its regeneration are exempt from the WINDOW scan")
+    ap.add_argument("--statements", nargs="+", default=None,
+                    help="statements.jsonl file(s) (default: every manifest/*/statements.jsonl); hol4_statements/*.txt identical to "
+                         "its regeneration are exempt from the WINDOW scan")
     ap.add_argument("--no-inventory", action="store_true", help="skip the allowed-layout check (e.g. for a workspace already worked in)")
     a = ap.parse_args()
     ws = os.path.abspath(a.workspace)
@@ -54,8 +55,9 @@ def main():
         print("PREFLIGHT ERROR: empty proof index")
         return 2
     exempt = {}
-    if os.path.exists(a.statements):
-        exempt = {os.path.join("hol4_statements", t + ".txt"): x for t, x in hol4proof.render_statements(a.statements).items()}
+    stm = [p for p in (a.statements or modules.statements_files()) if os.path.exists(p)]
+    if stm:
+        exempt = {os.path.join("hol4_statements", t + ".txt"): x for t, x in hol4proof.render_statements(stm).items()}
     bad = []
     nfiles = 0
     for root, dirs, files in os.walk(ws):

@@ -28,7 +28,7 @@ import argparse, csv, io, json, os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-import hol4proof
+import hol4proof, modules
 
 REPO = os.path.dirname(os.path.dirname(HERE))
 FROZEN = ["lakefile.lean", "lake-manifest.json", "lean-toolchain"]
@@ -70,7 +70,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lean", default=os.path.join(REPO, "lean"))
     ap.add_argument("--phase", choices=["translate", "proved"], default="translate")
-    ap.add_argument("--statements", default=os.path.join(REPO, "manifest", "milestone1", "statements.jsonl"))
+    ap.add_argument("--statements", nargs="+", default=None,
+                    help="statements.jsonl file(s). Default: manifest/*/statements.jsonl of every milestone that NAMES.tsv has rows for "
+                         "(so a milestone-2 project is checked against milestones 1 and 2, a milestone-1 project against milestone 1)")
+    ap.add_argument("--milestone", help="check the statements of this milestone and its bases")
     ap.add_argument("--names")
     ap.add_argument("--root", default="CakeML")
     ap.add_argument("--allow-opaque", help="file: one Lean constant name per line that HOL4 leaves unspecified")
@@ -132,8 +135,17 @@ def main():
                     nm.setdefault(r_[0], v) if r_[2] in ("lib", "ctor") else nm.__setitem__(r_[0], v)
     else:
         info.append(("NO-NAMES", names, 0, "NAMES.tsv missing: statement/type-variable comparison skipped"))
-    if nm and os.path.exists(a.statements):
-        recs = [json.loads(x) for x in io.open(a.statements, encoding="utf-8")]
+    if a.milestone:
+        stfiles = modules.statements_files(modules.bases(a.milestone) + [a.milestone])
+    elif a.statements:
+        stfiles = a.statements
+    else:                                   # milestones with at least one NAMES.tsv row for one of their theories
+        seen_thy = {k.split("$")[0] for k in list(nm) + list(nmt)}
+        stfiles = modules.statements_files([m for m in modules.milestones()
+                                            if {os.path.basename(s)[:-len("Script.sml")] for s in modules.theories(m)} & seen_thy] or ["milestone1"])
+    stfiles = [p for p in stfiles if os.path.exists(p)]
+    if nm and stfiles:
+        recs = [json.loads(x) for p in stfiles for x in io.open(p, encoding="utf-8")]
         thys = {r_["thy"] for r_ in recs}
         constkeys = {r_["thy"] + "$" + r_["name"] for r_ in recs if r_["kind"] == "constant"}
         for r_ in recs:

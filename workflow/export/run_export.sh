@@ -1,7 +1,9 @@
 #!/bin/bash
-# Export all theorem/definition statements of the milestone-1 theories from the BUILT upstream theories
+# Export all theorem/definition statements of the theories of a milestone from the BUILT upstream theories
 # (no --fast: the theories were built with proofs checked).
-# usage: run_export.sh [OUT_DIR]   (default: manifest/milestone1)
+# usage: run_export.sh [MILESTONE] [OUT_DIR]   (defaults: milestone1, manifest/<MILESTONE>)
+# The load path holds the .hol/objs directory of every script directory of the milestone and of all its base
+# milestones (manifest/<m>/milestone.json "base"; derived from the theories.tsv files).
 # env: HOLDIR, CAKEMLDIR (defaults /root/upstream/...), POLYML_DIR
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -10,21 +12,40 @@ export HOLDIR="${HOLDIR:-/root/upstream/HOL}" CAKEMLDIR="${CAKEMLDIR:-/root/upst
 # Poly/ML: set POLYML_DIR (holding bin/ and lib/), or have `poly` on PATH (the pinned v5.9.2 build).
 if [ -n "${POLYML_DIR:-}" ]; then export PATH="$POLYML_DIR/bin:$PATH" LD_LIBRARY_PATH="$POLYML_DIR/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"; fi
 command -v poly >/dev/null || { echo "poly not found: set POLYML_DIR"; exit 2; }
-OUT="${1:-$REPO/manifest/milestone1}"
+MS="${1:-milestone1}"
+OUT="${2:-$REPO/manifest/$MS}"
 TMP="$(mktemp -d)"
-TSV="$REPO/manifest/milestone1/theories.tsv"
+TSV="$REPO/manifest/$MS/theories.tsv"
+[ -f "$TSV" ] || { echo "no $TSV"; exit 2; }
 # theory names, from script paths
 tail -n +2 "$TSV" | cut -f1 | while read -r p; do b="$(basename "$p")"; echo "${b%Script.sml}"; done > "$TMP/thys.txt"
-# run inside the objs directory of the last theory: HOL4's loader resolves the first module relative to
+# script directories of the milestone and its bases (last line = directory of the last theory of $MS)
+python3 -I - "$REPO" "$MS" > "$TMP/dirs.txt" <<'PY'
+import sys, os
+sys.path.insert(0, os.path.join(sys.argv[1], "workflow"))
+import modules
+ms = modules.bases(sys.argv[2]) + [sys.argv[2]]
+seen = []
+for m in ms:
+    for s in modules.theories(m):
+        d = os.path.dirname(s)
+        if d in seen: seen.remove(d)
+        seen.append(d)
+last = os.path.dirname(modules.theories(sys.argv[2])[-1])
+seen.remove(last); seen.append(last)
+print("\n".join(seen))
+PY
+LASTDIR="$(tail -n 1 "$TMP/dirs.txt")"
+{ echo 'infix |> fun x |> f = f x;'
+  echo 'val C = OS.Process.getEnv "CAKEMLDIR" |> valOf;'
+  echo 'val _ = List.app (fn d => Meta.loadPath := (C ^ "/" ^ d ^ "/.hol/objs") :: !Meta.loadPath) ['
+  sed 's/.*/  "&"/' "$TMP/dirs.txt" | paste -sd, -
+  echo '];'
+  echo "val _ = use \"$HERE/export_theories.sml\";"
+} > "$TMP/run.sml"
+# run inside the objs directory of the last theory's directory: HOL4's loader resolves the first module relative to
 # the working directory; all other directories are given by absolute path.
-cat > "$TMP/run.sml" <<SML
-val C = OS.Process.getEnv "CAKEMLDIR" |> valOf;
-val _ = List.app (fn d => Meta.loadPath := (C ^ "/" ^ d ^ "/.hol/objs") :: !Meta.loadPath)
-  ["misc","semantics","semantics/ffi","semantics/proofs","basis/pure"];
-val _ = use "$HERE/export_theories.sml";
-SML
-sed -i '1i infix |> fun x |> f = f x;' "$TMP/run.sml"
-cd "$CAKEMLDIR/semantics/proofs/.hol/objs"
+cd "$CAKEMLDIR/$LASTDIR/.hol/objs"
 EXPORT_THYS="$TMP/thys.txt" EXPORT_OUT="$TMP/export.raw" "$HOLDIR/bin/hol" run "$TMP/run.sml" > "$TMP/hol.log" 2>&1 || { tail -30 "$TMP/hol.log"; exit 1; }
 cd "$REPO"
 python3 -I "$HERE/postprocess.py" "$TMP/export.raw" "$TSV" "$CAKEMLDIR" "$OUT"

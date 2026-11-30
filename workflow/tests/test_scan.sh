@@ -26,7 +26,12 @@ theorem good_id (α : Type) (x : α) : good α x = x := by sorry
 end Mini
 L
 python3 "$W/scans/scan.py" --lean "$T/c" --statements "$T/stmts.jsonl" --names "$T/NAMES.tsv" > "$T/c.out" 2>&1; rc=$?; cat "$T/c.out"
-[ $rc -eq 0 ] && echo "PASS  clean translation: exit 0" || { echo "FAIL  clean translation exit $rc"; fail=1; }
+# since d3a4ada fewer Lean type binders than HOL4 type variables (lost polymorphism) is blocking: exit 1 here ...
+[ $rc -eq 1 ] && grep -q "^BLOCKING.TYVARS-LOST.*two_tv" "$T/c.out" && echo "PASS  lost polymorphism is blocking (exit 1)" || { echo "FAIL  clean translation exit $rc"; fail=1; }
+# ... and the same translation without that theorem is clean
+grep -v two_tv "$T/stmts.jsonl" > "$T/stmts_ok.jsonl"
+python3 "$W/scans/scan.py" --lean "$T/c" --statements "$T/stmts_ok.jsonl" --names "$T/NAMES.tsv" > "$T/c1.out" 2>&1; rc1=$?
+[ $rc1 -eq 0 ] && echo "PASS  clean translation: exit 0" || { echo "FAIL  clean translation (without two_tv) exit $rc1"; cat "$T/c1.out"; fail=1; }
 grep -q "TYVARS.*two_tv" "$T/c.out" && grep -q "MISSING-THM.*absent" "$T/c.out" && echo "PASS  type-variable and missing-theorem mismatches reported" || { echo "FAIL  mismatches not reported"; fail=1; }
 python3 "$W/scans/scan.py" --lean "$T/c" --statements "$T/stmts.jsonl" --names "$T/NAMES.tsv" --phase proved --no-build > "$T/c2.out" 2>&1; rc=$?
 [ $rc -eq 1 ] && grep -q "sorry-after-proving" "$T/c2.out" && echo "PASS  phase proved: sorry theorem is blocking (exit 1)" || { echo "FAIL  phase proved exit $rc"; fail=1; }

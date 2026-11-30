@@ -1,0 +1,12 @@
+{
+ "milestone": "milestone1",
+ "target_script": "semantics/proofs/typeSoundScript.sml",
+ "target_theorem": "semantics_type_sound",
+ "description": "the type soundness of the CakeML semantics (theorem semantics_type_sound)",
+ "base": [],
+ "hol4_examples": [
+  "examples/pl-semantics/lprefix_lub",
+  "examples/formal-languages/context-free",
+  "examples/machine-code/hoare-triple"
+ ]
+}

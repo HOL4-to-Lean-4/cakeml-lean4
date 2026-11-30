@@ -21,8 +21,8 @@ PASS  (1) symlink to the HOL4 sources
 PASS  (2) unreadable HOL4 scripts: refuses to pass unchecked
 === 3. translation with HOL4 proof text in its comments: mk_prove_ws strips it, then preflight passes
 PASS  (0) mk_prove_ws strips planted proof text, preflight passes
-workspace $T/p2/ws: 30 Lean/Markdown files, 14 HOL4-proof lines removed (strip_report.tsv)
-PREFLIGHT OK: 324 text files checked against 532 HOL4 scripts (26242 proof regions); 0 finding(s)
+workspace /tmp/tmp.5R1VmkI6gj/p2/ws: 37 Lean/Markdown files, 14 HOL4-proof lines removed (strip_report.tsv)
+PREFLIGHT OK: 358 text files checked against 539 HOL4 scripts (26615 proof regions); 0 finding(s)
 removed lines per file:
       7 CONVENTIONS.md
       7 CakeML/Semantics/Proofs/TypeSound.lean

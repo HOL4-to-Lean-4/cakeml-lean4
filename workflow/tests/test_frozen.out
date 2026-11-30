@@ -1,0 +1,7 @@
+PASS  untouched copy (exit 0)
+PASS  appends and new file (exit 0)
+PASS  CakeML.lean with import inserted (exit 0)
+PASS  changed base module (exit 1)
+PASS  deleted base module (exit 1)
+PASS  NAMES.tsv row edited (exit 1)
+PASS  CakeML.lean import removed (exit 1)

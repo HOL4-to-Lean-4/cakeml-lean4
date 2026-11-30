@@ -6,14 +6,14 @@ tree under `lean/CakeML/`. Every path segment and the theory name are UpperCamel
 `lean/CakeML/Semantics/Proofs/TypeSound.lean`; `lexer_fun` -> `LexerFun`; `basis/pure/mllist` ->
 `CakeML.Basis.Pure.Mllist`). A later milestone adds its rows to its own theories.tsv and the same rule applies.
 """
-import csv, io, os
+import csv, io, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 
 
 def camel(s):
-    return "".join(p[:1].upper() + p[1:] for p in s.split("_") if p)
+    return "".join(p[:1].upper() + p[1:] for p in re.split(r"[_-]", s) if p)
 
 
 def module_of(script_path):
@@ -33,9 +33,51 @@ def theories(milestone="milestone1"):
     return [r[0] for r in rows]
 
 
+def milestones():
+    return sorted((d for d in os.listdir(os.path.join(REPO, "manifest")) if d.startswith("milestone")),
+                  key=lambda d: int(d[len("milestone"):] or 0))
+
+
+def statements_files(milestones_=None):
+    """manifest/<m>/statements.jsonl of the given milestones (default: all that have one)."""
+    out = []
+    for m in (milestones_ or milestones()):
+        p = os.path.join(REPO, "manifest", m, "statements.jsonl")
+        if os.path.exists(p):
+            out.append(p)
+    return out
+
+
+def info(milestone):
+    """manifest/<milestone>/milestone.json as a dict ({} if absent); `base` defaults to []."""
+    import json
+    p = os.path.join(REPO, "manifest", milestone, "milestone.json")
+    d = json.load(io.open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    d.setdefault("base", [])
+    return d
+
+
+def bases(milestone, transitive=True):
+    """Base milestones of `milestone`, earliest first (transitively by default)."""
+    out = []
+    for b in info(milestone)["base"]:
+        for x in (bases(b) if transitive else []) + [b]:
+            if x not in out:
+                out.append(x)
+    return out
+
+
+def milestone_of_script(script_path):
+    """Milestone whose theories.tsv lists the script (the first one, if several do); None if none."""
+    for m in milestones():
+        if script_path in theories(m):
+            return m
+    return None
+
+
 def all_modules():
     out = []
-    for m in sorted(d for d in os.listdir(os.path.join(REPO, "manifest")) if d.startswith("milestone")):
+    for m in milestones():
         for s in theories(m):
             if (s, m) not in [(x, y) for x, y, _ in out]:
                 out.append((s, m, module_of(s)))

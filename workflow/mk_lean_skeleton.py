@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
 """Create (or refresh) the Lake project skeleton: lean/{lean-toolchain,lakefile.lean,lake-manifest.json,CakeML.lean}
 and one stub module per HOL4 theory of every milestone (existing, non-stub files are never touched).
-usage: mk_lean_skeleton.py [LEAN_DIR]     (default: <repo>/lean)
-The root CakeML.lean imports every milestone module, so `lake build` checks them all."""
+usage: mk_lean_skeleton.py [LEAN_DIR] [--add MILESTONE ...]     (default: <repo>/lean)
+Without --add: the root CakeML.lean imports every milestone module, so `lake build` checks them all.
+With --add: LEAN_DIR is an existing project (e.g. the copy of a released base translation); only stub modules of the
+named milestones are created (existing files are never touched), their imports are APPENDED to CakeML.lean (lines already
+present are not repeated) and lakefile/toolchain/manifest/.gitignore are left alone."""
 import io, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modules
 
-ROOT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(modules.REPO, "lean")
+argv = sys.argv[1:]
+ADD = []
+if "--add" in argv:
+    i = argv.index("--add")
+    ADD, argv = argv[i + 1:], argv[:i]
+ROOT = os.path.abspath(argv[0]) if argv else os.path.join(modules.REPO, "lean")
 os.makedirs(ROOT, exist_ok=True)
 
 
@@ -17,6 +25,20 @@ def w(rel, text, force=True):
     if force or not os.path.exists(p):
         io.open(p, "w", encoding="utf-8", newline="\n").write(text)
 
+
+if ADD:
+    mods = [(s, m, mod) for s, m, mod in modules.all_modules() if m in ADD]
+    assert mods, ADD
+    for s, m, mod in mods:
+        w(mod.replace(".", "/") + ".lean", f"-- Translation of CakeML `{s}` ({m}). Stub: the translator fills this module.\n", force=False)
+    root = os.path.join(ROOT, "CakeML.lean")
+    old = io.open(root, encoding="utf-8").read() if os.path.exists(root) else ""
+    have = set(old.split("\n"))
+    if old and not old.endswith("\n"):
+        old += "\n"
+    io.open(root, "w", encoding="utf-8", newline="\n").write(old + "".join(f"import {mod}\n" for _, _, mod in mods if f"import {mod}" not in have))
+    print(len(mods), "modules added under", ROOT)
+    sys.exit(0)
 
 w("lean-toolchain", "leanprover/lean4:v4.28.0\n")
 w("lakefile.lean", '''import Lake

@@ -1,0 +1,9 @@
+theory	tsv_theorems	tsv_definitions	script_theorems	script_local	script_definition_blocks	export_theorems_script	export_definitions_script	export_generated	constants	types	unexplained_missing
+setSpec	42	30	42	0	30	42	30	0	30	0	-
+holSyntaxLib	37	12	34	3	12	34	11	28	21	1	-
+holSyntax	9	45	8	1	45	19	25	82	65	3	-
+holSyntaxExtra	237	25	212	25	25	219	15	28	34	1	-
+holSemantics	0	15	0	0	15	2	13	3	16	0	-
+holSemanticsExtra	45	1	45	0	1	45	1	0	1	0	-
+holSoundness	11	0	11	0	0	11	0	0	0	0	-
+TOTAL	381	128	352	29	128	372	95	141	167	5	

@@ -196,17 +196,18 @@ def build_index(cakeml_dir, theories_tsvs, hol_dir=None):
     return ix
 
 
-def render_statements(jsonl_path):
+def render_statements(jsonl_path):  # a path or a list of paths
     """{theory: text} of the `hol4_statements/<theory>.txt` files: HOL4's own printing of every stored
     statement (thm_to_string, which cannot contain a proof). Shared by mk_prove_ws.py (writes them) and
     preflight_prover.py (a file identical to its regeneration is exempt from the WINDOW scan: the printed
     statements legitimately share text with proofs that quote them)."""
     import json
     per = {}
-    for l in io.open(jsonl_path, encoding="utf-8"):
-        r = json.loads(l)
-        if r["kind"] in ("theorem", "definition", "axiom"):
-            per.setdefault(r["thy"], []).append(r)
+    for pth in ([jsonl_path] if isinstance(jsonl_path, str) else jsonl_path):
+        for l in io.open(pth, encoding="utf-8"):
+            r = json.loads(l)
+            if r["kind"] in ("theorem", "definition", "axiom"):
+                per.setdefault(r["thy"], []).append(r)
     out = {}
     for thy, rs in per.items():
         o = [f"HOL4 theory {thy}: stored statements, as HOL4 prints them (no proofs). `type_vars` are the HOL4 type variables.\n\n"]

@@ -1,4 +1,4 @@
-"""Turn the raw export of export_theories.sml into manifest/milestone1/statements.jsonl and
+"""Turn the raw export of export_theories.sml into manifest/<milestone>/statements.jsonl and
 export_counts.tsv, check every statement, and compare with theories.tsv.
 usage: postprocess.py RAW THEORIES_TSV CAKEMLDIR OUT_DIR
 Adapted from candle-hol4-lean4-study/tools/hol4_query/postprocess.py (new term encoding, see

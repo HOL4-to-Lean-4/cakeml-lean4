@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make one prover workspace per part with mk_prove_ws.py, then fence each part off from the others.
 
-usage: mk_prove_parts.py --translation LEANDIR --prefix NAME --root DIR --statements JSONL --manifest TSV
+usage: mk_prove_parts.py --translation LEANDIR --prefix NAME --root DIR [--statements JSONL ...] --manifest TSV
                          --part A=File1,File2 --part B=... [--model claude-opus-5-5] [--baseline]
 
 Each part gets ROOT/NAME_X (ws/, settings.json, meta.json). Its settings deny every sibling part and the
@@ -11,8 +11,9 @@ import argparse, json, os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser()
-for a in ("--translation", "--prefix", "--root", "--statements", "--manifest"):
+for a in ("--translation", "--prefix", "--root", "--manifest"):
     ap.add_argument(a, required=True)
+ap.add_argument("--statements", nargs="+", default=None, help="statements.jsonl file(s) (default: every manifest/*/statements.jsonl)")
 ap.add_argument("--part", action="append", required=True)
 ap.add_argument("--model", default="claude-opus-5-5")
 ap.add_argument("--baseline", action="store_true")
@@ -22,7 +23,7 @@ root = os.path.realpath(a.root)
 for x in parts:
     out = os.path.join(root, f"{a.prefix}_{x}")
     subprocess.run([sys.executable, os.path.join(HERE, "mk_prove_ws.py"), "--translation", a.translation, "--name", f"{a.prefix}_{x}",
-                    "--statements", a.statements, "--manifest", a.manifest, "--out", out], check=True)
+                    "--manifest", a.manifest, "--out", out] + (["--statements"] + a.statements if a.statements else []), check=True)
     sp = os.path.join(out, "settings.json")
     s = json.load(open(sp))
     others = [os.path.join(root, f"{a.prefix}_{y}") for y in parts if y != x] + [os.path.join(root, a.prefix)]
@@ -44,6 +45,9 @@ for x in parts:
     b += (f"\n\n## Your part\nThe theorems are split across {len(parts)} provers. Prove only the `sorry` theorems in these files "
           f"(paths under `lean/`): {files}. Theorems in other files may stay `sorry`; you may use them as lemmas. Do not edit "
           f"other files except new helper files of your own under `lean/CakeML/Aux/Part{x}/` (import them where you need them). "
+          f"Every helper lemma, definition or instance you add must be declared in `namespace Aux.Part{x}` (so its full name is "
+          f"`Aux.Part{x}.foo`), never in the namespace `Aux` itself or in a namespace of a translated theory: the other parts add "
+          f"helpers in parallel, and unqualified `Aux.*` names of different parts clashed when the parts were merged. "
           f"Run the build as `cd lean && lake build` (one command).\n")
     open(bp, "w").write(b)
     print("part", x, "->", out)

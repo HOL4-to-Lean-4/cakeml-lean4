@@ -17,14 +17,14 @@ Defaults: `WORK_ROOT=~/work/cakeml_m1`, `CAKEMLDIR=/root/upstream/cakeml`, `HOLD
 ## Scripts
 | Path | What it does |
 |---|---|
-| `export/run_export.sh` | HOL4 export of every stored theorem, definition and axiom, plus the constants and type operators, of the theories in `manifest/milestone1/theories.tsv`, from the **built** upstream theories (`.dat` files; proofs were checked when they were built, no `--fast`). Writes `manifest/milestone1/statements.jsonl` and `export_counts.tsv`. About 20 s. |
+| `export/run_export.sh [MILESTONE] [OUT_DIR]` | HOL4 export of every stored theorem, definition and axiom, plus the constants and type operators, of the theories in `manifest/<MILESTONE>/theories.tsv` (default milestone1; load path derived from the theories.tsv of the milestone and its bases), from the **built** upstream theories (`.dat` files; proofs were checked when they were built, no `--fast`). Writes `manifest/<MILESTONE>/statements.jsonl` and `export_counts.tsv`. About 20 s. |
 | `export/export_theories.sml` | The exporter (adapted from Phase 1 `export_statements.sml`): raw kernel terms with every type explicit, types interned per record, plus HOL4's own print of the statement. Reads `DB.thy`, so also `private` theorems that are stored; `[local]` theorems are not stored in the theory and cannot be exported. |
 | `export/postprocess.py` | Checks every statement (type `bool`, every application well typed; exit 1 otherwise), computes type variables and constants, marks `origin` = `script` (named in the script) or `generated` (by `Datatype`/`Inductive`/`Definition`), compares with `theories.tsv`. |
 | `hol4proof.py` | Shared detection of HOL4 proof text: REGION (a line of a `Proof..QED`/`Termination..End`/old-style proof of the scripts), WINDOW (60 characters of proof text, whitespace removed, so re-flowed text is found), VOC (HOL4 tactic vocabulary), Lean-aware comment/string splitter. |
 | `preflight_prover.py WS` | Blocking check of a prover workspace (exit 1 on findings, 2 if the HOL4 scripts cannot be read). Looks at every text file, also under `.lake`; forbids HOL4 scripts and theory files, `hol4/`, `cakeml/`, `.git`, symlinks, and files outside the prover layout. |
 | `mk_prove_ws.py --translation DIR` | Builds `prove_<name>/{ws,settings.json,strip_report.tsv}` from a translation, strips HOL4 proof text from Lean comments and Markdown (line by line and `Proof..QED`/`Termination..End` blocks), then runs the preflight; non-zero exit and a `PREFLIGHT_FAILED` marker if it does not pass. `strip_report.tsv` has file, line and reason, never the removed text. `briefs/prove.md` becomes `BRIEF.md`. |
 | `run_prover.sh PROVE_ROOT` | Opus 5.5 proving session (preflight first). |
-| `mk_translate_ws.py stage1` | Creates `translate_sonnet/` and `translate_opus/` under `WORK_ROOT`: the 25 scripts with proofs, HOL4 library sources, HOL4 example theories, `hol4/export/` (stored statements, `NAMES_TEMPLATE.tsv`), `TARGETS.tsv`, `MODULES.tsv`, the stage-1 brief, a Lake skeleton with built Batteries. `stage2 NAME` makes the stage-2 copies with assignments (4 parts by module); `merge NAME` puts the parts together. |
+| `mk_translate_ws.py stage1 [--milestone M] [--base LEAN]` | Creates `translate_sonnet/` and `translate_opus/` under `WORK_ROOT`: the 25 scripts with proofs, HOL4 library sources, HOL4 example theories, `hol4/export/` (stored statements, `NAMES_TEMPLATE.tsv`), `TARGETS.tsv`, `MODULES.tsv`, the stage-1 brief, a Lake skeleton with built Batteries. `stage2 NAME` makes the stage-2 copies with assignments (4 parts by module); `merge NAME` puts the parts together. |
 | `run_translate.sh` | One translator run (model from `meta.json`). |
 | `mk_lean_skeleton.py`, `modules.py` | The Lake project and the module map (script path -> `CakeML.<Dir>.<Name>`, mirrored under `lean/CakeML/`). One source of truth; later milestones add their `theories.tsv`. |
 | `scans/scan.py` (+ `scans/Dump.lean`) | Structural scans (below). |
@@ -68,3 +68,23 @@ by constant set and type-variable count, not by term: a real term-level comparis
   the HOL4 sources, other workspaces, transcripts and the shared folder.
 - `audit/mk_audit_units.py --changed-since PREV` (delta re-audit after a repair) and `--batch-small LINES`
   (small modules share one call; `audit/split_batches.py` splits the answers; `run_audit.sh` calls it).
+
+## Added 30 November 2026 (milestone 2: Candle `proves_sound`)
+- `manifest/<m>/milestone.json` (milestone, target script and theorem, description, `base` milestones, `hol4_examples`); `manifest/milestone2/theories.tsv`
+  lists the 7 Candle scripts. `modules.py`: `milestones()`, `info(m)`, `bases(m)`, `milestone_of_script(path)`, `statements_files()`; path segments are
+  also split at `-` (`set-theory` -> `SetTheory`).
+- `export/run_export.sh milestone2`: HOL4 load path = `.hol/objs` of every script directory of the milestone and its bases.
+- `mk_translate_ws.py stage1 --milestone milestone2 --base <released lean/>`: `ws1/lean` is a copy of the base project (built `.lake/` included, no `.git`)
+  plus stubs for the new modules (`mk_lean_skeleton.py DIR --add milestone2` only adds stubs and appends imports). Next to `settings.json`:
+  `BASE.sha256` and `BASE_APPEND/` (copies of the four append-only files); in `ws1`: `BASE_MODULES.tsv`. `hol4/export/` also holds the base
+  theories' statements (context). Work root defaults to `~/work/cakeml_m<N>`. The leading `<!-- -->` block of a brief is dropped; `fill` tolerates
+  placeholders a brief does not use. New placeholders `{{TARGET_SCRIPT}} {{TARGET_THEOREM}} {{DESCRIPTION}} {{NBASE}}`; stage 2 reads `meta.json`.
+- `check_frozen.py BASE.sha256 LEANDIR`: exit 1 if a base file changed or vanished; `NAMES.tsv`, `CONVENTIONS.md`, `CakeML.lean`, `PROGRESS.tsv` may only grow.
+  Run it on `merged/lean` and on every proved project. Test: `tests/test_frozen.sh`.
+- Stage-2 `PROGRESS.tsv` fix: each `ws2X` now starts with an existing `PROGRESS.tsv` (header) in its root, the settings allow `Read/Edit/Write(./PROGRESS.tsv)`
+  and the absolute workspace folder, and every part has its own `settings_ws2X.json` (siblings denied; `run_translate.sh`/`resume_translate.sh` pick it up).
+  Only the root `PROGRESS.tsv` is dropped from the copy of `ws1`, so a base `lean/PROGRESS.tsv` is kept. All translator settings deny `/home/user` and `/root/upstream`.
+- `--statements` of `scan.py`, `preflight_prover.py`, `mk_prove_ws.py`, `mk_prove_parts.py` takes several files; default: every `manifest/*/statements.jsonl`
+  (`scan.py`: those milestones that `NAMES.tsv` has rows for; `--milestone M` = M and its bases). `ground/ground.py --milestone M` loads the theories of M and its bases.
+- `mk_prove_parts.py`: helper lemmas of part X must live in `namespace Aux.PartX` (files under `lean/CakeML/Aux/PartX/`).
+- `tests/test_scan.sh` updated: lost polymorphism has been blocking since d3a4ada, the old expectation (exit 0) was stale.

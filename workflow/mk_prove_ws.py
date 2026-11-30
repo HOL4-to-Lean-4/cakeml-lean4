@@ -19,7 +19,7 @@ import argparse, io, json, os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import hol4proof
+import hol4proof, modules
 
 REPO = os.path.dirname(HERE)
 MARK = "[HOL4 proof text removed]"
@@ -99,7 +99,7 @@ def main():
     ap.add_argument("--translation", required=True)
     ap.add_argument("--out")
     ap.add_argument("--name", default=None)
-    ap.add_argument("--statements", default=os.path.join(REPO, "manifest", "milestone1", "statements.jsonl"))
+    ap.add_argument("--statements", nargs="+", default=None, help="statements.jsonl file(s) (default: every manifest/*/statements.jsonl)")
     ap.add_argument("--cakeml", default=os.environ.get("CAKEMLDIR", "/root/upstream/cakeml"))
     ap.add_argument("--holdir", default=os.environ.get("HOLDIR", "/root/upstream/HOL"))
     ap.add_argument("--packages", default=os.path.join(REPO, "lean", ".lake", "packages"), help="built Batteries to copy (never taken from the translation)")
@@ -119,6 +119,7 @@ def main():
             sys.exit(f"not a translation (missing {need}): {src}")
     if not os.path.isdir(a.packages):
         sys.exit("no built Batteries at " + a.packages + " (run `lake build` in the repository's lean/ first)")
+    a.statements = a.statements or modules.statements_files()
     tsvs = a.manifest or sorted(os.path.join(REPO, "manifest", d, "theories.tsv") for d in os.listdir(os.path.join(REPO, "manifest"))
                                 if os.path.exists(os.path.join(REPO, "manifest", d, "theories.tsv")))
     ix = hol4proof.build_index(a.cakeml, tsvs, a.holdir if os.path.isdir(a.holdir) else None)
@@ -154,7 +155,7 @@ def main():
     # 4. brief
     shutil.copy(os.path.join(HERE, "briefs", "prove.md"), os.path.join(ws, "BRIEF.md"))
     # 5. settings (outside the workspace), report (no removed text)
-    deny = [os.path.expanduser("~/work"), "/root/upstream", REPO, os.path.dirname(REPO), "/mnt", os.path.expanduser("~/astra_ws"), _WR]
+    deny = [os.path.expanduser("~/work"), "/root/upstream"] + ([] if _WR.startswith("/home/user/") else ["/home/user"]) + [REPO, os.path.dirname(REPO), "/mnt", os.path.expanduser("~/astra_ws"), _WR]
     # the workspace itself is below WORK_ROOT: deny every sibling instead of the root
     sib = [os.path.join(_WR, d) for d in (os.listdir(_WR) if os.path.isdir(_WR) else []) if os.path.join(_WR, d) != out]
     deny = [d for d in deny if d != _WR and d != os.path.expanduser("~/work")] + sib + [os.path.join(_WR, "translate_sonnet"), os.path.join(_WR, "translate_opus")]
@@ -165,7 +166,7 @@ def main():
             f.write(f"{rel}\t{ln}\t{r}\n")
     print(f"workspace {ws}: {len(files)} Lean/Markdown files, {len(report)} HOL4-proof lines removed (strip_report.tsv)")
     # 6. blocking preflight
-    cmd = [sys.executable, os.path.join(HERE, "preflight_prover.py"), ws, "--cakeml", a.cakeml, "--holdir", a.holdir, "--statements", a.statements]
+    cmd = [sys.executable, os.path.join(HERE, "preflight_prover.py"), ws, "--cakeml", a.cakeml, "--holdir", a.holdir, "--statements"] + list(a.statements)
     for t in tsvs:
         cmd += ["--manifest", t]
     rc = subprocess.call(cmd)

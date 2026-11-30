@@ -58,10 +58,14 @@ Merging the four parts needed one fix: 12 helper lemmas of part B had the same n
 | Opus proving of the repaired translation | 126.32 | 213.8 M |
 | Opus proving, Claude-only baseline | 153.41 | 265.8 M |
 | **Claude total** | **459.81** | 848.8 M |
-| Astra audits (65 calls) | | 26.1 M (89% cached) |
-| Astra proving test (2 runs) | | 86.4 M (99% cached; 0.9 M uncached input, 0.19 M output) |
+| Astra audits (65 calls) | 46.11 | 26.1 M (89% cached) |
+| Astra proving test (2 runs) | 48.97 | 86.4 M (99% cached; 0.9 M uncached input, 0.19 M output) |
+| **Astra total** | **95.06** | 112.5 M |
 
-Over 90% of the Claude tokens are cache reads. Not in the table: the orchestrating session (about US$50 at list
+Over 90% of the Claude tokens are cache reads. Astra is priced at OpenAI's standard API rates for gpt-6.2-astra
+(US$8 input, US$0.40 cached input, US$40 output per million tokens; model page read 30 November 2026), including
+each run's probe call. Requests above 272K input tokens cost more (input and cache twice, output 1.5 times); the logs
+give totals per run, not per request, so this is a lower bound. Astra ran through a gateway, which bills differently. Not in the table: the orchestrating session (about US$50 at list
 prices, estimated from its own usage log), the Sonnet helper that ported the scripts, the minutes of the Opus provers B
 and C after their last resume (stopped before a result was written), and Neon's tokens (recorded in its own session).
 The pilot (phase `pilot`, US$21.41) is separate.

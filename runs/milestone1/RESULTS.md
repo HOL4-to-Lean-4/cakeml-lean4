@@ -37,10 +37,10 @@ The type-variable scan found 121 cases of lost polymorphism in the Sonnet transl
 
 Opus 5.5 ran at effort `high` in every run. In both translations it stalled at the same place: the case
 analysis of `do_app` (a match over all primitive operations). Its notes say `simp` and `split` cannot unfold `do_app`
-("matcher blow-up"). In the baseline, part B spent about half of its 450 edits on `SemanticPrimitivesProps.lean`
-over 824 turns and three context compactions (context up to 383K tokens). It then stopped on its own with the `do_app`
-theorems and everything that depends on them unproved. The Opus prover of the repaired part B had the same 23
-theorems left when it was paused. Astra proved them by first writing per-operation case lemmas
+("matcher blow-up"). In the baseline, part B made 191 edits to `SemanticPrimitivesProps.lean`
+in 824 turns and three context compactions (context up to 383K tokens). It then stopped on its own with the `do_app`
+theorems and everything that depends on them unproved. The Opus prover of the repaired part B was stuck on the same
+group when it was paused (23 theorems left in the same two files). Astra proved them by first writing per-operation case lemmas
 (`CakeML/Aux/PartB/PrimitiveCases.lean`).
 
 The baseline prover refuted `evaluateProps.pmatch_not_type_error_EQ` of the unrepaired translation: for an empty type

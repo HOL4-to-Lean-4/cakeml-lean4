@@ -33,7 +33,7 @@ The type-variable scan found 121 cases of lost polymorphism in the Sonnet transl
 | Opus 5.5, 4 provers | repaired | A (Misc), D (6 modules) | all proved |
 | Opus 5.5 | repaired | B (6 modules), C (5 modules) | stopped by the author at 23 (B) and 29 (C) unproved theorems to save weekly usage |
 | GPT-6.2 Astra (test, author's decision 29 Nov) | repaired, from the Opus state of B and C | B, C | the 52 remaining theorems all proved (B 75 min, C 60 min) |
-| Opus 5.5, 4 provers (Claude-only baseline) | unrepaired (before audit) | A-D | all proved except 18: 17 in part B (out of budget: `do_app` cases, `op_type_sound`, `exp_type_sound` and the theorems that depend on it), 1 refuted |
+| Opus 5.5, 4 provers (Claude-only baseline) | unrepaired (before audit) | A-D | all proved except 18: 17 in part B (the prover stopped on its own after 824 turns and 126 minutes, saying it had run out of budget; no turn, time or cost limit was set and no usage limit was hit: `do_app` cases, `op_type_sound`, `exp_type_sound` and the theorems that depend on it), 1 refuted |
 
 The baseline prover refuted `evaluateProps.pmatch_not_type_error_EQ` of the unrepaired translation: for an empty type
 `α` its hypothesis is vacuous (HOL4 types are never empty). Astra had reported this, and repair round 1 added

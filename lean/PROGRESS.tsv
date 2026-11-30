@@ -1,0 +1,30 @@
+2026-11-30T03:12:32Z	HOL	EXISTS_UNIQUE CHOICE REST SET_TO_LIST	done	Prelude/PredSetExtra.lean (new); CHOICE via opaque CHOICE_pick; SET_TO_LIST unfolds the recursion CARD s times
+2026-11-30T03:12:32Z	setSpec	extensional is_separation is_power is_union is_upair is_set_theory	done	mem : U → U → Prop first argument
+2026-11-30T03:12:32Z	setSpec	sub power union upair	done	SELECT, [Nonempty U]
+2026-11-30T03:12:32Z	setSpec	empty unit one two pair binary_union product relspace funspace apply	done	overloads written as constant applied to mem
+2026-11-30T03:12:32Z	setSpec	true false boolean holds abstract	done	Lean names «true» «false»; boolean takes a Prop
+2026-11-30T03:12:32Z	setSpec	is_choice is_infinite is_model tuple0 bigcross0	done	is_model takes the triple (mem, indset, ch)
+2026-11-30T03:12:32Z	holSyntaxLib	ALPHAVARS REV_ASSOCD	done
+2026-11-30T03:12:32Z	holSyntaxLib	result IS_RESULT IS_CLASH RESULT CLASH	done	missing clauses of RESULT/CLASH are opaques RESULT_unspec/CLASH_unspec
+2026-11-30T03:12:32Z	holSyntaxLib	LIST_INSERT LIST_UNION INORDER_INSERT STRING_SORT mlstring_sort	done
+2026-11-30T03:12:32Z	holSyntax	type Fun Bool domain codomain term Equal	done	overloads as abbrev
+2026-11-30T03:12:32Z	holSyntax	dest_var has_type welltyped typeof RACONV ACONV	done	dest_var on non-variables is opaque dest_var_unspec
+2026-11-30T03:12:32Z	holSyntax	type_lt term_lt	done	LEX/LLEX rules split into constructors; mutual helper type_lt_LLEX
+2026-11-30T03:12:32Z	holSyntax	term_cmp type_cmp ordav orda term_union term_remove term_image	done	term_union: length measure
+2026-11-30T03:12:32Z	holSyntax	VFREE_IN CLOSED VARIANT_PRIMES VARIANT TYPE_SUBST is_instance VSUBST sizeof	done	VARIANT_PRIMES via LEAST (specification fixes the value)
+2026-11-30T03:12:32Z	holSyntax	INST_CORE INST tyvars tvars equation	done	INST_CORE: sizeof measure with Aux.sizeof_VSUBST
+2026-11-30T03:12:32Z	holSyntax	tysig tmsig sig tysof tmsof type_ok term_ok alpha_lt hypset_ok thy sigof axsof is_std_sig theory_ok proves	done	theory/context readings of tysof etc. have own names (CONVENTIONS M2.3)
+2026-11-30T03:12:32Z	holSyntax	update types_of_upd consts_of_upd axexts_of_upd conexts_of_upd updates extends init_ctxt	done	context overloads as abbrev
+2026-11-30T03:12:32Z	holSyntaxExtra	subtype1 subtype subterm1 subterm	done
+2026-11-30T03:12:32Z	holSyntaxExtra	dbterm bind db dbVSUBST dbVFREE_IN dbINST dbterm bind_list_aux	done	type dbterm is dbterm_t
+2026-11-30T03:12:32Z	holSyntaxExtra	bv_names simple_subst simple_inst rename_bvars	done
+2026-11-30T03:12:32Z	holSyntaxExtra	fresh fresh_term	done	new_specification: opaques fresh_pick/fresh_term_pick
+2026-11-30T03:12:32Z	holSyntaxExtra	vfree_in variant	done	variant: measure on name length (Aux.var_len_list)
+2026-11-30T03:12:32Z	holSyntaxExtra	subtract insert itlist union frees ConstDef types_in	done
+2026-11-30T03:12:32Z	holSyntaxExtra	tymatch arities_match match_type	done	measure Aux.types_sz of the first list
+2026-11-30T03:12:32Z	holSemantics	inhabited tyass is_type_assignment0 tyval is_type_valuation0 typesem	done
+2026-11-30T03:12:32Z	holSemantics	tmass is_term_assignment0 tmval is_term_valuation0 interpretation valuation is_valuation0	done
+2026-11-30T03:12:32Z	holSemantics	instance termsem0	done	instance: new_specification, opaque instance_unspec off the specified case; termsem0 on Abs of a non-variable: opaque termsem_unspec
+2026-11-30T03:12:32Z	holSemantics	satisfies0 is_interpretation0 is_std_type_assignment0 interprets0 is_std_interpretation0 models0 entails0 is_structure0	done
+2026-11-30T03:12:32Z	holSemanticsExtra	equal_on	done
+2026-11-30T03:12:32Z	holSoundness	-	done	no definitions in the script; module has namespace and imports only

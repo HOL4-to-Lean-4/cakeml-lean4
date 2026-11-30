@@ -1,0 +1,86 @@
+[
+  {
+    "module": "CakeML.Candle.SetTheory.SetSpec",
+    "checked": 30,
+    "findings": []
+  },
+  {
+    "module": "CakeML.Candle.SyntaxLib.HolSyntaxLib",
+    "checked": 14,
+    "findings": []
+  },
+  {
+    "module": "CakeML.Candle.Standard.Syntax.HolSyntaxExtra",
+    "checked": 36,
+    "findings": [
+      {
+        "id": "F1",
+        "declaration": "holSyntaxExtra.fresh",
+        "kind": "definition",
+        "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntaxExtra.lean:143",
+        "hol4": "hol4/export/holSyntaxExtra.txt:826",
+        "class": "V-C",
+        "explanation": "HOL4 requires `fresh s` to lie outside each finite `s`. At `UNIV`, which is infinite for strings, any string can be assigned while preserving that requirement. Lean proves by `rfl` that `fresh UNIV` equals the value at `UNIV` of the particular function selected by `HOL.SELECT`. Holding the choice operator fixed, HOL4 still permits a different value there.",
+        "repair": "opaque fresh : set string → string\naxiom fresh_def (s : set string) : FINITE s → ¬ IN (fresh s) s",
+        "confidence": 1,
+        "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntaxExtra\nopen HOL holSyntaxExtra\n\nexample : fresh UNIV = (SELECT (fun f : set string → string => ∀ s : set string, FINITE s → ¬ IN (f s) s)) UNIV := rfl",
+        "hol4_check": "∀w:string. ∃g:string set -> string. (∀s. FINITE s ⇒ g s ∉ s) ∧ g UNIV = w"
+      },
+      {
+        "id": "F2",
+        "declaration": "holSyntaxExtra.fresh_term",
+        "kind": "definition",
+        "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntaxExtra.lean:146",
+        "hol4": "hol4/export/holSyntaxExtra.txt:816",
+        "class": "V-C",
+        "explanation": "The saved specification constrains `fresh_term s tm` only when `s` is finite and `tm` is welltyped. Since `UNIV` is infinite for `mlstring`, changing the result at `(UNIV, tm)` preserves every clause. Lean nevertheless proves that the result there equals the application of a specific `HOL.SELECT` expression, even with `tm` arbitrary.",
+        "repair": "opaque fresh_term : set mlstring → term → term\naxiom fresh_term_def (s : set mlstring) (tm : term) :\n  FINITE s → welltyped tm →\n  welltyped (fresh_term s tm) ∧ ACONV tm (fresh_term s tm) ∧\n  ALL_DISTINCT (bv_names (fresh_term s tm)) ∧\n  DISJOINT (LIST_TO_SET (bv_names (fresh_term s tm))) s",
+        "confidence": 1,
+        "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntaxExtra\nopen HOL mlstring holSyntax holSyntaxExtra\n\nprivate def admissible (f : set mlstring → term → term) : Prop :=\n  ∀ (s : set mlstring) (tm : term), FINITE s → welltyped tm →\n    welltyped (f s tm) ∧ ACONV tm (f s tm) ∧ ALL_DISTINCT (bv_names (f s tm)) ∧\n    DISJOINT (LIST_TO_SET (bv_names (f s tm))) s\n\nexample (tm : term) : fresh_term UNIV tm = (SELECT admissible) UNIV tm := rfl",
+        "hol4_check": null
+      }
+    ]
+  },
+  {
+    "module": "CakeML.Candle.Standard.Semantics.HolSemantics",
+    "checked": 28,
+    "findings": [
+      {
+        "id": "F3",
+        "declaration": "holSemantics.«instance»",
+        "kind": "definition",
+        "lean": "lean/CakeML/Candle/Standard/Semantics/HolSemantics.lean:65",
+        "hol4": "hol4/export/holSemantics.txt:85",
+        "class": "V-C",
+        "explanation": "At `FEMPTY`, the HOL4 premise `FLOOKUP tmsig name = SOME ty0` fails for every `ty0`. With carrier `num`, either the constant-zero or the constant-one valuation function can therefore be assigned at this input while preserving the specification. Lean proves that `«instance» FEMPTY i name ty` equals the function returned there by a particular Hilbert-choice witness. HOL4 leaves that equation open even with Hilbert choice fixed.",
+        "repair": "opaque «instance» {U : Type} [Nonempty U] :\n  tmsig → interpretation U → mlstring → type → tyval U → U\naxiom instance_def {U : Type} [Nonempty U] (s : tmsig) (i : interpretation U)\n    (name : mlstring) (ty ty0 : type) (tyin : List (type × type)) :\n  FLOOKUP s name = some ty0 ∧ ty = TYPE_SUBST tyin ty0 →\n  «instance» s i name ty = fun τ => tmaof i name\n    (MAP (typesem (tyaof i) τ ∘ TYPE_SUBST tyin ∘ Tyvar)\n      (MAP implode (STRING_SORT (MAP explode (tyvars ty0)))))",
+        "confidence": 1,
+        "lean_check": "import CakeML.Candle.Standard.Semantics.HolSemantics\nopen HOL mlstring holSyntaxLib holSyntax holSemantics\n\nprivate def admissible (f : tmsig → interpretation Nat → mlstring → type → tyval Nat → Nat) : Prop :=\n  ∀ (s : tmsig) (j : interpretation Nat) (k : mlstring) (t base : type) (θ : List (type × type)),\n    FLOOKUP s k = some base ∧ t = TYPE_SUBST θ base →\n    f s j k t = fun τ => tmaof j k\n      (MAP (typesem (tyaof j) τ ∘ TYPE_SUBST θ ∘ Tyvar)\n        (MAP implode (STRING_SORT (MAP explode (tyvars base)))))\n\nexample (i : interpretation Nat) (k : mlstring) (t : type) :\n    holSemantics.«instance» FEMPTY i k t = (SELECT admissible) FEMPTY i k t := rfl",
+        "hol4_check": null
+      },
+      {
+        "id": "F4",
+        "declaration": "holSemantics.interprets0",
+        "kind": "definition",
+        "lean": "lean/CakeML/Candle/Standard/Semantics/HolSemantics.lean:107",
+        "hol4": "hol4/export/holSemantics.txt:82",
+        "class": "V-P",
+        "explanation": "HOL4 gives `name` an arbitrary type and gives `γ name` and `f` the common type `'U list -> 'b`, with `'b` independent of `'U`. Lean fixes the name to `mlstring` and the result to `U` through `tmass U`. For example, HOL4 admits a numeric name and numeric result with a Boolean carrier. The valuation variables in `vs` do have type `mlstring` in both versions.",
+        "repair": "def interprets0 {U α β : Type} (mem : U → U → Prop) (γ : α → List U → β)\n    (name : α) (vs : List mlstring) (f : List U → β) : Prop :=\n  ∀ τ : tyval U, is_type_valuation0 mem τ → γ name (MAP τ vs) = f (MAP τ vs)",
+        "confidence": 1,
+        "lean_check": null,
+        "hol4_check": "holSemantics$interprets0 (λ(x:bool) (y:bool). T) (λ(k:num) (l:bool list). 0:num) (0:num) ([]:mlstring list) (λl:bool list. 0:num)"
+      }
+    ]
+  },
+  {
+    "module": "CakeML.Candle.Standard.Semantics.HolSemanticsExtra",
+    "checked": 1,
+    "findings": []
+  },
+  {
+    "module": "CakeML.Candle.Standard.Semantics.HolSoundness",
+    "checked": 0,
+    "findings": []
+  }
+]

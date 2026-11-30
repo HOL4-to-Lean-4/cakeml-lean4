@@ -1,0 +1,32 @@
+{
+ "module": "CakeML.Candle.Standard.Syntax.HolSyntaxExtra",
+ "checked": 36,
+ "findings": [
+  {
+   "id": "F1",
+   "declaration": "holSyntaxExtra.fresh",
+   "kind": "definition",
+   "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntaxExtra.lean:143",
+   "hol4": "hol4/export/holSyntaxExtra.txt:826",
+   "class": "V-C",
+   "explanation": "HOL4 requires `fresh s` to lie outside each finite `s`. At `UNIV`, which is infinite for strings, any string can be assigned while preserving that requirement. Lean proves by `rfl` that `fresh UNIV` equals the value at `UNIV` of the particular function selected by `HOL.SELECT`. Holding the choice operator fixed, HOL4 still permits a different value there.",
+   "repair": "opaque fresh : set string → string\naxiom fresh_def (s : set string) : FINITE s → ¬ IN (fresh s) s",
+   "confidence": 1,
+   "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntaxExtra\nopen HOL holSyntaxExtra\n\nexample : fresh UNIV = (SELECT (fun f : set string → string => ∀ s : set string, FINITE s → ¬ IN (f s) s)) UNIV := rfl",
+   "hol4_check": "∀w:string. ∃g:string set -> string. (∀s. FINITE s ⇒ g s ∉ s) ∧ g UNIV = w"
+  },
+  {
+   "id": "F2",
+   "declaration": "holSyntaxExtra.fresh_term",
+   "kind": "definition",
+   "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntaxExtra.lean:146",
+   "hol4": "hol4/export/holSyntaxExtra.txt:816",
+   "class": "V-C",
+   "explanation": "The saved specification constrains `fresh_term s tm` only when `s` is finite and `tm` is welltyped. Since `UNIV` is infinite for `mlstring`, changing the result at `(UNIV, tm)` preserves every clause. Lean nevertheless proves that the result there equals the application of a specific `HOL.SELECT` expression, even with `tm` arbitrary.",
+   "repair": "opaque fresh_term : set mlstring → term → term\naxiom fresh_term_def (s : set mlstring) (tm : term) :\n  FINITE s → welltyped tm →\n  welltyped (fresh_term s tm) ∧ ACONV tm (fresh_term s tm) ∧\n  ALL_DISTINCT (bv_names (fresh_term s tm)) ∧\n  DISJOINT (LIST_TO_SET (bv_names (fresh_term s tm))) s",
+   "confidence": 1,
+   "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntaxExtra\nopen HOL mlstring holSyntax holSyntaxExtra\n\nprivate def admissible (f : set mlstring → term → term) : Prop :=\n  ∀ (s : set mlstring) (tm : term), FINITE s → welltyped tm →\n    welltyped (f s tm) ∧ ACONV tm (f s tm) ∧ ALL_DISTINCT (bv_names (f s tm)) ∧\n    DISJOINT (LIST_TO_SET (bv_names (f s tm))) s\n\nexample (tm : term) : fresh_term UNIV tm = (SELECT admissible) UNIV tm := rfl",
+   "hol4_check": null
+  }
+ ]
+}

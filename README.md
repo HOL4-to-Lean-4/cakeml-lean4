@@ -9,15 +9,18 @@ bottom-up in dependency order, and modules already done by an earlier milestone 
 1. Semantics and type soundness (the closure of the first study). **Done 29 November 2026**: all 1,131
    theorems proved in `lean/`, no known violations in the audited scope; results in `runs/milestone1/RESULTS.md`,
    known issues in `runs/milestone1/KNOWN_ISSUES.md`.
-2. Candle `proves_sound` (done as a case study in
-   [candle-hol4-lean4-study](https://github.com/HOL4-to-Lean-4/candle-hol4-lean4-study)).
+2. Candle `proves_sound` (the 7 Candle scripts, taken whole). **Done 30 November 2026**: all 381 theorems proved in
+   `lean/` (GPT-6.2 Astra as prover), no known violations in the audited scope; results in `runs/milestone2/RESULTS.md`,
+   known issues in `runs/milestone2/KNOWN_ISSUES.md`. Phase 1 studied a reduced Candle package in
+   [candle-hol4-lean4-study](https://github.com/HOL4-to-Lean-4/candle-hol4-lean4-study).
 3. `small_big_decs_equiv`, parser `completeness`, `infer_prog_sound`.
 4. Larger milestones towards the compiler's top-level correctness theorem.
 
 Workflow (decisions of 27 November 2026, `plan/DECISIONS.md`): Claude Sonnet 5.5 and Claude Opus 5.5
 each translate the whole development once (definitions, then statements); GPT-6.2 Astra audits both
 translations; Gemini Neon reviews a sample of Astra's findings; HOL4 runs ground every disputed claim;
-Claude Opus 5.5 proves the repaired Opus translation. The
+GPT-6.2 Astra proves the repaired Opus translation and Claude Opus 5.5 proves the unrepaired one as the Claude-only baseline
+(from milestone 2). The
 migration runs in Linux cloud sessions; Astra runs through the GPT_HH gateway, or SSS if that fails.
 From milestone 2 Astra also audits the stage-1 definitions and writes witness checks (DECISIONS 17-18).
 To continue, start from `plan/HANDOVER.md`. Aristotle is

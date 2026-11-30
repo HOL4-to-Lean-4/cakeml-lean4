@@ -1,0 +1,277 @@
+2026-11-30T05:35:37Z	holSyntaxExtra.extends_ind	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.ALOOKUP_MAP_dest_var	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.TYPE_SUBST_NIL	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.TYPE_SUBST_Bool	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.is_instance_refl	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.swap_ff	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.ff_def	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.WELLTYPED_LEMMA	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.WELLTYPED	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.WELLTYPED_CLAUSES	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.RACONV	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.RACONV_REFL	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.ACONV_REFL	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.ACONV_TRANS	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.ACONV_SYM	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.ALPHAVARS_TYPE	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.ACONV_TYPE	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.subtype_Tyvar	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.subtype_Tyapp	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.subterm_Var	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.subterm_Const	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.subterm_Comb	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.subterm_Abs	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.subterm_welltyped	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.type_cmp_refl	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.term_cmp_refl	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.StrongLinearOrder_type_lt	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.StrongLinearOrder_term_lt	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.StrongLinearOrder_irreflexive	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.LLEX_irreflexive	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.irreflexive_LLEX_type_lt	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.ALPHAVARS_eq_ordav	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.RACONV_eq_orda	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.ACONV_eq_orda	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.undo_zip_map_fst	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.alpha_lt_not_refl	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.VFREE_IN_ACONV	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.hypset_ok_nil	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.hypset_ok_sing	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.term_union_idem	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.term_union_thm	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.EVERY_term_union	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.term_remove_nil	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.EVERY_term_remove	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.term_image_nil	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.VSUBST_WELLTYPED	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.VSUBST_NIL	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.INST_WELLTYPED	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.INST_nil	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.mlstring_sort_SET_TO_LIST_set_tvars	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.welltyped_equation	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.typeof_equation	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.vfree_in_equation	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.equation_intro	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.term_ok_welltyped	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.term_ok_aconv	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.dbVSUBST_nil	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.dbterm_db	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.ACONV_db	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.ACONV_INST	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.rename_bvars_welltyped	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.vfree_in_thm	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.VSUBST_thm	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.theory_ok_sig	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.deductAntisym_equation	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.eqMp_equation	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.refl_equation	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.appThm_equation	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.proves_ACONV	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.extends_trans	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.extends_theory_ok	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.updates_proves	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.extends_proves	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.arities_match_length	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.arities_match_nil	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.arities_match_Tyvar	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:35:37Z	holSyntaxExtra.arities_match_append	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.RACONV_REFL	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.RACONV_TRANS	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.RACONV_SYM	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.RACONV_TYPE	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.subtype_type_ok	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.subterm_welltyped_helper	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.TotOrd_type_cmp	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.TotOrd_term_cmp	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.type_cmp_ind	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.term_cmp_ind	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.ALPHAVARS_ordav	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.ordav_ALPHAVARS	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.ordav_FILTER	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.antisymmetric_alpha_lt	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.transitive_alpha_lt	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.alpha_lt_trans_ACONV	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.VFREE_IN_subterm	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.hypset_ok_cons	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.hypset_ok_ALL_DISTINCT	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.term_union_sing_lt	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.term_union_insert	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.term_union_replace	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.MEM_term_remove	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.term_remove_exists	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.INST_CORE_NIL_IS_RESULT	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.INST_HAS_TYPE	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.tyvars_ALL_DISTINCT	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.tvars_ALL_DISTINCT	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.EQUATION_HAS_TYPE_BOOL	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.term_ok_INST	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.term_ok_VFREE_IN	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.bind_not_free	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.dbVSUBST_frees	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.dbVFREE_IN_bind	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.dbVFREE_IN_dbVSUBST	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.INST_dbINST	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.dbterm_ACONV	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.ACONV_VSUBST	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.INST_simple_inst	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.simple_inst_has_type	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.MEM_union	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.EXISTS_union	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.MEM_frees_EQ	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.proves_theory_ok	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.extends_ALL_DISTINCT	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.init_ALL_DISTINCT	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.type_ok_extend	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.term_ok_extend	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.is_std_sig_extend	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.FLOOKUP_tysof_extends	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.FLOOKUP_tmsof_extends	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.type_ok_types_in	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.VFREE_IN_types_in	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.Var_subterm_types_in	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:41:07Z	holSyntaxExtra.Const_subterm_types_in	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.TYPE_SUBST_compose	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.TYPE_SUBST_tyvars	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.type_lt_thm	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.term_lt_thm	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.irreflexive_term_lt	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.irreflexive_mlstring_lt	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.INST_CORE_NIL	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.tyvars_TYPE_SUBST	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.tyvars_Tyapp_MAP_Tyvar	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.type_ok_TYPE_SUBST	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.type_ok_TYPE_SUBST_imp	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.term_ok_type_ok	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.term_ok_equation	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.term_ok_clauses	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.bind_dbVSUBST	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.bind_dbVSUBST_cons	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.dbVFREE_IN_VFREE_IN	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.MAP_db_FILTER_neq	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.REV_ASSOCD_MAP_db	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.dbINST_bind	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.bind_list_aux_clauses	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.dbterm_bind	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.simple_subst_has_type	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.rename_bvars_ACONV	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.rename_bvars_has_type	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.INST_CORE_Abs_thm	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.proves_concl_ACONV	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.sym	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.trans	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.proveHyp	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.updates_DISJOINT	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.updates_upd_ALL_DISTINCT	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.updates_upd_DISJOINT	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.term_ok_updates	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.is_std_sig_extends	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.FLOOKUP_tmsof_updates	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.FLOOKUP_tysof_updates	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.extends_sub	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.type_ok_arities_match	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T05:47:42Z	holSyntaxExtra.match_type_SOME	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.irreflexive_type_lt	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.trichotomous_type_lt	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.transitive_type_lt	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.trichotomous_term_lt	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.transitive_term_lt	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.type_cmp_thm	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.term_cmp_thm	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.RACONV_orda	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.orda_RACONV	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.ordav_sym	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.orda_sym	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.orda_thm	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.ordav_lx_trans	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.orda_lx_trans	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.VFREE_IN_RACONV	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.hypset_ok_eq	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.hypset_ok_append	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.hypset_ok_el_less	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.MEM_term_union_imp	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.hypset_ok_term_union	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.MEM_term_union	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.MEM_term_union_first	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.term_union_insert_mem	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.term_union_insert_remove	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.MEM_term_remove_imp	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.hypset_ok_term_remove	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.MEM_term_image_imp	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.hypset_ok_term_image	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.MEM_term_image	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.VSUBST_HAS_TYPE	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.tyvars_typeof_subset_tvars	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.STRING_SORT_SET_TO_LIST_set_tvars	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.term_ok_VSUBST	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.term_ok_raconv	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.VSUBST_simple_subst	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.FST_rename_bvars	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.fresh_union	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.fresh_names_exist	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.bv_names_rename_bvars	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.FINITE_VFREE_IN	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.FINITE_VFREE_IN_2	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.FINITE_VFREE_IN_list	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.FINITE_MEM_Var	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.variant_vsubst_thm	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.variant_inst_thm	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.addAssum	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.sym_equation	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.trans_equation	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.updates_ALL_DISTINCT	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.updates_DISJOINT	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.updates_upd_ALL_DISTINCT	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.updates_upd_DISJOINT	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.init_theory_ok	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.ConstDef_updates	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.update_extension	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T06:07:05Z	holSyntaxExtra.subterm_typeof_types_in	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:10:41Z	holSyntaxExtra.dbterm_RACONV	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:10:41Z	holSyntaxExtra.RACONV_dbterm	proved	no	Lean 4.28.0 offline declaration check
+2026-11-30T06:10:41Z	holSyntaxExtra.proves_term_ok	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T06:28:13Z	holSyntaxExtra.VFREE_IN_VSUBST	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T06:28:13Z	holSyntaxExtra.term_ok_INST_CORE	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T06:28:13Z	holSyntaxExtra.VSUBST_dbVSUBST	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T06:28:13Z	holSyntaxExtra.INST_CORE_dbINST	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T06:28:13Z	holSyntaxExtra.INST_CORE_simple_inst	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T06:28:13Z	holSyntaxExtra.rename_bvars_RACONV	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T06:28:13Z	holSyntaxExtra.proves_ACONV_lemma	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T06:28:13Z	holSyntaxExtra.tymatch_SOME	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T06:35:10Z	holSyntaxExtra.INST_CORE_HAS_TYPE	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T06:42:25Z	holSyntaxExtra.updates_theory_ok	proved	yes	Lean 4.28.0 offline declaration check
+2026-11-30T06:45:03Z	holSyntaxExtra.ACONV_REFL	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.ACONV_TRANS	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.ACONV_SYM	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.ACONV_TYPE	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.subterm_welltyped	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.StrongLinearOrder_type_lt	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.TotOrd_type_cmp	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.irreflexive_term_lt	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.StrongLinearOrder_term_lt	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.TotOrd_term_cmp	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.irreflexive_LLEX_type_lt	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.ordav_ALPHAVARS	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.ALPHAVARS_eq_ordav	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.RACONV_eq_orda	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.ACONV_eq_orda	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.antisymmetric_alpha_lt	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.transitive_alpha_lt	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.alpha_lt_trans_ACONV	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.VFREE_IN_ACONV	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.hypset_ok_cons	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.hypset_ok_ALL_DISTINCT	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.EVERY_term_union	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.term_union_insert	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.term_union_replace	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.EVERY_term_remove	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.MEM_term_remove	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.term_remove_exists	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.INST_nil	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.term_ok_aconv	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.dbterm_db	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.dbterm_ACONV	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.ACONV_db	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.rename_bvars_welltyped	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.extends_ALL_DISTINCT	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.FLOOKUP_tysof_extends	proved	no	Final transitive dependency check with #print axioms
+2026-11-30T06:45:03Z	holSyntaxExtra.FLOOKUP_tmsof_extends	proved	no	Final transitive dependency check with #print axioms

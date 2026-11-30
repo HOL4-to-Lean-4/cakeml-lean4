@@ -21,3 +21,11 @@ semanticPrimitivesProps.dest_Refv_unspec
 semanticPrimitivesProps.FV_Open_unspec
 semanticPrimitivesProps.FV_dec_unspec
 typeSysProps.type_def_to_ctMap_unspec
+HOL.CHOICE_pick
+holSyntaxLib.RESULT_unspec
+holSyntaxLib.CLASH_unspec
+holSyntax.dest_var_unspec
+holSyntaxExtra.fresh_pick
+holSyntaxExtra.fresh_term_pick
+holSemantics.instance_unspec
+holSemantics.termsem_unspec

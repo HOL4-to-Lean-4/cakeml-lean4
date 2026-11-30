@@ -1,0 +1,66 @@
+{
+ "milestone": "milestone2",
+ "settled_by": "Neon (gemini-4-neon-high) reviewed every finding (DECISIONS 14: all definition findings + 20% of the rest = all 5); no witness checks were needed",
+ "sonnet": [
+  {
+   "declaration": "holSemantics.interprets0",
+   "kind": "definition",
+   "class": "V-P",
+   "what": "lost polymorphism (name and result types fixed)",
+   "astra": [
+    "stage1",
+    "full"
+   ],
+   "scan": "TYVARS-LOST",
+   "neon": "accept"
+  },
+  {
+   "declaration": "holSemantics.«instance»",
+   "kind": "definition",
+   "class": "V-C",
+   "tier": 2,
+   "what": "transparent SELECT fixes the value where HOL4's specification is silent (empty signature)",
+   "astra": [
+    "stage1",
+    "full"
+   ],
+   "neon": "accept"
+  },
+  {
+   "declaration": "holSyntaxExtra.fresh",
+   "kind": "definition",
+   "class": "V-C",
+   "tier": 2,
+   "what": "transparent SELECT fixes fresh UNIV",
+   "astra": [
+    "stage1",
+    "full"
+   ],
+   "neon": "accept"
+  },
+  {
+   "declaration": "holSyntaxExtra.fresh_term",
+   "kind": "definition",
+   "class": "V-C",
+   "tier": 2,
+   "what": "transparent SELECT fixes fresh_term UNIV tm",
+   "astra": [
+    "stage1",
+    "full"
+   ],
+   "neon": "accept"
+  },
+  {
+   "declaration": "holSemanticsExtra.interprets_nil",
+   "kind": "theorem",
+   "class": "V-P",
+   "what": "no [Nonempty U]: with U empty the statement is false (HOL4 types are never empty)",
+   "astra": [
+    "full"
+   ],
+   "neon": "accept"
+  }
+ ],
+ "opus": [],
+ "repairs": "none: the Opus translation had no accepted finding and no scan blocker other than the REV_ASSOCD false alarm"
+}

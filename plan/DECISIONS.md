@@ -81,3 +81,14 @@ Reviews: `candle-hol4-lean4-study/plan/v3/reuse_rule_astra_2026-11-27.md` and `r
     translators write the theorem statements (stage 2), Astra audits the stage-1 definitions and
     datatypes, and accepted findings are repaired first. From milestone 2; milestone 1 is not retranslated.
 19. **Repairs stay with Opus** (author, 29 November): Astra audits and does not draft repairs.
+
+## 30 November 2026
+
+20. **Prover from milestone 2** (author, "go with astra as prover"): GPT-6.2 Astra is the main prover of the repaired
+    Opus translation; Opus 5.5 proves only the unrepaired Opus translation, as the Claude-only baseline. No prover brief
+    has proving hints. Provers never see HOL4 proofs. Changes item 7.
+21. **Gateway** (author): Astra uses GPT_HH; while GPT_HH refuses (rate limit), SSS, switching back when GPT_HH answers
+    (`codex_astra.sh` tries GPT_HH first on every call and records the gateway used).
+22. **Base of later milestones** (orchestrating session, milestone 2): both translators start from the released
+    translation of earlier milestones, which stays frozen (`workflow/check_frozen.py`), so the two translations differ only
+    in the new modules.

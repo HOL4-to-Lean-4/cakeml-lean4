@@ -1,0 +1,48 @@
+2026-11-30T05:18:20Z	holSyntaxLib.ALPHAVARS_REFL	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.ALPHAVARS_MEM	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.REV_ASSOCD_thm	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.REV_ASSOCD_ALOOKUP	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.PRIMED_INFINITE	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.REV_ASSOCD_FILTER	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.REV_ASSOCD_MEM	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.tyvar_inst_exists	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.NOT_IS_CLASH_IS_RESULT	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.RESULT_eq_suff	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.IS_CLASH_IMP	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.NOT_IS_CLASH_IMP	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.IS_RESULT_IMP	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.NOT_IS_RESULT_IMP_Clash	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.IS_RESULT_IMP_Result	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.NOT_IS_CLASH_IMP_Result	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.MEM_LIST_INSERT	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.MEM_LIST_UNION	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.MEM_FOLDR_LIST_UNION	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.LIST_UNION_NIL	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.set_LIST_UNION	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.LIST_UNION_NIL_2	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.LIST_UNION_same	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.LENGTH_INORDER_INSERT	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.ALL_DISTINCT_INORDER_INSERT	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.ALL_DISTINCT_FOLDR_INORDER_INSERT	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.MEM_FOLDR_INORDER_INSERT	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.PERM_STRING_SORT	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.LENGTH_STRING_SORT	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.MEM_STRING_SORT	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.ALL_DISTINCT_STRING_SORT	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.STRING_SORT_SORTED	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.STRING_SORT_EQ	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.ALL_DISTINCT_LIST_UNION	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.set_MAP_implode_STRING_SORT_MAP_explode	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.mlstring_sort_eq	proved	no	part D
+2026-11-30T05:18:20Z	holSyntaxLib.mlstring_sort_nil	proved	no	part D
+2026-11-30T05:21:44Z	holSoundness.binary_inference_rule	proved	yes	part D; uses sorry lemmas of holSyntaxExtra (term_union, ACONV, term_ok) and holSemanticsExtra (termsem_aconv)
+2026-11-30T05:21:44Z	holSoundness.ABS_correct	proved	yes	part D; uses sorry lemmas of setSpec (abstract_eq, boolean_eq_true), holSyntaxExtra, holSemanticsExtra (termsem_equation, termsem_frees, termsem_typesem)
+2026-11-30T05:21:44Z	holSoundness.ASSUME_correct	proved	no	part D
+2026-11-30T05:21:44Z	holSoundness.BETA_correct	proved	yes	part D; uses sorry lemmas of setSpec (apply_abstract_matchable, boolean_eq_true), holSyntaxExtra, holSemanticsExtra (termsem_equation, termsem_typesem)
+2026-11-30T05:21:44Z	holSoundness.DEDUCT_ANTISYM_correct	proved	yes	part D; uses sorry lemmas of setSpec (mem_boolset, true_neq_false), holSyntaxExtra (term_remove, term_union), holSemanticsExtra (termsem_aconv, termsem_typesem, typesem_Bool)
+2026-11-30T05:21:44Z	holSoundness.EQ_MP_correct	proved	yes	part D; via binary_inference_rule; uses sorry lemmas ACONV_TYPE, termsem_equation, termsem_aconv
+2026-11-30T05:21:44Z	holSoundness.INST_correct	proved	yes	part D; uses sorry lemmas term_ok_VSUBST, VSUBST_HAS_TYPE, term_image lemmas, termsem_VSUBST, termsem_aconv
+2026-11-30T05:21:44Z	holSoundness.INST_TYPE_correct	proved	yes	part D; uses sorry lemmas term_ok_INST, INST_HAS_TYPE, type_ok_TYPE_SUBST, term_image lemmas, termsem_INST, typesem_TYPE_SUBST, typesem_inhabited
+2026-11-30T05:21:44Z	holSoundness.MK_COMB_correct	proved	yes	part D; via binary_inference_rule; uses sorry lemmas term_ok_equation, WELLTYPED, termsem_equation
+2026-11-30T05:21:44Z	holSoundness.REFL_correct	proved	yes	part D; uses sorry lemmas term_ok_equation, EQUATION_HAS_TYPE_BOOL, termsem_equation, boolean_eq_true
+2026-11-30T05:21:44Z	holSoundness.proves_sound	proved	yes	part D; induction on proves using the rule theorems above

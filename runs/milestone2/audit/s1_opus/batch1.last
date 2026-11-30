@@ -1,0 +1,8 @@
+[
+  {"module":"CakeML.Candle.SetTheory.SetSpec","checked":30,"findings":[]},
+  {"module":"CakeML.Candle.SyntaxLib.HolSyntaxLib","checked":16,"findings":[]},
+  {"module":"CakeML.Candle.Standard.Syntax.HolSyntaxExtra","checked":42,"findings":[]},
+  {"module":"CakeML.Candle.Standard.Semantics.HolSemantics","checked":29,"findings":[]},
+  {"module":"CakeML.Candle.Standard.Semantics.HolSemanticsExtra","checked":1,"findings":[]},
+  {"module":"CakeML.Candle.Standard.Semantics.HolSoundness","checked":0,"findings":[]}
+]

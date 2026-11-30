@@ -1,0 +1,17 @@
+[
+  {
+    "module": "CakeML.Candle.SyntaxLib.HolSyntaxLib",
+    "checked": 53,
+    "findings": []
+  },
+  {
+    "module": "CakeML.Candle.Standard.Semantics.HolSemantics",
+    "checked": 29,
+    "findings": []
+  },
+  {
+    "module": "CakeML.Candle.Standard.Semantics.HolSoundness",
+    "checked": 11,
+    "findings": []
+  }
+]

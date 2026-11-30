@@ -1,0 +1,15 @@
+{
+ "conversation_id": "4190aaeb-a51e-4378-ab08-cfbcfe5c908b",
+ "status": "SUCCESS",
+ "duration_seconds": 89.489473413,
+ "num_turns": 1,
+ "usage": {
+  "input_tokens": 53838,
+  "output_tokens": 10071,
+  "thinking_tokens": 9330,
+  "cache_read_tokens": 104571,
+  "total_tokens": 63909
+ },
+ "model_requested": "gemini-4-neon-high",
+ "finished_utc": "2026-11-30T05:26:53.720786+00:00"
+}

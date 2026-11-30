@@ -1,0 +1,48 @@
+2026-11-30T05:37:00Z	holSyntaxLib.ALPHAVARS_REFL	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.ALPHAVARS_MEM	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.REV_ASSOCD_thm	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.REV_ASSOCD_ALOOKUP	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.PRIMED_INFINITE	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.REV_ASSOCD_FILTER	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.REV_ASSOCD_MEM	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.tyvar_inst_exists	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.NOT_IS_CLASH_IS_RESULT	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.RESULT_eq_suff	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.IS_CLASH_IMP	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.NOT_IS_CLASH_IMP	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.IS_RESULT_IMP	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.NOT_IS_RESULT_IMP_Clash	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.IS_RESULT_IMP_Result	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.NOT_IS_CLASH_IMP_Result	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.MEM_LIST_INSERT	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.MEM_LIST_UNION	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.MEM_FOLDR_LIST_UNION	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.LIST_UNION_NIL	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.set_LIST_UNION	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.LIST_UNION_NIL_2	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.LIST_UNION_same	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.LENGTH_INORDER_INSERT	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.ALL_DISTINCT_INORDER_INSERT	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.ALL_DISTINCT_FOLDR_INORDER_INSERT	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.MEM_FOLDR_INORDER_INSERT	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.PERM_STRING_SORT	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.LENGTH_STRING_SORT	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.MEM_STRING_SORT	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.ALL_DISTINCT_STRING_SORT	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.STRING_SORT_SORTED	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.STRING_SORT_EQ	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.ALL_DISTINCT_LIST_UNION	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.set_MAP_implode_STRING_SORT_MAP_explode	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.mlstring_sort_eq	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:37:00Z	holSyntaxLib.mlstring_sort_nil	proved	no	Checked offline with Lean 4.28.0 and project source declarations. Lake blocked by missing Batteries.
+2026-11-30T05:40:56Z	holSoundness.ASSUME_correct	proved	no	Checked with Lean 4.28.0 against source declarations.
+2026-11-30T05:40:56Z	holSoundness.binary_inference_rule	proved	yes	Checked with Lean 4.28.0; uses imported soundness or typing lemmas with unresolved proofs.
+2026-11-30T05:40:56Z	holSoundness.BETA_correct	proved	yes	Checked with Lean 4.28.0; uses imported soundness or typing lemmas with unresolved proofs.
+2026-11-30T05:40:56Z	holSoundness.EQ_MP_correct	proved	yes	Checked with Lean 4.28.0; uses imported soundness or typing lemmas with unresolved proofs.
+2026-11-30T05:40:56Z	holSoundness.REFL_correct	proved	yes	Checked with Lean 4.28.0; uses imported soundness or typing lemmas with unresolved proofs.
+2026-11-30T05:40:56Z	holSoundness.proves_sound	proved	yes	Checked with Lean 4.28.0; uses imported soundness or typing lemmas with unresolved proofs.
+2026-11-30T05:43:18Z	holSoundness.ABS_correct	proved	yes	Checked with Lean 4.28.0. Dependency audit confirms imported lemmas use sorry. Full build blocked by missing Batteries.
+2026-11-30T05:43:18Z	holSoundness.DEDUCT_ANTISYM_correct	proved	yes	Checked with Lean 4.28.0. Dependency audit confirms imported lemmas use sorry. Full build blocked by missing Batteries.
+2026-11-30T05:43:18Z	holSoundness.INST_correct	proved	yes	Checked with Lean 4.28.0. Dependency audit confirms imported lemmas use sorry. Full build blocked by missing Batteries.
+2026-11-30T05:43:18Z	holSoundness.INST_TYPE_correct	proved	yes	Checked with Lean 4.28.0. Dependency audit confirms imported lemmas use sorry. Full build blocked by missing Batteries.
+2026-11-30T05:43:18Z	holSoundness.MK_COMB_correct	proved	yes	Checked with Lean 4.28.0. Dependency audit confirms imported lemmas use sorry. Full build blocked by missing Batteries.

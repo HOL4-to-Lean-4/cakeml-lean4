@@ -338,3 +338,180 @@ the instance.
   `st.ffi`, ...).
 * `EL n l` needs `[Nonempty α]` (out of range it is `HD []`, unspecified); `EVERY`, `EXISTS`, `LIST_REL`/`EVERY2`,
   `LIST_TO_SET` are `HOL` definitions with the HOL4 equations.
+
+# Milestone 2 (Candle: setSpec, holSyntaxLib, holSyntax, holSyntaxExtra, holSemantics, holSemanticsExtra, holSoundness), stage 1
+
+Everything of sections 1-12 still applies. This section only adds what is new.
+
+## M2.1 Modules, namespaces, opens
+
+| HOL4 theory | Lean module | Namespace | Opens inside the module |
+|---|---|---|---|
+| `setSpec` | `CakeML.Candle.SetTheory.SetSpec` | `setSpec` | `HOL` |
+| `holSyntaxLib` | `CakeML.Candle.SyntaxLib.HolSyntaxLib` | `holSyntaxLib` | `HOL mlstring` |
+| `holSyntax` | `CakeML.Candle.Standard.Syntax.HolSyntax` | `holSyntax` | `HOL mlstring holSyntaxLib` |
+| `holSyntaxExtra` | `CakeML.Candle.Standard.Syntax.HolSyntaxExtra` | `holSyntaxExtra` | `HOL mlstring holSyntaxLib holSyntax` |
+| `holSemantics` | `CakeML.Candle.Standard.Semantics.HolSemantics` | `holSemantics` | `HOL mlstring holSyntaxLib holSyntax setSpec` |
+| `holSemanticsExtra` | `CakeML.Candle.Standard.Semantics.HolSemanticsExtra` | `holSemanticsExtra` | `HOL mlstring holSyntaxLib holSyntax holSemantics` |
+| `holSoundness` | `CakeML.Candle.Standard.Semantics.HolSoundness` | `holSoundness` | all of the above and `holSyntaxExtra holSemanticsExtra setSpec` |
+
+* New Prelude file `CakeML/Prelude/PredSetExtra.lean` (namespace `HOL`): `bool$?!` = `HOL.EXISTS_UNIQUE`,
+  `pred_set$CHOICE` = `HOL.CHOICE`, `pred_set$REST` = `HOL.REST`, `list$SET_TO_LIST` = `HOL.SET_TO_LIST`.
+* Exported constructors: `holSyntaxLib.result` (`Clash`, `Result`), `holSyntax.type` (`Tyvar`, `Tyapp`),
+  `holSyntax.term` (`Var`, `Const`, `Comb`, `Abs`), `holSyntax.update` (`ConstSpec`, `TypeDefn`, `NewType`,
+  `NewConst`, `NewAxiom`), `holSyntaxExtra.dbterm_t` (`dbVar`, `dbBound`, `dbConst`, `dbComb`, `dbAbs`).
+* holSoundness defines nothing (only theorems), so its module has no declarations yet.
+* Names to write qualified (or with guillemets) when several namespaces are open:
+  * `holSyntax.Bool` (the HOL4 overload `Bool`; Lean's `Bool` is also visible). Inside `namespace holSyntax` plain
+    `Bool` is the overload.
+  * `holSyntaxExtra.insert`, `holSyntaxExtra.union` (Lean core has `insert`; `setSpec.union` is the set-theory union).
+  * Keyword names: `setSpec.true`, `setSpec.false`, `holSyntax.extends`, `holSemantics.instance` are declared as
+    `«true»`, `«false»`, `«extends»`, `«instance»`; write them qualified (`setSpec.true mem`) or with guillemets.
+    NAMES.tsv lists them without guillemets.
+  * `holSyntax.RACONV` (relation) and `holSyntaxExtra.RACONV` (HOL4 theorem name) are different declarations.
+
+## M2.2 The membership relation `mem`
+
+setSpec and holSemantics are parameterised in HOL4 by a free variable `mem : 'U -> 'U -> bool` (`^mem`), hidden by
+overloads. In Lean every such constant takes `mem : U → U → Prop` as its first explicit argument, and each overload
+is the constant applied to `mem`:
+
+| HOL4 (overload) | Lean |
+|---|---|
+| `x <: s` | `mem x s` |
+| `s suchthat P`, `Pow x`, `x + y` (sets), `∅`, `Unit x`, `One`, `Two` / `boolset` | `sub mem s P`, `power mem x`, `upair mem x y`, `empty mem`, `unit mem x`, `one mem`, `two mem` |
+| `(x,y)` (set pair), `x ∪ y`, `x × y`, `Relspace`, `Funspace`, `f ' x` | `pair mem x y`, `binary_union mem x y`, `product mem x y`, `relspace mem`, `funspace mem`, `apply mem f x` |
+| `True`, `False`, `Boolean b`, `Holds`, `Abstract`, `tuple`, `bigcross` | `setSpec.true mem`, `setSpec.false mem`, `boolean mem b`, `holds mem`, `abstract mem`, `tuple0 mem`, `bigcross0 mem` |
+| `inhabited s` | `holSemantics.inhabited mem s` (abbrev, `∃ x, mem x s`) |
+| `is_type_assignment`, `is_type_valuation`, `is_term_assignment`, `is_term_valuation`, `is_valuation` | `is_type_assignment0 mem`, `is_type_valuation0 mem`, `is_term_assignment0 mem`, `is_term_valuation0 mem`, `is_valuation0 mem` |
+| `termsem`, `satisfies`, `is_interpretation`, `is_std_type_assignment`, `interprets`, `is_std_interpretation`, `models`, `|=`, `is_structure` | `termsem0 mem`, `satisfies0 mem`, `is_interpretation0 mem`, `is_std_type_assignment0 mem`, `interprets0 mem`, `is_std_interpretation0 mem`, `models0 mem`, `entails0 mem`, `is_structure0 mem` |
+
+* `boolean mem b` takes `b : Prop` (HOL4 `bool`).
+* `setSpec.is_model` takes the triple `M = (mem, indset, ch)` (HOL4 `^s`) and uses `M.1`, `M.2.1`, `M.2.2`.
+* Constants defined with Hilbert choice need `[Nonempty U]` (HOL4 types are non-empty): setSpec `sub`, `power`,
+  `union`, `upair`, `apply` and everything built on them (`empty`, `unit`, `one`, `two`, `pair`, `binary_union`,
+  `product`, `relspace`, `funspace`, `true`, `false`, `boolean`, `holds`, `abstract`, `tuple0`, `bigcross0`), and
+  holSemantics `instance`, `termsem0`, `satisfies0`, `is_std_type_assignment0`, `is_std_interpretation0`, `models0`,
+  `entails0`, `is_structure0`. The others (`extensional`, `is_separation`, `is_power`, `is_union`, `is_upair`,
+  `is_set_theory`, `is_choice`, `is_infinite`, `is_model`, `typesem`, `is_type_assignment0`, `is_type_valuation0`,
+  `is_term_assignment0`, `is_term_valuation0`, `is_valuation0`, `is_interpretation0`, `interprets0`,
+  `holSemanticsExtra.equal_on`) have no instance argument.
+* Type variables are kept: `interprets0 {U α β}` (`γ : α → List U → β`, HOL4 `'U 'a 'b`),
+  `holSemanticsExtra.equal_on {α}`.
+
+## M2.3 Other overloads, type abbreviations and notation (all `abbrev`)
+
+* holSyntax: `Fun s t` = `Tyapp (mlit "fun") [s, t]`, `Bool` = `Tyapp (mlit "bool") []`, `Equal ty`,
+  `is_instance ty0 ty`; types `tysig`, `tmsig`, `sig`, `thy`; `tysof`/`tmsof` (on a `sig`), `sigof`/`axsof` (on a
+  `thy`). HOL4 overloads one name on several types; the other readings get their own Lean names:
+
+  | HOL4 | on | Lean |
+  |---|---|---|
+  | `tysof`, `tmsof` | `thy` | `thy_tysof`, `thy_tmsof` |
+  | `tysof`, `tmsof`, `sigof`, `axsof` | `update list` | `ctxt_tysof`, `ctxt_tmsof`, `ctxt_sigof`, `ctxt_axsof` |
+  | `type_list`, `const_list`, `axexts`, `conexts`, `axioms_of_upd`, `axiom_list`, `thyof` | | same names |
+
+* holSyntaxExtra: `subtype` = `RTC subtype1`, `subterm` = `RTC subterm1`, `ConstDef x t`.
+* holSemantics: types `tyass U`, `tyval U`, `tmass U`, `tmval U`, `interpretation U`, `valuation U`; `tyaof`,
+  `tmaof` (on an interpretation), `tyvof`, `tmvof` (on a valuation).
+* Infixes: `s === t` is `holSyntax.equation s t` (scoped notation `infixr:55 " === "` in `holSyntax`). All other HOL4
+  infixes are written prefix: `has_type tm ty`, `proves (thy, h) c` (`(thy,h) |- c`), `updates upd ctxt`,
+  `«extends» ctxt2 ctxt1`, `subtype ty1 ty2`, `subterm t1 t2`, `satisfies0 mem i (sig, h, c)`, `models0 mem i thy`,
+  `entails0 mem (thy, h) c`, `interprets0 mem γ name vs f` (`γ interprets name on vs as f`).
+* `satisfies0` takes the triple `(sig, h, c)` and `entails0` the pair `(thy, h)` as one argument (as in HOL4) and use
+  projections.
+* Literals: `«fun»` = `mlit "fun"`, `#"'"` = `chr '\''`, `s ^ t` (mlstring) = `strcat s t`, `(k =+ v) f` =
+  `UPDATE k v f`.
+
+## M2.4 Renamed (Lean name differs from the default `thy.name`)
+
+| HOL4 | Lean | Why |
+|---|---|---|
+| `holSyntax$===` | `holSyntax.equation` | symbol (notation `===` is kept) |
+| `holSyntax$|-` | `holSyntax.proves` | symbol |
+| `holSyntaxExtra$dbterm` (type) | `holSyntaxExtra.dbterm_t` | the constant `holSyntaxExtra.dbterm` has the same name |
+| `holSyntaxLib$REV_ASSOCD` (theorem) | `holSyntaxLib.REV_ASSOCD_thm` | the constant `holSyntaxLib.REV_ASSOCD` has the same name |
+| `bool$?!` | `HOL.EXISTS_UNIQUE` | binder syntax |
+
+## M2.5 Inductive relations (constructor names, in HOL4 rule order)
+
+* `holSyntax.has_type`: `var const comb abs`; `holSyntax.RACONV`: `var const comb abs`.
+* `holSyntax.type_lt`: `tyvar tyvar_tyapp tyapp_name tyapp_args`. The HOL4 third rule has the premise
+  `(mlstring_lt LEX LLEX type_lt) (x1,args1) (x2,args2)`, i.e. `mlstring_lt x1 x2 ∨ (x1 = x2 ∧ LLEX type_lt args1 args2)`.
+  Lean rejects `type_lt` as an argument of `LLEX` in its own definition, so the rule is split into `tyapp_name`
+  (`mlstring_lt x1 x2`) and `tyapp_args` (equal names), and `LLEX type_lt` is the helper relation
+  `holSyntax.type_lt_LLEX` (constructors `nil head tail`, the three equations of `LLEX`), defined in one mutual block
+  with `type_lt`. `type_lt_LLEX l1 l2 ↔ LLEX type_lt l1 l2` holds; it is not a HOL4 constant.
+* `holSyntax.term_lt`: `var_var var_const var_comb var_abs const_const const_comb const_abs comb_fst comb_snd comb_abs
+  abs_fst abs_snd`. The rules with `term_lt LEX term_lt` are split into `_fst` (`term_lt s1 t1`) and `_snd`
+  (`s1 = t1 ∧ term_lt s2 t2`); the `Var`/`Const` rules keep `LEX mlstring_lt type_lt` (no recursive occurrence).
+* `holSyntax.proves`: `ABS ASSUME BETA DEDUCT_ANTISYM EQ_MP INST INST_TYPE MK_COMB REFL axioms` (the HOL4 rule names).
+* `holSyntax.updates`: `new_axiom new_constant new_specification new_type new_type_definition` (the comments in the
+  HOL4 source).
+* `holSyntaxExtra.subtype1`: `rule`; `holSyntaxExtra.subterm1`: `comb1 comb2 abs_body abs_var`.
+
+## M2.6 Opaque constants (appended to ALLOW_OPAQUE.txt)
+
+Each takes all the arguments of the unspecified value, so no equation between two unspecified values can be
+proved (as in HOL4).
+
+| Opaque | Used for |
+|---|---|
+| `HOL.CHOICE_pick s` | `CHOICE s` (a `new_specification`: only `s ≠ {} ⇒ CHOICE s ∈ s` is known). It returns a subtype `{x // s ≠ EMPTY → x ∈ s}`; `CHOICE s` is its value. |
+| `holSyntaxLib.RESULT_unspec t` | `RESULT (Clash t)` (no HOL4 clause) |
+| `holSyntaxLib.CLASH_unspec t` | `CLASH (Result t)` (no HOL4 clause) |
+| `holSyntax.dest_var_unspec tm` | `dest_var tm` for a term that is not a variable (no HOL4 clause) |
+| `holSyntaxExtra.fresh_pick s` | `fresh s` (`new_specification`: `FINITE s ⇒ fresh s ∉ s`) |
+| `holSyntaxExtra.fresh_term_pick s tm` | `fresh_term s tm` (`new_specification`, see `fresh_term_def`) |
+| `holSemantics.instance_unspec tmsig i name ty` | `instance tmsig i name ty` when `ty` is not an instance of the type of `name` in `tmsig` |
+| `holSemantics.termsem_unspec mem tmsig i v tm` | `termsem0 mem tmsig i v (Abs t b)` when `t` is not a variable (no HOL4 clause) |
+
+`fresh_pick` and `fresh_term_pick` return a subtype `{x // (∃ y, Spec y) → Spec x}` where `Spec` is the HOL4
+specification at that argument; the HOL4 specification theorems (`fresh_def`, `fresh_term_def`) then follow from the
+existence of a witness. The specifications do not fix the value, so the value stays unknown.
+
+## M2.7 Other modelling choices
+
+* **`VARIANT_PRIMES`** (a `new_specification`): its specification says the value is the least `n` such that the
+  primed name is not free, so it is defined with `HOL.LEAST` (same value).
+* **`instance`** (a `new_specification`): when some `ty0`, `tyin` satisfy `FLOOKUP tmsig name = SOME ty0 ∧
+  ty = TYPE_SUBST tyin ty0`, the value is the HOL4 right-hand side for chosen `ty0` and `tyin` (`ty0` is determined
+  by `FLOOKUP`; the right-hand side is the same for every such `tyin`, since it only uses `tyin` on the type
+  variables of `ty0`);
+  otherwise `instance_unspec` (section M2.6).
+* **`SET_TO_LIST s`**: for a finite set, the HOL4 recursion (`CHOICE s :: SET_TO_LIST (REST s)`) unfolded `CARD s`
+  times (`Aux.SET_TO_LIST_fuel`), which is where the HOL4 recursion stops; `ARB` for an infinite set, as in HOL4.
+* **Wildcard patterns expanded** where Lean needs all cases: `vfree_in` (`_ => tm = v` for `Var` and `Const`),
+  `variant` (`_ => v`), `dest_var`, `RESULT`, `CLASH`, `termsem0` (opaques above). `frees (Var x ty) = [Var x ty]`
+  is HOL4's `[tm]`.
+* **Pair patterns**: `λ(s',s). ...` is `fun p => ... p.1 ... p.2`; `let (x,ty) = dest_var v` (VSUBST, INST_CORE)
+  and `let (s,ids) = sids` (tymatch) use projections; `rename_bvars` keeps Lean `let (a, b) := ...`.
+* **`variant`** is written `if h : EXISTS (vfree_in v) avoid then match hv : v with ...` (the names `h`, `hv` are
+  only used by the termination proof; the value is the HOL4 `if`/`case`).
+* **Termination** (all real proofs; helpers in `namespace Aux`, not HOL4 constants):
+  * `holSyntax.term_union`: `LENGTH l1 + LENGTH l2`.
+  * `holSyntax.INST_CORE`: `holSyntax.sizeof tm`, using `Aux.sizeof_VSUBST` (substituting variables for variables
+    keeps `sizeof`) with `Aux.REV_ASSOCD_cases`, `Aux.mem_FILTER_of`.
+  * `holSyntaxExtra.variant`: `Aux.var_len_list avoid + 1 - Aux.var_name_len v` (`Aux.var_len` is the longest
+    variable name in a term; lemmas `Aux.vfree_in_var_len`, `Aux.EXISTS_vfree_in_var_len`, `Aux.strlen_mlit_prime`).
+  * `holSyntaxExtra.tymatch`, `holSyntaxExtra.arities_match`: `Aux.types_sz` of the first list (`Aux.type_sz`,
+    `Aux.types_sz_append`, `Aux.types_sz_lt_cons`).
+  * `TYPE_SUBST`, `type_ok`, `typesem`: nested recursion through `MAP`/`EVERY`, `decreasing_by hol_decr`.
+  * All others are structural.
+
+## M2.8 Not translated (`-` in NAMES.tsv)
+
+* Datatype-generated constants of `result`, `type`, `term`, `update`, `dbterm` (`_size`, `_CASE`, `_CONS`, `_REP`,
+  `_ABS`, `resultMAP`, `resultREL`, `resultSET`), as in section 11.
+* Parser and simpset settings of the scripts (`Parse.add_infix`, `temp_delsimps`, `Parse.hide`, ...) declare
+  nothing; the ML function `type_rec_tac` of holSemantics is proof tooling.
+
+## M2.9 Hints for statement writers
+
+* Statements of setSpec, holSemantics, holSemanticsExtra and holSoundness quantify over `mem`: take
+  `{U : Type} [Nonempty U] (mem : U → U → Prop)` (explicit `mem`, as HOL4's `∀mem`), e.g. `is_set_theory mem → ...`.
+* `FST (dest_var v)` is `(dest_var v).1`; `set l` is `LIST_TO_SET l`; `{ty}` is `INSERT ty EMPTY`;
+  `{x | P x}` is `fun x => P x`.
+* `ty1 subtype ty2` is `subtype ty1 ty2` (= `RTC subtype1 ty1 ty2`); `t1 subterm t2` likewise.
+* HOL4 statements about `type_lt` that mention `LEX`/`LLEX` (e.g. `type_lt_thm`, `type_cmp_thm`) are stated with
+  `LEX`/`LLEX`; `type_lt_LLEX` is only the constructor argument.

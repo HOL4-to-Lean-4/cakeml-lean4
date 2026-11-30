@@ -1,0 +1,32 @@
+{
+ "module": "CakeML.Candle.Standard.Semantics.HolSemantics",
+ "checked": 28,
+ "findings": [
+  {
+   "id": "F1",
+   "declaration": "holSemantics.«instance»",
+   "kind": "definition",
+   "lean": "lean/CakeML/Candle/Standard/Semantics/HolSemantics.lean:65",
+   "hol4": "hol4/export/holSemantics.txt:85",
+   "class": "V-C",
+   "explanation": "With an empty term signature, Lean proves by reflexivity that «instance» equals the value of the SELECT-chosen function at that input. HOL4 saves only a conditional equation whose premise requires a successful lookup. At result type Nat, two functions can satisfy every saved constraint while returning 0 and 1 respectively on the empty signature. Holding SELECT fixed, the saved specification therefore leaves Lean’s equation open.",
+   "repair": "opaque «instance» {U : Type} [Nonempty U] : tmsig → interpretation U → mlstring → type → tyval U → U\n\ntheorem instance_def {U : Type} [Nonempty U] (tms : tmsig) (i : interpretation U) (name : mlstring) (ty ty0 : type) (tyin : List (type × type)) :\n    FLOOKUP tms name = some ty0 ∧ ty = TYPE_SUBST tyin ty0 →\n    «instance» tms i name ty = fun τ => tmaof i name\n      (MAP (typesem (tyaof i) τ ∘ TYPE_SUBST tyin ∘ Tyvar)\n        (MAP implode (STRING_SORT (MAP explode (tyvars ty0))))) := by sorry",
+   "confidence": 1,
+   "lean_check": "import CakeML.Candle.Standard.Semantics.HolSemantics\nopen HOL mlstring holSyntaxLib holSyntax holSyntaxExtra holSemantics\n\nexample (i : interpretation Nat) (name : mlstring) (ty : type) :\n    holSemantics.«instance» FEMPTY i name ty =\n      SELECT (fun f : tmsig → interpretation Nat → mlstring → type → tyval Nat → Nat =>\n        ∀ (s : tmsig) (j : interpretation Nat) (n : mlstring) (t t0 : type) (su : List (type × type)),\n          FLOOKUP s n = some t0 ∧ t = TYPE_SUBST su t0 →\n          f s j n t = fun τ => tmaof j n\n            (MAP (typesem (tyaof j) τ ∘ TYPE_SUBST su ∘ Tyvar)\n              (MAP implode (STRING_SORT (MAP explode (tyvars t0)))))) FEMPTY i name ty := rfl",
+   "hol4_check": null
+  },
+  {
+   "id": "F2",
+   "declaration": "holSemantics.interprets0",
+   "kind": "definition",
+   "lean": "lean/CakeML/Candle/Standard/Semantics/HolSemantics.lean:107",
+   "hol4": "hol4/export/holSemantics.txt:82",
+   "class": "V-P",
+   "explanation": "HOL4 allows the type of name and the common result type of γ and f to vary independently of the valuation carrier U. Lean fixes name to mlstring and both results to U through tmass U. For example, HOL4 admits a numeric name and Boolean-valued functions over lists of numbers.",
+   "repair": "def interprets0 {U α β : Type} (mem : U → U → Prop) (γ : α → List U → β) (name : α) (vs : List mlstring) (f : List U → β) : Prop :=\n  ∀ τ : tyval U, is_type_valuation0 mem τ → γ name (MAP τ vs) = f (MAP τ vs)",
+   "confidence": 1,
+   "lean_check": null,
+   "hol4_check": "∀(mem:num->num->bool) (n:num). holSemantics$interprets0 mem (λ(k:num) (xs:num list). k = n) n [] (λxs:num list. T)"
+  }
+ ]
+}

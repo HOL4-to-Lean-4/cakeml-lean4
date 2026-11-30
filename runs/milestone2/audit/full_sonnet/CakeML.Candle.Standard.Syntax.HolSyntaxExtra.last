@@ -1,0 +1,32 @@
+{
+  "module": "CakeML.Candle.Standard.Syntax.HolSyntaxExtra",
+  "checked": 267,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "holSyntaxExtra.fresh",
+      "kind": "definition",
+      "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntaxExtra.lean:143",
+      "hol4": "hol4/export/holSyntaxExtra.txt:826",
+      "class": "V-C",
+      "explanation": "At the set of all strings, unfolding `fresh` equates its result to the value of a particular Hilbert-selected function. `HOL.SELECT` maps to HOL4's choice operator, so both sides of this equation are in the mapped vocabulary. HOL4 specifies freshness only on finite sets. Changing a witness at the infinite set `UNIV` to return any other string preserves the saved specification while falsifying the equation with the selected function held fixed.",
+      "repair": "opaque fresh : set string → string\naxiom fresh_def (s : set string) : FINITE s → ¬ IN (fresh s) s",
+      "confidence": 1,
+      "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntaxExtra\nopen HOL\nexample : holSyntaxExtra.fresh UNIV = (SELECT (fun f : set string → string => ∀ s : set string, FINITE s → ¬ IN (f s) s)) UNIV := rfl",
+      "hol4_check": "∀z:string. ∃f. (∀s. FINITE s ⇒ f s ∉ s) ∧ f (UNIV:string set) = z"
+    },
+    {
+      "id": "F2",
+      "declaration": "holSyntaxExtra.fresh_term",
+      "kind": "definition",
+      "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntaxExtra.lean:146",
+      "hol4": "hol4/export/holSyntaxExtra.txt:816",
+      "class": "V-C",
+      "explanation": "For every `tm`, Lean proves by unfolding that `fresh_term UNIV tm` equals the result of applying the Hilbert-selected witness to `UNIV` and `tm`. HOL4's saved specification requires a finite avoidance set. Since the set of all ML strings is infinite, a witness may return any term at this input and still satisfy every saved requirement. The equation identifies a particular witness where HOL4 leaves the result open.",
+      "repair": "opaque fresh_term : set mlstring → term → term\naxiom fresh_term_def (s : set mlstring) (tm : term) : FINITE s → welltyped tm → welltyped (fresh_term s tm) ∧ ACONV tm (fresh_term s tm) ∧ ALL_DISTINCT (bv_names (fresh_term s tm)) ∧ DISJOINT (LIST_TO_SET (bv_names (fresh_term s tm))) s",
+      "confidence": 1,
+      "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntaxExtra\nopen HOL mlstring holSyntax holSyntaxExtra\nexample (tm : term) : fresh_term UNIV tm = (SELECT (fun f : set mlstring → term → term => ∀ (s : set mlstring) (t : term), FINITE s → welltyped t → welltyped (f s t) ∧ ACONV t (f s t) ∧ ALL_DISTINCT (bv_names (f s t)) ∧ DISJOINT (LIST_TO_SET (bv_names (f s t))) s)) UNIV tm := rfl",
+      "hol4_check": "∀tm z. ∃f. (∀s t. FINITE s ⇒ welltyped t ⇒ welltyped (f s t) ∧ ACONV t (f s t) ∧ ALL_DISTINCT (bv_names (f s t)) ∧ DISJOINT (set (bv_names (f s t))) s) ∧ f (UNIV:mlstring set) tm = z"
+    }
+  ]
+}

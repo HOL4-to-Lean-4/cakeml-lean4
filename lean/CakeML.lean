@@ -41,3 +41,12 @@ import CakeML.Semantics.Proofs.Weakening
 import CakeML.Semantics.Proofs.PrimSemEnv
 import CakeML.Semantics.Proofs.EvaluateProps
 import CakeML.Semantics.Proofs.TypeSound
+import CakeML.Candle.SetTheory.SetSpec
+import CakeML.Candle.SyntaxLib.HolSyntaxLib
+import CakeML.Candle.Standard.Syntax.HolSyntax
+import CakeML.Candle.Standard.Syntax.HolSyntaxExtra
+import CakeML.Candle.Standard.Semantics.HolSemantics
+import CakeML.Candle.Standard.Semantics.HolSemanticsExtra
+import CakeML.Candle.Standard.Semantics.HolSoundness
+-- Prelude additions of milestone 2
+import CakeML.Prelude.PredSetExtra

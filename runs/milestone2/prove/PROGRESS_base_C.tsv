@@ -1,0 +1,51 @@
+2026-11-30T05:16:06Z	setSpec.separation_unique	proved	no	extensionality
+2026-11-30T05:16:06Z	setSpec.power_unique	proved	no	extensionality
+2026-11-30T05:16:06Z	setSpec.union_unique	proved	no	extensionality
+2026-11-30T05:16:06Z	setSpec.upair_unique	proved	no	extensionality
+2026-11-30T05:16:06Z	setSpec.is_extensional	proved	no	projection
+2026-11-30T05:16:06Z	setSpec.is_separation_sub	proved	no	epsilon_spec
+2026-11-30T05:16:06Z	setSpec.is_power_power	proved	no	epsilon_spec
+2026-11-30T05:16:06Z	setSpec.is_union_union	proved	no	epsilon_spec
+2026-11-30T05:16:06Z	setSpec.is_upair_upair	proved	no	epsilon_spec
+2026-11-30T05:16:06Z	setSpec.mem_sub	proved	no
+2026-11-30T05:16:06Z	setSpec.mem_power	proved	no
+2026-11-30T05:16:06Z	setSpec.mem_union	proved	no
+2026-11-30T05:16:06Z	setSpec.mem_upair	proved	no
+2026-11-30T05:16:06Z	setSpec.mem_empty	proved	no
+2026-11-30T05:16:06Z	setSpec.mem_unit	proved	no
+2026-11-30T05:16:06Z	setSpec.unit_inj	proved	no
+2026-11-30T05:16:06Z	setSpec.mem_one	proved	no
+2026-11-30T05:16:06Z	setSpec.mem_two	proved	no
+2026-11-30T05:16:06Z	setSpec.upair_inj	proved	no	case split
+2026-11-30T05:16:06Z	setSpec.unit_eq_upair	proved	no
+2026-11-30T05:16:06Z	setSpec.pair_inj	proved	no
+2026-11-30T05:16:06Z	setSpec.mem_binary_union	proved	no
+2026-11-30T05:16:06Z	setSpec.mem_product	proved	no
+2026-11-30T05:16:06Z	setSpec.true_neq_false	proved	no
+2026-11-30T05:16:06Z	setSpec.mem_boolset	proved	no
+2026-11-30T05:16:06Z	setSpec.boolean_in_boolset	proved	no
+2026-11-30T05:16:06Z	setSpec.boolean_eq_true	proved	no
+2026-11-30T05:16:06Z	setSpec.apply_abstract	proved	no	helper Aux.PartC.mem_abstract
+2026-11-30T05:16:06Z	setSpec.apply_abstract_matchable	proved	no
+2026-11-30T05:16:06Z	setSpec.apply_in_rng	proved	no	helper Aux.PartC.mem_funspace
+2026-11-30T05:16:06Z	setSpec.abstract_in_funspace	proved	no
+2026-11-30T05:16:06Z	setSpec.abstract_in_funspace_matchable	proved	no
+2026-11-30T05:16:06Z	setSpec.abstract_eq	proved	no
+2026-11-30T05:16:06Z	setSpec.in_funspace_abstract	proved	no
+2026-11-30T05:16:06Z	setSpec.axiom_of_choice	proved	no	abstract of Hilbert choice
+2026-11-30T05:16:06Z	setSpec.is_model_is_set_theory	proved	no
+2026-11-30T05:16:06Z	setSpec.indset_inhabited	proved	no
+2026-11-30T05:16:06Z	setSpec.funspace_inhabited	proved	no
+2026-11-30T05:16:06Z	setSpec.pair_not_empty	proved	no
+2026-11-30T05:16:06Z	setSpec.tuple_empty	proved	no
+2026-11-30T05:16:06Z	setSpec.tuple_inj	proved	no
+2026-11-30T05:16:06Z	setSpec.mem_bigcross	proved	no	induction on list
+2026-11-30T05:16:06Z	holSyntax.domain_def	proved	no	rfl
+2026-11-30T05:16:06Z	holSyntax.codomain_def	proved	no	rfl
+2026-11-30T05:16:06Z	holSyntax.VFREE_IN_FINITE	proved	no	helpers Aux.PartC.leaves, FINITE_of_list
+2026-11-30T05:16:06Z	holSyntax.VFREE_IN_FINITE_ALT	proved	no	uses mlstring.explode_implode (proved)
+2026-11-30T05:16:06Z	holSyntax.PRIMED_NAME_EXISTS	proved	no	length bound on leaf names
+2026-11-30T05:16:06Z	holSyntax.LEAST_EXISTS	proved	no
+2026-11-30T05:16:06Z	holSyntax.VARIANT_THM	proved	no	helper Aux.PartC.LEAST_spec
+2026-11-30T05:16:06Z	holSyntax.SIZEOF_VSUBST	proved	no	copy of Aux.sizeof_VSUBST as Aux.PartC.sizeof_VSUBST (placed before the theorem)
+2026-11-30T05:16:06Z	holSyntax.sizeof_positive	proved	no

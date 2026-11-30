@@ -1,0 +1,13 @@
+time	theory	name	status	note
+2026-11-30T03:09:10Z	setSpec	(all definitions)	done	CakeML/Candle/SetTheory/SetSpec.lean. mem is an explicit first argument; sub/power/union/upair/apply are SELECT of their new_specification predicate; ^mem overloads documented in the module docstring, not defined as constants.
+2026-11-30T03:09:11Z	setSpec	CHOICE/SET_TO_LIST/EXISTS_UNIQUE (library)	done	New CakeML/Prelude/SetToList.lean: HOL.EXISTS_UNIQUE with the ∃! binder, HOL.CHOICE, HOL.REST, HOL.SET_TO_LIST (fuel recursion; ARB for infinite sets).
+2026-11-30T03:09:12Z	holSyntaxLib	(all definitions)	done	CakeML/Candle/SyntaxLib/HolSyntaxLib.lean. RESULT/CLASH fall back to opaque RESULT_unspec/CLASH_unspec (listed in ALLOW_OPAQUE.txt).
+2026-11-30T03:09:13Z	holSyntax	(all definitions)	done	CakeML/Candle/Standard/Syntax/HolSyntax.lean. type_lt/term_lt encoded impredicatively (Lean rejects the nested LEX/LLEX occurrence in an inductive). VARIANT_PRIMES is LEAST (unique). dest_var missing cases use opaque dest_var_unspec.
+2026-11-30T03:09:14Z	holSyntax	Bool/Equal/|-/===/extends	done	Renamed BoolTy, EqualTm, proves, equation (scoped infixr 460 ===), «extends». Constructor names of inductive relations are my own (HOL4 rules are unnamed); see CONVENTIONS section 13.
+2026-11-30T03:09:15Z	holSyntax	INST_CORE/VSUBST/TYPE_SUBST/type_ok/tyvars	done	Terminating by well-founded recursion with Aux lemmas (Aux.sizeof_VSUBST etc.); equation lemmas have the HOL4 form. No sorry.
+2026-11-30T03:09:16Z	holSyntaxExtra	(all definitions)	done	CakeML/Candle/Standard/Syntax/HolSyntaxExtra.lean. fresh, fresh_term are SELECT of their new_specification predicate. type dbterm is dbterm_t (the function dbterm keeps its name).
+2026-11-30T03:09:17Z	holSyntaxExtra	variant	done	Same equations as HOL4; termination by the measure (Aux.avoid_max avoid + 1) - strlen name, which is a Lean proof device, not a HOL4 constant.
+2026-11-30T03:09:18Z	holSemantics	(all definitions)	done	CakeML/Candle/Standard/Semantics/HolSemantics.lean. mem explicit; [Nonempty U] where choice is used. «instance» is SELECT of its specification predicate. termsem0: missing Abs patterns use opaque termsem0_unspec applied to the arguments.
+2026-11-30T03:09:19Z	holSemanticsExtra	equal_on	done	CakeML/Candle/Standard/Semantics/HolSemanticsExtra.lean. The theory has one definition.
+2026-11-30T03:09:20Z	holSoundness	(no definitions)	done	CakeML/Candle/Standard/Semantics/HolSoundness.lean contains only imports and a docstring; the theory has no definitions. Statements are added in stage 2.
+2026-11-30T03:09:21Z	all	NAMES.tsv	done	544 rows appended for the seven theories; `-` marks _size/_CASE/_REP/_ABS/_CONS/SET/REL/MAP constants.

@@ -34,6 +34,26 @@ No polling turns. Start a background wait that uses no tokens (`while pgrep -f d
 2-hour limit) and let its end wake the session. For usage-limit waits longer than that, schedule a wake-up at the
 reset time; `drive_translate.sh` reads the reset time itself. A model is not needed for checks (Haiku 5.5 if one is).
 
+## Milestone 2 practice (30 Nov), to reuse
+- Setup in a fresh container: Poly/ML from the study's `vendor/polyml`, HOL4 cloned at the pin and built (`bin/build`,
+  about 12 min), CakeML cloned at the pin, `Holmake` in the target directory (Candle: 3 min). Script used:
+  raw repository `cakeml-lean4/milestone2-work/setup_m2.sh`.
+- Export: `workflow/export/run_export.sh milestone<N>`. Workspaces: `WORK_ROOT=~/work/cakeml_m<N> mk_translate_ws.py stage1
+  --milestone milestone<N> --base <repo>/lean` (released lean is the frozen base; `check_frozen.py` after every step).
+- Always `export WORK_ROOT=~/work/cakeml_m<N>` before `mk_prove_parts.py`, so prover settings deny the translation folders.
+- Merged translations need `MODULES.tsv`, `TARGETS.tsv` and `hol4/` copied from ws1 before `mk_audit_units.py`.
+- Neon: `audit/mk_neon_folders.py SAMPLE AUDIT_ROOT /mnt/project-files/neon_reviews/<stamp>-m<N>-sample`, then message
+  the thread "Set up Gemini Neon in a cloud session".
+- Back up `~/work/cakeml_m<N>` to the raw repository every 20 minutes (`backup_m2.sh` pattern); containers restart
+  after idle periods and kill drivers (relaunch `drive_translate.sh ... FIRST_N` with the next resume number).
+- Weekly Claude limits stop runs for hours; the drivers sleep until the reset, but a container restart kills them.
+
+## State at the end of milestone 2 (30 Nov)
+Milestone 2 is done (`runs/milestone2/RESULTS.md`). Next: milestone 3 (`small_big_decs_equiv`, parser `completeness`,
+`infer_prog_sound`, in order of new scripts) in a fresh thread. Before it: fix the scan's `REV_ASSOCD` false alarm
+(constant and theorem with one name), make `mk_prove_ws.py` take the work root from `--out`, and ask provers for helper
+namespaces `Aux.M<N>Part<X>`.
+
 ## State at the end of milestone 1 (29 Nov)
 Milestone 1 is done (`runs/milestone1/RESULTS.md`). Before milestone 2: write the Astra witness-check brief
 (DECISIONS 17), and decide with the author whether Astra keeps proving (it proved the 52 theorems of the milestone 1

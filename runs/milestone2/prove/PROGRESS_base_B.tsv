@@ -1,0 +1,48 @@
+2026-11-30T05:16:01Z	holSemanticsExtra.is_std_interpretation_is_type	proved	no
+2026-11-30T05:16:01Z	holSemanticsExtra.typesem_inhabited	proved	no
+2026-11-30T05:16:01Z	holSemanticsExtra.typesem_Fun	proved	no
+2026-11-30T05:16:01Z	holSemanticsExtra.typesem_Bool	proved	no
+2026-11-30T05:16:01Z	holSemanticsExtra.typesem_TYPE_SUBST	proved	no
+2026-11-30T05:16:01Z	holSemanticsExtra.typesem_tyvars	proved	no
+2026-11-30T05:16:01Z	holSemanticsExtra.typesem_consts	proved	no
+2026-11-30T05:16:01Z	holSemanticsExtra.typesem_frees	proved	no
+2026-11-30T05:16:01Z	holSemanticsExtra.equal_on_refl	proved	no
+2026-11-30T05:16:01Z	holSemanticsExtra.equal_on_sym	proved	no
+2026-11-30T05:16:01Z	holSemanticsExtra.equal_on_trans	proved	no
+2026-11-30T05:16:01Z	holSemanticsExtra.equal_on_interprets	proved	no
+2026-11-30T05:16:01Z	holSemanticsExtra.typesem_sig	proved	no
+2026-11-30T05:16:01Z	holSemanticsExtra.is_valuation_reduce	proved	no
+2026-11-30T05:16:01Z	holSemanticsExtra.is_type_valuation_UPDATE_LIST	proved	no
+2026-11-30T05:16:01Z	holSemanticsExtra.identity_instance	proved	no
+2026-11-30T05:16:01Z	holSemanticsExtra.interprets_nil	proved	no
+2026-11-30T05:16:01Z	holSemanticsExtra.interprets_one	proved	no
+2026-11-30T05:16:01Z	holSemanticsExtra.is_type_assignment_reduce	proved	no
+2026-11-30T05:16:01Z	holSemanticsExtra.is_term_assignment_reduce	proved	no
+2026-11-30T05:16:01Z	holSemanticsExtra.is_interpretation_reduce	proved	no
+2026-11-30T05:22:44Z	holSemanticsExtra.equal_on_reduce	proved	no
+2026-11-30T05:22:44Z	holSemanticsExtra.termsem_typesem	proved	yes	uses setSpec.apply_in_rng, setSpec.abstract_in_funspace (sorry in SetSpec.lean)
+2026-11-30T05:22:44Z	holSemanticsExtra.termsem_typesem_matchable	proved	yes	via termsem_typesem
+2026-11-30T05:22:44Z	holSemanticsExtra.termsem_consts	proved	no
+2026-11-30T05:22:44Z	holSemanticsExtra.termsem_Equal	proved	no
+2026-11-30T05:22:44Z	holSemanticsExtra.termsem_equation	proved	yes	via termsem_typesem; setSpec.apply_abstract, abstract_in_funspace, boolean_in_boolset
+2026-11-30T05:22:44Z	holSemanticsExtra.termsem_raconv	proved	no
+2026-11-30T05:22:44Z	holSemanticsExtra.termsem_aconv	proved	no
+2026-11-30T05:22:44Z	holSemanticsExtra.termsem_frees	proved	no
+2026-11-30T05:22:44Z	holSemanticsExtra.termsem_tyfrees	proved	no
+2026-11-30T05:22:44Z	holSemanticsExtra.termsem_extend	proved	no
+2026-11-30T05:22:44Z	holSemanticsExtra.satisfies_extend	proved	no
+2026-11-30T05:22:44Z	holSemanticsExtra.termsem_sig	proved	no
+2026-11-30T05:22:44Z	holSemanticsExtra.satisfies_sig	proved	no
+2026-11-30T05:22:44Z	holSemanticsExtra.term_valuation_exists	proved	no
+2026-11-30T05:22:44Z	holSemanticsExtra.valuation_exists	proved	no
+2026-11-30T05:22:44Z	holSemanticsExtra.extend_valuation_exists	proved	no
+2026-11-30T05:22:44Z	holSemanticsExtra.is_valuation_extend_sig	proved	no
+2026-11-30T05:22:44Z	holSemanticsExtra.satisfies_reduce	proved	no
+2026-11-30T05:22:44Z	holSemanticsExtra.models_reduce	proved	no
+2026-11-30T05:31:11Z	holSemanticsExtra.termsem_simple_subst	proved	no
+2026-11-30T05:31:11Z	holSemanticsExtra.termsem_VSUBST	proved	no	own VARIANT_THM'/VFREE_IN_VSUBST' helpers in Aux.PartB
+2026-11-30T05:41:44Z	holSemanticsExtra.termsem_simple_inst	proved	no
+2026-11-30T05:41:44Z	holSemanticsExtra.termsem_INST	proved	no	own INST_CORE_sem helper in Aux.PartB
+2026-11-30T05:41:44Z	holSemanticsExtra.termsem_typesem	proved	no	corrects row 23: now uses own Aux.PartB.ss_* set-theory lemmas, no setSpec sorry
+2026-11-30T05:41:44Z	holSemanticsExtra.termsem_typesem_matchable	proved	no	corrects row 24: via termsem_typesem, no sorry
+2026-11-30T05:41:44Z	holSemanticsExtra.termsem_equation	proved	no	corrects row 27: now uses own Aux.PartB.ss_* lemmas, no setSpec sorry

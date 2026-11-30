@@ -1,0 +1,19 @@
+{
+  "module": "CakeML.Candle.Standard.Semantics.HolSemanticsExtra",
+  "checked": 47,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "holSemanticsExtra.interprets_nil",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Candle/Standard/Semantics/HolSemanticsExtra.lean:354",
+      "hol4": "hol4/cakeml/candle/standard/semantics/holSemanticsExtraScript.sml:780",
+      "class": "V-P",
+      "explanation": "Lean permits U = Empty. The empty membership relation then satisfies is_set_theory, but no type valuation mlstring → Empty exists. Thus interprets0_poly holds vacuously. Taking γ constantly 0 and f constantly 1 makes the right side 0 = 1, so the equivalence is false. HOL4 types are nonempty, and the source derives this equivalence using the constant boolset valuation.",
+      "repair": "theorem interprets_nil {U α β : Type} [Nonempty U] (mem : U → U → Prop) :\n    setSpec.is_set_theory mem →\n    ∀ (γ : α → List U → β) (name : α) (f : List U → β),\n      interprets0_poly mem γ name [] f ↔ γ name [] = f [] := by\n  sorry",
+      "confidence": 1,
+      "lean_check": "import CakeML.Candle.Standard.Semantics.HolSemanticsExtra\n\nexample : False := by\n  let mem : Empty → Empty → Prop := fun _ _ => False\n  have hs : setSpec.is_set_theory mem := by\n    refine ⟨?_, ⟨fun x _ => x, ?_⟩, ⟨id, ?_⟩, ⟨id, ?_⟩, ⟨fun x _ => x, ?_⟩⟩\n    all_goals\n      intro x\n      cases x\n  have bad : (0 : Nat) = 1 :=\n    (holSemanticsExtra.interprets_nil mem hs (fun (_ : Unit) _ => (0 : Nat)) () (fun _ => 1)).mp (by\n      intro τ _\n      exact Empty.elim (τ (mlstring.mlit \"\")))\n  cases bad",
+      "hol4_check": "is_set_theory (mem:'U->'U->bool) ⇒ ∃τ:'U tyval. is_type_valuation τ"
+    }
+  ]
+}

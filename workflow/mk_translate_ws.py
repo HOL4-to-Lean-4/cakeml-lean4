@@ -304,7 +304,7 @@ def merge(a):
         print("warning: stage 1 wrote no lean/NAMES.tsv; starting from the template")
     for l in io.open(np_, encoding="utf-8").read().split("\n")[1:]:
         if l.strip():
-            k = l.split("\t")[0]
+            c = l.split("\t"); k = (c[0], c[2] if len(c) > 2 else "")   # (hol4, kind): a type and a constant may share a hol4 name
             names[k] = l
             order.append(k)
     for L in "ABCDEFGH":
@@ -319,8 +319,8 @@ def merge(a):
         wn = os.path.join(w, "lean", "NAMES.tsv")
         for l in (io.open(wn, encoding="utf-8").read().split("\n")[1:] if os.path.exists(wn) else []):
             if l.strip():
-                k = l.split("\t")[0]
-                if k in mine or k not in names:
+                c = l.split("\t"); k = (c[0], c[2] if len(c) > 2 else "")
+                if k[0] in mine or k not in names:
                     if k not in names:
                         order.append(k)
                     names[k] = l

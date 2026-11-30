@@ -35,6 +35,14 @@ The type-variable scan found 121 cases of lost polymorphism in the Sonnet transl
 | GPT-6.2 Astra (test, author's decision 29 Nov) | repaired, from the Opus state of B and C | B, C | the 52 remaining theorems all proved (B 75 min, C 60 min) |
 | Opus 5.5, 4 provers (Claude-only baseline) | unrepaired (before audit) | A-D | all proved except 18: 17 in part B (the prover stopped on its own after 824 turns and 126 minutes, saying it had run out of budget; no turn, time or cost limit was set and no usage limit was hit: `do_app` cases, `op_type_sound`, `exp_type_sound` and the theorems that depend on it), 1 refuted |
 
+Opus 5.5 ran at effort `high` in every run. In both translations it stalled at the same place: the case
+analysis of `do_app` (a match over all primitive operations). Its notes say `simp` and `split` cannot unfold `do_app`
+("matcher blow-up"). In the baseline, part B spent about half of its 450 edits on `SemanticPrimitivesProps.lean`
+over 824 turns and three context compactions (context up to 383K tokens). It then stopped on its own with the `do_app`
+theorems and everything that depends on them unproved. The Opus prover of the repaired part B had the same 23
+theorems left when it was paused. Astra proved them by first writing per-operation case lemmas
+(`CakeML/Aux/PartB/PrimitiveCases.lean`).
+
 The baseline prover refuted `evaluateProps.pmatch_not_type_error_EQ` of the unrepaired translation: for an empty type
 `α` its hypothesis is vacuous (HOL4 types are never empty). Astra had reported this, and repair round 1 added
 `[Nonempty α]`; the repaired statement was proved.

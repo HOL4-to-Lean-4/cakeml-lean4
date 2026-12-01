@@ -124,13 +124,15 @@ def main():
             blocking.append(("partial/opaque/unsafe", loc, 0, f"{n} ({c['kind']}{', unsafe/partial' if c['uns'] else ''})"))
     # ---- statements.jsonl against the Lean environment (reported) ----
     names = a.names or os.path.join(L, "NAMES.tsv")
-    nm, nmt = {}, {}
+    nm, nmt, nmth = {}, {}, {}   # constants/lib/ctor, types, theorems (one HOL4 name can be a constant and a theorem)
     if os.path.exists(names):
         for r_ in csv.reader(io.open(names, encoding="utf-8"), delimiter="\t"):
             if len(r_) >= 3 and r_[0] != "hol4" and not r_[0].startswith("#"):
                 v = (r_[1].replace("«", "").replace("»", ""), r_[2])
                 if r_[2] == "type":
                     nmt[r_[0]] = v          # a HOL4 type may share its name with a constant
+                elif r_[2] == "thm":
+                    nmth[r_[0]] = v         # e.g. holSyntaxLib$REV_ASSOCD is a constant and a theorem
                 else:
                     nm.setdefault(r_[0], v) if r_[2] in ("lib", "ctor") else nm.__setitem__(r_[0], v)
     else:
@@ -140,11 +142,11 @@ def main():
     elif a.statements:
         stfiles = a.statements
     else:                                   # milestones with at least one NAMES.tsv row for one of their theories
-        seen_thy = {k.split("$")[0] for k in list(nm) + list(nmt)}
+        seen_thy = {k.split("$")[0] for k in list(nm) + list(nmt) + list(nmth)}
         stfiles = modules.statements_files([m for m in modules.milestones()
                                             if {os.path.basename(s)[:-len("Script.sml")] for s in modules.theories(m)} & seen_thy] or ["milestone1"])
     stfiles = [p for p in stfiles if os.path.exists(p)]
-    if nm and stfiles:
+    if (nm or nmth) and stfiles:
         recs = [json.loads(x) for p in stfiles for x in io.open(p, encoding="utf-8")]
         thys = {r_["thy"] for r_ in recs}
         constkeys = {r_["thy"] + "$" + r_["name"] for r_ in recs if r_["kind"] == "constant"}
@@ -158,7 +160,7 @@ def main():
                 k = ("type", key)
             else:
                 continue
-            tab = nmt if k[0] == "type" else nm
+            tab = {"type": nmt, "thm": nmth}.get(k[0], nm)
             if key not in tab:
                 info.append(("UNMAPPED-" + k[0].upper(), r_["thy"], 0, key))
                 continue

@@ -7,7 +7,7 @@ usage: mk_prove_parts.py --translation LEANDIR --prefix NAME --root DIR [--state
 Each part gets ROOT/NAME_X (ws/, settings.json, meta.json). Its settings deny every sibling part and the
 single-workspace folder ROOT/NAME; its BRIEF.md gets a "Your part" section. --baseline drops the word
 "repaired" from the brief (for an unrepaired translation)."""
-import argparse, json, os, subprocess, sys
+import argparse, json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser()
@@ -17,8 +17,13 @@ ap.add_argument("--statements", nargs="+", default=None, help="statements.jsonl 
 ap.add_argument("--part", action="append", required=True)
 ap.add_argument("--model", default="claude-opus-5-5")
 ap.add_argument("--baseline", action="store_true")
+ap.add_argument("--milestone", help="milestone number for helper namespaces Aux.M<N>Part<X> (default: from --root .../cakeml_m<N>)")
 a = ap.parse_args()
 parts = dict(p.split("=", 1) for p in a.part)
+_m = a.milestone or (re.search(r"cakeml_m(\d+)", os.path.realpath(a.root)) or [None, None])[1]
+if not _m:
+    sys.exit("give --milestone N (helper namespaces are Aux.M<N>Part<X>)")
+TAG = f"M{_m}"
 root = os.path.realpath(a.root)
 for x in parts:
     out = os.path.join(root, f"{a.prefix}_{x}")
@@ -44,10 +49,11 @@ for x in parts:
     files = ", ".join(f"`CakeML/{f}.lean`" for f in parts[x].split(","))
     b += (f"\n\n## Your part\nThe theorems are split across {len(parts)} provers. Prove only the `sorry` theorems in these files "
           f"(paths under `lean/`): {files}. Theorems in other files may stay `sorry`; you may use them as lemmas. Do not edit "
-          f"other files except new helper files of your own under `lean/CakeML/Aux/Part{x}/` (import them where you need them). "
-          f"Every helper lemma, definition or instance you add must be declared in `namespace Aux.Part{x}` (so its full name is "
-          f"`Aux.Part{x}.foo`), never in the namespace `Aux` itself or in a namespace of a translated theory: the other parts add "
-          f"helpers in parallel, and unqualified `Aux.*` names of different parts clashed when the parts were merged. "
+          f"other files except new helper files of your own under `lean/CakeML/Aux/{TAG}Part{x}/` (import them where you need them). "
+          f"Every helper lemma, definition or instance you add must be declared in `namespace Aux.{TAG}Part{x}` (so its full name is "
+          f"`Aux.{TAG}Part{x}.foo`), never in the namespace `Aux` itself, in another `Aux.*` namespace, or in a namespace of a "
+          f"translated theory: other provers add helpers in parallel and earlier milestones have their own, and names clashed "
+          f"when parts were merged. "
           f"Run the build as `cd lean && lake build` (one command).\n")
     open(bp, "w").write(b)
     print("part", x, "->", out)

@@ -110,6 +110,9 @@ def main():
     src = tr if os.path.basename(tr) == "lean" else os.path.join(tr, "lean")
     name = a.name or os.path.basename(os.path.dirname(src))
     out = os.path.abspath(a.out or os.path.join(_WR, "prove_" + name))
+    # the work root is WORK_ROOT if set, else the folder that holds the workspace (milestone 2 built settings with the
+    # milestone-1 default and had to add the milestone-2 translation folders by hand)
+    wr = os.environ.get("WORK_ROOT", "").rstrip("/") or (os.path.dirname(out) if a.out else _WR)
     if os.path.exists(out):
         if not a.force:
             sys.exit("exists: " + out + " (use --force to rebuild)")
@@ -155,10 +158,14 @@ def main():
     # 4. brief
     shutil.copy(os.path.join(HERE, "briefs", "prove.md"), os.path.join(ws, "BRIEF.md"))
     # 5. settings (outside the workspace), report (no removed text)
-    deny = [os.path.expanduser("~/work"), "/root/upstream"] + ([] if _WR.startswith("/home/user/") else ["/home/user"]) + [REPO, os.path.dirname(REPO), "/mnt", os.path.expanduser("~/astra_ws"), _WR]
-    # the workspace itself is below WORK_ROOT: deny every sibling instead of the root
-    sib = [os.path.join(_WR, d) for d in (os.listdir(_WR) if os.path.isdir(_WR) else []) if os.path.join(_WR, d) != out]
-    deny = [d for d in deny if d != _WR and d != os.path.expanduser("~/work")] + sib + [os.path.join(_WR, "translate_sonnet"), os.path.join(_WR, "translate_opus")]
+    work = os.path.expanduser("~/work")
+    deny = ["/root/upstream"] + ([] if wr.startswith("/home/user/") else ["/home/user"]) + [REPO, os.path.dirname(REPO), "/mnt", os.path.expanduser("~/astra_ws"), os.path.expanduser("~/.codex-sss")]
+    # the workspace is below the work root: deny every sibling in it, and every other entry of ~/work (other milestones,
+    # hand-off archives), instead of the roots themselves
+    sib = [os.path.join(wr, d) for d in (os.listdir(wr) if os.path.isdir(wr) else []) if os.path.join(wr, d) != out]
+    if os.path.isdir(work) and os.path.realpath(wr).startswith(os.path.realpath(work) + "/"):
+        sib += [os.path.join(work, d) for d in os.listdir(work) if os.path.realpath(os.path.join(work, d)) != os.path.realpath(wr)]
+    deny += sib + [os.path.join(wr, "translate_sonnet"), os.path.join(wr, "translate_opus")]
     json.dump(settings(out, deny), io.open(os.path.join(out, "settings.json"), "w", encoding="utf-8"), indent=1)
     with io.open(os.path.join(out, "strip_report.tsv"), "w", encoding="utf-8", newline="\n") as f:
         f.write("file\tline\treason\n")

@@ -11,8 +11,8 @@ scripts, HOL4 proofs or earlier Lean proofs of these theorems anywhere. Your tas
 ## Frozen parts
 Do not change any definition, inductive type, opaque constant, notation, theorem statement, theorem name or
 import that exists now; only the proofs `by sorry` may be replaced. You may add new lemmas and helper
-definitions (only auxiliary, named `Aux.<something>`), in the same files or in new files under
-`lean/CakeML/Proofs/` imported where needed. After the run a script compares every frozen statement and
+definitions (only auxiliary: in the `Aux` namespace and folder that the section "Your part" names, if there is one,
+else named `Aux.<something>`), in the same files or in new files under `lean/CakeML/Proofs/` imported where needed. After the run a script compares every frozen statement and
 definition with the original; a change invalidates the run. Files elsewhere, git and the network are off limits.
 
 ## Rules

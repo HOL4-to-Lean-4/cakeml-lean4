@@ -50,9 +50,10 @@ reset time; `drive_translate.sh` reads the reset time itself. A model is not nee
 
 ## State at the end of milestone 2 (30 Nov)
 Milestone 2 is done (`runs/milestone2/RESULTS.md`). Next: milestone 3 (`small_big_decs_equiv`, parser `completeness`,
-`infer_prog_sound`, in order of new scripts) in a fresh thread. Before it: fix the scan's `REV_ASSOCD` false alarm
-(constant and theorem with one name), make `mk_prove_ws.py` take the work root from `--out`, and ask provers for helper
-namespaces `Aux.M<N>Part<X>`.
+`infer_prog_sound`, in order of new scripts) in a fresh thread. The three fixes listed after milestone 2 are done (1 December): the scan keeps theorems and
+constants with one HOL4 name apart (released `lean/` scans clean); `mk_prove_ws.py` takes the work root from
+`WORK_ROOT` or `--out` and denies every other entry of `~/work`; `mk_prove_parts.py` asks for helpers in
+`namespace Aux.M<N>Part<X>` (milestone from `--root .../cakeml_m<N>` or `--milestone`).
 
 ## State at the end of milestone 1 (29 Nov)
 Milestone 1 is done (`runs/milestone1/RESULTS.md`). Before milestone 2: write the Astra witness-check brief

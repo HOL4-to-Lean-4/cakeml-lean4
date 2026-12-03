@@ -107,3 +107,39 @@ Reviews: `candle-hol4-lean4-study/plan/v3/reuse_rule_astra_2026-11-27.md` and `r
     prompt, for a check from a different model family (Sol and Astra are both GPT models). The two audits are reported
     separately with their disagreements. Claude audits only the Sol arm, because it is not independent of the Claude
     translations. Records: `runs/milestone1_sol/`.
+    *Why:* a third translator from another model family shows whether the error profile measured on the Claude
+    translators (lost polymorphism first) is specific to them. One milestone is enough for that comparison and keeps the
+    cost bounded; the main protocol stays unchanged so the released translation is not affected. GPT_HH only, at the
+    author's request, so that every GPT call of the experiment goes through one gateway. Effort `high` and the
+    milestone-1 briefs and tooling match the Claude runs exactly; the tools paragraph must change because Codex has
+    different tools, and nothing else does.
+    *Why two audits (24):* Astra alone keeps the numbers comparable with the other arms but is a same-family check of a GPT
+    translation; Claude alone would be comparable to nothing. Both together give comparability and a cross-family check,
+    and their disagreements measure how much an audit result depends on the auditor's family.
+25. **Number of stage-2 parts** (rule written down 3 December; author agreed to keep 4 for milestone 1): stage 2 splits a
+    milestone's modules into 4 parts, balanced by theorem count (largest module first), and every translator of the
+    milestone gets the identical split. The number 4 was set by the orchestrating session when it wrote the stage-2 tooling
+    (27 November); no reason was written down then. The reasons that hold: the cloud machine has 4 cores and each part runs
+    one Lean process, so 4 parts use the machine fully without Lean processes competing; 4 runs keep a part of milestone 1
+    near 280 statements, fewer than a single 1,131-statement run, which would pass through several context compactions;
+    every extra part adds a merge point where parts can clash (milestone 1: Sonnet's parts A and B both added
+    `sorting.PERM`). Because the split is by whole module, a large module can unbalance the parts (milestone 2: 237 of 381
+    theorems in part A); the split is reported per milestone with per-part results (theorems, added definitions, merge
+    clashes). The model comparison within a milestone does not depend on the split, since all arms share it.
+26. **Sensitivity check of the part count** (author, 3 December): on one later milestone, the smallest by stage-2
+    theorem count, Opus 5.5 runs stage 2 a second time with 8 parts, starting from the same stage-1 workspace, and the
+    result is audited by Astra with the same protocol. Compared with the 4-part run: audit findings by class, added
+    definitions, merge clashes, build result, tokens and cost. *Why:* the part count is the one stage-2 parameter that can
+    change a translation without changing the model; starting from the same stage-1 output isolates it; Opus because its
+    translation is the one carried forward; 8 because it doubles the count and stays a single run per part. The 8-part
+    translation is measured only and is not repaired, proved or released.
+27. **Operational choices of the Sol run** (orchestrating session, 3 December, reported here so each has its reason):
+    (a) a Sol run that ends without a final answer (gateway error) continues in a new Codex session with the fixed
+    "continue" prompt; a run that ends with a final answer is finished. This mirrors the Claude runs, which were resumed
+    only after usage limits and never after they had stopped on their own. (b) Sol runs in a private mount namespace that
+    shows only its workspace and the Lean toolchain, the equivalent of the Claude permission settings, and Codex's
+    `workspace-write` sandbox blocks the network as the Claude settings did. (c) The Batteries copy in the Sol workspace
+    keeps its `.git` folder: without network, Lake otherwise tries to clone Batteries again; the Batteries commit is the
+    same. (d) Audit units run 5 at a time (author: "parallelize to speed up"); the units are independent calls with the
+    same inputs, so order and concurrency do not change what each auditor sees. Stage 1 stays a single run, as for the
+    Claude arms.

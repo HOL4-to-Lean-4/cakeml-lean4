@@ -32,23 +32,23 @@ gateway, and each run's log records the model the gateway reported (always the r
    The same error class leads in all three Claude and GPT translations, so it is a property of the task (HOL4's implicit
    type variables, which a translator must make explicit) more than of one model family. Astra's low count shows a
    model can avoid most of it.
-5. **Audit by Astra (same protocol as the Opus and Sonnet arms): 155 findings.** Of these, 77 are V-C findings on
-   HOL4's datatype-internal constants (`*_REP`, `*_ABS`, `*_CONS`), and 78 are V-P findings (55 on definitions, 23 on
-   theorems). For comparison, Astra reported 40 on Opus and 113 on Sonnet, none on internal constants. The 77 have one
-   cause: Sol gave Lean definitions to 127 internal constants that HOL4's `Datatype` package generates, while Opus mapped
-   2 of 135 and wrote `-` for the rest. HOL4 saves only the bijection laws of these constants. A concrete Lean
-   definition fixes values those laws leave open, which is a V-C by the letter of the contract. Astra's own stage-1
-   translation also defined 124 of them, so this is a habit shared by both GPT translators. It is a modelling choice
-   with no effect on any CakeML theorem; it shows that the contract text does not yet say whether internal constants
-   are in scope.
-6. **The Claude audit agrees on the substantive findings and differs on the internal constants.** Claude reported 61
-   findings: 54 V-P and 7 V-C on internal constants. Matched by declaration, 49 are shared, 106 are Astra-only and 12 are
-   Claude-only. Leaving the internal constants aside, the two audits share 42 V-P findings, Astra alone has 36 and Claude
-   alone 12. All 12 Claude-only findings are lost polymorphism confirmed by the scan, 8 of them in
-   `TypeSoundInvariants`, a module where Astra reported nothing. Of Astra's 36 lone V-P findings, the scan confirms 16;
-   the other 20 are meaning differences (for example a premise that changed scope in `nsAll2_nsLookup_none`, the
-   first finding both auditors share). Most of the disagreement is therefore about scope (whether internal constants
-   count) and coverage (each auditor skips some modules), not about contested verdicts.
+5. **Audit by Astra (same protocol as the Opus and Sonnet arms): 78 counted findings, plus 77 on datatype internals.**
+   The 78 are V-P findings (55 on definitions, 23 on theorems); Astra reported 40 on Opus and 113 on Sonnet, so Sol again
+   sits between them. The other 77 are V-C findings on constants that HOL4's `Datatype` package generates for its own
+   encoding (`*_REP`, `*_ABS`, `*_CONS`). Sol gave Lean definitions to 127 of them (Astra as translator to 124), while Opus
+   mapped 2 of 135 and wrote `-` for the rest. HOL4 saves only the bijection laws of these constants, so a concrete Lean
+   value fixes what HOL4 leaves open: a V-C by the letter of the contract, but about an encoding detail that no CakeML
+   theorem mentions and that a Lean `inductive` does not have. DECISIONS 29 therefore lists such findings separately and
+   does not count them (they are marked `"internal": true` in `compare.json`). Without that rule the GPT arm would be
+   ranked by a modelling habit, not by fidelity.
+6. **The Claude audit agrees on most counted findings and adds a module Astra skipped.** Claude reported 54 counted
+   findings (plus 7 on internals). 42 are shared with Astra, 36 are Astra-only and 12 Claude-only. All 12 Claude-only
+   findings are lost polymorphism confirmed by the scan, 8 of them in `TypeSoundInvariants`, where Astra reported
+   nothing. Of Astra's 36 lone findings the scan confirms 16; the other 20 are meaning differences (for example a premise
+   whose scope changed in `nsAll2_nsLookup_none`). So the two auditors rarely contradict each other: the disagreement
+   is mostly coverage, each one skipping places the other checks, and on internals it was scope (Claude reported only
+   7 of the 77, as if it judged them out of scope too). This is why a second auditor from another family adds findings
+   rather than noise.
 7. **Neither audit finds every scan-confirmed case.** Of the 97 lost-polymorphism cases, Astra flags 53, Claude 49 and
    the two together 65; 32 are missed by both. This supports keeping the deterministic scan as a separate step: the
    audit models report what they notice, and a fixed check finds the systematic class completely.

@@ -155,3 +155,13 @@ Reviews: `candle-hol4-lean4-study/plan/v3/reuse_rule_astra_2026-11-27.md` and `r
     the first stop is kept (`translate_sol/ws1_firststop/`) and reported, because stopping early with a green build and
     missing modules is itself a result: it is the failure mode the scans and the audit exist to catch. The stage 2
     started on the first-stop output was stopped and discarded.
+29. **Datatype-internal constants are outside the fidelity count** (orchestrating session, 3 December; the author
+    delegated the choice): findings on the constants that HOL4's `Datatype` package generates for its own construction
+    (`*_REP`, `*_ABS`, `*_CONS`, `*_TY_DEF`, `*_repfns`) are not counted as V-P or V-C. They are listed separately in each
+    results file, so nothing is hidden. The audit and translation briefs stay unchanged, so audits remain comparable
+    with milestones 1 and 2; the rule applies when findings are counted (`workflow/sol/compare_audits.py --internal`).
+    *Why:* these constants exist only inside HOL4's encoding of a datatype into its logic. No CakeML theorem mentions
+    them, and a Lean `inductive` has no counterpart, so any Lean value for them is an artefact of how a translator chose
+    to model HOL4 internals. Counting them would rank translators by that modelling choice (the GPT translators defined
+    over 120 of them, Opus 2) and not by fidelity on the CakeML vocabulary. They matter only if a later milestone states
+    a theorem about them; the scan would then report the constant as used, and the rule is revisited.

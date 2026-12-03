@@ -92,3 +92,18 @@ Reviews: `candle-hol4-lean4-study/plan/v3/reuse_rule_astra_2026-11-27.md` and `r
 22. **Base of later milestones** (orchestrating session, milestone 2): both translators start from the released
     translation of earlier milestones, which stays frozen (`workflow/check_frozen.py`), so the two translations differ only
     in the new modules.
+
+## 3 December 2026 (addendum: extra experiment, main protocol unchanged)
+
+23. **Sol translation arm, milestone 1 only** (author): every milestone keeps the main setup (Sonnet and Opus translate,
+    Astra audits both, Neon samples, Astra proves the repaired Opus translation). As an extra comparison, GPT-6.2 Sol
+    translates milestone 1 once more, from the same inputs, briefs and rules as the two Claude translators (full HOL4
+    scripts with proofs, no proving hints). The workspace is built with the milestone-1 tooling (commit `e175820`). The
+    only brief change: the tools paragraph names the Codex tools (shell, `apply_patch`) in place of Claude Code's
+    (`workflow/sol/codex_brief.py`). All GPT calls go through GPT_HH (author, 3 December), no SSS fallback. The Sol
+    arm is not repaired or proved unless the author asks.
+24. **Two audits of the Sol arm** (author, 3 December): Astra audits it with the milestone-1 protocol (same units and
+    prompt), for comparability with the Opus and Sonnet arms; Claude Opus 5.5 audits the same units with the same
+    prompt, for a check from a different model family (Sol and Astra are both GPT models). The two audits are reported
+    separately with their disagreements. Claude audits only the Sol arm, because it is not independent of the Claude
+    translations. Records: `runs/milestone1_sol/`.

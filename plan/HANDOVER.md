@@ -29,6 +29,13 @@ Start each milestone in a fresh session or thread and read only this file, `plan
 11. Merge proofs, `scan.py --phase proved`, `check_proved.py` (statements and definitions unchanged), transcript scan; ledger (`ledger.py --merge`
     per resumed session: cost is cumulative within a session); records in `runs/milestone<N>/`; push.
 
+## Added 3 December (DECISIONS 23-27)
+- Every decision needs a written reason (author, 3 Dec): add a *Why:* line to each new DECISIONS item.
+- Stage 2 keeps 4 parts, identical for all arms; report the split and per-part results (DECISIONS 25).
+- On the smallest later milestone by stage-2 theorem count, also run Opus stage 2 with 8 parts from the same stage-1
+  workspace and audit it with Astra (DECISIONS 26). Measured only.
+- The Sol arm (DECISIONS 23-24) is milestone 1 only; records in `runs/milestone1_sol/`.
+
 ## Watching long jobs (author, 29 Nov)
 No polling turns. Start a background wait that uses no tokens (`while pgrep -f drive_part.sh ...; do sleep 60; done`,
 2-hour limit) and let its end wake the session. For usage-limit waits longer than that, schedule a wake-up at the

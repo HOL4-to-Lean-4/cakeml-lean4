@@ -143,3 +143,15 @@ Reviews: `candle-hol4-lean4-study/plan/v3/reuse_rule_astra_2026-11-27.md` and `r
     same. (d) Audit units run 5 at a time (author: "parallelize to speed up"); the units are independent calls with the
     same inputs, so order and concurrency do not change what each auditor sees. Stage 1 stays a single run, as for the
     Claude arms.
+28. **Continuation rounds for the Codex translators** (author, 3 December, "claude models do get the continue
+    implicitly"): Sol's stage 1 ended on its own after one 52-minute session with 7 of 25 modules empty. The Claude
+    translators of milestone 1 were cut by usage limits into 5 (Opus) and 3 (Sonnet) sessions, each resumed with "continue
+    the task", so they received continuation prompts that Sol had not. Sol (and Astra, when it translates) therefore gets
+    continuation rounds: a new Codex session with "Continue the task of BRIEF.md from where you stopped; check the current
+    state of lean/ first. Same rules as before." (the Claude resume text without its usage-limit clause, which would be
+    false here), until a round changes no file or after 4 rounds (`workflow/sol/continue_sol.sh`).
+    *Why:* it gives the Codex runs the same number of nudges the Claude runs received at most (Opus: 4 resumes); a round
+    with no file change shows the model regards the task as done, so further rounds would only cost tokens. The state at
+    the first stop is kept (`translate_sol/ws1_firststop/`) and reported, because stopping early with a green build and
+    missing modules is itself a result: it is the failure mode the scans and the audit exist to catch. The stage 2
+    started on the first-stop output was stopped and discarded.

@@ -4,7 +4,7 @@ set -uo pipefail
 export PATH=$HOME/.elan/bin:$PATH WORK_ROOT=/root/work/cakeml_m1
 T=$WORK_ROOT/translate_sol; S=/home/user/cakeml-lean4/workflow/sol; L=/root/work/sol_pipeline.log
 log() { echo "$(date -u +%FT%TZ) $*" >> $L; }
-while pgrep -f "drive_sol.sh $T ws1" >/dev/null; do sleep 60; done
+bash $S/continue_sol.sh $T ws1 >> $L 2>&1
 (cd $T/ws1/lean && timeout 3600 lake build > $T/ws1_build.log 2>&1) && log "ws1 build ok" || { log "ws1 build FAILED; stop"; exit 1; }
 cd /root/m1tools && python3 workflow/mk_translate_ws.py stage2 sol >> $L 2>&1 || { log "stage2 ws failed"; exit 1; }
 for P in A B C D; do python3 $S/codex_brief.py $T/ws2$P/BRIEF.md >> $L; done

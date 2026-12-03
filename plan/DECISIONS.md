@@ -102,18 +102,18 @@ Reviews: `candle-hol4-lean4-study/plan/v3/reuse_rule_astra_2026-11-27.md` and `r
     only brief change: the tools paragraph names the Codex tools (shell, `apply_patch`) in place of Claude Code's
     (`workflow/sol/codex_brief.py`). All GPT calls go through GPT_HH (author, 3 December), no SSS fallback. The Sol
     arm is not repaired or proved unless the author asks.
-24. **Two audits of the Sol arm** (author, 3 December): Astra audits it with the milestone-1 protocol (same units and
-    prompt), for comparability with the Opus and Sonnet arms; Claude Opus 5.5 audits the same units with the same
-    prompt, for a check from a different model family (Sol and Astra are both GPT models). The two audits are reported
-    separately with their disagreements. Claude audits only the Sol arm, because it is not independent of the Claude
-    translations. Records: `runs/milestone1_sol/`.
     *Why:* a third translator from another model family shows whether the error profile measured on the Claude
     translators (lost polymorphism first) is specific to them. One milestone is enough for that comparison and keeps the
     cost bounded; the main protocol stays unchanged so the released translation is not affected. GPT_HH only, at the
     author's request, so that every GPT call of the experiment goes through one gateway. Effort `high` and the
     milestone-1 briefs and tooling match the Claude runs exactly; the tools paragraph must change because Codex has
     different tools, and nothing else does.
-    *Why two audits (24):* Astra alone keeps the numbers comparable with the other arms but is a same-family check of a GPT
+24. **Two audits of the Sol arm** (author, 3 December): Astra audits it with the milestone-1 protocol (same units and
+    prompt), for comparability with the Opus and Sonnet arms; Claude Opus 5.5 audits the same units with the same
+    prompt, for a check from a different model family (Sol and Astra are both GPT models). The two audits are reported
+    separately with their disagreements. Claude audits only the Sol arm, because it is not independent of the Claude
+    translations. Records: `runs/milestone1_sol/`.
+    *Why:* Astra alone keeps the numbers comparable with the other arms but is a same-family check of a GPT
     translation; Claude alone would be comparable to nothing. Both together give comparability and a cross-family check,
     and their disagreements measure how much an audit result depends on the auditor's family.
 25. **Number of stage-2 parts** (rule written down 3 December; author agreed to keep 4 for milestone 1): stage 2 splits a

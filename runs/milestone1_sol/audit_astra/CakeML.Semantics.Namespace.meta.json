@@ -1,0 +1,41 @@
+{
+ "requested_model": "gpt-6.2-astra",
+ "reported_model": "gpt-6.2-astra",
+ "probe": {
+  "requested_model": "gpt-6.2-astra",
+  "reported_model": "gpt-6.2-astra",
+  "response_id": "resp_0c2314e9854a48ff016b11111e991c87d1bd5b80de5cb6b19d",
+  "status": "completed",
+  "usage": {
+   "input_tokens": 5074,
+   "input_tokens_details": {
+    "cached_tokens": 4864,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 5,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 5079
+  },
+  "seconds": 9.3,
+  "gateway": "api.hanhegufei.online",
+  "utc": "2026-12-03T06:50:15Z",
+  "answer": "OK"
+ },
+ "via": "codex exec + GPT_HH gateway",
+ "gateway": "GPT_HH",
+ "usage": {
+  "input_tokens": 214347,
+  "cached_input_tokens": 182400,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 4112,
+  "reasoning_output_tokens": 2031
+ },
+ "seconds": 95,
+ "rc": 0
+}

@@ -1,0 +1,396 @@
+level	check	where	line	detail
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$WORD_LS_IMP -> misc.WORD_LS_IMP: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$v2w_sing -> misc.v2w_sing: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$shift_right_rwt -> misc.shift_right_rwt: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$shift_left_rwt -> misc.shift_left_rwt: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$read_bytearray_no_wrap -> misc.read_bytearray_no_wrap: HOL4 2 type variable(s), Lean 1 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$read_bytearray_LENGTH -> misc.read_bytearray_LENGTH: HOL4 2 type variable(s), Lean 1 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$read_bytearray_IMP_mem_SOME -> misc.read_bytearray_IMP_mem_SOME: HOL4 2 type variable(s), Lean 1 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$mem_eq_imp_asm_write_bytearray_eq -> misc.mem_eq_imp_asm_write_bytearray_eq: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$IN_all_words -> misc.IN_all_words: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$good_dimindex_get_byte_set_byte -> misc.good_dimindex_get_byte_set_byte: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$get_byte_set_byte_diff -> misc.get_byte_set_byte_diff: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$bytes_in_memory_in_domain -> misc.bytes_in_memory_in_domain: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$bytes_in_memory_EL -> misc.bytes_in_memory_EL: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$bytes_in_memory_change_mem -> misc.bytes_in_memory_change_mem: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$bytes_in_memory_APPEND -> misc.bytes_in_memory_APPEND: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$bytes_in_mem_IMP -> misc.bytes_in_mem_IMP: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$byte_align_IN_IMP_IN_range -> misc.byte_align_IN_IMP_IN_range: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$asm_write_bytearray_unchanged_alt -> misc.asm_write_bytearray_unchanged_alt: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$asm_write_bytearray_unchanged_all_words -> misc.asm_write_bytearray_unchanged_all_words: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$asm_write_bytearray_unchanged -> misc.asm_write_bytearray_unchanged: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$asm_write_bytearray_id -> misc.asm_write_bytearray_id: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$asm_write_bytearray_EL -> misc.asm_write_bytearray_EL: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$asm_write_bytearray_append -> misc.asm_write_bytearray_append: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$arith_shift_right_rwt -> misc.arith_shift_right_rwt: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$word_list_exists -> misc.word_list_exists: HOL4 2 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$word_list -> misc.word_list: HOL4 2 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$sum_cmp -> misc.sum_cmp: HOL4 4 type variable(s), Lean 2 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$shift_right -> misc.shift_right: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$shift_left -> misc.shift_left: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$read_bytearray -> misc.read_bytearray: HOL4 2 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$good_dimindex -> misc.good_dimindex: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$bytes_in_memory -> misc.bytes_in_memory: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$bytes_in_mem -> misc.bytes_in_mem: HOL4 2 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$asm_write_bytearray -> misc.asm_write_bytearray: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$arith_shift_right -> misc.arith_shift_right: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Misc.Misc	0	misc$all_words -> misc.all_words: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Basis.Pure.Mllist	0	mllist$cpn_to_reln -> mllist.cpn_to_reln: HOL4 2 type variable(s), Lean 1 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Basis.Pure.Mllist	0	mllist$collate -> mllist.collate: HOL4 2 type variable(s), Lean 1 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Basis.Pure.Mlstring	0	mlstring$translate_aux -> mlstring.translate_aux: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.FpSem	0	fpSem$fp_top_comp -> fpSem.fp_top_comp: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.LexerFun	0	lexer_fun$toplevel_semi_dex -> lexer_fun.toplevel_semi_dex: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.LexerFun	0	lexer_fun$split_top_level_semi -> lexer_fun.split_top_level_semi: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.LexerFun	0	lexer_fun$read_Ident_ret -> lexer_fun.read_Ident_ret: HOL4 2 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.SemanticPrimitives	0	semanticPrimitives$unsafe_index_bound -> semanticPrimitives.unsafe_index_bound: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.SemanticPrimitives	0	semanticPrimitives$thunk_op -> semanticPrimitives.thunk_op: HOL4 2 type variable(s), Lean 1 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.SemanticPrimitives	0	semanticPrimitives$recordtype.state.seldef.ffi_fupd -> semanticPrimitives.state.ffi_fupd: HOL4 2 type variable(s), Lean 1 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.SemanticPrimitives	0	semanticPrimitives$recordtype.sem_env.seldef.v_fupd -> semanticPrimitives.sem_env.v_fupd: HOL4 2 type variable(s), Lean 1 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.SemanticPrimitives	0	semanticPrimitives$index_witness_length -> semanticPrimitives.index_witness_length: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.SemanticPrimitives	0	semanticPrimitives$do_unsafe_index_test -> semanticPrimitives.do_unsafe_index_test: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.SemanticPrimitives	0	semanticPrimitives$do_unsafe_index_arith -> semanticPrimitives.do_unsafe_index_arith: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.SemanticPrimitives	0	semanticPrimitives$do_if -> semanticPrimitives.do_if: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.SemanticPrimitives	0	semanticPrimitives$con_arity -> semanticPrimitives.con_arity: HOL4 2 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.SemanticPrimitives	0	semanticPrimitives$build_constrs -> semanticPrimitives.build_constrs: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.Evaluate	0	evaluate$fix_clock -> evaluate.fix_clock: HOL4 3 type variable(s), Lean 2 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.TypeSystem	0	typeSystem$build_ctor_tenv -> typeSystem.build_ctor_tenv: HOL4 5 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.Proofs.TypeSoundInvariants	0	typeSoundInvariants$type_ctor -> typeSoundInvariants.type_ctor: HOL4 5 type variable(s), Lean 1 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.Proofs.TypeSoundInvariants	0	typeSoundInvariants$tenv_val_ok -> typeSoundInvariants.tenv_val_ok: HOL4 2 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.Proofs.TypeSoundInvariants	0	typeSoundInvariants$tenv_ctor_ok -> typeSoundInvariants.tenv_ctor_ok: HOL4 3 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.Proofs.TypeSoundInvariants	0	typeSoundInvariants$tenv_abbrev_ok -> typeSoundInvariants.tenv_abbrev_ok: HOL4 2 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.Proofs.TypeSoundInvariants	0	typeSoundInvariants$ctMap_has_exns -> typeSoundInvariants.ctMap_has_exns: HOL4 2 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.Proofs.TypeSoundInvariants	0	typeSoundInvariants$ctMap_has_bools -> typeSoundInvariants.ctMap_has_bools: HOL4 2 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.Proofs.TypeSoundInvariants	0	typeSoundInvariants$consistent_ctMap -> typeSoundInvariants.consistent_ctMap: HOL4 4 type variable(s), Lean 1 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.Proofs.TypeSoundInvariants	0	typeSoundInvariants$add_tenvE -> typeSoundInvariants.add_tenvE: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_Plist_thm -> cmlPtreeConversion.ptree_Plist_thm: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_ModPath_StructName -> cmlPtreeConversion.ptree_ModPath_StructName: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_ModPath_nonempty -> cmlPtreeConversion.ptree_ModPath_nonempty: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_ModPath_LongidT -> cmlPtreeConversion.ptree_ModPath_LongidT: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$tokcheckl -> cmlPtreeConversion.tokcheckl: HOL4 3 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$tokcheck -> cmlPtreeConversion.tokcheck: HOL4 3 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$singleSymP -> cmlPtreeConversion.singleSymP: HOL4 3 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_V -> cmlPtreeConversion.ptree_V: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_UQTyop -> cmlPtreeConversion.ptree_UQTyop: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_UQConstructorName -> cmlPtreeConversion.ptree_UQConstructorName: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_TyvarN -> cmlPtreeConversion.ptree_TyvarN: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_Typelist2 -> cmlPtreeConversion.ptree_Typelist2: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_TypeList1 -> cmlPtreeConversion.ptree_TypeList1: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_Type -> cmlPtreeConversion.ptree_Type: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_Tyop -> cmlPtreeConversion.ptree_Tyop: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_TbaseList -> cmlPtreeConversion.ptree_TbaseList: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_StructName -> cmlPtreeConversion.ptree_StructName: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_Plist -> cmlPtreeConversion.ptree_Plist: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_PbaseList1 -> cmlPtreeConversion.ptree_PbaseList1: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_Pattern -> cmlPtreeConversion.ptree_Pattern: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_PType -> cmlPtreeConversion.ptree_PType: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_PTbase -> cmlPtreeConversion.ptree_PTbase: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_OptTypEqn -> cmlPtreeConversion.ptree_OptTypEqn: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_OpID -> cmlPtreeConversion.ptree_OpID: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_Op -> cmlPtreeConversion.ptree_Op: HOL4 2 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_ModPath -> cmlPtreeConversion.ptree_ModPath: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_FQV -> cmlPtreeConversion.ptree_FQV: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_Eliteral -> cmlPtreeConversion.ptree_Eliteral: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_Dconstructor -> cmlPtreeConversion.ptree_Dconstructor: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_ConstructorName -> cmlPtreeConversion.ptree_ConstructorName: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$mFUPD_HD -> cmlPtreeConversion.mFUPD_HD: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.Semantics	0	semantics$recordtype.state.seldef.sem_st_fupd -> semantics.state.sem_st_fupd: HOL4 2 type variable(s), Lean 1 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$shift_lookup -> semanticPrimitivesProps.shift_lookup: HOL4 1 type variable(s), Lean 0 type binder(s)
+BLOCKING	TYVARS-LOST	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$ctors_of_tdef -> semanticPrimitivesProps.ctors_of_tdef: HOL4 4 type variable(s), Lean 0 type binder(s)
+info	TYVARS	CakeML.Misc.Misc	0	misc$SWAP_IMP -> misc.SWAP_IMP: HOL4 0 type variable(s), Lean 3 type binder(s)
+info	MISSING-THM	misc	0	misc$steps_rel_def -> -
+info	MISSING-THM	misc	0	misc$SmartAppend_def -> -
+info	MISSING-THM	misc	0	misc$shift_right_def -> -
+info	MISSING-THM	misc	0	misc$shift_left_def -> -
+info	STMT-CONSTS	CakeML.Misc.Misc	0	misc$read_bytearray_no_wrap -> misc.read_bytearray_no_wrap: missing in Lean ['misc.read_bytearray']; extra in Lean []
+info	STMT-CONSTS	CakeML.Misc.Misc	0	misc$read_bytearray_LENGTH -> misc.read_bytearray_LENGTH: missing in Lean ['misc.read_bytearray']; extra in Lean []
+info	STMT-CONSTS	CakeML.Misc.Misc	0	misc$read_bytearray_IMP_mem_SOME -> misc.read_bytearray_IMP_mem_SOME: missing in Lean ['misc.read_bytearray']; extra in Lean []
+info	STMT-CONSTS	CakeML.Misc.Misc	0	misc$NOT_MEM_findi_IFF -> misc.NOT_MEM_findi_IFF: missing in Lean []; extra in Lean ['misc.find_index']
+info	STMT-CONSTS	CakeML.Misc.Misc	0	misc$NOT_MEM_findi -> misc.NOT_MEM_findi: missing in Lean []; extra in Lean ['misc.find_index']
+info	MISSING-THM	misc	0	misc$Lnext_def -> -
+info	MISSING-THM	misc	0	misc$is_subseq_def -> -
+info	TYVARS	CakeML.Misc.Misc	0	misc$IMP_IMP -> misc.IMP_IMP: HOL4 0 type variable(s), Lean 3 type binder(s)
+info	STMT-CONSTS	CakeML.Misc.Misc	0	misc$findi_APPEND -> misc.findi_APPEND: missing in Lean []; extra in Lean ['misc.find_index']
+info	MISSING-THM	misc	0	misc$eq_shape_def -> -
+info	MISSING-THM	misc	0	misc$copy_shape_def -> -
+info	MISSING-THM	misc	0	misc$arith_shift_right_def -> -
+info	MISSING-THM	misc	0	misc$any_word64_ror_def -> -
+info	MISSING-THM	misc	0	misc$anub_def -> -
+info	MISSING-THM	namespace	0	namespace$nsMap_def -> -
+info	MISSING-THM	namespace	0	namespace$nsLookupMod_def -> -
+info	MISSING-THM	namespace	0	namespace$nsLookup_def -> -
+info	MISSING-THM	namespace	0	namespace$nsAppend_def -> -
+info	MISSING-THM	mllist	0	mllist$tabulate_aux_def -> -
+info	MISSING-THM	mllist	0	mllist$intersperse_def -> -
+info	MISSING-THM	mllist	0	mllist$collate_def -> -
+info	MISSING-THM	mlstring	0	mlstring$tokens_aux_def -> -
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$tokens_append -> mlstring.tokens_append: missing in Lean ['mlstring.chr_to_str']; extra in Lean []
+info	MISSING-THM	mlstring	0	mlstring$tokens_alt_aux_def -> -
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$substring_too_long -> mlstring.substring_too_long: missing in Lean ['mlstring.mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$substring_1_strsub -> mlstring.substring_1_strsub: missing in Lean ['mlstring.chr_to_str']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$substring_0 -> mlstring.substring_0: missing in Lean ['mlstring.mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$strlit_STRCAT -> mlstring.strlit_STRCAT: missing in Lean ['mlstring.mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$strlit_le_strlit -> mlstring.strlit_le_strlit: missing in Lean ['mlstring.mlstring.implode', 'mlstring.mlstring_le']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$strlen_toString -> mlstring.strlen_toString: missing in Lean ['mlstring.chr_to_str']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$strcat_nil -> mlstring.strcat_nil: missing in Lean ['mlstring.mlstring.implode']; extra in Lean []
+info	MISSING-THM	mlstring	0	mlstring$str_findi_def -> -
+info	MISSING-THM	mlstring	0	mlstring$splitl_aux_def -> -
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$mlstring_lt_trans -> mlstring.mlstring_lt_trans: missing in Lean ['mlstring.mlstring_lt']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$mlstring_lt_nonrefl -> mlstring.mlstring_lt_nonrefl: missing in Lean ['mlstring.mlstring_lt']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$mlstring_lt_cases -> mlstring.mlstring_lt_cases: missing in Lean ['mlstring.mlstring_lt']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$mlstring_lt_antisym -> mlstring.mlstring_lt_antisym: missing in Lean ['mlstring.mlstring_lt']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$mlstring_le_thm -> mlstring.mlstring_le_thm: missing in Lean ['mlstring.mlstring_le', 'mlstring.mlstring_lt']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$mlstring_gt_thm -> mlstring.mlstring_gt_thm: missing in Lean ['mlstring.mlstring_lt']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$mlstring_ge_thm -> mlstring.mlstring_ge_thm: missing in Lean ['mlstring.mlstring_le']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$mlstring_common_char_prefix -> mlstring.mlstring_common_char_prefix: missing in Lean ['mlstring.mlstring.implode']; extra in Lean []
+info	MISSING-THM	mlstring	0	mlstring$make_app_list_ann_def -> -
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$isSubstring_SEG -> mlstring.isSubstring_SEG: missing in Lean ['mlstring.mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$isStringThere_SEG -> mlstring.isStringThere_SEG: missing in Lean ['mlstring.mlstring.implode']; extra in Lean []
+info	MISSING-THM	mlstring	0	mlstring$fields_alt_aux_def -> -
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$explode_toString -> mlstring.explode_toString: missing in Lean ['mlstring.chr_to_str']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$explode_thm -> mlstring.explode_thm: missing in Lean ['mlstring.mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$explode_aux_thm -> mlstring.explode_aux_thm: missing in Lean ['mlstring.mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$exists_mlstring -> mlstring.exists_mlstring: missing in Lean ['mlstring.mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$concat_nil -> mlstring.concat_nil: missing in Lean ['mlstring.mlstring.implode']; extra in Lean []
+info	MISSING-THM	mlstring	0	mlstring$compare_aux_def -> -
+info	MISSING-THM	ast	0	ast$pat_bindings_def -> -
+info	MISSING-THM	ast	0	ast$every_exp_def -> -
+info	MISSING-THM	ast	0	ast$dopen_free_dec_def -> -
+info	UNMAPPED-CONST	fpSem	0	fpSem$fp_cmp
+info	MISSING-THM	lexer_fun	0	lexer_fun$toplevel_semi_dex_def -> -
+info	MISSING-THM	lexer_fun	0	lexer_fun$split_top_level_semi_def -> -
+info	MISSING-THM	lexer_fun	0	lexer_fun$skip_comment_def -> -
+info	MISSING-THM	lexer_fun	0	lexer_fun$read_string_def -> -
+info	MISSING-THM	lexer_fun	0	lexer_fun$read_Ident_def -> -
+info	MISSING-THM	lexer_fun	0	lexer_fun$next_sym_def -> -
+info	MISSING-THM	lexer_fun	0	lexer_fun$next_loc_def -> -
+info	MISSING-THM	lexer_fun	0	lexer_fun$next_line_def -> -
+info	MISSING-THM	lexer_fun	0	lexer_fun$mkCharS_def -> -
+info	MISSING-THM	lexer_fun	0	lexer_fun$lexer_fun_aux_def -> -
+info	MISSING-THM	tokenUtils	0	tokenUtils$isWordT_def -> -
+info	MISSING-THM	tokenUtils	0	tokenUtils$isWhitespaceT_def -> -
+info	MISSING-THM	tokenUtils	0	tokenUtils$isTyvarT_def -> -
+info	MISSING-THM	tokenUtils	0	tokenUtils$isSymbolT_def -> -
+info	MISSING-THM	tokenUtils	0	tokenUtils$isString_def -> -
+info	MISSING-THM	tokenUtils	0	tokenUtils$isLongidT_def -> -
+info	MISSING-THM	tokenUtils	0	tokenUtils$isInt_def -> -
+info	MISSING-THM	tokenUtils	0	tokenUtils$isCharT_def -> -
+info	MISSING-THM	tokenUtils	0	tokenUtils$isAlphaT_def -> -
+info	MISSING-THM	tokenUtils	0	tokenUtils$isAlphaSym_def -> -
+info	MISSING-THM	tokenUtils	0	tokenUtils$destWordT_def -> -
+info	MISSING-THM	tokenUtils	0	tokenUtils$destTyvarPT_def -> -
+info	MISSING-THM	tokenUtils	0	tokenUtils$destTOK_def -> -
+info	MISSING-THM	tokenUtils	0	tokenUtils$destSymbolT_def -> -
+info	MISSING-THM	tokenUtils	0	tokenUtils$destStringT_def -> -
+info	MISSING-THM	tokenUtils	0	tokenUtils$destREPLIDT_def -> -
+info	MISSING-THM	tokenUtils	0	tokenUtils$destLongidT_def -> -
+info	MISSING-THM	tokenUtils	0	tokenUtils$destLf_def -> -
+info	MISSING-THM	tokenUtils	0	tokenUtils$destIntT_def -> -
+info	MISSING-THM	tokenUtils	0	tokenUtils$destFFIT_def -> -
+info	MISSING-THM	tokenUtils	0	tokenUtils$destCharT_def -> -
+info	MISSING-THM	tokenUtils	0	tokenUtils$destAlphaT_def -> -
+info	MISSING-THM	namespaceProps	0	namespaceProps$nsSub_compute_def -> -
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsLookup_nsLift -> namespaceProps.nsLookup_nsLift: missing in Lean ['namespace.id_CASE']; extra in Lean []
+info	MISSING-THM	gram	0	gram$isLongModidT_def -> -
+info	TYVARS	CakeML.Semantics.Gram	0	gram$disjneq -> gram.disjneq: HOL4 1 type variable(s), Lean 2 type binder(s)
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$xor_bytes_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$vs_to_string_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$v_to_list_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$v_to_id_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$v_to_char_list_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$update_thunk_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$unsafe_index_bound_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$the_Litv_Word8_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$the_Litv_Word64_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$the_Litv_IntLit_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$the_Litv_Float64_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$the_Litv_Char_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$str_cmp_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$same_type_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$pmatch_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$one_con_check_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$maybe_all_list_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$index_witness_length_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$find_recfun_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$do_eq_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$do_conversion_def -> -
+info	STMT-CONSTS	CakeML.Semantics.SemanticPrimitives	0	semanticPrimitives$do_compare_eq -> semanticPrimitives.do_compare_eq: missing in Lean ['semanticPrimitives.cmp_result_CASE']; extra in Lean []
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$do_compare_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$do_arith_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$dest_thunk_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$dest_Litv_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$data_v_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$compare_stamp_def -> -
+info	STMT-CONSTS	CakeML.Semantics.SemanticPrimitives	0	semanticPrimitives$compare_lit_eq -> semanticPrimitives.compare_lit_eq: missing in Lean ['semanticPrimitives.cmp_result_CASE']; extra in Lean []
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$compare_lit_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$check_type_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$check_shape_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$check_exp_constructors_def -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$build_tdefs_def -> -
+info	STMT-CONSTS	CakeML.Semantics.Evaluate	0	evaluate$full_evaluate_ind -> evaluate.full_evaluate_ind: missing in Lean ['semanticPrimitives.sem_env.v_fupd']; extra in Lean ['semanticPrimitives.sem_env.mk']
+info	STMT-CONSTS	CakeML.Semantics.Evaluate	0	evaluate$full_evaluate_def -> evaluate.full_evaluate_def: missing in Lean ['ast.thunk_mode_CASE', 'misc.shift_seq', 'mlstring.mlstring.implode', 'semanticPrimitives.dest_thunk_ret_CASE', 'semanticPrimitives.eq_result_CASE', 'semanticPrimitives.error_result_CASE']; extra in Lean ['evaluate.skip_ptr_eq', 'semanticPrimitives.sem_env.mk', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.mk']
+info	STMT-CONSTS	CakeML.Semantics.Evaluate	0	evaluate$evaluate_match_def -> evaluate.evaluate_match_def: missing in Lean ['semanticPrimitives.match_result_CASE', 'semanticPrimitives.sem_env.v_fupd']; extra in Lean ['semanticPrimitives.sem_env.mk']
+info	STMT-CONSTS	CakeML.Semantics.Evaluate	0	evaluate$evaluate_ind -> evaluate.evaluate_ind: missing in Lean ['semanticPrimitives.sem_env.v_fupd']; extra in Lean ['semanticPrimitives.sem_env.mk']
+info	STMT-CONSTS	CakeML.Semantics.Evaluate	0	evaluate$evaluate_def -> evaluate.evaluate_def: missing in Lean ['ast.thunk_mode_CASE', 'misc.shift_seq', 'mlstring.mlstring.implode', 'semanticPrimitives.dest_thunk_ret_CASE', 'semanticPrimitives.eq_result_CASE', 'semanticPrimitives.error_result_CASE']; extra in Lean ['evaluate.skip_ptr_eq', 'semanticPrimitives.sem_env.mk', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Evaluate	0	evaluate$evaluate_decs_def -> evaluate.evaluate_decs_def: missing in Lean ['semanticPrimitives.match_result_CASE', 'semanticPrimitives.result_CASE', 'semanticPrimitives.sem_env.c_fupd', 'semanticPrimitives.sem_env.v_fupd', 'semanticPrimitives.state.eval_state_fupd', 'semanticPrimitives.state.next_exn_stamp_fupd']; extra in Lean ['semanticPrimitives.sem_env.mk', 'semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.ptr_eq_oracle']
+info	MISSING-THM	typeSystem	0	typeSystem$type_subst_def -> -
+info	MISSING-THM	typeSystem	0	typeSystem$type_shape_def -> -
+info	MISSING-THM	typeSystem	0	typeSystem$type_name_subst_def -> -
+info	MISSING-THM	typeSystem	0	typeSystem$t_of_def -> -
+info	MISSING-THM	typeSystem	0	typeSystem$supported_test_def -> -
+info	MISSING-THM	typeSystem	0	typeSystem$supported_conversion_def -> -
+info	MISSING-THM	typeSystem	0	typeSystem$supported_arith_def -> -
+info	MISSING-THM	typeSystem	0	typeSystem$is_value_def -> -
+info	MISSING-THM	typeSystem	0	typeSystem$deBruijn_subst_def -> -
+info	MISSING-THM	typeSystem	0	typeSystem$deBruijn_inc_def -> -
+info	MISSING-THM	typeSystem	0	typeSystem$check_type_names_def -> -
+info	MISSING-THM	typeSystem	0	typeSystem$check_freevars_def -> -
+info	MISSING-THM	typeSystem	0	typeSystem$check_freevars_ast_def -> -
+info	MISSING-THM	typeSystem	0	typeSystem$check_ctor_tenv_def -> -
+info	MISSING-THM	typeSystem	0	typeSystem$build_ctor_tenv_def -> -
+info	MISSING-THM	typeSystem	0	typeSystem$bind_var_list_def -> -
+info	TYVARS	CakeML.Semantics.TypeSystem	0	typeSystem$type_ds -> typeSystem.type_ds: HOL4 0 type variable(s), Lean 1 type binder(s)
+info	TYVARS	CakeML.Semantics.TypeSystem	0	typeSystem$type_d -> typeSystem.type_d: HOL4 0 type variable(s), Lean 1 type binder(s)
+info	MISSING-THM	typeSoundInvariants	0	typeSoundInvariants$type_sv_def -> -
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSoundInvariants	0	typeSoundInvariants$type_sound_invariant_clock -> typeSoundInvariants.type_sound_invariant_clock: missing in Lean ['semanticPrimitives.state.clock_fupd']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$tuplify_def -> -
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$tokcheckl_def -> -
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$to_locs_def -> -
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$strip_loc_expr_def -> -
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$singleSymP_def -> -
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$ptree_Type_def -> -
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$ptree_TopLevelDecs_def -> -
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$ptree_TbaseList_def -> -
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$ptree_SpeclineList_def -> -
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$ptree_PbaseList1_def -> -
+info	STMT-CONSTS	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_Pattern_pevaled -> cmlPtreeConversion.ptree_Pattern_pevaled: missing in Lean ['mlstring.mlstring.implode']; extra in Lean []
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$ptree_Pattern_def -> -
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$ptree_linfix_def -> -
+info	STMT-CONSTS	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_Expr_pevaled -> cmlPtreeConversion.ptree_Expr_pevaled: missing in Lean ['ast.exp.Ident', 'mlstring.mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_Expr_others -> cmlPtreeConversion.ptree_Expr_others: missing in Lean ['gram.MMLnonT.nAndFDecls', 'gram.MMLnonT.nElist2', 'gram.MMLnonT.nFDecl']; extra in Lean []
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$ptree_Expr_def -> -
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$ptree_Decl_def -> -
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$merge_locsopt_def -> -
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$fixity_lookup_def -> -
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$EtoPat_def -> -
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$Eseq_encode_def -> -
+info	STMT-CONSTS	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$detuplify_pmatch -> cmlPtreeConversion.detuplify_pmatch: missing in Lean ['ast.ast_t.Attup']; extra in Lean []
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$detuplify_def -> -
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$destFFIop_def -> -
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$dest_Conk_def -> -
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$dePat_def -> -
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$bind_loc_def -> -
+info	UNMAPPED-CONST	semantics	0	semantics$semantics
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$witnessed_index_comparison -> semanticPrimitivesProps.witnessed_index_comparison: missing in Lean []; extra in Lean ['semanticPrimitives.v.Conv', 'semanticPrimitivesProps.map_sv']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$witnessed_index_arith -> semanticPrimitivesProps.witnessed_index_arith: missing in Lean []; extra in Lean ['semanticPrimitives.v.Conv', 'semanticPrimitivesProps.map_sv']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$with_same_v -> semanticPrimitivesProps.with_same_v: missing in Lean ['semanticPrimitives.sem_env.v', 'semanticPrimitives.sem_env.v_fupd']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$with_same_clock -> semanticPrimitivesProps.with_same_clock: missing in Lean ['semanticPrimitives.state.clock', 'semanticPrimitives.state.clock_fupd']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$unchanged_env -> semanticPrimitivesProps.unchanged_env: missing in Lean ['semanticPrimitives.sem_env.c_fupd', 'semanticPrimitives.sem_env.v_fupd']; extra in Lean ['semanticPrimitives.sem_env.mk']
+info	MISSING-THM	semanticPrimitivesProps	0	semanticPrimitivesProps$sv_rel_def -> -
+info	MISSING-THM	semanticPrimitivesProps	0	semanticPrimitivesProps$sv_every_def -> -
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$string_index_witnesses -> semanticPrimitivesProps.string_index_witnesses: missing in Lean ['mlstring.mlstring.implode']; extra in Lean ['semanticPrimitives.v.Conv', 'semanticPrimitivesProps.map_sv']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$simple_val_rel_vr -> semanticPrimitivesProps.simple_val_rel_vr: missing in Lean ['semanticPrimitives.v_CASE']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$simple_val_rel_thunk_op_NONE -> semanticPrimitivesProps.simple_val_rel_thunk_op_NONE: missing in Lean []; extra in Lean ['semanticPrimitivesProps.map_result']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$simple_val_rel_thunk_op -> semanticPrimitivesProps.simple_val_rel_thunk_op: missing in Lean []; extra in Lean ['semanticPrimitivesProps.map_result']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$shape_val_rel_cases -> semanticPrimitivesProps.shape_val_rel_cases: missing in Lean ['semanticPrimitives.v_CASE']; extra in Lean []
+info	MISSING-THM	semanticPrimitivesProps	0	semanticPrimitivesProps$result_rel_def -> -
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$nsLookup_build_rec_env -> semanticPrimitivesProps.nsLookup_build_rec_env: missing in Lean ['namespace.id_CASE']; extra in Lean []
+info	MISSING-THM	semanticPrimitivesProps	0	semanticPrimitivesProps$map_match_def -> -
+info	MISSING-THM	semanticPrimitivesProps	0	semanticPrimitivesProps$is_Refv_def -> -
+info	MISSING-THM	semanticPrimitivesProps	0	semanticPrimitivesProps$is_clos_def -> -
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$index_witness_shapes -> semanticPrimitivesProps.index_witness_shapes: missing in Lean []; extra in Lean ['semanticPrimitives.v.Conv', 'semanticPrimitivesProps.map_sv']
+info	MISSING-THM	semanticPrimitivesProps	0	semanticPrimitivesProps$FV_def -> -
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$extend_dec_env_sing -> semanticPrimitivesProps.extend_dec_env_sing: missing in Lean ['semanticPrimitives.sem_env.c_fupd', 'semanticPrimitives.sem_env.v_fupd']; extra in Lean ['semanticPrimitives.sem_env.c', 'semanticPrimitives.sem_env.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$extend_dec_env_build_rec_env -> semanticPrimitivesProps.extend_dec_env_build_rec_env: missing in Lean ['semanticPrimitives.sem_env.c_fupd', 'semanticPrimitives.sem_env.v_fupd']; extra in Lean ['semanticPrimitives.sem_env.c', 'semanticPrimitives.sem_env.mk']
+info	MISSING-THM	semanticPrimitivesProps	0	semanticPrimitivesProps$exc_rel_def -> -
+info	MISSING-THM	semanticPrimitivesProps	0	semanticPrimitivesProps$do_shift_def -> -
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$do_opapp_cases -> semanticPrimitivesProps.do_opapp_cases: missing in Lean ['semanticPrimitives.sem_env.v_fupd']; extra in Lean ['semanticPrimitives.sem_env.c', 'semanticPrimitives.sem_env.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$do_app_ffi_changed -> semanticPrimitivesProps.do_app_ffi_changed: missing in Lean ['mlstring.mlstring.implode']; extra in Lean ['semanticPrimitives.chars_to_ws']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$do_app_cases -> semanticPrimitivesProps.do_app_cases: missing in Lean ['ffi.ffi_result_CASE']; extra in Lean []
+info	MISSING-THM	semanticPrimitivesProps	0	semanticPrimitivesProps$ctors_of_dec_def -> -
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$unchanged_tenv -> typeSysProps.unchanged_tenv: missing in Lean ['typeSystem.type_env.c', 'typeSystem.type_env.c_fupd', 'typeSystem.type_env.t', 'typeSystem.type_env.t_fupd', 'typeSystem.type_env.v', 'typeSystem.type_env.v_fupd']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$type_p_tenvV_indep -> typeSysProps.type_p_tenvV_indep: missing in Lean ['typeSystem.type_env.v_fupd']; extra in Lean ['typeSystem.type_env.c', 'typeSystem.type_env.mk', 'typeSystem.type_env.t']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$type_op_cases -> typeSysProps.type_op_cases: missing in Lean ['typeSystem.Tarray_num', 'typeSystem.Tbool_num', 'typeSystem.Tchar_num', 'typeSystem.Tfn_num', 'typeSystem.Tint_num', 'typeSystem.Tlist_num']; extra in Lean ['typeSystem.Tarray', 'typeSystem.Tbool', 'typeSystem.Tchar', 'typeSystem.Tfn', 'typeSystem.Tint', 'typeSystem.Tlist']
+info	TYVARS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$type_ds_sing -> typeSysProps.type_ds_sing: HOL4 0 type variable(s), Lean 1 type binder(s)
+info	TYVARS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$type_ds_empty -> typeSysProps.type_ds_empty: HOL4 0 type variable(s), Lean 1 type binder(s)
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$type_ds_empty -> typeSysProps.type_ds_empty: missing in Lean ['typeSystem.type_env.c_fupd', 'typeSystem.type_env.t_fupd', 'typeSystem.type_env.v_fupd']; extra in Lean ['typeSystem.type_env.mk']
+info	MISSING-THM	typeSysProps	0	typeSysProps$type_def_to_ctMap_def -> -
+info	TYVARS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$type_d_tenv_ok -> typeSysProps.type_d_tenv_ok: HOL4 0 type variable(s), Lean 1 type binder(s)
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$type_ctor_long -> typeSysProps.type_ctor_long: missing in Lean ['typeSoundInvariants.type_ctor']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$tenv_val_ok_nsEmpty -> typeSysProps.tenv_val_ok_nsEmpty: missing in Lean ['typeSoundInvariants.tenv_val_ok']; extra in Lean ['namespace.nsAll', 'typeSystem.check_freevars']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$tenv_val_ok_add_tenvE -> typeSysProps.tenv_val_ok_add_tenvE: missing in Lean ['typeSoundInvariants.tenv_val_ok']; extra in Lean ['namespace.namespace_CASE', 'namespace.nsAll', 'namespace.nsBindList', 'namespace.nsEmpty', 'typeSystem.check_freevars']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$tenv_ok_empty -> typeSysProps.tenv_ok_empty: missing in Lean ['typeSystem.type_env.c_fupd', 'typeSystem.type_env.t_fupd', 'typeSystem.type_env.v_fupd']; extra in Lean ['typeSystem.type_env.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$tenv_ctor_ok_nsEmpty -> typeSysProps.tenv_ctor_ok_nsEmpty: missing in Lean ['typeSoundInvariants.tenv_ctor_ok']; extra in Lean ['namespace.nsAll', 'typeSystem.check_freevars']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$tenv_ctor_ok_merge -> typeSysProps.tenv_ctor_ok_merge: missing in Lean ['typeSoundInvariants.tenv_ctor_ok']; extra in Lean ['namespace.nsAll', 'typeSystem.check_freevars']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$tenv_ctor_ok_lookup -> typeSysProps.tenv_ctor_ok_lookup: missing in Lean ['typeSoundInvariants.tenv_ctor_ok']; extra in Lean ['namespace.nsAll']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$tenv_abbrev_ok_nsEmpty -> typeSysProps.tenv_abbrev_ok_nsEmpty: missing in Lean ['typeSoundInvariants.tenv_abbrev_ok']; extra in Lean ['namespace.nsAll', 'typeSystem.check_freevars']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$tenv_abbrev_ok_merge -> typeSysProps.tenv_abbrev_ok_merge: missing in Lean ['typeSoundInvariants.tenv_abbrev_ok']; extra in Lean ['namespace.nsAll', 'typeSystem.check_freevars']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$tenv_abbrev_ok_lookup -> typeSysProps.tenv_abbrev_ok_lookup: missing in Lean ['typeSoundInvariants.tenv_abbrev_ok']; extra in Lean ['namespace.nsAll']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$nsMap_build_ctor_tenv -> typeSysProps.nsMap_build_ctor_tenv: missing in Lean ['typeSystem.build_ctor_tenv']; extra in Lean ['namespace.alist_to_ns', 'namespace.nsAppend', 'namespace.nsEmpty']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$nsLookup_add_tenvE3 -> typeSysProps.nsLookup_add_tenvE3: missing in Lean []; extra in Lean ['namespace.namespace_CASE', 'namespace.nsBindList', 'namespace.nsEmpty']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$nsLookup_add_tenvE2 -> typeSysProps.nsLookup_add_tenvE2: missing in Lean []; extra in Lean ['namespace.namespace_CASE', 'namespace.nsBindList', 'namespace.nsEmpty']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$nsLookup_add_tenvE1 -> typeSysProps.nsLookup_add_tenvE1: missing in Lean []; extra in Lean ['namespace.namespace_CASE', 'namespace.nsBindList', 'namespace.nsEmpty']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$check_ctor_tenv_ok -> typeSysProps.check_ctor_tenv_ok: missing in Lean ['typeSoundInvariants.tenv_ctor_ok', 'typeSystem.build_ctor_tenv']; extra in Lean ['namespace.alist_to_ns', 'namespace.nsAll', 'namespace.nsAppend', 'namespace.nsEmpty', 'typeSystem.check_freevars', 'typeSystem.type_name_subst']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$add_tenvE_nsAppend -> typeSysProps.add_tenvE_nsAppend: missing in Lean []; extra in Lean ['namespace.alist_to_ns', 'namespace.namespace_CASE', 'namespace.nsBindList']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$add_tenvE_bvl -> typeSysProps.add_tenvE_bvl: missing in Lean []; extra in Lean ['namespace.namespace_CASE', 'namespace.nsEmpty']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.Weakening	0	weakening$type_tenv_ctor_weakening -> weakening.type_tenv_ctor_weakening: missing in Lean ['typeSoundInvariants.type_ctor']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.PrimSemEnv	0	primSemEnv$prim_type_sound_invariants -> primSemEnv.prim_type_sound_invariants: missing in Lean []; extra in Lean ['semanticPrimitives.state.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.PrimSemEnv	0	primSemEnv$prim_sem_env_eq -> primSemEnv.prim_sem_env_eq: missing in Lean ['mlstring.mlstring.implode', 'semanticPrimitives.sem_env.c_fupd', 'semanticPrimitives.sem_env.v_fupd', 'semanticPrimitives.state.clock_fupd', 'semanticPrimitives.state.eval_oracle_fupd', 'semanticPrimitives.state.eval_state_fupd']; extra in Lean ['semanticPrimitives.sem_env.mk', 'semanticPrimitives.state.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$ptr_eq_sound -> evaluateProps.ptr_eq_sound: missing in Lean ['semanticPrimitives.state.ptr_eq_oracle_fupd']; extra in Lean ['semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp']
+info	MISSING-THM	evaluateProps	0	evaluateProps$no_ptr_eq_def -> -
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$is_clock_io_mono_set_clock -> evaluateProps.is_clock_io_mono_set_clock: missing in Lean ['semanticPrimitives.state.clock_fupd']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$is_clock_io_mono_option_case_safe -> evaluateProps.is_clock_io_mono_option_case_safe: missing in Lean ['semanticPrimitives.state.clock_fupd']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$is_clock_io_mono_minimal -> evaluateProps.is_clock_io_mono_minimal: missing in Lean ['semanticPrimitives.state.clock_fupd']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp', 'semanticPrimitives.state.ptr_eq_oracle']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$is_clock_io_mono_match_case_safe -> evaluateProps.is_clock_io_mono_match_case_safe: missing in Lean ['semanticPrimitives.match_result_CASE', 'semanticPrimitives.state.clock_fupd']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$is_clock_io_mono_match_case_pair_safe -> evaluateProps.is_clock_io_mono_match_case_pair_safe: missing in Lean ['semanticPrimitives.match_result_CASE', 'semanticPrimitives.state.clock_fupd']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$is_clock_io_mono_if_safe -> evaluateProps.is_clock_io_mono_if_safe: missing in Lean ['semanticPrimitives.state.clock_fupd']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$is_clock_io_mono_extra_mono -> evaluateProps.is_clock_io_mono_extra_mono: missing in Lean ['semanticPrimitives.state.clock_fupd']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp', 'semanticPrimitives.state.ptr_eq_oracle']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$is_clock_io_mono_extra -> evaluateProps.is_clock_io_mono_extra: missing in Lean ['semanticPrimitives.state.clock_fupd']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$is_clock_io_mono_do_app_simple -> evaluateProps.is_clock_io_mono_do_app_simple: missing in Lean ['semanticPrimitives.state.ffi_fupd', 'semanticPrimitives.state.refs_fupd']; extra in Lean ['semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$is_clock_io_mono_acc_safe -> evaluateProps.is_clock_io_mono_acc_safe: missing in Lean ['semanticPrimitives.state.clock_fupd']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_set_next_stamps -> evaluateProps.evaluate_set_next_stamps: missing in Lean ['semanticPrimitives.state.next_exn_stamp_fupd', 'semanticPrimitives.state.next_type_stamp_fupd']; extra in Lean ['semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.ptr_eq_oracle']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_set_init_clock -> evaluateProps.evaluate_set_init_clock: missing in Lean ['semanticPrimitives.state.clock_fupd']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp', 'semanticPrimitives.state.ptr_eq_oracle']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_set_clock -> evaluateProps.evaluate_set_clock: missing in Lean ['semanticPrimitives.state.clock_fupd']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_no_ptr_eq_with_oracle -> evaluateProps.evaluate_no_ptr_eq_with_oracle: missing in Lean ['semanticPrimitives.state.ptr_eq_oracle_fupd']; extra in Lean ['semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_no_ptr_eq -> evaluateProps.evaluate_no_ptr_eq: missing in Lean ['semanticPrimitives.state.ptr_eq_oracle_fupd']; extra in Lean ['semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_minimal_clock -> evaluateProps.evaluate_minimal_clock: missing in Lean ['semanticPrimitives.state.clock_fupd']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp', 'semanticPrimitives.state.ptr_eq_oracle']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_match_minimal_clock -> evaluateProps.evaluate_match_minimal_clock: missing in Lean ['semanticPrimitives.state.clock_fupd']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp', 'semanticPrimitives.state.ptr_eq_oracle']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_match_add_to_clock -> evaluateProps.evaluate_match_add_to_clock: missing in Lean ['semanticPrimitives.state.clock_fupd']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_letrec_distinct -> evaluateProps.evaluate_letrec_distinct: missing in Lean ['semanticPrimitives.sem_env.v_fupd']; extra in Lean ['semanticPrimitives.sem_env.c', 'semanticPrimitives.sem_env.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_let_known_value -> evaluateProps.evaluate_let_known_value: missing in Lean ['semanticPrimitives.sem_env.v_fupd']; extra in Lean ['semanticPrimitives.sem_env.c', 'semanticPrimitives.sem_env.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_history_irrelevance -> evaluateProps.evaluate_history_irrelevance: missing in Lean ['ffi.ffi_state.io_events_fupd', 'semanticPrimitives.state.ffi_fupd']; extra in Lean ['ffi.ffi_state.ffi_state', 'ffi.ffi_state.mk', 'ffi.ffi_state.oracle', 'semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_ffi_intro -> evaluateProps.evaluate_ffi_intro: missing in Lean ['semanticPrimitives.state.ffi_fupd']; extra in Lean ['semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_ffi_etc_intro -> evaluateProps.evaluate_ffi_etc_intro: missing in Lean ['semanticPrimitives.state.clock_fupd', 'semanticPrimitives.state.ptr_eq_oracle_fupd', 'semanticPrimitives.state.refs_fupd']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_decs_set_clock -> evaluateProps.evaluate_decs_set_clock: missing in Lean ['semanticPrimitives.state.clock_fupd']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_decs_nil -> evaluateProps.evaluate_decs_nil: missing in Lean ['semanticPrimitives.sem_env.c_fupd', 'semanticPrimitives.sem_env.v_fupd']; extra in Lean ['semanticPrimitives.sem_env.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_decs_ffi_mono_clock -> evaluateProps.evaluate_decs_ffi_mono_clock: missing in Lean ['semanticPrimitives.state.clock_fupd']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp', 'semanticPrimitives.state.ptr_eq_oracle']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_decs_cons -> evaluateProps.evaluate_decs_cons: missing in Lean ['semanticPrimitives.result.Rerr', 'semanticPrimitives.result_CASE']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_decs_clock_determ -> evaluateProps.evaluate_decs_clock_determ: missing in Lean ['semanticPrimitives.abort_CASE', 'semanticPrimitives.error_result_CASE', 'semanticPrimitives.result_CASE', 'semanticPrimitives.state.clock_fupd']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp', 'semanticPrimitives.state.ptr_eq_oracle']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_decs_append -> evaluateProps.evaluate_decs_append: missing in Lean ['semanticPrimitives.result_CASE']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_decs_add_to_clock_io_events_mono -> evaluateProps.evaluate_decs_add_to_clock_io_events_mono: missing in Lean ['semanticPrimitives.state.clock_fupd']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp', 'semanticPrimitives.state.ptr_eq_oracle']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_decs_add_to_clock -> evaluateProps.evaluate_decs_add_to_clock: missing in Lean ['semanticPrimitives.state.clock_fupd']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_cons -> evaluateProps.evaluate_cons: missing in Lean ['semanticPrimitives.result.Rerr', 'semanticPrimitives.result_CASE']; extra in Lean []
+info	TYVARS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_case_eqs -> evaluateProps.evaluate_case_eqs: HOL4 3 type variable(s), Lean 4 type binder(s)
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_Apps_Funs_timeout -> evaluateProps.evaluate_Apps_Funs_timeout: missing in Lean ['semanticPrimitives.state.clock_fupd']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_Apps_Funs -> evaluateProps.evaluate_Apps_Funs: missing in Lean ['semanticPrimitives.sem_env.v_fupd', 'semanticPrimitives.state.clock_fupd']; extra in Lean ['semanticPrimitives.sem_env.c', 'semanticPrimitives.sem_env.mk', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_Apps -> evaluateProps.evaluate_Apps: missing in Lean ['ast.exp.Ident', 'semanticPrimitives.sem_env.v_fupd', 'semanticPrimitives.state.clock_fupd']; extra in Lean ['semanticPrimitives.sem_env.c', 'semanticPrimitives.sem_env.mk', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_append -> evaluateProps.evaluate_append: missing in Lean ['semanticPrimitives.result.Rerr', 'semanticPrimitives.result_CASE']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_App_PtrEq -> evaluateProps.evaluate_App_PtrEq: missing in Lean ['semanticPrimitives.eq_result_CASE', 'semanticPrimitives.state.ptr_eq_oracle_fupd']; extra in Lean ['semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_add_to_clock_io_events_mono -> evaluateProps.evaluate_add_to_clock_io_events_mono: missing in Lean ['semanticPrimitives.state.clock_fupd']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp', 'semanticPrimitives.state.ptr_eq_oracle']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_add_to_clock -> evaluateProps.evaluate_add_to_clock: missing in Lean ['semanticPrimitives.state.clock_fupd']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_add_history -> evaluateProps.evaluate_add_history: missing in Lean ['ffi.ffi_state.io_events_fupd', 'semanticPrimitives.state.ffi_fupd']; extra in Lean ['ffi.ffi_state.ffi_state', 'ffi.ffi_state.mk', 'ffi.ffi_state.oracle', 'semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$eval_no_eval_simulation -> evaluateProps.eval_no_eval_simulation: missing in Lean ['semanticPrimitives.state.eval_state_fupd']; extra in Lean ['semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$eval_no_eval_oracle -> evaluateProps.eval_no_eval_oracle: missing in Lean ['semanticPrimitives.state.eval_oracle_fupd']; extra in Lean ['semanticPrimitives.state.clock', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp', 'semanticPrimitives.state.ptr_eq_oracle']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$do_app_SOME_ffi_same_oracle_state -> evaluateProps.do_app_SOME_ffi_same_oracle_state: missing in Lean ['ffi.ffi_state.io_events_fupd']; extra in Lean ['ffi.ffi_state.ffi_state', 'ffi.ffi_state.mk', 'ffi.ffi_state.oracle']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$call_FFI_return_unchanged -> evaluateProps.call_FFI_return_unchanged: missing in Lean ['mlstring.mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$v_unchanged -> typeSound.v_unchanged: missing in Lean ['typeSystem.type_env.v', 'typeSystem.type_env.v_fupd']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$type_all_env_module -> typeSound.type_all_env_module: missing in Lean ['semanticPrimitives.sem_env.c_fupd', 'semanticPrimitives.sem_env.v_fupd']; extra in Lean ['semanticPrimitives.sem_env.mk']
+info	TYVARS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$semantics_type_sound -> typeSound.semantics_type_sound: HOL4 1 type variable(s), Lean 2 type binder(s)
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$opapp_type_sound -> typeSound.opapp_type_sound: missing in Lean ['typeSystem.type_env.v_fupd']; extra in Lean ['typeSystem.type_env.c', 'typeSystem.type_env.mk', 'typeSystem.type_env.t']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$op_type_sound -> typeSound.op_type_sound: missing in Lean ['semanticPrimitives.abort_CASE', 'semanticPrimitives.error_result_CASE', 'semanticPrimitives.result_CASE']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$lookup_var_sound -> typeSound.lookup_var_sound: missing in Lean ['typeSystem.type_env.v_fupd']; extra in Lean ['typeSystem.type_env.c', 'typeSystem.type_env.mk', 'typeSystem.type_env.t']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$exp_type_sound -> typeSound.exp_type_sound: missing in Lean ['semanticPrimitives.abort_CASE', 'semanticPrimitives.error_result_CASE', 'semanticPrimitives.result_CASE', 'typeSystem.type_env.v_fupd']; extra in Lean ['typeSystem.type_env.c', 'typeSystem.type_env.mk', 'typeSystem.type_env.t']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$decs_type_sound_no_check -> typeSound.decs_type_sound_no_check: missing in Lean ['semanticPrimitives.abort_CASE', 'semanticPrimitives.error_result_CASE', 'semanticPrimitives.result_CASE']; extra in Lean []
+info	TYVARS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$decs_type_sound -> typeSound.decs_type_sound: HOL4 1 type variable(s), Lean 2 type binder(s)
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$decs_type_sound -> typeSound.decs_type_sound: missing in Lean ['semanticPrimitives.abort_CASE', 'semanticPrimitives.error_result_CASE', 'semanticPrimitives.result_CASE']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$datatype_allocation_type_sound_retarget -> typeSound.datatype_allocation_type_sound_retarget: missing in Lean ['semanticPrimitives.sem_env.c_fupd', 'semanticPrimitives.sem_env.v_fupd', 'semanticPrimitives.state.next_type_stamp_fupd', 'typeSystem.type_env.c_fupd', 'typeSystem.type_env.t_fupd', 'typeSystem.type_env.v_fupd']; extra in Lean ['semanticPrimitives.sem_env.mk', 'semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$datatype_allocation_type_sound -> typeSound.datatype_allocation_type_sound: missing in Lean ['semanticPrimitives.sem_env.c_fupd', 'semanticPrimitives.sem_env.v_fupd', 'semanticPrimitives.state.next_type_stamp_fupd', 'typeSystem.type_env.c_fupd', 'typeSystem.type_env.t_fupd', 'typeSystem.type_env.v_fupd']; extra in Lean ['semanticPrimitives.sem_env.mk', 'semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk']

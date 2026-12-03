@@ -1,0 +1,123 @@
+{
+  "module": "CakeML.Semantics.Proofs.SemanticPrimitivesProps",
+  "checked": 182,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "semanticPrimitivesProps.ctors_of_tdef",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Proofs/SemanticPrimitivesProps.lean:84",
+      "hol4": "hol4/export/semanticPrimitivesProps.txt:1013",
+      "class": "V-P",
+      "explanation": "HOL4 permits four independent types. It ignores the first two fields and projects the first component of each pair in the third field. For example, it accepts two Boolean fields and a list of natural-number pairs. Lean restricts all four types to the CakeML type-declaration instance.",
+      "repair": "def ctors_of_tdef (d : α × β × List (γ × δ)) : List γ :=\n  d.2.2.map Prod.fst",
+      "confidence": 1.0,
+      "lean_check": null,
+      "hol4_check": "ctors_of_tdef (T,F,[(1:num,2:num)]) = [1]"
+    },
+    {
+      "id": "F2",
+      "declaration": "semanticPrimitivesProps.build_rec_env_help_lem",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/SemanticPrimitivesProps.lean:437",
+      "hol4": "hol4/cakeml/semantics/proofs/semanticPrimitivesPropsScript.sml:380",
+      "class": "V-P",
+      "explanation": "The HOL4 fold binds variable names to recursive closures and leaves the module-name type of the accumulator unconstrained. Lean assigns the accumulator type `env_val`, fixing its module names to `modN`. The HOL4 equality also applies to a namespace whose module names are natural numbers.",
+      "repair": "theorem build_rec_env_help_lem {μ : Type} (funs : List (varN × α × β)) (env : sem_env v)\n    (funs' : List (varN × varN × exp)) (env' : «namespace».«namespace» μ varN v) :\n    funs.foldr (fun (f, _, _) rest => «namespace».nsBind f (.Recclosure env funs' f) rest) env' =\n      «namespace».nsAppend («namespace».alist_to_ns (funs.map fun (f, _, _) => (f, .Recclosure env funs' f))) env' := by sorry",
+      "confidence": 0.99,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F3",
+      "declaration": "semanticPrimitivesProps.simple_val_rel_thunk_op",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/SemanticPrimitivesProps.lean:700",
+      "hol4": "hol4/cakeml/semantics/proofs/semanticPrimitivesPropsScript.sml:1247",
+      "class": "V-P",
+      "explanation": "In the first conjunct, HOL4 explicitly tests the `sb` call at error type `v` and concludes that the `sa` call returns `NONE` at an independently chosen error type. Lean runs both calls at error type `v`. Mapping `liftError` afterward preserves exactly whether an option is `none`, so choosing `ε = Bool`, for example, still only tests calls at `v`.",
+      "repair": "-- With thunk_op generalized to return Option (store_ffi v σ × result v ε):\ntheorem simple_val_rel_thunk_op {ε : Type} (vr : v → v → Prop) (f : ffi.ffi_state σ) :\n    simple_val_rel vr ∧ list.LIST_REL (sv_rel vr) sa sb ∧ list.LIST_REL vr xs ys →\n    ((thunk_op (sb, f) th_op ys : Option (store_ffi v σ × result v v)) = none →\n      (thunk_op (sa, f) th_op xs : Option (store_ffi v σ × result v ε)) = none) ∧\n    (∀ sb2 ffi2 rb, thunk_op (sb, f) th_op ys = some ((sb2, ffi2), rb) →\n      ∃ sa2 ra, thunk_op (sa, f) th_op xs = some ((sa2, ffi2), ra) ∧\n      list.LIST_REL (sv_rel vr) sa2 sb2 ∧ result_rel vr vr ra rb) := by sorry",
+      "confidence": 0.98,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F4",
+      "declaration": "semanticPrimitivesProps.simple_val_rel_thunk_op_NONE",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/SemanticPrimitivesProps.lean:710",
+      "hol4": "hol4/export/semanticPrimitivesProps.txt:168",
+      "class": "V-P",
+      "explanation": "HOL4 saves the first conjunct of `simple_val_rel_thunk_op`, retaining the independent error type of the conclusion. Lean tests `Option.map liftError` for `none` on both sides. This reduces to a failure implication between two `thunk_op` calls at error type `v`, regardless of the supplied `ε`.",
+      "repair": "-- With thunk_op generalized to return Option (store_ffi v σ × result v ε):\ntheorem simple_val_rel_thunk_op_NONE {ε : Type} (vr : v → v → Prop) (f : ffi.ffi_state σ) :\n    simple_val_rel vr ∧ list.LIST_REL (sv_rel vr) sa sb ∧ list.LIST_REL vr xs ys →\n    (thunk_op (sb, f) th_op ys : Option (store_ffi v σ × result v v)) = none →\n    (thunk_op (sa, f) th_op xs : Option (store_ffi v σ × result v ε)) = none := by sorry",
+      "confidence": 0.98,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F5",
+      "declaration": "semanticPrimitivesProps.recursive_bindings_lookup",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/SemanticPrimitivesProps.lean:889",
+      "hol4": "hol4/cakeml/semantics/proofs/semanticPrimitivesPropsScript.sml:1988",
+      "class": "V-P",
+      "explanation": "HOL4 allows the base namespace and lookup identifier to share any module-name type. In particular, the `Long` case covers a path with a natural-number module name. Lean fixes both the base namespace and the identifier to `modN`, losing that instance. The captured closure environment is separate from the base namespace.",
+      "repair": "theorem recursive_bindings_lookup {μ : Type} (bindings : List (varN × α × β))\n    (group : List (varN × varN × exp)) (env : sem_env v)\n    (base : «namespace».«namespace» μ varN v) (n : id μ varN) :\n    «namespace».nsLookup\n      (bindings.foldr (fun (f, _, _) vs => «namespace».nsBind f (.Recclosure env group f) vs) base) n =\n    match n with\n    | .Short x => @ite _ (x ∈ bindings.map Prod.fst) (Classical.propDecidable _)\n        (some (.Recclosure env group x)) («namespace».nsLookup base n)\n    | .Long _ _ => «namespace».nsLookup base n := by sorry",
+      "confidence": 0.99,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F6",
+      "declaration": "semanticPrimitivesProps.witnessed_index_arith",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/SemanticPrimitivesProps.lean:932",
+      "hol4": "hol4/export/semanticPrimitivesProps.txt:7",
+      "class": "V-P",
+      "explanation": "HOL4 states the three equations at independently chosen store element types. In Lean, mapping over each empty store reduces to `[] : store v`. Thus even when `α = Bool`, the first equation concerns `do_unsafe_index_arith` at `store v`. The same specialization occurs in the other two conjuncts.",
+      "repair": "-- With do_unsafe_index_arith generalized over the store element type:\ntheorem witnessed_index_arith {α β γ : Type} :\n    do_unsafe_index_arith ([] : store α) .Add\n      [.Litv (.IntLit 256), .Litv (.IntLit 256), .Vectorv [.Litv (.IntLit 0), .Litv (.IntLit 0)]] =\n      some (.inr (.Litv (.IntLit 512))) ∧\n    do_unsafe_index_arith ([] : store β) .Add\n      [.Litv (.IntLit 256), .Litv (.IntLit 257), .Vectorv [.Litv (.IntLit 0), .Litv (.IntLit 0)]] = none ∧\n    do_unsafe_index_arith ([] : store γ) .Add [.Litv (.IntLit (2 ^ 30 - 1)), .Litv (.IntLit 1)] = none := by sorry",
+      "confidence": 0.99,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F7",
+      "declaration": "semanticPrimitivesProps.index_witness_shapes",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/SemanticPrimitivesProps.lean:942",
+      "hol4": "hol4/export/semanticPrimitivesProps.txt:544",
+      "class": "V-P",
+      "explanation": "HOL4's byte-array conjunct applies `index_witness_length` directly to `[W8array [0w; 0w]]` at any store element type. Lean's `map_sv` leaves the bytes intact but converts the enclosing store to `store v`. Choosing `α = Nat` therefore yields an equation about `index_witness_length` on `store v` only.",
+      "repair": "-- With index_witness_length generalized over the store element type:\ntheorem index_witness_shapes {α : Type} :\n    index_witness_length ([.Varray [.Litv (.IntLit 0)]] : store v) (.Loc true 0) = some 256 ∧\n    index_witness_length ([.W8array [0, 0]] : store α) (.Loc true 0) = some 64 := by sorry",
+      "confidence": 0.99,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F8",
+      "declaration": "semanticPrimitivesProps.witnessed_index_comparison",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/SemanticPrimitivesProps.lean:947",
+      "hol4": "hol4/export/semanticPrimitivesProps.txt:3",
+      "class": "V-P",
+      "explanation": "HOL4 allows independent store element types for the `Compare Lt` and `Equal` equations. Lean's `run` passes `[] : store v` to `do_unsafe_index_test` in both equations after the maps reduce. Neither type parameter selects the store type at which the primitive is tested.",
+      "repair": "-- With do_unsafe_index_test generalized over the store element type:\ntheorem witnessed_index_comparison {α β : Type} :\n    do_unsafe_index_test ([] : store α) (.Compare .Lt) [.Litv (.IntLit 1), .Litv (.IntLit 2)] = some true ∧\n    do_unsafe_index_test ([] : store β) .Equal [.Litv (.IntLit 1), .Litv (.IntLit 2), .Vectorv [.Litv (.IntLit 0)]] = some false := by sorry",
+      "confidence": 0.99,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F9",
+      "declaration": "semanticPrimitivesProps.string_index_witnesses",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/SemanticPrimitivesProps.lean:954",
+      "hol4": "hol4/export/semanticPrimitivesProps.txt:87",
+      "class": "V-P",
+      "explanation": "HOL4 saves five equations whose store element types can be instantiated independently. Lean's `liftStore` sends each of the five empty stores to `[] : store v`. All five equations consequently concern the same concrete store type, including when the theorem is instantiated with five different types.",
+      "repair": "-- With the three primitives generalized over the store element type:\ntheorem string_index_witnesses {α β γ δ ε : Type} :\n    index_witness_length ([] : store α) (.Litv (.StrLit (mlstring.ofString \"ab\"))) = some 64 ∧\n    do_unsafe_index_arith ([] : store β) .Add\n      [.Litv (.IntLit 32), .Litv (.IntLit 32), .Litv (.StrLit (mlstring.ofString \"ab\"))] = some (.inr (.Litv (.IntLit 64))) ∧\n    do_unsafe_index_arith ([] : store γ) .Add\n      [.Litv (.IntLit 32), .Litv (.IntLit 33), .Litv (.StrLit (mlstring.ofString \"ab\"))] = none ∧\n    do_unsafe_index_test ([] : store δ) (.Compare .Lt)\n      [.Litv (.IntLit (-64)), .Litv (.IntLit 64), .Litv (.StrLit (mlstring.ofString \"ab\"))] = some true ∧\n    do_unsafe_index_test ([] : store ε) .Equal\n      [.Litv (.IntLit 0), .Litv (.IntLit 0), .Litv (.StrLit (mlstring.ofString \"\"))] = some true := by sorry",
+      "confidence": 0.99,
+      "lean_check": null,
+      "hol4_check": null
+    }
+  ]
+}

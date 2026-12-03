@@ -1,0 +1,45 @@
+{
+  "module": "CakeML.Semantics.Tokens",
+  "checked": 12,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "tokens.token_CONS",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Tokens.lean:178",
+      "hol4": "hol4/export/tokens.txt:524",
+      "class": "V-C",
+      "explanation": "Lean proves that token_CONS (.inl 0) equals WhitespaceT 0, and the token_ABS alias inherits that equation. HOL4 saves token_CONS = token_ABS and the inverse laws for token_ABS and token_REP. Swapping the images of INL 0 and INL 1 and adjusting the inverse preserves every saved law while changing this result.",
+      "repair": "axiom token_CONS : tokenRep → tokens.token",
+      "confidence": 1.0,
+      "lean_check": "import CakeML.Semantics.Tokens\nopen tokens\nexample : token_CONS (.inl 0) = token.WhitespaceT 0 := rfl\nexample : token_ABS (.inl 0) = token.WhitespaceT 0 := rfl",
+      "hol4_check": "tokens$token_CONS = tokens$token_ABS"
+    },
+    {
+      "id": "F2",
+      "declaration": "tokens.token_REP",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Tokens.lean:250",
+      "hol4": "hol4/export/tokens.txt:1010",
+      "class": "V-C",
+      "explanation": "Lean proves that token_REP (WhitespaceT 0) equals .inl 0. The saved inverse laws also admit a representation that assigns INL 1 to WhitespaceT 0 and INL 0 to WhitespaceT 1, with the corresponding swap in token_ABS and token_CONS.",
+      "repair": "axiom token_REP : tokens.token → tokenRep\naxiom token_ABSREP : (∀ t, token_ABS (token_REP t) = t) ∧ (∀ r, token_REP (token_ABS r) = r)",
+      "confidence": 1.0,
+      "lean_check": "import CakeML.Semantics.Tokens\nopen tokens\nexample : token_REP (token.WhitespaceT 0) = .inl 0 := rfl",
+      "hol4_check": "(!t. tokens$token_ABS (tokens$token_REP t) = t) /\\ (!r. tokens$token_REP (tokens$token_ABS r) = r)"
+    },
+    {
+      "id": "F3",
+      "declaration": "tokens.path_CONS",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Tokens.lean:323",
+      "hol4": "hol4/cakeml/semantics/tokensScript.sml:10",
+      "class": "V-C",
+      "explanation": "Lean proves path_CONS (.inr ()) = path.End. HOL4's datatype package gives the constructor-to-injection equations temporary bindings, and no saved statement in hol4/export/ mentions path_CONS. Its value on INR () can therefore change while all saved statements about Mod and End still hold.",
+      "repair": "axiom path_CONS : pathRep → tokens.path",
+      "confidence": 1.0,
+      "lean_check": "import CakeML.Semantics.Tokens\nexample : tokens.path_CONS (.inr ()) = tokens.path.End := rfl",
+      "hol4_check": null
+    }
+  ]
+}

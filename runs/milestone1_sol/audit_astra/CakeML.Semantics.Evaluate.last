@@ -1,0 +1,19 @@
+{
+  "module": "CakeML.Semantics.Evaluate",
+  "checked": 21,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "evaluate.fix_clock",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Evaluate.lean:15",
+      "hol4": "hol4/export/evaluate.txt:293",
+      "class": "V-P",
+      "explanation": "HOL4 allows the two states to have independent FFI types. It reads only the clock from the first state and returns the updated second state with its original FFI type. Lean requires both states to have type `state σ`. For example, HOL4 accepts a Boolean-FFI state as the clock bound for a natural-number-FFI state, while the corresponding Lean application is ill-typed.",
+      "repair": "def fix_clock (st : state σ) (out : state τ × α) : state τ × α :=\n  ({out.1 with clock := min out.1.clock st.clock}, out.2)",
+      "confidence": 1,
+      "lean_check": "import CakeML.Semantics.Evaluate\nopen semanticPrimitives\n\nexample (s : state Bool) (t : state Nat) : True := by\n  fail_if_success exact (fun _ : state Nat × Unit => True.intro) (evaluate.fix_clock s (t, ()))\n  trivial",
+      "hol4_check": "∀(s : bool state) (t : num state). (FST (fix_clock s (t, ()))).clock = MIN t.clock s.clock"
+    }
+  ]
+}

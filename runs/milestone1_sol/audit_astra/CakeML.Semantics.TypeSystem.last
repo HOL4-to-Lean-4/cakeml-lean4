@@ -1,0 +1,71 @@
+{
+  "module": "CakeML.Semantics.TypeSystem",
+  "checked": 99,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "typeSystem.build_ctor_tenv",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/TypeSystem.lean:319",
+      "hol4": "hol4/export/typeSystem.txt:1425",
+      "class": "V-P",
+      "explanation": "HOL4 generalizes five types: the module key in the result namespace, the constructor key, the payload `tvs` copied into each entry, the ignored type name, and the stamp. Lean fixes all five through `type_def`, `List Nat`, and `tenv_ctor`. For example, HOL4 can build an entry with a Boolean stamp and preserve that stamp in the result. Lean requires a natural-number stamp.",
+      "repair": "noncomputable def build_ctor_tenv {ModKey CtorKey Params Name Stamp : Type u} (env : tenv_abbrev) :\n    List (Params × Name × List (CtorKey × List ast_t)) → List Stamp →\n    «namespace».«namespace» ModKey CtorKey (Params × List t × Stamp)\n  | (tvs, _, cs) :: ds, i :: ids =>\n    nsAppend (build_ctor_tenv env ds ids)\n      (alist_to_ns ((cs.map fun (c, ts) => (c, tvs, ts.map (type_name_subst env), i)).reverse))\n  | _, _ => alist_to_ns []",
+      "confidence": 1.0,
+      "lean_check": null,
+      "hol4_check": "∀tenvT. build_ctor_tenv tenvT [(T,(),[(F,[])])] [F] = (alist_to_ns [(F,T,[],F)] : (num,bool,bool # t list # bool) namespace)"
+    },
+    {
+      "id": "F2",
+      "declaration": "typeSystem.type_env_CONS",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/TypeSystem.lean:538",
+      "hol4": "hol4/export/typeSystem.txt:456",
+      "class": "V-C",
+      "explanation": "Lean proves `type_env_CONS (v,c,t) = type_env.mk v c t`, including through its `type_env_ABS` alias. HOL4 saves `type_env_CONS = type_env_ABS` and the two inverse laws for `ABS` and `REP`. Composing `ABS` with a permutation of records, applying the inverse permutation before `REP`, and keeping `CONS = ABS` preserves those laws while changing the record assigned to a given triple.",
+      "repair": "private opaque type_envIso :\n    {p : (type_envRep → type_env) × (type_env → type_envRep) //\n      (∀ e, p.1 (p.2 e) = e) ∧ (∀ r, p.2 (p.1 r) = r)} :=\n  ⟨((fun r => ⟨r.1, r.2.1, r.2.2⟩), (fun e => (e.v, e.c, e.t))),\n    ⟨fun _ => rfl, fun _ => rfl⟩⟩\n\ndef type_env_CONS : type_envRep → type_env := type_envIso.val.1",
+      "confidence": 1.0,
+      "lean_check": "import CakeML.Semantics.TypeSystem\nopen typeSystem\nexample (v : tenv_val) (c : tenv_ctor) (a : tenv_abbrev) :\n    type_env_CONS (v, c, a) = type_env.mk v c a := rfl\nexample (v : tenv_val) (c : tenv_ctor) (a : tenv_abbrev) :\n    type_env_ABS (v, c, a) = type_env.mk v c a := rfl",
+      "hol4_check": null
+    },
+    {
+      "id": "F3",
+      "declaration": "typeSystem.type_env_REP",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/TypeSystem.lean:543",
+      "hol4": "hol4/export/typeSystem.txt:485",
+      "class": "V-C",
+      "explanation": "Lean proves `type_env_REP (type_env.mk v c t) = (v,c,t)`. The saved HOL4 equation fixes the representation of `type_env_ABS r` to be `r`. It leaves open which triple represents a record built from given fields. Swapping the representations of two records and adjusting `ABS` inversely satisfies both saved round trips.",
+      "repair": "def type_env_REP : type_env → type_envRep := type_envIso.val.2\n\ntheorem type_env_ABSREP :\n    (∀ e, type_env_ABS (type_env_REP e) = e) ∧\n    (∀ r, type_env_REP (type_env_ABS r) = r) := type_envIso.property",
+      "confidence": 1.0,
+      "lean_check": "import CakeML.Semantics.TypeSystem\nopen typeSystem\nexample (v : tenv_val) (c : tenv_ctor) (a : tenv_abbrev) :\n    type_env_REP (type_env.mk v c a) = (v, c, a) := rfl",
+      "hol4_check": null
+    },
+    {
+      "id": "F4",
+      "declaration": "typeSystem.tenv_val_exp_CONS",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/TypeSystem.lean:549",
+      "hol4": "hol4/cakeml/semantics/typeSystemScript.sml:227",
+      "class": "V-C",
+      "explanation": "Lean proves `tenv_val_exp_CONS (.inl ()) = tenv_val_exp.Empty`. HOL4 exports the datatype laws for `Empty`, `Bind_tvar`, and `Bind_name`. The datatype generator makes the equation connecting each constructor to its sum injection temporary (`hol4/HOL4-src/datatype/bnfFixLib.sml:907`). No saved statement fixes the value of `tenv_val_exp_CONS` on that injection.",
+      "repair": "noncomputable opaque tenv_val_exp_CONS : tenv_val_expRep → typeSystem.tenv_val_exp := bool.ARB",
+      "confidence": 1.0,
+      "lean_check": "import CakeML.Semantics.TypeSystem\nopen typeSystem\nexample : tenv_val_exp_CONS (.inl ()) = tenv_val_exp.Empty := rfl",
+      "hol4_check": null
+    },
+    {
+      "id": "F5",
+      "declaration": "typeSystem.t_CONS",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/TypeSystem.lean:557",
+      "hol4": "hol4/cakeml/semantics/typeSystemScript.sml:13",
+      "class": "V-C",
+      "explanation": "Lean proves `t_CONS (.inr (.inl 0)) = t.Tvar_db 0`. HOL4 saves the constructor, case, and induction laws for `t`. The equation connecting `Tvar_db` to this injection is a temporary constructor definition (`hol4/HOL4-src/datatype/bnfFixLib.sml:1195`). The exported statements leave this application of `t_CONS` open.",
+      "repair": "noncomputable opaque t_CONS : tRep → typeSystem.t := bool.ARB",
+      "confidence": 1.0,
+      "lean_check": "import CakeML.Semantics.TypeSystem\nopen typeSystem\nexample : t_CONS (.inr (.inl 0)) = t.Tvar_db 0 := rfl",
+      "hol4_check": null
+    }
+  ]
+}

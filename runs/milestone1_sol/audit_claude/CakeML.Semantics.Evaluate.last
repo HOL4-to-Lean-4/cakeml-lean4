@@ -1,0 +1,7 @@
+{"module": "CakeML.Semantics.Evaluate", "checked": 21, "findings": [
+ {"id": "F1", "declaration": "evaluate.fix_clock", "kind": "definition", "lean": "lean/CakeML/Semantics/Evaluate.lean:15", "hol4": "hol4/cakeml/semantics/evaluateScript.sml:14", "class": "V-P",
+  "explanation": "In HOL4, fix_clock has type 'a state -> 'b state # 'c -> 'b state # 'c (the export lists type_vars 'a 'b 'c). The reference state s is used only for its clock, so it can have a different ffi type from the result state s'. The Lean definition takes `st : state σ` and `out : state σ × α`, which forces both states to share one σ. This is lost polymorphism. It also explains why the Lean fix_clock_IMP has to build an artificial `state τ` argument from s.clock instead of stating the HOL4 form with s : state σ and x : state τ × α.",
+  "repair": "def fix_clock (st : state σ) (out : state τ × α) : state τ × α :=\n  ({out.1 with clock := min out.1.clock st.clock}, out.2)",
+  "confidence": 0.7,
+  "lean_check": null,
+  "hol4_check": "∀(s:unit state) (s':num state) (r:bool). fix_clock s (s',r) = (s' with clock := MIN s'.clock s.clock, r)"}]}

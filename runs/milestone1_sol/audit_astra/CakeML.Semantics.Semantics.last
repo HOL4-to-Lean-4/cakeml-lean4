@@ -1,0 +1,97 @@
+{
+  "module": "CakeML.Semantics.Semantics",
+  "checked": 25,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "semantics.state.sem_st_fupd",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Semantics.lean:82",
+      "hol4": "hol4/export/semantics.txt:211",
+      "class": "V-P",
+      "explanation": "HOL4 quantifies two independent FFI types. Updating the only field that depends on the FFI type can turn a state σ into a state τ. For example, HOL4 admits an update from a unit-indexed semantic state to a bool-indexed one. Lean requires both indices to be σ.",
+      "repair": "def state.sem_st_fupd {σ : Type u} {τ : Type w} (f : semanticPrimitives.state σ → semanticPrimitives.state τ) (s : state σ) : state τ :=\n  ⟨s.tenv, s.type_ids, f s.sem_st, s.sem_env⟩",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "∀(f : 'a semanticPrimitives$state -> 'b semanticPrimitives$state) (s : 'a semantics$state). (s with sem_st updated_by f).sem_st = f s.sem_st"
+    },
+    {
+      "id": "F2",
+      "declaration": "semantics.state_CONS",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Semantics.lean:103",
+      "hol4": "hol4/export/semantics.txt:78",
+      "class": "V-C",
+      "explanation": "Lean proves that applying state_CONS to a state's four field values returns that state. HOL4 saves state_CONS = state_ABS and the ABS/REP inverse laws. Complementing the type_ids set during both encoding and decoding preserves all three equations and changes the result of state_CONS on a tuple with an empty type_ids set.",
+      "repair": "private structure RepBijection (R : Type u) (A : Type w) where\n  abs : R → A\n  rep : A → R\n  abs_rep : ∀ a, abs (rep a) = a\n  rep_abs : ∀ r, rep (abs r) = r\n\nprivate noncomputable opaque stateBijection (σ : Type u) : RepBijection (stateRep σ) (state σ) :=\n  { abs := fun (t, ids, st, e) => ⟨t, ids, st, e⟩\n    rep := fun s => (s.tenv, s.type_ids, s.sem_st, s.sem_env)\n    abs_rep := by intro s; cases s; rfl\n    rep_abs := by intro r; rcases r with ⟨t, ids, st, e⟩; rfl }\n\nnoncomputable def state_CONS {σ : Type u} : stateRep σ → state σ := (stateBijection σ).abs",
+      "confidence": 0.99,
+      "lean_check": "import CakeML.Semantics.Semantics\n\nexample (s : semantics.state Unit) :\n    semantics.state_CONS (s.tenv, s.type_ids, s.sem_st, s.sem_env) = s := by\n  cases s\n  rfl",
+      "hol4_check": null
+    },
+    {
+      "id": "F3",
+      "declaration": "semantics.state_ABS",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Semantics.lean:106",
+      "hol4": "hol4/export/semantics.txt:112",
+      "class": "V-C",
+      "explanation": "Through its alias to state_CONS, state_ABS takes the second tuple component verbatim as the resulting type_ids field. On a tuple with an empty set, Lean therefore fixes that field to the empty set. The saved inverse laws also admit an abstraction that complements this component, paired with a representation that complements it back.",
+      "repair": "noncomputable def state_ABS {σ : Type u} : stateRep σ → state σ := (stateBijection σ).abs",
+      "confidence": 0.99,
+      "lean_check": "import CakeML.Semantics.Semantics\n\nexample (s : semantics.state Unit) :\n    (semantics.state_ABS (s.tenv, ∅, s.sem_st, s.sem_env)).type_ids = ∅ := rfl",
+      "hol4_check": null
+    },
+    {
+      "id": "F4",
+      "declaration": "semantics.state_REP",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Semantics.lean:108",
+      "hol4": "hol4/export/semantics.txt:112",
+      "class": "V-C",
+      "explanation": "Lean proves that state_REP returns the tuple of field projections on every state. HOL4's saved equations permit state_REP to return the complement of the type_ids field in the second component when state_ABS reverses that operation. These representations differ, for example, on a state with no type identifiers.",
+      "repair": "noncomputable def state_REP {σ : Type u} : state σ → stateRep σ := (stateBijection σ).rep\n\ntheorem state_ABSREP {σ : Type u} :\n    (∀ s : state σ, state_ABS (state_REP s) = s) ∧\n    (∀ r : stateRep σ, state_REP (state_ABS r) = r) :=\n  ⟨(stateBijection σ).abs_rep, (stateBijection σ).rep_abs⟩",
+      "confidence": 0.99,
+      "lean_check": "import CakeML.Semantics.Semantics\n\nexample (s : semantics.state Unit) :\n    semantics.state_REP s = (s.tenv, s.type_ids, s.sem_st, s.sem_env) := by\n  cases s\n  rfl",
+      "hol4_check": null
+    },
+    {
+      "id": "F5",
+      "declaration": "semantics.semantics_CONS",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Semantics.lean:114",
+      "hol4": "hol4/export/semantics.txt:175",
+      "class": "V-C",
+      "explanation": "Lean fixes semantics_CONS (.inl ()) to CannotParse. HOL4 saves semantics_CONS = semantics_ABS. Swapping the representations of CannotParse and IllTyped in CONS, ABS, and REP preserves that equality and both inverse laws, while making the same input produce IllTyped.",
+      "repair": "private noncomputable opaque semanticsBijection : RepBijection semanticsRep semantics :=\n  { abs := fun\n      | .inl _ => .CannotParse\n      | .inr (.inl _) => .IllTyped\n      | .inr (.inr b) => .Execute b\n    rep := fun\n      | .CannotParse => .inl ()\n      | .IllTyped => .inr (.inl ())\n      | .Execute b => .inr (.inr b)\n    abs_rep := by intro a; cases a <;> rfl\n    rep_abs := by intro r; rcases r with ⟨⟩ | ⟨⟩ | b <;> rfl }\n\nnoncomputable def semantics_CONS : semanticsRep → semantics := semanticsBijection.abs",
+      "confidence": 0.99,
+      "lean_check": "import CakeML.Semantics.Semantics\n\nexample : semantics.semantics_CONS (.inl ()) = .CannotParse := rfl",
+      "hol4_check": null
+    },
+    {
+      "id": "F6",
+      "declaration": "semantics.semantics_ABS",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Semantics.lean:119",
+      "hol4": "hol4/export/semantics.txt:193",
+      "class": "V-C",
+      "explanation": "Through its alias to semantics_CONS, Lean fixes semantics_ABS (.inr (.inl ())) to IllTyped. The saved HOL4 laws also admit an abstraction taking this input to CannotParse, with the two nullary constructors exchanged in the inverse map.",
+      "repair": "noncomputable def semantics_ABS : semanticsRep → semantics := semanticsBijection.abs",
+      "confidence": 0.99,
+      "lean_check": "import CakeML.Semantics.Semantics\n\nexample : semantics.semantics_ABS (.inr (.inl ())) = .IllTyped := rfl",
+      "hol4_check": null
+    },
+    {
+      "id": "F7",
+      "declaration": "semantics.semantics_REP",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Semantics.lean:121",
+      "hol4": "hol4/export/semantics.txt:193",
+      "class": "V-C",
+      "explanation": "Lean fixes semantics_REP CannotParse to .inl (). The saved HOL4 inverse laws also allow .inr (.inl ()) as its representation, with semantics_ABS decoding that tag to CannotParse and the other unit tag to IllTyped.",
+      "repair": "noncomputable def semantics_REP : semantics → semanticsRep := semanticsBijection.rep\n\ntheorem semantics_ABSREP :\n    (∀ a, semantics_ABS (semantics_REP a) = a) ∧\n    (∀ r, semantics_REP (semantics_ABS r) = r) :=\n  ⟨semanticsBijection.abs_rep, semanticsBijection.rep_abs⟩",
+      "confidence": 0.99,
+      "lean_check": "import CakeML.Semantics.Semantics\n\nexample : semantics.semantics_REP .CannotParse = .inl () := rfl",
+      "hol4_check": null
+    }
+  ]
+}

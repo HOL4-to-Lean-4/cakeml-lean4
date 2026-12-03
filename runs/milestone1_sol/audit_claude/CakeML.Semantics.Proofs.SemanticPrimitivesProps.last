@@ -1,0 +1,8 @@
+{"module": "CakeML.Semantics.Proofs.SemanticPrimitivesProps", "checked": 182, "findings": [
+ {"id": "F1", "declaration": "semanticPrimitivesProps.ctors_of_tdef", "kind": "definition", "lean": "lean/CakeML/Semantics/Proofs/SemanticPrimitivesProps.lean:84", "hol4": "hol4/cakeml/semantics/proofs/semanticPrimitivesPropsScript.sml:715", "class": "V-P",
+  "explanation": "HOL4 defines `ctors_of_tdef (_,_,condefs) = MAP FST condefs` with no type annotations. The saved definition has type variables 'a 'b 'c 'd, so its type is 'a # 'b # ('c # 'd) list -> 'c list. The Lean definition fixes the argument type to List tvarN × typeN × List (conN × List ast_t), the type of one type_def entry. The function can no longer be applied at other types, so the Lean type is more specific than the HOL4 type. The contract counts lost polymorphism as V-P. The values agree wherever both are defined.",
+  "repair": "def ctors_of_tdef (d : α × β × List (γ × δ)) : List γ :=\n  d.2.2.map Prod.fst",
+  "confidence": 0.7,
+  "lean_check": null,
+  "hol4_check": "ctors_of_tdef ((0:num), T, [(1:num, \"x\")]) = [1:num]"}
+]}

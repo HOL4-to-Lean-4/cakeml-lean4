@@ -1,0 +1,523 @@
+import CakeML.Semantics.TypeSystem
+import CakeML.Semantics.Proofs.NamespaceProps
+
+namespace typeSoundInvariants
+
+open ast semanticPrimitives typeSystem finite_map pred_set
+open «namespace» (id nsAll nsAll2 nsBind nsLookup nsLookupMod)
+
+/- HOL4: Datatype:
+ store_t =
+ | Ref_t t
+ | W8array_t
+ | Varray_t t
+End -/
+inductive store_t where
+  | Ref_t : t → store_t
+  | W8array_t
+  | Varray_t : t → store_t
+  deriving Inhabited
+
+/- HOL4: Type tenv_store = ``:(num, store_t) fmap`` -/
+abbrev tenv_store := fmap Nat store_t
+
+/- HOL4: Definition tenv_abbrev_ok_def:
+  tenv_abbrev_ok tenvT ⇔ nsAll (\id (tvs,t). check_freevars 0 tvs t) tenvT
+End -/
+def tenv_abbrev_ok (e : tenv_abbrev) : Prop :=
+  nsAll (fun _ (tvs, ty) => check_freevars 0 tvs ty) e
+
+/- HOL4: Definition tenv_ctor_ok_def:
+  tenv_ctor_ok tenvC ⇔ nsAll (\id (tvs,ts,tn). EVERY (check_freevars 0 tvs) ts) tenvC
+End -/
+def tenv_ctor_ok (e : tenv_ctor) : Prop :=
+  nsAll (fun _ (tvs, ts, _) => ∀ ty ∈ ts, check_freevars 0 tvs ty) e
+
+/- HOL4: Definition tenv_val_ok_def:
+  tenv_val_ok tenvV ⇔ nsAll (\id (tvs,t). check_freevars tvs [] t) tenvV
+End -/
+def tenv_val_ok (e : tenv_val) : Prop :=
+  nsAll (fun _ (tvs, ty) => check_freevars tvs [] ty) e
+
+/- HOL4: Definition tenv_ok_def:
+  tenv_ok tenv ⇔
+    tenv_val_ok tenv.v ∧
+    tenv_ctor_ok tenv.c ∧
+    tenv_abbrev_ok tenv.t
+End -/
+def tenv_ok (e : type_env) : Prop :=
+  tenv_val_ok e.v ∧ tenv_ctor_ok e.c ∧ tenv_abbrev_ok e.t
+
+/- HOL4: Definition tenv_val_exp_ok_def:
+  (tenv_val_exp_ok Empty ⇔ T) ∧
+  (tenv_val_exp_ok (Bind_tvar n tenv) ⇔ tenv_val_exp_ok tenv) ∧
+  (tenv_val_exp_ok (Bind_name x tvs t tenv) ⇔
+    check_freevars (tvs + num_tvs tenv) [] t ∧
+    tenv_val_exp_ok tenv)
+End -/
+def tenv_val_exp_ok : tenv_val_exp → Prop
+  | .Empty => True
+  | .Bind_tvar _ e => tenv_val_exp_ok e
+  | .Bind_name _ tvs ty e =>
+      check_freevars (tvs + num_tvs e) [] ty ∧ tenv_val_exp_ok e
+
+/- HOL4: Type ctMap = ``:(stamp, (tvarN list # t list # type_ident)) fmap`` -/
+abbrev ctMap := fmap stamp (List tvarN × List t × type_ident)
+
+/- HOL4: Definition datatype_signature_def:
+  datatype_signature (ctMap:ctMap) ti =
+    {entry | ?cn n pos tvs ts.
+      entry = (cn,n,pos,tvs,ts) /\
+      FLOOKUP ctMap (TypeStamp cn n pos) = SOME (tvs,ts,ti)}
+End -/
+def datatype_signature (m : ctMap) (ti : type_ident) :
+    Set (conN × Nat × Nat × List tvarN × List t) :=
+  fun (cn, n, pos, tvs, ts) => FLOOKUP m (.TypeStamp cn n pos) = some (tvs, ts, ti)
+
+/- HOL4: Definition preserves_datatype_signatures_def:
+  preserves_datatype_signatures tids (ctMap:ctMap) ctMap' <=>
+    !ti. ti NOTIN tids ==>
+      datatype_signature ctMap' ti = datatype_signature ctMap ti
+End -/
+def preserves_datatype_signatures (tids : Set type_ident) (m m' : ctMap) : Prop :=
+  ∀ ti, ti ∉ tids → datatype_signature m' ti = datatype_signature m ti
+
+/- HOL4: Definition ctMap_ok_def:
+  ctMap_ok ctMap ⇔
+    (* No free variables in the range *)
+    FEVERY (\ (stamp,(tvs,ts, _)). EVERY (check_freevars 0 tvs) ts) ctMap ∧
+    (* Exceptions have type exception, and no type variables *)
+    (!ex tvs ts ti. FLOOKUP ctMap (ExnStamp ex) = SOME (tvs, ts, ti) ⇒
+      tvs = [] ∧ ti = Texn_num) ∧
+    (* Primitive, non-constructor types are not mapped *)
+    (!cn x pos tvs ts ti. FLOOKUP ctMap (TypeStamp cn x pos) = SOME (tvs, ts, ti) ⇒
+      ~MEM ti prim_type_nums) ∧
+    (* If type identities are equal then the stamps are from the same type *)
+    (!stamp1 tvs1 ts1 ti stamp2 tvs2 ts2.
+      FLOOKUP ctMap stamp1 = SOME (tvs1, ts1, ti) ∧
+      FLOOKUP ctMap stamp2 = SOME (tvs2, ts2, ti) ⇒
+      same_type stamp1 stamp2) -/
+def ctMap_ok (m : ctMap) : Prop :=
+  FEVERY (fun (_, tvs, ts, _) => ∀ ty ∈ ts, check_freevars 0 tvs ty) m ∧
+  (∀ ex tvs ts ti, FLOOKUP m (.ExnStamp ex) = some (tvs, ts, ti) →
+    tvs = [] ∧ ti = Texn_num) ∧
+  (∀ cn n pos tvs ts ti, FLOOKUP m (.TypeStamp cn n pos) = some (tvs, ts, ti) →
+    ti ∉ prim_type_nums) ∧
+  ∀ s₁ tvs₁ ts₁ ti s₂ tvs₂ ts₂,
+    FLOOKUP m s₁ = some (tvs₁, ts₁, ti) ∧ FLOOKUP m s₂ = some (tvs₂, ts₂, ti) →
+    same_type s₁ s₂ = true
+
+/- HOL4: Definition type_ctor_def:
+  type_ctor ctMap _ (n, stamp) (tvs, ts, ti) ⇔
+    FLOOKUP ctMap stamp = SOME (tvs, ts, ti) ∧
+    LENGTH ts = n
+End -/
+def type_ctor (m : ctMap) (_ : α) (rs : Nat × stamp)
+    (entry : List tvarN × List t × type_ident) : Prop :=
+  FLOOKUP m rs.2 = some entry ∧ entry.2.1.length = rs.1
+
+/- HOL4: Definition add_tenvE_def:
+  (add_tenvE Empty tenvV = tenvV) ∧
+  (add_tenvE (Bind_tvar _ tenvE) tenvV = add_tenvE tenvE tenvV) ∧
+  (add_tenvE (Bind_name x tvs t tenvE) tenvV = nsBind x (tvs,t) (add_tenvE tenvE tenvV))
+End -/
+def add_tenvE : tenv_val_exp → tenv_val → tenv_val
+  | .Empty, e => e
+  | .Bind_tvar _ localEnv, e => add_tenvE localEnv e
+  | .Bind_name x k ty localEnv, e => nsBind x (k, ty) (add_tenvE localEnv e)
+
+/- HOL4: Inductive type_v:
+  (!tvs ctMap tenvS n.
+    type_v tvs ctMap tenvS (Litv (IntLit n)) Tint) ∧
+  (!tvs ctMap tenvS c.
+    type_v tvs ctMap tenvS (Litv (Char c)) Tchar) ∧
+  (!tvs ctMap tenvS s.
+    type_v tvs ctMap tenvS (Litv (StrLit s)) Tstring) ∧
+  (!tvs ctMap tenvS w.
+    type_v tvs ctMap tenvS (Litv (Word8 w)) Tword8) ∧
+  (!tvs ctMap tenvS w.
+    type_v tvs ctMap tenvS (Litv (Word64 w)) Tword64) ∧
+  (!tvs ctMap tenvS w.
+    type_v tvs ctMap tenvS (Litv (Float64 w)) Tdouble) ∧
+  (!tvs ctMap tenvS vs tvs' stamp ts' ts ti.
+    EVERY (check_freevars tvs []) ts' ∧
+    LENGTH tvs' = LENGTH ts' ∧
+    LIST_REL (type_v tvs ctMap tenvS)
+      vs (MAP (type_subst (FUPDATE_LIST FEMPTY (REVERSE (ZIP (tvs', ts'))))) ts) ∧
+    FLOOKUP ctMap stamp = SOME (tvs',ts,ti)
+    ⇒
+    type_v tvs ctMap tenvS (Conv (SOME stamp) vs) (Tapp ts' ti)) ∧
+  (!tvs ctMap tenvS vs ts.
+    LIST_REL (type_v tvs ctMap tenvS) vs ts
+    ⇒
+    type_v tvs ctMap tenvS (Conv NONE vs) (Ttup ts)) ∧
+  (!tvs ctMap tenvS env tenv tenvE n e t1 t2.
+    tenv_ok tenv ∧
+    tenv_val_exp_ok tenvE ∧
+    num_tvs tenvE = 0 ∧
+    nsAll2 (type_ctor ctMap) env.c tenv.c ∧
+    nsAll2 (\i v (tvs,t). type_v tvs ctMap tenvS v t) env.v (add_tenvE tenvE tenv.v) ∧
+    check_freevars tvs [] t1 ∧
+    type_e tenv (Bind_name n 0 t1 (bind_tvar tvs tenvE)) e t2
+    ⇒
+    type_v tvs ctMap tenvS (Closure env n e) (Tfn t1 t2)) ∧
+  (!tvs ctMap tenvS env funs n t tenv tenvE bindings.
+    tenv_ok tenv ∧
+    tenv_val_exp_ok tenvE ∧
+    num_tvs tenvE = 0 ∧
+    nsAll2 (type_ctor ctMap) env.c tenv.c ∧
+    nsAll2 (\i v (tvs,t). type_v tvs ctMap tenvS v t) env.v (add_tenvE tenvE tenv.v) ∧
+    type_funs tenv (bind_var_list 0 bindings (bind_tvar tvs tenvE)) funs bindings ∧
+    ALOOKUP bindings n = SOME t ∧
+    ALL_DISTINCT (MAP FST funs) ∧
+    MEM n (MAP FST funs)
+    ⇒
+    type_v tvs ctMap tenvS (Recclosure env funs n) t) ∧
+  (!tvs ctMap tenvS n t.
+    check_freevars 0 [] t ∧
+    FLOOKUP tenvS n = SOME (Ref_t t)
+    ⇒
+    type_v tvs ctMap tenvS (Loc T n) (Tref t)) ∧
+  (!tvs ctMap tenvS n.
+    FLOOKUP tenvS n = SOME W8array_t
+    ⇒
+    type_v tvs ctMap tenvS (Loc T n) Tword8array) ∧
+  (!tvs ctMap tenvS n t.
+    check_freevars 0 [] t ∧
+    FLOOKUP tenvS n = SOME (Varray_t t)
+    ⇒
+    type_v tvs ctMap tenvS (Loc T n) (Tarray t)) ∧
+  (!tvs ctMap tenvS vs t.
+    check_freevars 0 [] t ∧
+    EVERY (\v. type_v tvs ctMap tenvS v t) vs
+    ⇒
+    type_v tvs ctMap tenvS (Vectorv vs) (Tvector t))
+End -/
+inductive type_v (m : ctMap) (storeEnv : tenv_store) : Nat → v → t → Prop where
+  | int : type_v m storeEnv k (.Litv (.IntLit n)) Tint
+  | char : type_v m storeEnv k (.Litv (.Char c)) Tchar
+  | str : type_v m storeEnv k (.Litv (.StrLit s)) Tstring
+  | word8 : type_v m storeEnv k (.Litv (.Word8 w)) Tword8
+  | word64 : type_v m storeEnv k (.Litv (.Word64 w)) Tword64
+  | float64 : type_v m storeEnv k (.Litv (.Float64 w)) Tdouble
+  | con {tvs : List tvarN} {args fields : List t} {vs : List v} :
+      (∀ ty ∈ args, check_freevars k [] ty) →
+      tvs.length = args.length → vs.length = fields.length →
+      (∀ p ∈ vs.zip (fields.map (type_subst (FUPDATE_LIST FEMPTY (tvs.zip args).reverse))),
+        type_v m storeEnv k p.1 p.2) →
+      FLOOKUP m s = some (tvs, fields, ti) →
+      type_v m storeEnv k (.Conv (some s) vs) (.Tapp args ti)
+  | tuple {vs : List v} {ts : List t} :
+      vs.length = ts.length → (∀ p ∈ vs.zip ts, type_v m storeEnv k p.1 p.2) →
+      type_v m storeEnv k (.Conv none vs) (Ttup ts)
+  | closure {env : sem_env v} {tenv : type_env} :
+      tenv_ok tenv → tenv_val_exp_ok tenvE → num_tvs tenvE = 0 →
+      nsAll2 (type_ctor m) env.c tenv.c →
+      nsAll2 (fun _ _ _ => True) env.v (add_tenvE tenvE tenv.v) →
+      (∀ i a k' ty, nsLookup env.v i = some a →
+        nsLookup (add_tenvE tenvE tenv.v) i = some (k', ty) →
+        type_v m storeEnv k' a ty) →
+      check_freevars k [] t₁ →
+      type_e tenv (.Bind_name n 0 t₁ (bind_tvar k tenvE)) e t₂ →
+      type_v m storeEnv k (.Closure env n e) (Tfn t₁ t₂)
+  | recclosure {env : sem_env v} {tenv : type_env} :
+      tenv_ok tenv → tenv_val_exp_ok tenvE → num_tvs tenvE = 0 →
+      nsAll2 (type_ctor m) env.c tenv.c →
+      nsAll2 (fun _ _ _ => True) env.v (add_tenvE tenvE tenv.v) →
+      (∀ i a k' ty, nsLookup env.v i = some a →
+        nsLookup (add_tenvE tenvE tenv.v) i = some (k', ty) →
+        type_v m storeEnv k' a ty) →
+      type_funs tenv (bind_var_list 0 bindings (bind_tvar k tenvE)) funs bindings →
+      alist.ALOOKUP bindings n = some ty → (funs.map Prod.fst).Nodup →
+      n ∈ funs.map Prod.fst →
+      type_v m storeEnv k (.Recclosure env funs n) ty
+  | ref : check_freevars 0 [] ty → FLOOKUP storeEnv n = some (.Ref_t ty) →
+      type_v m storeEnv k (.Loc true n) (Tref ty)
+  | word8array : FLOOKUP storeEnv n = some .W8array_t →
+      type_v m storeEnv k (.Loc true n) Tword8array
+  | varray : check_freevars 0 [] ty → FLOOKUP storeEnv n = some (.Varray_t ty) →
+      type_v m storeEnv k (.Loc true n) (Tarray ty)
+  | vector : check_freevars 0 [] ty → (∀ x ∈ vs, type_v m storeEnv k x ty) →
+      type_v m storeEnv k (.Vectorv vs) (Tvector ty)
+
+/- HOL4: Definition type_sv_def:
+  (type_sv ctMap tenvS (Refv v) (Ref_t t) ⇔ type_v 0 ctMap tenvS v t) ∧
+  (type_sv ctMap tenvS (W8array v) W8array_t ⇔ T) ∧
+  (type_sv ctMap tenvS (Varray vs) (Varray_t t) ⇔
+    EVERY (\v. type_v 0 ctMap tenvS v t) vs) ∧
+  (type_sv _ _ _ _ ⇔ F)
+End -/
+def type_sv (m : ctMap) (e : tenv_store) : store_v v → store_t → Prop
+  | .Refv x, .Ref_t ty => type_v m e 0 x ty
+  | .W8array _, .W8array_t => True
+  | .Varray xs, .Varray_t ty => ∀ x ∈ xs, type_v m e 0 x ty
+  | _, _ => False
+
+/- HOL4: Definition type_s_def:
+  type_s ctMap envS tenvS ⇔
+    (!l.
+      ((?st. FLOOKUP tenvS l = SOME st) ⇔ (?v. store_lookup l envS = SOME v)) ∧
+      (!st sv.
+        FLOOKUP tenvS l = SOME st ∧ store_lookup l envS = SOME sv
+        ⇒
+        type_sv ctMap tenvS sv st))
+End -/
+def type_s (m : ctMap) (s : store v) (e : tenv_store) : Prop :=
+  ∀ l,
+    ((∃ st, FLOOKUP e l = some st) ↔ (∃ x, store_lookup l s = some x)) ∧
+    ∀ st x, FLOOKUP e l = some st ∧ store_lookup l s = some x → type_sv m e x st
+
+/- HOL4: Definition ctMap_has_exns_def:
+  ctMap_has_exns ctMap ⇔
+    FLOOKUP ctMap bind_stamp = SOME ([],[],Texn_num) ∧
+    FLOOKUP ctMap chr_stamp = SOME ([],[],Texn_num) ∧
+    FLOOKUP ctMap div_stamp = SOME ([],[],Texn_num) ∧
+    FLOOKUP ctMap subscript_stamp = SOME ([],[],Texn_num)
+End -/
+def ctMap_has_exns (m : ctMap) : Prop :=
+  FLOOKUP m bind_stamp = some ([], [], Texn_num) ∧
+  FLOOKUP m chr_stamp = some ([], [], Texn_num) ∧
+  FLOOKUP m div_stamp = some ([], [], Texn_num) ∧
+  FLOOKUP m subscript_stamp = some ([], [], Texn_num)
+
+/- HOL4: Definition ctMap_has_lists_def:
+  ctMap_has_lists ctMap ⇔
+    FLOOKUP ctMap (TypeStamp «[]» list_type_num 0) = SOME ([«'a»],[],Tlist_num) ∧
+    FLOOKUP ctMap (TypeStamp «::» list_type_num 1) =
+      SOME ([«'a»],[Tvar «'a»; Tlist (Tvar «'a»)],Tlist_num) ∧
+    (!cn pos. (cn,pos) ≠ («::»,1) ∧ (cn,pos) ≠ («[]»,0) ⇒
+      FLOOKUP ctMap (TypeStamp cn list_type_num pos) = NONE)
+End -/
+def ctMap_has_lists (m : ctMap) : Prop :=
+  let a := mlstring.ofString "'a"
+  let nil := mlstring.ofString "[]"
+  let cons := mlstring.ofString "::"
+  FLOOKUP m (.TypeStamp nil list_type_num 0) = some ([a], [], Tlist_num) ∧
+  FLOOKUP m (.TypeStamp cons list_type_num 1) =
+    some ([a], [.Tvar a, Tlist (.Tvar a)], Tlist_num) ∧
+  ∀ cn pos, (cn, pos) ≠ (cons, 1) ∧ (cn, pos) ≠ (nil, 0) →
+    FLOOKUP m (.TypeStamp cn list_type_num pos) = none
+
+/- HOL4: Definition ctMap_has_bools_def:
+  ctMap_has_bools ctMap ⇔
+    FLOOKUP ctMap (TypeStamp «True» bool_type_num 1) = SOME ([],[],Tbool_num) ∧
+    FLOOKUP ctMap (TypeStamp «False» bool_type_num 0) = SOME ([],[],Tbool_num) ∧
+    (!cn pos. (cn,pos) ≠ («True»,1) ∧ (cn,pos) ≠ («False»,0) ⇒
+      FLOOKUP ctMap (TypeStamp cn bool_type_num pos) = NONE)
+End -/
+def ctMap_has_bools (m : ctMap) : Prop :=
+  let tt := mlstring.ofString "True"
+  let ff := mlstring.ofString "False"
+  FLOOKUP m (.TypeStamp tt bool_type_num 1) = some ([], [], Tbool_num) ∧
+  FLOOKUP m (.TypeStamp ff bool_type_num 0) = some ([], [], Tbool_num) ∧
+  ∀ cn pos, (cn, pos) ≠ (tt, 1) ∧ (cn, pos) ≠ (ff, 0) →
+    FLOOKUP m (.TypeStamp cn bool_type_num pos) = none
+
+/- HOL4: Definition good_ctMap_def:
+  good_ctMap ctMap ⇔
+    ctMap_ok ctMap ∧
+    ctMap_has_bools ctMap ∧
+    ctMap_has_exns ctMap ∧
+    ctMap_has_lists ctMap
+End -/
+def good_ctMap (m : ctMap) : Prop :=
+  ctMap_ok m ∧ ctMap_has_bools m ∧ ctMap_has_exns m ∧ ctMap_has_lists m
+
+/- HOL4: Definition consistent_ctMap_def:
+  consistent_ctMap st type_ids ctMap ⇔
+    (DISJOINT type_ids (FRANGE ((SND o SND) o_f ctMap))) ∧
+    !cn id pos.
+      (TypeStamp cn id pos ∈ FDOM ctMap ⇒ id < st.next_type_stamp) ∧
+      (ExnStamp id ∈ FDOM ctMap ⇒ id < st.next_exn_stamp)
+End -/
+def consistent_ctMap (st : state σ) (ids : Set type_ident) (m : ctMap) : Prop :=
+  DISJOINT ids (FRANGE (o_f (fun entry => entry.2.2) m)) ∧
+  ∀ cn n pos,
+    (stamp.TypeStamp cn n pos ∈ FDOM m → n < st.next_type_stamp) ∧
+    (stamp.ExnStamp n ∈ FDOM m → n < st.next_exn_stamp)
+
+/- HOL4: Definition type_all_env_def:
+  type_all_env ctMap tenvS env tenv ⇔
+    nsAll2 (type_ctor ctMap) (sem_env_c env) tenv.c ∧
+    nsAll2 (\i v (tvs,t). type_v tvs ctMap tenvS v t) (sem_env_v env) tenv.v
+End -/
+def type_all_env (m : ctMap) (s : tenv_store) (env : sem_env v) (e : type_env) : Prop :=
+  nsAll2 (type_ctor m) env.c e.c ∧
+  nsAll2 (fun _ x (k, ty) => type_v m s k x ty) env.v e.v
+
+/- HOL4: Definition type_sound_invariant_def:
+type_sound_invariant st env ctMap tenvS type_idents tenv ⇔
+  tenv_ok tenv ∧
+  good_ctMap ctMap ∧
+  consistent_ctMap st type_idents ctMap ∧
+  type_all_env ctMap tenvS env tenv ∧
+  type_s ctMap st.refs tenvS
+End -/
+def type_sound_invariant (st : state σ) (env : sem_env v) (m : ctMap)
+    (s : tenv_store) (ids : Set type_ident) (e : type_env) : Prop :=
+  tenv_ok e ∧ good_ctMap m ∧ consistent_ctMap st ids m ∧
+    type_all_env m s env e ∧ type_s m st.refs s
+
+/- HOL4: store_t_case_def
+⊢ (∀a0 f v f0. store_t_CASE (Ref_t a0) f v f0 = f a0) ∧ (∀f v f0. store_t_CASE W8array_t f v f0 = v) ∧
+  ∀a0 f v f0. store_t_CASE (Varray_t a0) f v f0 = f0 a0 -/
+abbrev store_t_CASE {γ : Type w} := (@store_t.casesOn (fun _ => γ))
+
+/- HOL4: store_t_size_def
+⊢ (∀a0. store_t_size (Ref_t a0) = 1 + t_size a0) ∧ store_t_size W8array_t = 0 ∧
+  ∀a0. store_t_size (Varray_t a0) = 1 + t_size a0 -/
+def store_t_size : store_t → Nat
+  | .Ref_t a0 => 1 + typeSystem.t_size a0
+  | .W8array_t => 0
+  | .Varray_t a0 => 1 + typeSystem.t_size a0
+
+section
+
+set_option maxRecDepth 2048
+
+/- HOL4: typeSoundInvariants$store_t_CONS takes the right-associated sum of constructor argument products. -/
+abbrev store_tRep :=
+  Sum typeSystem.t (Sum Unit typeSystem.t)
+
+/- HOL4: typeSoundInvariants$store_t_CONS = store_t_ABS. -/
+def store_t_CONS : store_tRep → typeSoundInvariants.store_t
+  | .inl (x0) => .Ref_t x0
+  | .inr (.inl ()) => .W8array_t
+  | .inr (.inr (x0)) => .Varray_t x0
+
+/- HOL4: typeSoundInvariants$store_t_ABS is the abstraction in store_t_ABSREP. -/
+abbrev store_t_ABS : store_tRep → typeSoundInvariants.store_t := store_t_CONS
+
+/- HOL4: typeSoundInvariants$store_t_REP is the representation in store_t_ABSREP. -/
+def store_t_REP : typeSoundInvariants.store_t → store_tRep
+  | .Ref_t x0 => .inl (x0)
+  | .W8array_t => .inr (.inl ())
+  | .Varray_t x0 => .inr (.inr (x0))
+
+end
+
+/- HOL4: (cn,n,pos,tvs,ts) IN datatype_signature ctMap ti <=>
+  FLOOKUP ctMap (TypeStamp cn n pos) = SOME (tvs,ts,ti) -/
+theorem datatype_signature_member (ctMap : ctMap) (ti : type_ident) (cn : conN) (n pos : Nat) (tvs : List tvarN) (ts : List t) :
+    (cn, n, pos, tvs, ts) ∈ datatype_signature ctMap ti ↔
+      FLOOKUP ctMap (.TypeStamp cn n pos) = some (tvs, ts, ti) := by sorry
+
+/- HOL4: preserves_datatype_signatures tids ctMap ctMap -/
+theorem preserves_datatype_signatures_refl (tids : Set type_ident) (ctMap : ctMap) : preserves_datatype_signatures tids ctMap ctMap := by sorry
+
+/- HOL4: preserves_datatype_signatures tids ctMap ctMap' /\ tids SUBSET tids' ==>
+  preserves_datatype_signatures tids' ctMap ctMap' -/
+theorem preserves_datatype_signatures_mono (tids tids' : Set type_ident) (ctMap ctMap' : typeSoundInvariants.ctMap) :
+    preserves_datatype_signatures tids ctMap ctMap' ∧ SUBSET tids tids' →
+      preserves_datatype_signatures tids' ctMap ctMap' := by sorry
+
+/- HOL4: preserves_datatype_signatures tids ctMap ctMap' /\
+  preserves_datatype_signatures tids' ctMap' ctMap'' ==>
+  preserves_datatype_signatures (tids UNION tids') ctMap ctMap'' -/
+theorem preserves_datatype_signatures_trans (tids tids' : Set type_ident) (ctMap ctMap' ctMap'' : typeSoundInvariants.ctMap) :
+    preserves_datatype_signatures tids ctMap ctMap' ∧
+      preserves_datatype_signatures tids' ctMap' ctMap'' →
+    preserves_datatype_signatures (UNION tids tids') ctMap ctMap'' := by sorry
+
+/- HOL4: ctMap SUBMAP ctMap' /\
+  (!cn n pos tvs ts ti.
+    FLOOKUP ctMap' (TypeStamp cn n pos) = SOME (tvs,ts,ti) /\
+    FLOOKUP ctMap (TypeStamp cn n pos) = NONE ==> ti IN tids) ==>
+  preserves_datatype_signatures tids ctMap ctMap' -/
+theorem preserves_datatype_signatures_fresh (tids : Set type_ident) (ctMap ctMap' : typeSoundInvariants.ctMap) :
+    SUBMAP ctMap ctMap' ∧
+      (∀ cn n pos tvs ts ti,
+        FLOOKUP ctMap' (.TypeStamp cn n pos) = some (tvs, ts, ti) ∧
+        FLOOKUP ctMap (.TypeStamp cn n pos) = none → ti ∈ tids) →
+    preserves_datatype_signatures tids ctMap ctMap' := by sorry
+
+/- HOL4: ctMap SUBMAP (FUNION added ctMap) /\
+  (!cn n pos tvs ts ti.
+    FLOOKUP added (TypeStamp cn n pos) = SOME (tvs,ts,ti) ==> ti IN tids) ==>
+  preserves_datatype_signatures tids ctMap (FUNION added ctMap) -/
+theorem preserves_datatype_signatures_funion (tids : Set type_ident) (ctMap added : typeSoundInvariants.ctMap) :
+    SUBMAP ctMap (FUNION added ctMap) ∧
+      (∀ cn n pos tvs ts ti,
+        FLOOKUP added (.TypeStamp cn n pos) = some (tvs, ts, ti) → ti ∈ tids) →
+    preserves_datatype_signatures tids ctMap (FUNION added ctMap) := by sorry
+
+/- HOL4: preserves_datatype_signatures tids ctMap (ctMap |+ (ExnStamp n,entry)) -/
+theorem preserves_datatype_signatures_exn (tids : Set type_ident) (ctMap : ctMap)
+    (n : Nat) (entry : List tvarN × List t × type_ident) :
+    preserves_datatype_signatures tids ctMap (FUPDATE ctMap (.ExnStamp n, entry)) := by sorry
+
+/- HOL4: datatype_signature ctMap ti = EMPTY <=>
+  !cn n pos tvs ts. FLOOKUP ctMap (TypeStamp cn n pos) <> SOME (tvs,ts,ti) -/
+theorem datatype_signature_empty (ctMap : ctMap) (ti : type_ident) :
+    datatype_signature ctMap ti = ∅ ↔
+      ∀ cn n pos tvs ts, FLOOKUP ctMap (.TypeStamp cn n pos) ≠ some (tvs, ts, ti) := by sorry
+
+/- HOL4: datatype_signature ctMap ti = EMPTY ==>
+  datatype_signature (FUNION added ctMap) ti = datatype_signature added ti -/
+theorem datatype_signature_funion_new (ctMap added : typeSoundInvariants.ctMap) (ti : type_ident) :
+    datatype_signature ctMap ti = ∅ →
+      datatype_signature (FUNION added ctMap) ti = datatype_signature added ti := by sorry
+
+/- HOL4: type_v tvs ctMap tenvS (Loc T loc) (Tref ty) <=>
+  check_freevars 0 [] ty /\ FLOOKUP tenvS loc = SOME (Ref_t ty) -/
+theorem type_v_reference (tvs : Nat) (ctMap : ctMap) (tenvS : tenv_store) (loc : Nat) (ty : t) :
+    type_v ctMap tenvS tvs (.Loc true loc) (Tref ty) ↔
+      check_freevars 0 [] ty ∧ FLOOKUP tenvS loc = some (.Ref_t ty) := by sorry
+
+/- HOL4: type_all_env ctMap tenvS env tenv /\
+  nsLookup env.v name = SOME (Loc T loc) /\
+  nsLookup tenv.v name = SOME (0,Tref ty) ==>
+  check_freevars 0 [] ty /\ FLOOKUP tenvS loc = SOME (Ref_t ty) -/
+theorem type_all_env_reference (ctMap : ctMap) (tenvS : tenv_store) (env : sem_env v) (tenv : type_env)
+    (name : id modN varN) (loc : Nat) (ty : t) :
+    type_all_env ctMap tenvS env tenv ∧ nsLookup env.v name = some (.Loc true loc) ∧
+      nsLookup tenv.v name = some (0, Tref ty) →
+    check_freevars 0 [] ty ∧ FLOOKUP tenvS loc = some (.Ref_t ty) := by sorry
+
+/- HOL4: type_s ctMap refs tenvS /\ FLOOKUP tenvS loc = SOME (Ref_t ty) ==>
+  ?value. store_lookup loc refs = SOME (Refv value) /\
+    type_v 0 ctMap tenvS value ty -/
+theorem type_s_reference (ctMap : ctMap) (refs : store v) (tenvS : tenv_store) (loc : Nat) (ty : t) :
+    type_s ctMap refs tenvS ∧ FLOOKUP tenvS loc = some (.Ref_t ty) →
+      ∃ value, store_lookup loc refs = some (.Refv value) ∧ type_v ctMap tenvS 0 value ty := by sorry
+
+/- HOL4: ctMap_ok ctMap /\
+  FLOOKUP ctMap (TypeStamp anchor index anchor_pos) = SOME (ctor_params,ctor_fields,ti) /\
+  FLOOKUP ctMap (TypeStamp cn n pos) = SOME (other_params,other_fields,ti) ==>
+  n = index -/
+theorem constructor_type_stamp_index (ctMap : ctMap) (anchor cn : conN) (index anchor_pos n pos : Nat)
+    (ctor_params other_params : List tvarN) (ctor_fields other_fields : List t) (ti : type_ident) :
+    ctMap_ok ctMap ∧
+      FLOOKUP ctMap (.TypeStamp anchor index anchor_pos) = some (ctor_params, ctor_fields, ti) ∧
+      FLOOKUP ctMap (.TypeStamp cn n pos) = some (other_params, other_fields, ti) →
+    n = index := by sorry
+
+/- HOL4: type_sound_invariant (st:'ffi semanticPrimitives$state) env ctMap tenvS {} tenv /\
+  DISJOINT tids (FRANGE ((SND o SND) o_f ctMap)) ==>
+  type_sound_invariant st env ctMap tenvS tids tenv -/
+theorem type_sound_invariant_reserve {σ : Type u} [Nonempty σ] (st : state σ) (env : sem_env v) (ctMap : ctMap)
+    (tenvS : tenv_store) (tids : Set type_ident) (tenv : type_env) :
+    type_sound_invariant st env ctMap tenvS ∅ tenv ∧
+      DISJOINT tids (FRANGE (o_f (Prod.snd ∘ Prod.snd) ctMap)) →
+    type_sound_invariant st env ctMap tenvS tids tenv := by sorry
+
+/- HOL4: type_sound_invariant ((st:'ffi semanticPrimitives$state) with clock := ck)
+    env ctMap tenvS tids tenv <=>
+  type_sound_invariant st env ctMap tenvS tids tenv -/
+theorem type_sound_invariant_clock {σ : Type u} [Nonempty σ] (st : state σ) (ck : Nat) (env : sem_env v) (ctMap : ctMap)
+    (tenvS : tenv_store) (tids : Set type_ident) (tenv : type_env) :
+    type_sound_invariant { st with clock := ck } env ctMap tenvS tids tenv ↔
+      type_sound_invariant st env ctMap tenvS tids tenv := by sorry
+
+/- HOL4: type_sound_invariant (st:'ffi semanticPrimitives$state) env ctMap tenvS tids
+    input_tenv /\
+  tenv_ok output_tenv /\
+  output_tenv.c = input_tenv.c /\ output_tenv.v = input_tenv.v ==>
+  type_sound_invariant st env ctMap tenvS tids output_tenv -/
+theorem type_sound_invariant_retarget {σ : Type u} [Nonempty σ] (st : state σ) (env : sem_env v) (ctMap : ctMap)
+    (tenvS : tenv_store) (tids : Set type_ident) (input_tenv output_tenv : type_env) :
+    type_sound_invariant st env ctMap tenvS tids input_tenv ∧ tenv_ok output_tenv ∧
+      output_tenv.c = input_tenv.c ∧ output_tenv.v = input_tenv.v →
+    type_sound_invariant st env ctMap tenvS tids output_tenv := by sorry
+
+end typeSoundInvariants

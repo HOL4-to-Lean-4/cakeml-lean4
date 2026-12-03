@@ -1,0 +1,16 @@
+```json
+{"module": "CakeML.Basis.Pure.Mllist", "checked": 68, "findings": [
+ {"id": "F1", "declaration": "mllist.collate", "kind": "definition", "lean": "lean/CakeML/Basis/Pure/Mllist.lean:59", "hol4": "hol4/cakeml/basis/pure/mllistScript.sml:514", "class": "V-P",
+  "explanation": "In HOL4, collate has type ('a -> 'b -> ordering) -> 'a list -> 'b list -> ordering. The export lists collate_def and collate_ind with type_vars 'a 'b, and nothing in the defining equations makes h1 and h2 the same type. The Lean version takes f : α → α → Ordering and two lists of the same type α. This loses polymorphism: Lean cannot state collate for a comparator between two different element types, for example collate (λ(x:num) (y:bool). EQUAL) [] [], which HOL4 accepts.",
+  "repair": "def collate (f : α → β → Ordering) : List α → List β → Ordering\n  | [], [] => .eq\n  | [], _ :: _ => .lt\n  | _ :: _, [] => .gt\n  | h₁ :: t₁, h₂ :: t₂ =>\n    match f h₁ h₂ with\n    | .eq => collate f t₁ t₂\n    | o => o",
+  "confidence": 0.75,
+  "lean_check": null,
+  "hol4_check": "collate (\\(x:num) (y:bool). EQUAL) [] [] = EQUAL"},
+ {"id": "F2", "declaration": "mllist.cpn_to_reln", "kind": "definition", "lean": "lean/CakeML/Basis/Pure/Mllist.lean:68", "hol4": "hol4/cakeml/basis/pure/mllistScript.sml:546", "class": "V-P",
+  "explanation": "In HOL4, cpn_to_reln f x1 x2 = (f x1 x2 = LESS) has type ('a -> 'b -> ordering) -> 'a -> 'b -> bool. The export lists cpn_to_reln_def with type_vars 'a 'b. The Lean version requires f : α → α → Ordering and a b : α, so it is less polymorphic than the HOL4 constant (lost polymorphism).",
+  "repair": "def cpn_to_reln (f : α → β → Ordering) (a : α) (b : β) : Prop := f a b = .lt",
+  "confidence": 0.7,
+  "lean_check": null,
+  "hol4_check": "cpn_to_reln (\\(x:num) (y:bool). LESS) 0 T"}
+]}
+```

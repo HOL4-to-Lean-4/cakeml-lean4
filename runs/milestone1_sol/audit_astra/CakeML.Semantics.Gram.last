@@ -1,0 +1,19 @@
+{
+  "module": "CakeML.Semantics.Gram",
+  "checked": 26,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "gram.NN",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Gram.lean:359",
+      "hol4": "hol4/cakeml/semantics/gramScript.sml:256",
+      "class": "V-P",
+      "explanation": "HOL4’s `NN` fixes the nonterminal type to `MMLnonT` and leaves the terminal type polymorphic. For example, `NN nV` can have type `(num,MMLnonT) grammar$symbol`. Lean fixes the terminal type to `tokens.token`, so `gram.NN .nV` cannot have the corresponding type `grammar.symbol Nat gram.MMLnonT`.",
+      "repair": "abbrev NN {α : Type _} (n : MMLnonT) : grammar.symbol α MMLnonT := .NT (mkNT n)",
+      "confidence": 1,
+      "lean_check": "import CakeML.Semantics.Gram\n\nexample : grammar.symbol Nat gram.MMLnonT := by\n  fail_if_success exact gram.NN gram.MMLnonT.nV\n  exact .NT (gram.mkNT .nV)",
+      "hol4_check": "(NN nV : (num,MMLnonT) grammar$symbol) = NT (mkNT nV)"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "module": "CakeML.Semantics.Proofs.NamespaceProps",
+  "checked": 123,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "namespaceProps.alistSub_cong",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/NamespaceProps.lean:339",
+      "hol4": "hol4/export/namespaceProps.txt:405",
+      "class": "V-P",
+      "explanation": "Lean parses the conclusion as `(premise → alistSub R l1 l2) ↔ alistSub R' l1' l2'`. HOL4 places the entire equivalence under the premise. Take `l1 = l2 = l2' = []` and `l1' = [(0, 0)]`. The premise is false because `l1 ≠ l1'`, so Lean’s left side is true. Its right side is false because lookup in `l2'` fails at key `0`. The HOL4 implication holds on these inputs.",
+      "repair": "theorem alistSub_cong :\n  ∀ l1 l2 l1' l2' (R : ν → α → β → Prop) R',\n    l1 = l1' ∧ l2 = l2' ∧ (∀ n x y, alist.ALOOKUP l1' n = some x ∧ alist.ALOOKUP l2' n = some y → R n x y = R' n x y) →\n    (alistSub R l1 l2 ↔ alistSub R' l1' l2') := by sorry",
+      "confidence": 0.99,
+      "lean_check": "import CakeML.Semantics.Proofs.NamespaceProps\nopen namespaceProps\nexample (a b c d : List (Nat × Nat)) (R S : Nat → Nat → Nat → Prop) :\n    ((a = c ∧ b = d ∧ (∀ n x y, alist.ALOOKUP c n = some x ∧ alist.ALOOKUP d n = some y → R n x y = S n x y)) → alistSub R a b) ↔ alistSub S c d :=\n  alistSub_cong a b c d R S",
+      "hol4_check": null
+    },
+    {
+      "id": "F2",
+      "declaration": "namespaceProps.nsAll2_nsLookup_none",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/Proofs/NamespaceProps.lean:370",
+      "hol4": "hol4/export/namespaceProps.txt:328",
+      "class": "V-P",
+      "explanation": "Lean parses the statement as `(nsAll2 R e1 e2 → nsLookup e1 n = none) ↔ nsLookup e2 n = none`. HOL4 makes `nsAll2 R e1 e2` a premise for the entire equivalence. Take `e1 = nsEmpty`, `e2 = nsSing k v`, and `n = Short k`. Lean’s left side holds because lookup in `e1` returns `none`, but its right side is false because lookup in `e2` returns `some v`. The HOL4 premise is false for this pair.",
+      "repair": "theorem nsAll2_nsLookup_none :\n  ∀ (R : «namespace».id μ ν → α → β → Prop) e1 e2 n,\n    «namespace».nsAll2 R e1 e2 →\n    («namespace».nsLookup e1 n = none ↔ «namespace».nsLookup e2 n = none) := by sorry",
+      "confidence": 0.99,
+      "lean_check": "import CakeML.Semantics.Proofs.NamespaceProps\nopen «namespace» (nsAll2 nsLookup)\nexample (R : «namespace».id Nat Nat → Nat → Nat → Prop) (a b : «namespace».«namespace» Nat Nat Nat) (n : «namespace».id Nat Nat) :\n    (nsAll2 R a b → nsLookup a n = none) ↔ nsLookup b n = none :=\n  namespaceProps.nsAll2_nsLookup_none R a b n",
+      "hol4_check": null
+    }
+  ]
+}

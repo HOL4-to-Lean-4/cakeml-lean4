@@ -1,0 +1,97 @@
+{
+  "module": "CakeML.Semantics.LexerFun",
+  "checked": 48,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "lexer_fun.read_Ident_ret",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/LexerFun.lean:119",
+      "hol4": "hol4/export/lexer_fun.txt:256",
+      "class": "V-P",
+      "explanation": "HOL4 passes new_loc and rest through at two independent polymorphic types. Lean fixes them to locn and string. For example, HOL4 accepts a natural number as new_loc and a boolean as rest in the same call.",
+      "repair": "def read_Ident_ret {α : Type u} {β : Type v} (acc : List string) (n : string) (loc : α) (rest : β) : symbol × α × β :=\n  (if acc.isEmpty then .OtherS n else .LongS acc.reverse n, loc, rest)",
+      "confidence": 1.0,
+      "lean_check": null,
+      "hol4_check": "read_Ident_ret [] \"\" (7:num) T = (OtherS \"\", 7, T)"
+    },
+    {
+      "id": "F2",
+      "declaration": "lexer_fun.toplevel_semi_dex",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/LexerFun.lean:290",
+      "hol4": "hol4/export/lexer_fun.txt:18",
+      "class": "V-P",
+      "explanation": "HOL4 accepts token pairs with any annotation type and inspects only the token. Lean requires locs annotations. A singleton semicolon annotated with the natural number 7 has index 1 in HOL4 and cannot be passed to the Lean function.",
+      "repair": "def toplevel_semi_dex {α : Type u} (i d : Nat) : List (token × α) → Option Nat\n  | [] => none\n  | (t, _) :: ts =>\n    if t = .SemicolonT ∧ d = 0 then some (i + 1)\n    else\n      let depth := match t with\n        | .LetT | .StructT | .SigT | .LparT => d + 1\n        | .EndT | .RparT => d - 1\n        | _ => d\n      toplevel_semi_dex (i + 1) depth ts",
+      "confidence": 1.0,
+      "lean_check": null,
+      "hol4_check": "toplevel_semi_dex 0 0 [(SemicolonT, (7:num))] = SOME 1"
+    },
+    {
+      "id": "F3",
+      "declaration": "lexer_fun.split_top_level_semi",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/LexerFun.lean:301",
+      "hol4": "hol4/export/lexer_fun.txt:128",
+      "class": "V-P",
+      "explanation": "HOL4 preserves the input annotation type in each output chunk. For a singleton semicolon annotated with 7, it returns a singleton chunk carrying that same 7. Lean restricts both input and output annotations to locs.",
+      "repair": "def split_top_level_semi {α : Type u} (xs : List (token × α)) : List (List (token × α)) :=\n  match toplevel_semi_dex 0 0 xs with\n  | none => []\n  | some i => if i > 0 ∧ xs.length > 0 then xs.take i :: split_top_level_semi (xs.drop i) else []\ntermination_by xs.length\ndecreasing_by simp_wf; omega",
+      "confidence": 1.0,
+      "lean_check": null,
+      "hol4_check": "split_top_level_semi [(SemicolonT, (7:num))] = [[(SemicolonT, 7)]]"
+    },
+    {
+      "id": "F4",
+      "declaration": "lexer_fun.symbol_CONS",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/LexerFun.lean:333",
+      "hol4": "hol4/export/lexer_fun.txt:77",
+      "class": "V-C",
+      "explanation": "Lean proves that symbol_CONS sends the left injection of the empty string to StringS []. HOL4 saves symbol_CONS = symbol_ABS and inverse laws for symbol_ABS and symbol_REP. Swapping StringS [] and OtherS [] in the bijection, and adjusting its inverse, preserves all those equations while changing this result.",
+      "repair": "private structure SymbolBijection where\n  abs : symbolRep → symbol\n  rep : symbol → symbolRep\n  abs_rep : ∀ s, abs (rep s) = s\n  rep_abs : ∀ r, rep (abs r) = r\n\nprivate axiom symbolBijection : SymbolBijection\n\nnoncomputable def symbol_CONS : symbolRep → symbol := symbolBijection.abs",
+      "confidence": 1.0,
+      "lean_check": "import CakeML.Semantics.LexerFun\n\nexample : lexer_fun.symbol_CONS (.inl []) = lexer_fun.symbol.StringS [] := rfl",
+      "hol4_check": null
+    },
+    {
+      "id": "F5",
+      "declaration": "lexer_fun.symbol_ABS",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/LexerFun.lean:343",
+      "hol4": "hol4/export/lexer_fun.txt:110",
+      "class": "V-C",
+      "explanation": "The alias inherits the concrete equations of Lean’s symbol_CONS, including symbol_ABS (.inl []) = StringS []. The saved inverse laws allow that representation value to decode to OtherS [] under a correspondingly permuted bijection.",
+      "repair": "noncomputable def symbol_ABS : symbolRep → symbol := symbolBijection.abs",
+      "confidence": 1.0,
+      "lean_check": "import CakeML.Semantics.LexerFun\n\nexample : lexer_fun.symbol_ABS (.inl []) = lexer_fun.symbol.StringS [] := rfl",
+      "hol4_check": null
+    },
+    {
+      "id": "F6",
+      "declaration": "lexer_fun.symbol_REP",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/LexerFun.lean:345",
+      "hol4": "hol4/export/lexer_fun.txt:110",
+      "class": "V-C",
+      "explanation": "Lean fixes the representation of StringS [] to the left injection of []. HOL4 requires symbol_REP to invert symbol_ABS in both directions. Those constraints allow StringS [] and OtherS [] to exchange representations.",
+      "repair": "noncomputable def symbol_REP : symbol → symbolRep := symbolBijection.rep\n\ntheorem symbol_ABSREP : (∀ s, symbol_ABS (symbol_REP s) = s) ∧ (∀ r, symbol_REP (symbol_ABS r) = r) :=\n  ⟨symbolBijection.abs_rep, symbolBijection.rep_abs⟩",
+      "confidence": 1.0,
+      "lean_check": "import CakeML.Semantics.LexerFun\n\nexample : lexer_fun.symbol_REP (.StringS []) = .inl [] := rfl",
+      "hol4_check": null
+    },
+    {
+      "id": "F7",
+      "declaration": "lexer_fun.toplevel_semi_dex_non0",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Semantics/LexerFun.lean:401",
+      "hol4": "hol4/cakeml/semantics/lexer_funScript.sml:553",
+      "class": "V-P",
+      "explanation": "HOL4 states positivity for toplevel_semi_dex applied directly to toks. Lean quantifies over arbitrary annotations but replaces every one with Locs UNKNOWNpt UNKNOWNpt before applying the function. Even for toks carrying actual source positions, the Lean premise concerns a call on a different list. This restricts the applications covered directly by the theorem.",
+      "repair": "theorem toplevel_semi_dex_non0 {α : Type u} [Nonempty α] :\n    ∀ i d (toks : List (token × α)) j,\n      toplevel_semi_dex i d toks = some j → 0 < j := by sorry",
+      "confidence": 0.99,
+      "lean_check": null,
+      "hol4_check": "∀i d (toks : (token # num) list) j. toplevel_semi_dex i d toks = SOME j ⇒ 0 < j"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "module": "CakeML.Basis.Pure.Mllist",
+  "checked": 68,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "mllist.collate",
+      "kind": "definition",
+      "lean": "lean/CakeML/Basis/Pure/Mllist.lean:59",
+      "hol4": "hol4/export/mllist.txt:206",
+      "class": "V-P",
+      "explanation": "HOL4 allows the two lists to have independent element types. For a comparator from numbers and booleans to orderings, collating [0] with [T] returns the comparison of 0 and T. Lean requires both lists to have element type α, so this application is ill-typed.",
+      "repair": "def collate (f : α → β → Ordering) : List α → List β → Ordering\n  | [], [] => .eq\n  | [], _ :: _ => .lt\n  | _ :: _, [] => .gt\n  | x :: xs, y :: ys =>\n    match f x y with\n    | .eq => collate f xs ys\n    | o => o",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "!(f : num -> bool -> ternaryComparisons$ordering). mllist$collate f [0] [T] = f 0 T"
+    },
+    {
+      "id": "F2",
+      "declaration": "mllist.cpn_to_reln",
+      "kind": "definition",
+      "lean": "lean/CakeML/Basis/Pure/Mllist.lean:68",
+      "hol4": "hol4/export/mllist.txt:189",
+      "class": "V-P",
+      "explanation": "HOL4 accepts a comparator whose arguments have independent types. For example, cpn_to_reln f 0 T tests whether f 0 T is LESS. Lean assigns both arguments type α, excluding this instance.",
+      "repair": "def cpn_to_reln (f : α → β → Ordering) (a : α) (b : β) : Prop := f a b = .lt",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "!(f : num -> bool -> ternaryComparisons$ordering). mllist$cpn_to_reln f 0 T <=> (f 0 T = ternaryComparisons$LESS)"
+    }
+  ]
+}

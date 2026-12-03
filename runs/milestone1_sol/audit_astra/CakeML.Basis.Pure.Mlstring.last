@@ -1,0 +1,84 @@
+{
+  "module": "CakeML.Basis.Pure.Mlstring",
+  "checked": 190,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "mlstring.mlstring_ABS",
+      "kind": "definition",
+      "lean": "lean/CakeML/Basis/Pure/Mlstring.lean:16",
+      "hol4": "hol4/export/mlstring.txt:348",
+      "class": "V-C",
+      "explanation": "Lean proves `mlstring_ABS [] = implode []` by reflexivity. HOL4 saves the inverse laws for ABS and REP and the equation `mlstring_CONS = mlstring_ABS`. Those facts still hold if ABS swaps the images of `[]` and `[CHR 0]`, REP changes to its inverse, and CONS follows ABS. The constructor `implode` can stay fixed.",
+      "repair": "axiom mlstring_ABS : string → mlstring",
+      "confidence": 1,
+      "lean_check": "import CakeML.Basis.Pure.Mlstring\nexample : mlstring.mlstring_ABS [] = mlstring.mlstring.implode [] := rfl",
+      "hol4_check": null
+    },
+    {
+      "id": "F2",
+      "declaration": "mlstring.mlstring_REP",
+      "kind": "definition",
+      "lean": "lean/CakeML/Basis/Pure/Mlstring.lean:17",
+      "hol4": "hol4/export/mlstring.txt:348",
+      "class": "V-C",
+      "explanation": "Lean proves `mlstring_REP (implode []) = []`. The saved inverse law specifies `mlstring_REP (mlstring_ABS r) = r`. A bijection that exchanges the representations of `implode []` and `implode [CHR 0]` satisfies that law. The string operations that currently read their constructor payload through REP must use a separate accessor when applying this repair.",
+      "repair": "axiom mlstring_REP : mlstring → string\naxiom mlstring_ABSREP : (∀ a, mlstring_ABS (mlstring_REP a) = a) ∧ (∀ r, mlstring_REP (mlstring_ABS r) = r)\n\nprivate def payload : mlstring → string\n  | .implode xs => xs\n\n-- Use payload in place of mlstring_REP in mlstring_CASE, mlstring_size,\n-- strlen, strsub, substring, concat, and explode.",
+      "confidence": 1,
+      "lean_check": "import CakeML.Basis.Pure.Mlstring\nexample : mlstring.mlstring_REP (.implode []) = [] := rfl",
+      "hol4_check": null
+    },
+    {
+      "id": "F3",
+      "declaration": "mlstring.mlstring_CONS",
+      "kind": "definition",
+      "lean": "lean/CakeML/Basis/Pure/Mlstring.lean:20",
+      "hol4": "hol4/export/mlstring.txt:323",
+      "class": "V-C",
+      "explanation": "The saved definition identifies CONS with ABS. Lean aliases CONS directly to `implode`, so `mlstring_CONS [] = implode []` holds even independently of the Lean definition of ABS. The saved equation permits CONS to follow any choice of ABS satisfying the inverse laws.",
+      "repair": "noncomputable abbrev mlstring_CONS := mlstring_ABS",
+      "confidence": 1,
+      "lean_check": "import CakeML.Basis.Pure.Mlstring\nexample : mlstring.mlstring_CONS [] = mlstring.mlstring.implode [] := rfl",
+      "hol4_check": null
+    },
+    {
+      "id": "F4",
+      "declaration": "mlstring.translate_aux",
+      "kind": "definition",
+      "lean": "lean/CakeML/Basis/Pure/Mlstring.lean:62",
+      "hol4": "hol4/export/mlstring.txt:15",
+      "class": "V-P",
+      "explanation": "HOL4's helper accepts `f : char → 'a` and returns an `'a list`. For example, using ORD on a one-character string returns a singleton list of natural numbers. Lean fixes the callback result to `char` and the output to `List char`. The character restriction belongs to the public `translate` operation, which passes the result to `implode`.",
+      "repair": "noncomputable def translate_aux {α : Type u} (f : char → α) (s : mlstring) (n : Nat) : Nat → List α\n  | 0 => []\n  | len + 1 => f (strsub s n) :: translate_aux f s (n + 1) len",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "translate_aux ORD (implode [CHR 65]) 0 1 = [65]"
+    },
+    {
+      "id": "F5",
+      "declaration": "mlstring.app_list_ann_CONS",
+      "kind": "definition",
+      "lean": "lean/CakeML/Basis/Pure/Mlstring.lean:226",
+      "hol4": "hol4/export/mlstring.txt:703",
+      "class": "V-C",
+      "explanation": "Lean proves `app_list_ann_CONS (.inl [false, true]) = .BigList [false, true]`. HOL4 saves how SET and MAP act on CONS. Interpreting its left branch as `BigList (REVERSE xs)` also satisfies those equations and the saved membership facts. Reversal preserves the element set and commutes with MAP, yet gives `BigList [true, false]` on this input.",
+      "repair": "axiom app_list_ann_CONS {α : Type u} : Sum (List α) (Sum (app_list_ann α × app_list_ann α) (misc.app_list α)) → app_list_ann α\n\n-- Place the two saved laws after app_list_annMAP and app_list_annSET.\naxiom app_list_annSET_CONS (a : Sum (List α) (Sum (app_list_ann α × app_list_ann α) (misc.app_list α))) :\n    app_list_annSET (app_list_ann_CONS a) = match a with\n      | .inl xs => list.set xs\n      | .inr (.inl (l, r)) => pred_set.UNION (app_list_annSET l) (app_list_annSET r)\n      | .inr (.inr x) => misc.app_listSET x\n\naxiom app_list_annMAP_CONS (f : α → β) (a : Sum (List α) (Sum (app_list_ann α × app_list_ann α) (misc.app_list α))) :\n    app_list_annMAP f (app_list_ann_CONS a) = app_list_ann_CONS (match a with\n      | .inl xs => .inl (xs.map f)\n      | .inr (.inl (l, r)) => .inr (.inl (app_list_annMAP f l, app_list_annMAP f r))\n      | .inr (.inr x) => .inr (.inr (misc.app_listMAP f x)))",
+      "confidence": 1,
+      "lean_check": "import CakeML.Basis.Pure.Mlstring\nexample : mlstring.app_list_ann_CONS (.inl [false, true]) = mlstring.app_list_ann.BigList [false, true] := rfl",
+      "hol4_check": null
+    },
+    {
+      "id": "F6",
+      "declaration": "mlstring.translate_aux_thm",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Basis/Pure/Mlstring.lean:367",
+      "hol4": "hol4/cakeml/basis/pure/mlstringScript.sml:312",
+      "class": "V-P",
+      "explanation": "The local HOL4 theorem characterizes the auxiliary result as MAP over the remaining characters for every callback result type. Lean infers `f : char → char` from its specialized helper, losing instances such as `f = ORD`. Generalizing the helper and explicitly binding the result type restores the theorem.",
+      "repair": "theorem translate_aux_thm {α : Type u} :\n    ∀ (f : char → α) s n len, n + len = strlen s →\n      translate_aux f s n len = ((explode s).drop n).map f := by sorry",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "∀s n len. n + len = strlen s ⇒ translate_aux ORD s n len = MAP ORD (DROP n (explode s))"
+    }
+  ]
+}

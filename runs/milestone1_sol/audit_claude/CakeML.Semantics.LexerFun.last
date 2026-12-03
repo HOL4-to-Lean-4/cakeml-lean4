@@ -1,0 +1,19 @@
+```json
+{"module": "CakeML.Semantics.LexerFun", "checked": 46, "findings": [
+ {"id": "F1", "declaration": "lexer_fun.read_Ident_ret", "kind": "definition", "lean": "lean/CakeML/Semantics/LexerFun.lean:119", "hol4": "hol4/cakeml/semantics/lexer_funScript.sml:217", "class": "V-P",
+  "explanation": "HOL4 saves read_Ident_ret with type variables 'a 'b: new_loc and rest are only passed through, so its type is string list -> string -> 'a -> 'b -> symbol # 'a # 'b. The Lean version fixes loc : locn and rest : string. That type is more specific than HOL4's, which the contract counts as lost polymorphism (V-P). For example, HOL4 can apply it as read_Ident_ret [] \"a\" (0:num) T, and Lean cannot express this.",
+  "repair": "def read_Ident_ret {α : Type u} {β : Type v} (acc : List string) (n : string) (loc : α) (rest : β) : symbol × α × β :=\n  (if acc.isEmpty then .OtherS n else .LongS acc.reverse n, loc, rest)",
+  "confidence": 0.85, "lean_check": null,
+  "hol4_check": "read_Ident_ret [] \"a\" (0:num) T = (OtherS \"a\", 0, T)"},
+ {"id": "F2", "declaration": "lexer_fun.toplevel_semi_dex", "kind": "definition", "lean": "lean/CakeML/Semantics/LexerFun.lean:290", "hol4": "hol4/cakeml/semantics/lexer_funScript.sml:540", "class": "V-P",
+  "explanation": "HOL4 saves toplevel_semi_dex with type variable 'a: num -> num -> (token # 'a) list -> num option. The location component is never inspected. The Lean version fixes the list type to List (token × locs), which is lost polymorphism. HOL4 can apply it to lists such as [(SemicolonT, 0:num)], and Lean cannot. The Lean toplevel_semi_dex_non0 works around this by mapping every location to Locs UNKNOWNpt UNKNOWNpt.",
+  "repair": "def toplevel_semi_dex {α : Type u} (i d : Nat) : List (token × α) → Option Nat\n  | [] => none\n  | (t, _) :: ts =>\n    if t = .SemicolonT ∧ d = 0 then some (i + 1)\n    else\n      let depth := match t with\n        | .LetT | .StructT | .SigT | .LparT => d + 1\n        | .EndT | .RparT => d - 1\n        | _ => d\n      toplevel_semi_dex (i + 1) depth ts",
+  "confidence": 0.8, "lean_check": null,
+  "hol4_check": "toplevel_semi_dex 0 0 [(SemicolonT, (0:num))] = SOME 1"},
+ {"id": "F3", "declaration": "lexer_fun.split_top_level_semi", "kind": "definition", "lean": "lean/CakeML/Semantics/LexerFun.lean:301", "hol4": "hol4/cakeml/semantics/lexer_funScript.sml:564", "class": "V-P",
+  "explanation": "HOL4 saves split_top_level_semi with type variable 'a: (token # 'a) list -> (token # 'a) list list. The Lean version takes and returns only List (token × locs), which is lost polymorphism. HOL4 can split [(SemicolonT, 0:num)] into [[(SemicolonT, 0)]], and Lean cannot express this. The extra guard i > 0 ∧ xs.length > 0 always holds and is not the issue.",
+  "repair": "def split_top_level_semi {α : Type u} (xs : List (token × α)) : List (List (token × α)) :=\n  match toplevel_semi_dex 0 0 xs with\n  | none => []\n  | some i => if i > 0 ∧ xs.length > 0 then xs.take i :: split_top_level_semi (xs.drop i) else []\ntermination_by xs.length\ndecreasing_by simp_wf; omega",
+  "confidence": 0.75, "lean_check": null,
+  "hol4_check": "split_top_level_semi [(SemicolonT, (0:num))] = [[(SemicolonT, 0)]]"}
+]}
+```

@@ -1,0 +1,9 @@
+{"module": "CakeML.Basis.Pure.Mlstring", "checked": 189, "findings": [
+ {"id": "F1", "declaration": "mlstring.translate_aux", "kind": "definition", "lean": "lean/CakeML/Basis/Pure/Mlstring.lean:62", "hol4": "hol4/cakeml/basis/pure/mlstringScript.sml:303",
+  "class": "V-P",
+  "explanation": "HOL4's translate_aux is polymorphic: it has type (char -> 'a) -> mlstring -> num -> num -> 'a list, and the saved translate_aux_def lists type_vars 'a. The Lean version fixes the function's type to char → char and the result to string (List char). So it cannot be applied to any f whose result is not a char, for example f = ORD giving a num list. This is lost polymorphism, which the contract counts as V-P. translate itself only uses the char → char instance, so it is unaffected.",
+  "repair": "noncomputable def translate_aux {β : Type u} (f : char → β) (s : mlstring) (n : Nat) : Nat → List β\n  | 0 => []\n  | len + 1 => f (strsub s n) :: translate_aux f s (n + 1) len",
+  "confidence": 0.85,
+  "lean_check": null,
+  "hol4_check": "translate_aux (λc. ORD c) s n 0 = ([]:num list)"}
+]}

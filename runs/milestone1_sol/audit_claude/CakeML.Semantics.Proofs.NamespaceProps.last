@@ -1,0 +1,22 @@
+I found 2 fidelity violations in `CakeML.Semantics.Proofs.NamespaceProps`. I compared all 123 declarations: 3 definitions and 120 theorems. Both violations come from how Lean groups `→` and `↔`: `↔` binds more loosely than `→`, so `A → B ↔ C` reads as `(A → B) ↔ C`. Both resulting statements are false. I could not run Lean here, so neither `lean_check` below has been compiled.
+
+```json
+{"module": "CakeML.Semantics.Proofs.NamespaceProps", "checked": 123, "findings": [
+ {"id": "F1", "declaration": "namespaceProps.nsAll2_nsLookup_none", "kind": "theorem",
+  "lean": "lean/CakeML/Semantics/Proofs/NamespaceProps.lean:370", "hol4": "hol4/cakeml/semantics/proofs/namespacePropsScript.sml:1195",
+  "class": "V-P",
+  "explanation": "HOL4: nsAll2 R e1 e2 ⇒ (nsLookup e1 n = NONE ⇔ nsLookup e2 n = NONE). In Lean, ↔ (precedence 20) binds more loosely than → (25), so the Lean statement reads (nsAll2 R e1 e2 → nsLookup e1 n = none) ↔ nsLookup e2 n = none. That statement is false. Take e1 = nsEmpty, e2 = nsSing x v, n = Short x. nsAll2 fails, so the left side is True. The right side, some v = none, is False.",
+  "repair": "theorem nsAll2_nsLookup_none :\n  ∀ (R : «namespace».id μ ν → α → β → Prop) e1 e2 n, «namespace».nsAll2 R e1 e2 → («namespace».nsLookup e1 n = none\n    ↔ «namespace».nsLookup e2 n = none) := by sorry",
+  "confidence": 0.93,
+  "lean_check": "import CakeML.Semantics.Proofs.NamespaceProps\n\nexample (A B C : Prop) : (A → B ↔ C) = ((A → B) ↔ C) := rfl\n",
+  "hol4_check": null},
+ {"id": "F2", "declaration": "namespaceProps.alistSub_cong", "kind": "theorem",
+  "lean": "lean/CakeML/Semantics/Proofs/NamespaceProps.lean:339", "hol4": "hol4/cakeml/semantics/proofs/namespacePropsScript.sml:946",
+  "class": "V-P",
+  "explanation": "HOL4: hyps ⇒ (alistSub R l1 l2 ⇔ alistSub R' l1' l2'). In Lean, ↔ binds more loosely than →, so the statement reads (hyps → alistSub R l1 l2) ↔ alistSub R' l1' l2'. That statement is false. Take l1 = [], l1' = [(k,a)], l2 = l2' = []. The hypothesis l1 = l1' fails, so the left side is True. alistSub R' [(k,a)] [] needs ALOOKUP [] k = some _, so the right side is False.",
+  "repair": "theorem alistSub_cong :\n  ∀ l1 l2 l1' l2' (R : ν → α → β → Prop) R', l1 = l1' ∧ l2 = l2' ∧ (∀ n x y, alist.ALOOKUP l1' n = some x ∧\n    alist.ALOOKUP l2' n = some y → R n x y = R' n x y) → (namespaceProps.alistSub R l1 l2 ↔ namespaceProps.alistSub\n    R' l1' l2') := by sorry",
+  "confidence": 0.93,
+  "lean_check": "import CakeML.Semantics.Proofs.NamespaceProps\n\nexample (A B C : Prop) : (A → B ↔ C) = ((A → B) ↔ C) := rfl\n",
+  "hol4_check": null}
+]}
+```

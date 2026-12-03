@@ -1,0 +1,60 @@
+utc	theory	name	status	note
+2026-12-03T04:10:00Z	misc	*	done	Definitions translated
+2026-12-03T04:10:00Z	namespace	*	done	Namespace definitions translated
+2026-12-03T04:10:00Z	mllist	*	done	List utilities translated
+2026-12-03T04:10:00Z	mlstring	*	done	String operations translated
+2026-12-03T04:10:00Z	tokens	*	done	Token datatypes translated
+2026-12-03T04:10:00Z	ast	*	done	AST datatypes translated
+2026-12-03T04:10:00Z	ffi	*	done	FFI definitions translated
+2026-12-03T04:10:00Z	fpSem	*	done	Floating-point definitions translated
+2026-12-03T04:10:00Z	lexer_fun	*	done	Lexer definitions translated
+2026-12-03T04:10:00Z	gram	*	done	Grammar definitions translated
+2026-12-03T04:10:00Z	semanticPrimitives	*	done	Runtime definitions translated
+2026-12-03T04:10:00Z	evaluate	*	done	Evaluator definitions translated
+2026-12-03T04:10:00Z	typeSystem	*	done	Type definitions and relations translated
+2026-12-03T04:10:00Z	primTypes	*	done	Primitive environment translated
+2026-12-03T04:10:00Z	semantics	parse	problem	Parse-tree conversion is not implemented
+2026-12-03T04:10:00Z	semantics	semantics_def	problem	Top-level semantics is a conservative placeholder
+2026-12-03T05:09:31Z	misc	*	done	50 source definition blocks and 59 exported constants types or constructors
+2026-12-03T05:09:31Z	namespace	*	done	22 source definition blocks and 40 exported constants types or constructors
+2026-12-03T05:09:31Z	mllist	*	done	25 source definition blocks and 25 exported constants types or constructors
+2026-12-03T05:09:31Z	mlstring	*	done	56 source definition blocks and 71 exported constants types or constructors
+2026-12-03T05:09:31Z	tokens	*	done	2 source definition blocks and 80 exported constants types or constructors
+2026-12-03T05:09:31Z	ast	*	done	24 source definition blocks and 249 exported constants types or constructors
+2026-12-03T05:09:31Z	ffi	*	done	13 source definition blocks and 89 exported constants types or constructors
+2026-12-03T05:09:31Z	fpSem	*	done	11 source definition blocks and 40 exported constants types or constructors
+2026-12-03T05:09:31Z	lexer_fun	*	done	26 source definition blocks and 39 exported constants types or constructors
+2026-12-03T05:09:31Z	tokenUtils	*	done	22 source definition blocks and 22 exported constants types or constructors
+2026-12-03T05:09:31Z	namespaceProps	*	done	3 source definition blocks and 3 exported constants types or constructors
+2026-12-03T05:09:31Z	gram	*	done	10 source definition blocks and 91 exported constants types or constructors
+2026-12-03T05:09:31Z	semanticPrimitives	*	done	124 source definition blocks and 280 exported constants types or constructors
+2026-12-03T05:09:31Z	evaluate	*	done	7 source definition blocks and 9 exported constants types or constructors
+2026-12-03T05:09:31Z	typeSystem	*	done	69 source definition blocks and 98 exported constants types or constructors
+2026-12-03T05:09:31Z	primTypes	*	done	5 source definition blocks and 5 exported constants types or constructors | Filled the primitive constructor and abbreviation environments
+2026-12-03T05:09:31Z	typeSoundInvariants	*	done	21 source definition blocks and 29 exported constants types or constructors | Translated runtime value and store typing and invariants
+2026-12-03T05:09:31Z	cmlPtreeConversion	*	done	66 source definition blocks and 101 exported constants types or constructors | Translated scope handling and conversion of types patterns expressions declarations and signatures
+2026-12-03T05:09:31Z	semantics	*	done	9 source definition blocks and 31 exported constants types or constructors | Connected parser and clocked evaluator to top-level semantics
+2026-12-03T05:09:31Z	semanticPrimitivesProps	*	done	23 source definition blocks and 26 exported constants types or constructors | Translated result store free-variable and shape operations
+2026-12-03T05:09:31Z	typeSysProps	*	done	4 source definition blocks and 4 exported constants types or constructors | Translated expression bindings substitution and constructor maps
+2026-12-03T05:09:31Z	weakening	*	done	5 source definition blocks and 5 exported constants types or constructors | Translated environment and store weakening
+2026-12-03T05:09:31Z	primSemEnv	*	done	0 source definition blocks and 0 exported constants types or constructors | Theory contains theorem declarations only
+2026-12-03T05:09:31Z	evaluateProps	*	done	6 source definition blocks and 6 exported constants types or constructors | Translated oracle trace and clock predicates
+2026-12-03T05:09:31Z	typeSound	*	done	1 source definition blocks and 1 exported constants types or constructors | Translated store type extension
+2026-12-03T05:09:31Z	semantics	parse	done	Resolved the earlier problem by connecting grammar witness selection to parse-tree conversion
+2026-12-03T05:09:31Z	semantics	semantics_def	done	Resolved the earlier problem by defining typing checking and program behaviours
+2026-12-03T05:09:31Z	prelude	*	done	Translated library definitions and example theory constants used by milestone statements
+2026-12-03T05:09:31Z	stage2	*	done	Theorem rows are reserved for stage 2 and have no stage 1 declaration
+2026-12-03T05:22:26Z	ASCIInumbers	s2n	done	Applied the HOL4 l2n digit modulus at every base and checked decimal hexadecimal base zero and base one cases in Lean
+2026-12-03T05:22:26Z	prelude	Hol Ordering Mergesort Words Maps	done	Filled statement dependencies for relations sorting list and option operations set sums pattern matches bit and word operations and key mapping
+2026-12-03T05:22:26Z	prelude	MAP_KEYS	done	Preserved the image domain in all cases and recorded the unspecified range values for a noninjective key function
+2026-12-03T05:22:26Z	prelude	NAMES and ALLOW_OPAQUE	done	Checked 1403 theory mappings 380 library mappings and all 41 opaque entries against the imported Lean environment
+2026-12-03T05:35:50Z	cardinalityCore	cardleq	done	Mapped the injection relation used by the generated datatype bound statements
+2026-12-03T05:35:50Z	comparison	good_cmp and TO_of_LinearOrder	done	Added the comparator predicate and the toto relation-to-comparator function with their ordering overload mappings
+2026-12-03T05:35:50Z	prelude	list_CASE option_CASE pair_CASE EXPLODE	done	Added the case functions used in evaluateProps and mapped plain string EXPLODE to the identity on bytes
+2026-12-03T05:35:50Z	sptree	size fromAList toAList toSortedAList	done	Added occupied-node count and association-list conversions and checked traversal order sorted key order and duplicate key lookup in Lean
+2026-12-03T05:35:50Z	lexer_fun	isSymbol	done	Quoted the symbol class in a line comment to preserve the exact HOL4 literal containing the Lean block-comment delimiter
+2026-12-03T05:35:50Z	prelude	NAMES and ALLOW_OPAQUE	done	Checked 1403 theory mappings 394 library mappings and all 41 opaque entries against the imported Lean environment
+2026-12-03T05:42:39Z	relation	antisymmetric	done	Added the predicate used in the saved mlstring order statements
+2026-12-03T05:42:39Z	set_sep	fun2set	done	Mapped a function and its restricted domain to the graph used in misc
+2026-12-03T05:42:39Z	sptree	delete and subspt	done	Translated the deletion equations and lookup inclusion used by the saved range and domain statements
+2026-12-03T05:42:39Z	prelude	NAMES and overloads	done	Recorded the translated overloads and checked all 1403 theory declarations 412 library mappings 1158 deferred export rows and 41 opaque entries

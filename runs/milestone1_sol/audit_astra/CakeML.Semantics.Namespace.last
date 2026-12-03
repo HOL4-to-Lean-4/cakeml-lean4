@@ -1,0 +1,32 @@
+{
+  "module": "CakeML.Semantics.Namespace",
+  "checked": 41,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "namespace.id_CONS",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Namespace.lean:17",
+      "hol4": "hol4/export/namespace.txt:259",
+      "class": "V-C",
+      "explanation": "Lean fixes the order of module names for an INR input. For INR (0, Long 1 (Short n)), it produces Long 0 (Long 1 (Short n)). The saved idMAP and idSET equations also admit an implementation that inserts the new module immediately before Short, producing Long 1 (Long 0 (Short n)). That implementation commutes with every idMAP and preserves both required sets. The exported witness and membership statements therefore hold for it as well.",
+      "repair": "axiom id_CONS : Sum ν (μ × id μ ν) → id μ ν\n\n-- Place these specifications after idSET2.\naxiom id_CONS_inl (n : ν) : (id_CONS (.inl n) : id μ ν) = .Short n\naxiom id_CONS_inr_sets (m : μ) (i : id μ ν) :\n  idSET1 (id_CONS (.inr (m, i))) = INSERT m (idSET1 i) ∧\n  idSET2 (id_CONS (.inr (m, i))) = idSET2 i\naxiom id_CONS_inr_map (f : μ → μ') (g : ν → ν') (m : μ) (i : id μ ν) :\n  idMAP f g (id_CONS (.inr (m, i))) = id_CONS (.inr (f m, idMAP f g i))",
+      "confidence": 0.99,
+      "lean_check": "import CakeML.Semantics.Namespace\nopen «namespace»\nexample (n : Unit) :\n    id_CONS (.inr (0 : Nat, .Long 1 (.Short n))) = .Long 0 (.Long 1 (.Short n)) := rfl",
+      "hol4_check": null
+    },
+    {
+      "id": "F2",
+      "declaration": "namespace.namespace_CONS",
+      "kind": "definition",
+      "lean": "lean/CakeML/Semantics/Namespace.lean:62",
+      "hol4": "hol4/export/namespace.txt:137",
+      "class": "V-C",
+      "explanation": "Lean proves namespace_CONS (a, b) = Bind a b, fixing the order of value bindings. The saved equations also admit namespace_CONS (a, b) = Bind (REVERSE a) b. Reversal commutes with MAP and preserves all three namespace sets, including the membership facts used in the exported witnesses. On a = [(0, 1), (0, 2)] and b = [], the two interpretations even give different lookups for Short 0.",
+      "repair": "axiom namespace_CONS (p : alist ν υ × alist μ («namespace» μ ν υ)) : «namespace» μ ν υ\n\n-- Place these specifications after namespaceSET3.\naxiom namespace_CONS_sets (a : alist ν υ) (b : alist μ («namespace» μ ν υ)) :\n  namespaceSET1 (namespace_CONS (a, b)) = namespaceSET1 (.Bind a b) ∧\n  namespaceSET2 (namespace_CONS (a, b)) = namespaceSET2 (.Bind a b) ∧\n  namespaceSET3 (namespace_CONS (a, b)) = namespaceSET3 (.Bind a b)\naxiom namespace_CONS_map (f : μ → μ') (g : ν → ν') (h : υ → υ')\n    (a : alist ν υ) (b : alist μ («namespace» μ ν υ)) :\n  namespaceMAP f g h (namespace_CONS (a, b)) =\n    namespace_CONS (a.map (Prod.map g h), b.map (Prod.map f (namespaceMAP f g h)))",
+      "confidence": 0.99,
+      "lean_check": "import CakeML.Semantics.Namespace\nopen «namespace»\nexample :\n    (namespace_CONS ([(0, 1), (0, 2)], []) : «namespace».«namespace» Nat Nat Nat) =\n      .Bind [(0, 1), (0, 2)] [] := rfl",
+      "hol4_check": null
+    }
+  ]
+}

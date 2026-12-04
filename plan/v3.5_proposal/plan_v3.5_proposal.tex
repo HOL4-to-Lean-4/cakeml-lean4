@@ -7,7 +7,7 @@
 \setlist{itemsep=2pt,topsep=3pt}
 \title{Migrating CakeML from HOL4 to Lean~4: plan amendment for a GPT-led migration}
 \author{Version 3.5 (proposal), 4 December 2026, third draft. Amends Section ``Phase 2'' of version 3.4.\\
-\textbf{Status: P1, P2 and P4 are decided by the author; the rest awaits the author's decision. No run has started.}}
+\textbf{Status: P1, P2 and P4 decided by the author; the rest awaits a decision.}\\\textbf{No run has started.}}
 \date{}
 \begin{document}\sloppy
 \maketitle
@@ -71,7 +71,7 @@ Astra repairs and re-audit & 0.015 & allowance\\
 Astra main proof & 0.098 & milestone 2\\
 Astra direct proof & 0--0.098 & 0 when raw = released\\
 \midrule
-Total & 0.23--0.33 & US\$4.6--6.7k for the rest of the core (Claude about US\$0.8k)\\
+Total & 0.23--0.33 & US\$4.6--6.7k for the rest (Claude about US\$0.8k)\\
 \bottomrule
 \end{tabular}\end{center}
 One-off: milestone-1 GPT arms about US\$180--290; milestone-2 GPT arms about US\$120--160; four-way milestone about US\$170--300 (upper end allows compiler proofs costing up to twice the logic-side rate). Compiler proofs can cost more (Astra on the milestone-1 \code{do\_app} group: about US\$0.94 per theorem). \emph{Insight:} the GPT-led routine costs 0.6--0.9 of the Claude-led US\$0.38 per theorem; the saving is small because Astra's list price is twice Opus's and the design proves twice when repairs change statements. Claude's share falls to about a seventh. The milestone-1 and -2 ledgers replace the proxies before milestone~3.

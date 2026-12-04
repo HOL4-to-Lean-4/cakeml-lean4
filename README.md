@@ -23,7 +23,9 @@ GPT-6.2 Astra proves the repaired Opus translation and Claude Opus 5.5 proves th
 (from milestone 2). The
 migration runs in Linux cloud sessions; Astra runs through the GPT_HH gateway, or SSS if that fails.
 From milestone 2 Astra also audits the stage-1 definitions and writes witness checks (DECISIONS 17-18).
-To continue, start from `plan/HANDOVER.md`. Aristotle is
+From milestone 3 (plan v3.5, frozen 4 December 2026, `plan/v3.5/` and `plan/DECISIONS.md` P1-P12): GPT-6.2 Astra
+translates, repairs and proves, Claude Opus 5.5 audits, Gemini Neon reviews a sample and audits a module sample blind;
+milestones M3-M26 are listed in `plan/v3.5/milestones/milestones_r2.tsv`. To continue, start from `plan/HANDOVER.md`. Aristotle is
 not used.
 
 ## Layout

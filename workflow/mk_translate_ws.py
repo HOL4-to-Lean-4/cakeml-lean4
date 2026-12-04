@@ -26,7 +26,7 @@ sys.path.insert(0, HERE)
 import hol4proof, modules
 
 REPO = os.path.dirname(HERE)
-MODELS = {"sonnet": "claude-sonnet-5-5", "opus": "claude-opus-5-5"}
+MODELS = {"sonnet": "claude-sonnet-5-5", "opus": "claude-opus-5-5", "sol": "gpt-6.2-sol", "astra": "gpt-6.2-astra"}
 PROGRESS_HEADER = "time\ttheorem\tstatus\tnote\n"
 # frozen: the models never read these (all repository clones, the Phase 1 study and the upstream trees live there)
 ALWAYS_DENY = ["/home/user", "/root/upstream", "/mnt"]

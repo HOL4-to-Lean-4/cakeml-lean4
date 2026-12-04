@@ -166,12 +166,15 @@ Reviews: `candle-hol4-lean4-study/plan/v3/reuse_rule_astra_2026-11-27.md` and `r
     over 120 of them, Opus 2) and not by fidelity on the CakeML vocabulary. They matter only if a later milestone states
     a theorem about them; the scan would then report the constant as used, and the rule is revisited.
 
-## 4 December 2026: plan v3.5 (proposal; items marked "author" are decided)
+## 4 December 2026: plan v3.5, FROZEN (author, 07:58 UTC: "ok let's freeze it with the shrink")
 
-Full text: `plan/v3.5_proposal/plan_v3.5_proposal.tex`. GPT-6.2 Astra was consulted three times through GPT_HH on the
-author's delegation (prompts and answers in `plan/v3.5_proposal/consult/`, about US$0.72). Astra holds roles in the study
-and the orchestrating Claude session is not independent of the Claude models; both are disclosed. No run has started.
+The author froze P1-P11 as written below, including the rule of P11 that the Neon sample is cut by stratum, not dropped,
+if Google's limit is hit, and the cut is reported. P12 (parallel schedule) was added after the freeze, at the author's
+question, and is the orchestrating session's proposal. No run has started; runs start when the author says go.
 
+Full text: `plan/v3.5/plan_v3.5.tex` (frozen). GPT-6.2 Astra was consulted three times through GPT_HH on the
+author's delegation (prompts and answers in `plan/v3.5/consult/`, about US$0.72). Astra holds roles in the study
+and the orchestrating Claude session is not independent of the Claude models; both are disclosed. 
 P1. **Astra is the main translator and the direct baseline** (author, 4 December: "add astra as a translator";
     "astra alone shall also do the raw baseline"). Astra translates; its translation is audited, repaired by Astra,
     released and proved by Astra. "Astra direct": Astra proves its own unrepaired translation, forked before any
@@ -248,9 +251,9 @@ P9. **Cost (US$ per theorem; logic-side rates from the M1-M2 ledgers).** Routine
     *Insight:* per theorem, the GPT-led routine costs 0.6-0.9 of the Claude-led one; the saving is small because Astra's
     list price is twice Opus's and the design proves twice when repairs change statements. What changes is who carries
     the cost: Claude falls to about a seventh of it. The M1-M2 GPT ledgers replace the proxies before M3.
-P10. **Milestone split M3-M26 (proposed by Astra, author to decide).** 24 milestones cover the 20,142 core theorems left
+P10. **Milestone split M3-M26** (proposed by Astra, frozen by the author 4 December). 24 milestones cover the 20,142 core theorems left
     after M1-M2 (642 core scripts at the pin; core = without examples/, pancake/, tutorial/). Counts recomputed by script
-    from Astra's end theories (`plan/v3.5_proposal/milestones/milestones_r2.tsv`): every core script covered once, no
+    from Astra's end theories (`plan/v3.5/milestones/milestones_r2.tsv`): every core script covered once, no
     non-core script pulled in. Order: M3 README's source results (`bigSmallEquiv`, `pegComplete`, `inferSound`; 1,143);
     M4 4-way `flat_ticksProof` (206); M5-M7 translator, CF and basis (911, 758, 903); M8 source passes and front-end
     completion (1,084); M9-M13 backend from flatLang to stackLang (991, 1,239, 843, 1,184, 1,097); M14-M15 Candle
@@ -269,8 +272,8 @@ P10. **Milestone split M3-M26 (proposed by Astra, author to decide).** 24 milest
     kernel-checked computation in Lean, with tests counted as tests; (c) HOL4 library theories are not in the counts,
     and M22 needs HOL4's L3 machine models (`examples/l3-machine-code`), which may be large.
 
-P11. **Neon audits a sample of modules independently (proposed by the orchestrating session, 4 December; author to
-    decide).** Besides reviewing Opus's findings (DECISIONS 14), Gemini Neon audits a fixed sample of modules with the
+P11. **Neon audits a sample of modules independently** (proposed by the orchestrating session, frozen by the author
+    4 December, with the cut-by-stratum rule). Besides reviewing Opus's findings (DECISIONS 14), Gemini Neon audits a fixed sample of modules with the
     same audit prompt and units as the main auditor, blind to every other audit; its independent audit of a module runs
     before it reviews any finding on that module. Sample, drawn with a fixed seed before any audit of the milestone:
     M1 GPT arms: 8 of 25 modules (stratified by theorem count), on both Astra and Sol; M2 GPT arms: all 7 modules, on
@@ -290,3 +293,23 @@ P11. **Neon audits a sample of modules independently (proposed by the orchestrat
     the sample needs about 90-180 M tokens over the whole migration, about 4-8 M per routine milestone (less than the
     13.6 M of the M1 review sample) and about 16-32 M for M4. No limit has been hit so far; if `agy` refuses, the sample is
     cut by stratum, not dropped, and the cut is reported.
+P12. **Milestones run in dependency waves, not strictly one after another** (orchestrating session, 4 December, after
+    the freeze, at the author's question; author to confirm). The dependency graph of P10 (which milestone imports
+    modules first translated in which other, `plan/v3.5/milestones/dag.json`) has 17 levels for 24 milestones. Milestones
+    of one level have no dependency on each other and can run at the same time:
+    level 1 M3, M4, M14; then M5; M6; M7; level 5 M8, M15, M24; M9; level 7 M10, M12; level 8 M11, M13; then M16, M17,
+    M18, M19, M20, M21 one by one; level 15 M22, M23; then M25; M26. The GPT arms of M1-M2 (P3) depend on nothing new
+    and can run beside M3. The backend chain M16-M21 is strictly sequential and is the critical path.
+    *Why:* running a level together shortens the migration from 24 sequential milestones to 17 steps, about 30%, with
+    no change to any milestone's inputs: each still starts from the released modules it imports, which the graph fixes.
+    *Pipelining:* a milestone may start once every milestone it imports has frozen statements and definitions (audited,
+    repaired, nothing blocking under DECISIONS 12), before those are proved; DECISIONS 12 blocks reuse on open findings
+    and confirmed errors, not on unproved targets. If a later proof refutes an imported statement, the dependent
+    milestone's affected modules are re-audited after the repair, and the event is reported.
+    *Limits:* (a) GPT_HH returned rate-limit errors on 30 November with one Astra job; at most two Astra jobs run at once,
+    and a refusal pauses the job, never switches model; (b) each milestone needs its own cloud session (4 cores, one Lean
+    process per stage-2 part); (c) Opus audits share Claude's weekly limit; (d) Neon's quota is unknown, and parallel
+    milestones draw on it at the same time; (e) concurrent milestones cannot learn from each other's findings, which is
+    intended, since briefs are fixed. *Comparability:* M4 runs on the M1-M2 base for all four arms whether or not M3
+    runs beside it, so the 4-way comparison is unchanged; every run records the commit of the base it started from.
+

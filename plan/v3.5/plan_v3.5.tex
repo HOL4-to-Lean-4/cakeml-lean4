@@ -6,8 +6,8 @@
 \newcommand{\code}[1]{\texttt{#1}}
 \setlist{itemsep=2pt,topsep=3pt}
 \title{Migrating CakeML from HOL4 to Lean~4: plan amendment for a GPT-led migration}
-\author{Version 3.5 (proposal), 4 December 2026, third draft.\\Amends Section ``Phase 2'' of version 3.4.\\
-\textbf{Status: P1, P2 and P4 decided by the author; the rest awaits a decision.}\\\textbf{No run has started.}}
+\author{Version 3.5, frozen 4 December 2026.\\Amends Section ``Phase 2'' of version 3.4.\\
+\textbf{Status: P1--P11 frozen by the author; P12 added after the freeze.}\\\textbf{No run has started.}}
 \date{}
 \begin{document}\sloppy
 \maketitle
@@ -15,7 +15,7 @@
 \section{Why the plan changes}
 Plan v3.4 lets Claude do the heavy lifting of Phase~2: Opus~5.5 and Sonnet~5.5 translate every milestone, Opus repairs, and from milestone~2 GPT-6.2 Astra proves the repaired Opus translation while Opus proves its own unrepaired translation as the Claude-only baseline. Milestones~1 and~2 (1{,}512 theorems) cost about US\$575 in Claude use, about US\$0.38 per theorem. The author asked to move the heavy lifting to GPT models without weakening the study.
 
-Astra was consulted three times through the GPT\_HH gateway on the author's delegation (\code{plan/v3.5\_proposal/consult/}; about US\$0.72). The author then decided three points: Astra translates and does the direct baseline (P1); a second translation arm runs on milestones~1 and~2 only (P2); one later milestone gets a four-way comparison (P4).
+Astra was consulted three times through the GPT\_HH gateway on the author's delegation (\code{plan/v3.5/consult/}; about US\$0.72). The author then decided three points: Astra translates and does the direct baseline (P1); a second translation arm runs on milestones~1 and~2 only (P2); one later milestone gets a four-way comparison (P4).
 
 \section{Evidence}
 \begin{itemize}
@@ -77,8 +77,8 @@ Total & 0.23--0.33 & US\$4.6--6.7k for the rest (Claude about US\$0.8k)\\
 One-off: milestone-1 GPT arms about US\$180--290; milestone-2 GPT arms about US\$120--160; four-way milestone about US\$170--300 (upper end allows compiler proofs costing up to twice the logic-side rate). Compiler proofs can cost more (Astra on the milestone-1 \code{do\_app} group: about US\$0.94 per theorem). \emph{Insight:} the GPT-led routine costs 0.6--0.9 of the Claude-led US\$0.38 per theorem; the saving is small because Astra's list price is twice Opus's and the design proves twice when repairs change statements. Claude's share falls to about a seventh. The milestone-1 and -2 ledgers replace the proxies before milestone~3.
 
 
-\section{Milestone split (P10, proposed by Astra, for the author's decision)}
-Astra proposed the split in two rounds (\code{plan/v3.5\_proposal/milestones/}), from per-script theorem counts and dependencies computed at the CakeML pin by the orchestrating session. The counts below are recomputed by script from Astra's end theories: the 24 milestones cover the 20{,}142 core theorems left after milestones~1--2 exactly once, and no script outside core is pulled in.
+\section{Milestone split (P10, proposed by Astra)}
+Astra proposed the split in two rounds (\code{plan/v3.5/milestones/}), from per-script theorem counts and dependencies computed at the CakeML pin by the orchestrating session. The counts below are recomputed by script from Astra's end theories: the 24 milestones cover the 20{,}142 core theorems left after milestones~1--2 exactly once, and no script outside core is pulled in.
 \begin{center}\footnotesize
 \begin{tabular}{@{}llrrl@{}}
 \toprule
@@ -114,21 +114,53 @@ M26 & Verified bootstraps & 445 & 17 & candle\_kernel\_perms (217)\\
 
 \paragraph{Open points.} (a) M18 is one script of 778 theorems and 22{,}559 lines, which a split by whole module cannot divide; stage~2 would need a split inside the module. (b) About 1{,}100 theorems in 136 scripts are generated or computational (translator output \code{*Prog}, cv equations, bootstrap, tests); Astra proposes keeping their correctness theorems, checking evaluation results by kernel-checked computation in Lean, and counting tests as tests. (c) HOL4 library theories are not in the counts; M22 also needs HOL4's L3 machine models (\code{examples/l3-machine-code}), which may be large. (d) Counts come from a regular expression and may count a few saved theorems twice. Cost at the routine rate: about US\$4.8--7.0k including the four-way increment, with a separate contingency for hard proof groups.
 
-\section{Independent Neon audit of a sample (P11, proposed, for the author's decision)}
+\section{Independent Neon audit of a sample (P11)}
 Besides reviewing Opus's findings, Gemini Neon audits a fixed sample of modules with the same prompt and units as the main auditor, blind to every other audit, and before it reviews any finding on those modules. The sample is drawn with a fixed seed before the milestone's audits: 8 of the 25 milestone-1 modules (stratified by theorem count) and all 7 milestone-2 modules, each on both the Astra and the Sol translation; all 8 modules of M4 on all four translations; 20\% of the new modules (at least 3, stratified by theorem count) of every other milestone. That is about 180 module audits. Neon-only findings are settled like any other.
 
 \emph{Why:} two independent auditors from different families on the same modules let the paper estimate the errors both miss. The settled errors found by Opus only, by Neon only and by both give a capture--recapture (Chapman) estimate; shared blind spots make it a lower bound, which the paper states. The type-variable scan gives a known subset on which each auditor's recall is measured directly (on milestone-1 Sol, Astra and Opus together missed 32 of 97 scan cases). Using the same modules on every arm of milestones 1, 2 and~4 keeps those arms comparable under one more auditor.
 
 \emph{Budget:} Phase~2 has no Neon token cap (the 12.9-million reservation was for the Phase~1 study, which used 52.8 million tokens on 53 units in one day without hitting a limit). Neon runs on the author's Google subscription through \code{agy}, whose quota is not published. Phase~2 has used 14.6 million Neon tokens in 29 calls (median 0.24 million, mean 0.52 million per reviewed module, mostly cache reads). At 0.5--1 million tokens per module audit, the sample needs about 90--180 million tokens over the whole migration: about 4--8 million per routine milestone, less than the 13.6 million of the milestone-1 review sample, and 16--32 million for M4. If \code{agy} refuses, the sample is cut by stratum and the cut reported.
 
+\section{Parallel schedule (P12, proposed after the freeze)}
+The author asked whether milestones must run one after another. The dependency graph of the split (which milestone imports modules first translated in which other; \code{plan/v3.5/milestones/dag.json}) has 17 levels for 24 milestones. Milestones on one level do not depend on each other and can run at the same time:
+\begin{center}\small
+\begin{tabular}{@{}rlr@{}}
+\toprule
+Level & Milestones & New theorems\\
+\midrule
+1 & M3, M4, M14 & 2{,}404\\
+2 & M5 & 911\\
+3 & M6 & 758\\
+4 & M7 & 903\\
+5 & M8, M15, M24 & 2{,}802\\
+6 & M9 & 991\\
+7 & M10, M12 & 2{,}423\\
+8 & M11, M13 & 1{,}940\\
+9 & M16 & 764\\
+10 & M17 & 838\\
+11 & M18 & 972\\
+12 & M19 & 1{,}071\\
+13 & M20 & 477\\
+14 & M21 & 404\\
+15 & M22, M23 & 1{,}423\\
+16 & M25 & 616\\
+17 & M26 & 445\\
+\bottomrule
+\end{tabular}\end{center}
+The GPT arms of milestones 1--2 (P3) depend on nothing new and can run beside M3. \emph{Insight:} the backend chain M16--M21 is strictly sequential and is the critical path; parallel levels shorten the migration from 24 sequential milestones to 17 steps, about 30\%, without changing any milestone's inputs.
+
+\emph{Pipelining.} A milestone may start once every milestone it imports has frozen statements and definitions (audited, repaired, nothing blocking under DECISIONS~12), before their proofs finish, since DECISIONS~12 blocks reuse on open findings and confirmed errors, not on unproved targets. If a later proof refutes an imported statement, the affected dependent modules are re-audited after the repair, and the event is reported.
+
+\emph{Limits.} GPT\_HH returned rate-limit errors with one Astra job on 30 November, so at most two Astra jobs run at once and a refusal pauses a job without switching model. Each milestone needs its own cloud session. Opus audits share Claude's weekly limit, and Neon's unknown quota is shared by concurrent milestones. \emph{Comparability:} M4 starts from the milestone 1--2 base for all four arms whether or not M3 runs beside it; every run records the commit of its base.
+
 \section{Assessment}
 \textbf{Does dropping the second arm after milestone 2 weaken the study?} Little. The comparisons the paper needs (cross-family, within-family, Claude-led against GPT-led) all exist on milestones~1--2, and P4 repeats them on compiler code with one common auditor, which milestones~1--2 lack. What is lost is a trend across many compiler milestones for the cheaper arms; the paper states it once as a limit.
 
 \textbf{Remaining weak points.} Astra's full translation and Opus as sole routine auditor are measured on one input each so far (Opus: 54 counted findings against Astra's 78 on Sol); Neon has never rejected a sampled finding; GPT-led milestones build on the Claude-made base; P4 is one closure. Astra's round-3 advice was more cautious than P1 (Sol as release translator, Astra trial first); P3 is that trial.
 
-\section{Decisions needed from the author}
-Confirm P3 and P5--P11 (or change them); then approve the milestone-1 and milestone-2 GPT arms (P3), which are the first runs.
+\section{Next step}
+The author froze P1--P11 on 4 December. The first runs, the milestone-1 and milestone-2 GPT arms (P3), start when the author says go; P12 awaits the author's confirmation.
 
 \section{Disclosures}
-GPT-6.2 Astra advised on P1--P3, P5, P6 and P8 on the author's delegation; the author decided P1, P2 and the four-way comparison in P4; Astra proposed the milestone split (P10) and with it the host of P4; P7, P11 and the cost table were set by the orchestrating Claude session. Astra helped design the study and gains roles under P1. The orchestrating session is not independent of the Claude models measured. All numbers are single runs.
+GPT-6.2 Astra advised on P1--P3, P5, P6 and P8 on the author's delegation; the author decided P1, P2 and the four-way comparison in P4; Astra proposed the milestone split (P10) and with it the host of P4; P7, P11, P12 and the cost table were set by the orchestrating Claude session. Astra helped design the study and gains roles under P1. The orchestrating session is not independent of the Claude models measured. All numbers are single runs.
 \end{document}

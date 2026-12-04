@@ -165,3 +165,64 @@ Reviews: `candle-hol4-lean4-study/plan/v3/reuse_rule_astra_2026-11-27.md` and `r
     to model HOL4 internals. Counting them would rank translators by that modelling choice (the GPT translators defined
     over 120 of them, Opus 2) and not by fidelity on the CakeML vocabulary. They matter only if a later milestone states
     a theorem about them; the scan would then report the constant as used, and the rule is revisited.
+
+## 4 December 2026: PROPOSED plan v3.5, GPT-led migration (not yet decided by the author)
+
+Proposal for the author's decision. Nothing below is in force and no run has started. Full text:
+`plan/v3.5_proposal/plan_v3.5_proposal.tex`; GPT-6.2 Astra set these choices on the author's delegation (two rounds
+through GPT_HH, prompts and answers in `plan/v3.5_proposal/consult/`, about US$0.48). Astra holds roles in the study
+and the orchestrating Claude session is not independent of the Claude models; both are disclosed.
+
+P1. **GPT baseline = Sol direct.** The baseline is defined as "the release translator proves its own unrepaired
+    translation". GPT-6.2 Sol translates, so Sol proves raw Sol, forked before any audit-driven edit (stage 2 rerun on the
+    raw branch if stage-1 definitions are repaired). Arms are labelled "Opus direct" and "Sol direct".
+    *Why:* it keeps the defining property of the Claude-only baseline (one model, HOL4 to proved Lean, no feedback). Sol
+    translated M1 for $23 against Astra's $42 for stage 1 alone, and Astra as translator and prover would concentrate roles
+    in a model that helped design the study. The paper must say the Claude workflow used its strongest model and the GPT
+    workflow chose Sol for cost, so the two baselines describe two deployments, not a family ranking.
+P2. **Roles from milestone 3.** Sol translates and repairs (accepted findings only, at most 3 rounds). Claude Opus 5.5
+    audits the stage-1 definitions, the merged translation and each repair delta. Neon samples Opus's findings by
+    DECISIONS 14. Scripts, Astra witness checks and the author settle the rest. Astra proves the repaired Sol translation
+    (main prover, unchanged from M2). No routine second translation arm.
+    *Why:* GPT carries translation and proving, about 80% of the routine cost; the audit, where independence matters most,
+    is cross-family. Astra stays main prover so the prover is fixed across the switch (M2 Astra proved released Opus;
+    the backfill has Astra prove released Sol). A proof is kernel-checked and `check_proved.py` guards statements, so a
+    same-family prover is a smaller risk than a same-family auditor; a weakened statement is the audit's job.
+P3. **Milestone 2 backfill before milestone 3.** Sol translates M2 on the frozen M1 base (same briefs, 4-part split,
+    DECISIONS 28 continuation rule). Opus audits stage 1 and the merged output (operational); Astra audits the same
+    snapshots with the historical prompt, sealed from repair decisions (comparison). Neon sample, settle, Sol repairs.
+    Sol proves raw Sol; Astra proves released Sol and, if repairs changed it, raw Sol too. The M2 Claude runs are reused.
+    *Why:* M2 is the cleanest matched milestone (both Claude arms done, stage-1 audit in place, same main prover). Astra
+    on raw Sol holds the prover fixed across repair. M1 lacks the stage-1 audit and its repaired proof was an Opus-to-Astra
+    hand-off, so M1 Sol stays a translation-and-audit comparison only.
+P4. **One compiler-side overlap.** Before compiler milestones, register the eligible targets; on the complete closure
+    with the fewest new theorems (cap 381, the size of M2), run both protocols from one frozen base: old (Opus and Sonnet
+    translate, Astra audits, Astra proves released Opus, Opus proves raw Opus) and new (P2).
+    *Why:* the switch coincides with the shift from logic to compiler code; one paired closure separates the two for that
+    closure. Over the cap, cost the smallest closure and ask the author.
+P5. **Measures.** Finding counts compare translators only under one auditor, scope, snapshot and counting rule (Astra's
+    sealed audits on M1 Sol and M2 Sol; Astra on both arms of the overlap). Across auditors, compare auditor-free
+    measures (stage-1 completeness, build, scans incl. TYVARS-LOST, proof completion, checked refutations, cost) and
+    settled outcomes. The M1 Sol double audit (Astra 78 counted, Opus 54, 42 shared, union 65 of 97 scan cases) is
+    reported as a calibration of the two auditors on one input, not as an error key.
+    *Why:* raw counts mix translator quality with auditor yield; M1 Sol shows the two auditors differ mostly in coverage.
+P6. **Codex provers get the DECISIONS 28 continuation rule** (orchestrating session's addition): a Sol or Astra prover
+    that stops on its own with open targets gets the fixed "continue" prompt in a new session, up to 4 rounds, logged.
+    *Why:* Claude provers were resumed after usage limits, Sol stopped translation early with a green build, and without
+    the rule Sol direct would be scored on a stopping habit, not on what it can prove.
+P7. **Reporting.** Phase 2 results, the switch, the backfill and the overlap go in a separate migration paper; the ITP
+    paper keeps its Phase 1 scope (plan v3.4 excludes Phase 2). The contribution framing: a paired test of whether the
+    workflow finds and resolves fidelity errors with either family leading translation. Not claimed: family superiority,
+    causal family effects, or certified fidelity. Disclose that GPT-led milestones build on a Claude-made M1-M2 base.
+    *Why:* one run per cell and coupled role assignments support a paired, within-closure claim only.
+P8. **Cost (routine, logic-side rates).** Sol translation $0.020, Opus audits $0.040, Astra proof $0.098, Sol direct proof
+    $0.024 (unmeasured), repairs $0.010: about $0.19 per theorem, $3,900 for the 20,348 remaining core theorems, of which
+    Claude (the Opus audits) about $0.04 per theorem (about $800). The session's range for compiler proofs is $0.19-0.30 ($3.9-6.1k),
+    because Astra's M1 cost on the hard `do_app` group was about $0.94 per theorem. Extra: M2 backfill about $80-125;
+    compiler overlap about $160-250. Superseded if the author rejects P1-P7.
+    *Why:* estimates come from M1-M2 ledgers; Sol proving and compiler difficulty are not yet measured, so the M2
+    backfill ledger replaces the proxies before M3.
+P9. **Kept or dropped from earlier decisions.** DECISIONS 26 (8-part sensitivity check) moves to Sol on the smallest later
+    milestone, since Sol's translation is carried forward. DECISIONS 1, 4 and 5 (two Claude translations, Opus proving,
+    Astra audits both) apply to milestones 1-2 and the compiler overlap only.
+    *Why:* the sensitivity check should vary the split on the translation that is released.

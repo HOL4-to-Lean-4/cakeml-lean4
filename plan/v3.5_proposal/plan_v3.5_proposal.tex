@@ -1,0 +1,93 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs,tabularx,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlist{itemsep=2pt,topsep=3pt}
+\title{Migrating CakeML from HOL4 to Lean~4: plan amendment for a GPT-led migration}
+\author{Proposed version 3.5, 4 December 2026. Amends Section ``Phase 2'' of version 3.4.\\
+\textbf{Status: proposal for the author's decision; nothing here is in force.}}
+\date{}
+\begin{document}\sloppy
+\maketitle
+
+\section{Why the plan changes}
+Plan v3.4 lets Claude do the heavy lifting of Phase~2: Opus~5.5 and Sonnet~5.5 translate every milestone, Opus repairs, and from milestone~2 GPT-6.2 Astra proves the repaired Opus translation while Opus proves its own unrepaired translation as the Claude-only baseline. Milestones~1 and~2 (1{,}512 theorems) cost about US\$575 in Claude use, about US\$0.38 per theorem; at that rate the remaining core (20{,}348 theorems) costs US\$7.7--10k. The author asked to move the heavy lifting to GPT models without weakening the study, and asked what the GPT analogue of the Claude-only baseline is: Astra or Sol.
+
+The author has delegated such design choices to Astra before. Astra was consulted twice through the GPT\_HH gateway (\code{plan/v3.5\_proposal/consult/}; about US\$0.48). Round~1 put seven questions with the plan, the decisions and the results of milestones~1, 2 and the milestone-1 Sol arm. Round~2 put four objections from the orchestrating Claude session; Astra changed one decision (the main prover) and confirmed the rest. Section~\ref{sec:assess} gives that session's own assessment.
+
+\section{Evidence the proposal rests on}
+\begin{itemize}
+\item \textbf{Sol on milestone 1} (\code{runs/milestone1\_sol/RESULTS.md}). Sol stopped stage~1 on its own with 7 of 25 modules empty and a green build; four continuation rounds completed it. Lost polymorphism (TYVARS-LOST scan): Opus 29, Sol 97, Sonnet 121; on stage~1 alone Sol 69, Astra 15. Translation cost: Sol US\$23.17, Astra stage~1 alone US\$42.31, Opus US\$116.50, Sonnet US\$57.98. \emph{Insight:} Sol is a complete but less careful translator than Opus at a fifth of the price, so its output needs the audit and repair loop, which is the workflow's purpose.
+\item \textbf{Two audits of Sol} (same protocol): Astra 78 counted findings, Opus 54, 42 shared; all 12 Opus-only findings were scan-confirmed; together they flag 65 of 97 scan cases. \emph{Insight:} the auditors differ mostly in coverage, not in judgement, so a cross-family auditor adds findings rather than noise, and the deterministic scan stays necessary.
+\item \textbf{Provers on milestone 2}: Astra and Opus both proved all 381 statements of the same Opus translation, Astra for US\$37.14, Opus for US\$59.96. On milestone~1, Astra closed the \code{do\_app} group where Opus stalled. \emph{Insight:} Astra is the stronger and cheaper prover measured so far.
+\end{itemize}
+
+\section{Proposed changes}
+Each item gives the decision and the reason. Numbers P1--P9 match \code{plan/DECISIONS.md}.
+
+\paragraph{P1. The GPT baseline is ``Sol direct''.} The baseline is defined as \emph{the release translator proves its own unrepaired translation}. Sol translates, so Sol proves raw Sol, forked before any audit-driven edit; if stage-1 definitions are repaired, raw stage~2 runs separately on the raw branch. \emph{Why:} this keeps what defines the Claude-only baseline (one model goes from HOL4 to proved Lean with no feedback). Astra's stage~1 alone cost almost twice Sol's whole translation, and Astra as translator would put translation and proving in one model that also helped design the study. \emph{Limit to state:} the Claude workflow used its strongest model, the GPT workflow chose Sol for cost; the two baselines describe two deployments and do not rank families.
+
+\paragraph{P2. Roles from milestone 3.}
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Role & v3.4 (milestones 1--2) & Proposed (milestone 3 on)\\
+\midrule
+Translator & Opus (released) and Sonnet (measured) & Sol (released); no routine second arm\\
+Auditor & Astra (stage 1, merged, repair deltas) & Opus (stage 1, merged, repair deltas)\\
+Review & Neon samples Astra's findings & Neon samples Opus's findings (DECISIONS 14)\\
+Settle & scripts, Astra witness checks, author & unchanged\\
+Repairs & Opus, at most 3 rounds & Sol, accepted findings only, at most 3 rounds\\
+Main prover & Astra (repaired Opus) & Astra (repaired Sol)\\
+Baseline & Opus proves raw Opus & Sol proves raw Sol\\
+\bottomrule
+\end{tabularx}\end{center}
+\emph{Why:} GPT then carries translation and proving, about 80\% of the routine cost. The audit, where independence matters most, is cross-family: Opus checks a GPT translation. Astra stays the main prover, so the prover is held fixed across the switch. A proof is checked by the Lean kernel and \code{check\_proved.py} verifies that statements and definitions are unchanged, so a same-family prover is a smaller risk than a same-family auditor; catching a weakened statement remains the audit's job. Astra first proposed Opus as main prover, then accepted this reasoning in round~2.
+
+\paragraph{P3. Backfill milestone 2 before milestone 3.} Sol translates milestone~2 on the frozen milestone-1 base, with the same briefs, 4-part split and continuation rule (DECISIONS~28). Opus audits stage~1 and the merged output (operational). Astra audits the same snapshots with the historical prompt, sealed from repair decisions (comparison). Neon sample, settle, Sol repairs. Sol proves raw Sol; Astra proves released Sol and, if repairs changed it, raw Sol too. The milestone-2 Claude runs are reused. \emph{Why:} milestone~2 is the cleanest matched milestone: both Claude arms are done, the stage-1 audit was in place, and Astra was the main prover. Astra on raw and released Sol holds the prover fixed across repair, which isolates the effect of the workflow. Milestone~1 lacks the stage-1 audit and its repaired proof was an Opus-to-Astra hand-off, so the milestone-1 Sol arm stays a translation and audit comparison.
+
+\paragraph{P4. One compiler-side overlap.} Before the compiler milestones, register the eligible targets. On the complete closure with the fewest new theorems (planning cap 381, the size of milestone~2), run both protocols from one frozen base: the v3.4 protocol (Opus and Sonnet translate, Astra audits, Astra proves released Opus, Opus proves raw Opus) and the proposed one. \emph{Why:} the model switch coincides with the move from logic-side scripts to compiler code with longer proofs. Without a paired closure the two effects cannot be told apart. If every eligible closure exceeds the cap, the smallest is costed and the author decides.
+
+\paragraph{P5. What may be compared.} Finding counts compare translators only under one auditor, scope, snapshot and counting rule: Astra's sealed audits of milestone-1 and milestone-2 Sol against its audits of the Claude arms, and Astra on both arms of the overlap. Across auditors, compare auditor-free measures (stage-1 completeness, build, scans including TYVARS-LOST, proof completion, checked refutations, cost) and settled outcomes. The milestone-1 double audit is reported as a calibration of the two auditors on one input, not as an error key. \emph{Why:} a raw count mixes translator quality with auditor yield.
+
+\paragraph{P6. Continuation rule for Codex provers} (added by the orchestrating session). A Sol or Astra prover that stops on its own with open targets gets the fixed ``continue'' prompt in a new session, at most 4 rounds, logged. \emph{Why:} Claude provers were resumed after usage limits, and Sol stopped its translation early with a green build; without the rule, Sol direct would be scored on a stopping habit rather than on what it can prove.
+
+\paragraph{P7. Where it is reported and what is claimed.} The switch, the backfill and the overlap belong to a separate migration paper; the ITP paper keeps its Phase~1 scope, since v3.4 excludes Phase~2. Contribution: a paired test of whether the workflow finds and resolves fidelity errors when either model family leads translation. Not claimed: that one family is better, causal family effects, or certified fidelity. \emph{Why:} one run per cell and coupled role assignments support a paired claim within each closure, nothing broader.
+
+\paragraph{P8. Cost.} Routine rates from the ledgers of milestones~1--2 (logic side):
+\begin{center}\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Step & US\$/theorem & Basis\\
+\midrule
+Sol translation & 0.020 & milestone 1, \$23.17 / 1{,}131\\
+Opus audits (stage 1 and merged) & 0.040 & twice the milestone-1 merged rate\\
+Astra main proof & 0.098 & milestone 2, \$37.14 / 381\\
+Sol direct proof & 0.024 & unmeasured: Astra's volume at Sol prices\\
+Repairs and re-audit & 0.010 & allowance\\
+\midrule
+Total & 0.19 & about \$3{,}900 for 20{,}348 theorems (Claude about \$800)\\
+\bottomrule
+\end{tabular}\end{center}
+For compiler proofs the range is US\$0.19--0.30 per theorem (US\$3.9--6.1k), because Astra's milestone-1 cost on the hard \code{do\_app} group was about US\$0.94 per theorem. One-off: milestone-2 backfill about US\$80--125; compiler overlap about US\$160--250. Not included: Neon (subscription), witness checks, orchestration. \emph{Why the estimate is provisional:} Sol proving and compiler difficulty are not yet measured; the backfill ledger replaces the proxies before milestone~3. For comparison, v3.4 at its measured rate costs about US\$7.7--10k in Claude use.
+
+\paragraph{P9. Kept and moved.} The 8-part sensitivity check (DECISIONS~26) runs on Sol, because Sol's translation is now the one carried forward. DECISIONS~1, 4 and~5 apply to milestones~1--2 and the compiler overlap only.
+
+\section{Assessment by the orchestrating session}\label{sec:assess}
+Astra's answer is sound on the baseline definition, the comparison rules and the reporting scope. Weak points:
+\begin{enumerate}
+\item \textbf{Round 1 kept most spending on Claude.} Astra first chose Opus as main prover, which changed translator and prover at once and left proving, the largest cost, with Claude. Round~2 corrected this.
+\item \textbf{Sol as prover is unmeasured.} Its cost is a proxy and its stopping behaviour on long proving runs is unknown. P6 and the backfill address this before milestone~3.
+\item \textbf{Opus as sole operational auditor} has one measured run (milestone-1 Sol) and fewer counted findings than Astra (54 against 78), and Neon has never rejected a sampled finding, so review adds little discrimination. The sealed Astra audit in the backfill measures the gap.
+\item \textbf{The GPT-led milestones build on a Claude-made base} (milestones~1--2), so no result is GPT-only end to end.
+\item \textbf{Interests.} Astra keeps the main-prover and comparison-auditor roles; the orchestrating session is a Claude model. Both are disclosed, and the deciding evidence (proof completion, scans, settled findings) does not depend on either one's judgement.
+\end{enumerate}
+
+\section{Decisions needed from the author}
+Accept, change or reject P1--P9; then approve the milestone-2 backfill (P3), which is the first run.
+
+\section{Disclosures}
+GPT-6.2 Astra set the choices P1--P5 and P7--P9 on the author's delegation; P6 and the cost range were added by the orchestrating Claude session. Astra holds roles in the study (auditor, main prover, comparison auditor) and helped design it. The orchestrating session is not independent of the Claude models measured. All numbers are single runs.
+\end{document}

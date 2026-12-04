@@ -306,8 +306,12 @@ P12. **Milestones run in dependency waves, not strictly one after another** (orc
     repaired, nothing blocking under DECISIONS 12), before those are proved; DECISIONS 12 blocks reuse on open findings
     and confirmed errors, not on unproved targets. If a later proof refutes an imported statement, the dependent
     milestone's affected modules are re-audited after the repair, and the event is reported.
-    *Limits:* (a) GPT_HH returned rate-limit errors on 30 November with one Astra job; at most two Astra jobs run at once,
-    and a refusal pauses the job, never switches model; (b) each milestone needs its own cloud session (4 cores, one Lean
+    *Limits:* (a) GPT_HH concurrency: no fixed cap is set. Evidence: on 3 December 5 Astra audits ran at once through
+    GPT_HH, all without error; on 30 November, with 4 Astra provers running, GPT_HH returned "Upstream rate limit
+    exceeded" (429) from 03:25 UTC, a provider-side limit that lasted hours, not a per-job cap. A test of 3, 5 and 8
+    concurrent calls on 4 December (08:02-08:28 UTC) could not run: GPT_HH answered 502/503 to every call, even a single
+    one. The test is repeated when GPT_HH answers; until then a 429 or 5xx pauses a job and it resumes on GPT_HH, never
+    switching model; (b) each milestone needs its own cloud session (4 cores, one Lean
     process per stage-2 part); (c) Opus audits share Claude's weekly limit; (d) Neon's quota is unknown, and parallel
     milestones draw on it at the same time; (e) concurrent milestones cannot learn from each other's findings, which is
     intended, since briefs are fixed. *Comparability:* M4 runs on the M1-M2 base for all four arms whether or not M3

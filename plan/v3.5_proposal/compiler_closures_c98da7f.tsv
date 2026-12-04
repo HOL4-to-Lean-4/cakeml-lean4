@@ -1,0 +1,34 @@
+new_theorems	new_scripts	new_lines	theory	path   (closure over CakeML scripts minus milestones 1-2; fork HEAD c98da7f, not the pin; HOL4 library theories not counted)
+40	3	1520	scheme_semanticsProps	compiler/scheme/proofs/scheme_semanticsPropsScript.sml
+48	5	2090	riscv_targetProof	compiler/encoders/riscv/proofs/riscv_targetProofScript.sml
+49	5	2170	mips_targetProof	compiler/encoders/mips/proofs/mips_targetProofScript.sml
+51	6	2941	ag32_targetProof	compiler/encoders/ag32/proofs/ag32_targetProofScript.sml
+58	5	2238	arm8_targetProof	compiler/encoders/arm8/proofs/arm8_targetProofScript.sml
+58	6	1618	dafny_remove_assertProof	compiler/dafny/proofs/dafny_remove_assertProofScript.sml
+66	5	2707	x64_targetProof	compiler/encoders/x64/proofs/x64_targetProofScript.sml
+75	3	2597	pegSound	compiler/parsing/proofs/pegSoundScript.sml
+76	7	6064	arm8_asl_targetProof	compiler/encoders/arm8_asl/proofs/arm8_asl_targetProofScript.sml
+80	5	2586	arm7_targetProof	compiler/encoders/arm7/proofs/arm7_targetProofScript.sml
+98	2	1180	cmlNTProps	compiler/parsing/proofs/cmlNTPropsScript.sml
+107	1	2507	source_evalProof	compiler/backend/proofs/source_evalProofScript.sml
+120	3	2819	source_letProof	compiler/backend/proofs/source_letProofScript.sml
+122	5	2870	source_to_sourceProof	compiler/backend/proofs/source_to_sourceProofScript.sml
+129	11	7365	ag32_prog	compiler/backend/ag32/proofs/ag32_progScript.sml
+150	3	5503	reg_allocProof	compiler/backend/reg_alloc/proofs/reg_allocProofScript.sml
+151	18	6109	clos_constantProof	compiler/backend/proofs/clos_constantProofScript.sml
+166	6	4891	flat_elimProof	compiler/backend/proofs/flat_elimProofScript.sml
+174	10	5846	stack_namesProof	compiler/backend/proofs/stack_namesProofScript.sml
+180	8	4475	scheme_to_cake_env	compiler/scheme/proofs/scheme_to_cake_envScript.sml
+191	15	7507	lab_filterProof	compiler/backend/proofs/lab_filterProofScript.sml
+197	13	11992	ag32_ffi_codeProof	compiler/backend/ag32/proofs/ag32_ffi_codeProofScript.sml
+203	9	4910	dafny_freshenProof	compiler/dafny/proofs/dafny_freshenProofScript.sml
+239	9	6954	scheme_to_cakeProof	compiler/scheme/proofs/scheme_to_cakeProofScript.sml
+240	5	7016	pegComplete	compiler/parsing/proofs/pegCompleteScript.sml
+242	7	7178	parserProof	compiler/parsing/proofs/parserProofScript.sml
+251	10	7437	scheme_compileCorrect	compiler/scheme/proofs/scheme_compileCorrectScript.sml
+270	12	10142	stack_removeProof	compiler/backend/proofs/stack_removeProofScript.sml
+274	18	11646	wordConvsProof	compiler/backend/proofs/wordConvsProofScript.sml
+275	22	8323	bvl_jumpProof	compiler/backend/proofs/bvl_jumpProofScript.sml
+source_to_sourceProof [('source_evalProof', 107, 26), ('source_let', 4, 5), ('source_letProof', 9, 0), ('source_to_source', 0, 1), ('source_to_sourceProof', 2, 0)]
+flat_elimProof [('backend_common', 2, 25), ('flatLang', 8, 4), ('flatProps', 80, 18), ('flatSem', 10, 38), ('flat_elim', 3, 15), ('flat_elimProof', 63, 9)]
+source_evalProof [('source_evalProof', 107, 26)]

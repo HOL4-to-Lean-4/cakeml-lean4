@@ -310,8 +310,8 @@ P12. **Milestones run in dependency waves, not strictly one after another** (orc
     GPT_HH, all without error; on 30 November, with 4 Astra provers running, GPT_HH returned "Upstream rate limit
     exceeded" (429) from 03:25 UTC, a provider-side limit that lasted hours, not a per-job cap. A test of 3, 5 and 8
     concurrent calls on 4 December (08:02-08:28 UTC) could not run: GPT_HH answered 502/503 to every call, even a single
-    one. The test is repeated when GPT_HH answers; until then a 429 or 5xx pauses a job and it resumes on GPT_HH, never
-    switching model; (b) each milestone needs its own cloud session (4 cores, one Lean
+    one. The author dropped the test (4 December: "no need test that"). A 429 or 5xx pauses a job and it resumes on
+    GPT_HH, never switching model; (b) each milestone needs its own cloud session (4 cores, one Lean
     process per stage-2 part); (c) Opus audits share Claude's weekly limit; (d) Neon's quota is unknown, and parallel
     milestones draw on it at the same time; (e) concurrent milestones cannot learn from each other's findings, which is
     intended, since briefs are fixed. *Comparability:* M4 runs on the M1-M2 base for all four arms whether or not M3

@@ -28,7 +28,7 @@ Astra was consulted three times through the GPT\_HH gateway on the author's dele
 \begin{center}\small
 \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
 \toprule
-& M1, M2 (logic side) & \code{flat\_elimProof} (compiler, 4-way) & Other milestones from M3\\
+& M1, M2 (logic side) & M4 \code{flat\_ticksProof} (compiler, 4-way) & Other milestones from M3\\
 \midrule
 Translators & Opus, Sonnet (done); Astra, Sol (to run) & Opus, Sonnet, Astra, Sol & Astra\\
 Auditors & Astra on Claude arms (done) and on Sol; Opus on Astra and Sol & Opus and Astra on all four & Opus\\
@@ -49,7 +49,7 @@ Numbers match \code{plan/DECISIONS.md}.
 
 \paragraph{P3. GPT arms on milestones 1 and 2, before milestone 3.} Milestone~1: Astra's existing stage-1 workspace goes on to stage~2; Opus audits the merged Astra translation (milestone-1 protocol, no stage-1 audit); Neon, settle, Astra repairs and proves the repaired and raw Astra translations. Milestone~2: Astra and Sol translate on the frozen milestone-1 base; Opus audits both at stage~1 and after merge; Astra also audits Sol, sealed from repair decisions; then as for milestone~1. The released \code{lean/} keeps the Claude translation. \emph{Why:} two like-for-like comparisons of the Claude-led and GPT-led loops, each under its milestone's protocol, without re-releasing two proved milestones.
 
-\paragraph{P4. Four-way milestone: \code{flat\_elimProof}} (author decided the four-way comparison; the orchestrating session chose the target). Its closure adds 166 theorems in 6 scripts (4{,}891 lines) to milestones~1--2 (\code{plan/v3.5\_proposal/compiler\_closures\_c98da7f.tsv}, to be recounted at the pin). \emph{Why this target:} it is the smallest compiler-side closure with the shape of most later compiler milestones, a new intermediate language with its semantics (\code{flatLang}, \code{flatSem}, \code{flatProps}) and a pass proved to preserve it (\code{flat\_remove\_semantics}). Smaller candidates are instruction-set encoders (which depend on external ISA models), the parser, or \code{source\_to\_sourceProof} (122 theorems, but inside the milestone-1 source semantics, so it tests little of what changes in the compiler). flatLang is needed later anyway. \emph{Why both auditors on all four arms:} a common auditor is what makes finding counts comparable across all four translators; the extra audits cost about US\$30.
+\paragraph{P4. Four-way milestone: M4, \code{flat\_ticksProof}} (author decided the four-way comparison; the host is the one in Astra's milestone split, P10). Its closure adds 206 theorems in 8 scripts (5{,}311 lines) to milestones~1--3. \emph{Why this target:} it is a small compiler-side closure with the shape of most later compiler milestones: a new intermediate language with its semantics (\code{flatLang}, \code{flatSem}, \code{flatProps}) and a pass proved to preserve it. It is disjoint from M3, so all four arms start from the same Claude-made base, and it must come before \code{source\_to\_flatProof}, which would absorb it. \code{word\_unreachProof} (52 theorems) gives too little intermediate-language work; \code{source\_to\_sourceProof} stays inside the source semantics. The first draft named \code{flat\_elimProof}, which does not exist at the CakeML pin (it was added upstream later). \emph{Why both auditors on all four arms:} a common auditor is what makes finding counts comparable across all four translators; the extra audits cost about US\$35.
 
 \paragraph{P5. Other milestones from milestone 3:} Astra translates, Opus audits, Astra repairs and proves. \emph{Why:} the Claude design with families swapped, except the auditor, which stays cross-family.
 
@@ -76,14 +76,52 @@ Total & 0.23--0.33 & US\$4.6--6.7k for the rest (Claude about US\$0.8k)\\
 \end{tabular}\end{center}
 One-off: milestone-1 GPT arms about US\$180--290; milestone-2 GPT arms about US\$120--160; four-way milestone about US\$170--300 (upper end allows compiler proofs costing up to twice the logic-side rate). Compiler proofs can cost more (Astra on the milestone-1 \code{do\_app} group: about US\$0.94 per theorem). \emph{Insight:} the GPT-led routine costs 0.6--0.9 of the Claude-led US\$0.38 per theorem; the saving is small because Astra's list price is twice Opus's and the design proves twice when repairs change statements. Claude's share falls to about a seventh. The milestone-1 and -2 ledgers replace the proxies before milestone~3.
 
+
+\section{Milestone split (P10, proposed by Astra, for the author's decision)}
+Astra proposed the split in two rounds (\code{plan/v3.5\_proposal/milestones/}), from per-script theorem counts and dependencies computed at the CakeML pin by the orchestrating session. The counts below are recomputed by script from Astra's end theories: the 24 milestones cover the 20{,}142 core theorems left after milestones~1--2 exactly once, and no script outside core is pulled in.
+\begin{center}\footnotesize
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Id & Name & New theorems & Scripts & Largest script (theorems)\\
+\midrule
+M3 & Source-language guarantees & 1{,}143 & 27 & unify (224)\\
+M4 & Four-way flat pass & 206 & 8 & flatProps (84)\\
+M5 & Translator and characteristic formulae & 911 & 21 & ml\_translator (337)\\
+M6 & Basis containers and monadic translation & 758 & 55 & ml\_monad\_translator (184)\\
+M7 & Basis I/O and translator clients & 903 & 51 & TextIOProof (368)\\
+M8 & Source passes and front-end completion & 1{,}084 & 35 & source\_lift\_constsProof (320)\\
+M9 & Source to flat to closures & 991 & 17 & source\_to\_flatProof (221)\\
+M10 & Closure passes and BVL entry & 1{,}239 & 28 & clos\_to\_bvlProof (312)\\
+M11 & BVL and BVI optimizations & 843 & 21 & bvi\_tmcProof (196)\\
+M12 & Word semantics and allocation & 1{,}184 & 27 & wordProps (253)\\
+M13 & Word optimization and stack entry & 1{,}097 & 17 & word\_to\_stackProof (382)\\
+M14 & Candle overloading consistency & 1{,}055 & 12 & holSyntaxExtra (612)\\
+M15 & Candle overloading kernel and computation & 1{,}044 & 19 & holSyntaxCyclicity (391)\\
+M16 & Translated compiler and CV equations & 764 & 86 & to\_data\_cv (156)\\
+M17 & BVI to data and lab to target & 838 & 13 & lab\_to\_targetProof (402)\\
+M18 & Data-to-word memory correspondence & 972 & 5 & data\_to\_word\_memoryProof (778)\\
+M19 & Data-to-word correctness & 1{,}071 & 12 & data\_to\_word\_gcProof (409)\\
+M20 & Stack to labelled assembly & 477 & 5 & stack\_to\_labProof (171)\\
+M21 & Generic compiler and Scheme correctness & 404 & 19 & backendProof (181)\\
+M22 & Encoders{,} configurations and machine FFI & 650 & 42 & ag32\_basis\_ffiProof (83)\\
+M23 & Dafny verification and front-end builds & 773 & 34 & dafny\_wp\_calc (306)\\
+M24 & Candle standard kernel and little theories & 674 & 15 & littleTheoriesSyntaxOldSystem (312)\\
+M25 & REPL correctness & 616 & 24 & candle\_kernel\_vals (103)\\
+M26 & Verified bootstraps & 445 & 17 & candle\_kernel\_perms (217)\\
+\bottomrule
+\end{tabular}\end{center}
+\emph{Why this split:} every milestone ends at named correctness theorems and has 400--1{,}250 new theorems (except the small four-way M4), the range that milestones~1--2 ran end to end in one to three days. \emph{Insight from the first round:} Astra's first split had milestones of 86 to 3{,}119 theorems, because two imports cut across the obvious order. \code{simpleIO} and the alternative semantics import the whole basis, CF and translator; and the theory \code{compiler} imports the translated compiler and the overloading Candle kernel, because the compiler ships the Candle REPL. Round~2 therefore puts the basis (M5--M7) before the source passes and the overloading Candle development (M14--M15) before \code{compiler} (M16). The top-level compiler correctness theorem comes at M21, after all passes.
+
+\paragraph{Open points.} (a) M18 is one script of 778 theorems and 22{,}559 lines, which a split by whole module cannot divide; stage~2 would need a split inside the module. (b) About 1{,}100 theorems in 136 scripts are generated or computational (translator output \code{*Prog}, cv equations, bootstrap, tests); Astra proposes keeping their correctness theorems, checking evaluation results by kernel-checked computation in Lean, and counting tests as tests. (c) HOL4 library theories are not in the counts; M22 also needs HOL4's L3 machine models (\code{examples/l3-machine-code}), which may be large. (d) Counts come from a regular expression and may count a few saved theorems twice. Cost at the routine rate: about US\$4.8--7.0k including the four-way increment, with a separate contingency for hard proof groups.
+
 \section{Assessment}
 \textbf{Does dropping the second arm after milestone 2 weaken the study?} Little. The comparisons the paper needs (cross-family, within-family, Claude-led against GPT-led) all exist on milestones~1--2, and P4 repeats them on compiler code with one common auditor, which milestones~1--2 lack. What is lost is a trend across many compiler milestones for the cheaper arms; the paper states it once as a limit.
 
 \textbf{Remaining weak points.} Astra's full translation and Opus as sole routine auditor are measured on one input each so far (Opus: 54 counted findings against Astra's 78 on Sol); Neon has never rejected a sampled finding; GPT-led milestones build on the Claude-made base; P4 is one closure. Astra's round-3 advice was more cautious than P1 (Sol as release translator, Astra trial first); P3 is that trial.
 
 \section{Decisions needed from the author}
-Confirm P3 and P5--P9 (or change them); then approve the milestone-1 and milestone-2 GPT arms (P3), which are the first runs.
+Confirm P3 and P5--P10 (or change them); then approve the milestone-1 and milestone-2 GPT arms (P3), which are the first runs.
 
 \section{Disclosures}
-GPT-6.2 Astra advised on P1--P3, P5, P6 and P8 on the author's delegation; the author decided P1, P2 and the four-way comparison in P4; the target of P4, P7 and the cost table were set by the orchestrating Claude session. Astra helped design the study and gains roles under P1. The orchestrating session is not independent of the Claude models measured. All numbers are single runs.
+GPT-6.2 Astra advised on P1--P3, P5, P6 and P8 on the author's delegation; the author decided P1, P2 and the four-way comparison in P4; Astra proposed the milestone split (P10) and with it the host of P4; P7 and the cost table were set by the orchestrating Claude session. Astra helped design the study and gains roles under P1. The orchestrating session is not independent of the Claude models measured. All numbers are single runs.
 \end{document}

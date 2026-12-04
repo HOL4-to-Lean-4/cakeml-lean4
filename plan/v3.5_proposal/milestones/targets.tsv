@@ -1,0 +1,258 @@
+theory	path	closure_scripts	closure_thms	new_scripts_vs_M1M2	new_thms_vs_M1M2	new_lines	sink
+ArrayProof	basis/ArrayProofScript.sml	59	2233	34	1088	26037	
+BankersQueue	translator/okasaki-examples/BankersQueueScript.sml	45	2086	20	941	21233	yes
+BatchedQueue	translator/okasaki-examples/BatchedQueueScript.sml	45	2086	20	941	21225	yes
+BinaryRandomAccessLists	translator/okasaki-examples/BinaryRandomAccessListsScript.sml	46	2094	21	949	21385	yes
+BinomialHeap	translator/okasaki-examples/BinomialHeapScript.sml	46	2118	21	973	21842	yes
+BottomUpMergeSort	translator/okasaki-examples/BottomUpMergeSortScript.sml	46	2110	21	965	21586	yes
+CommandLineProof	basis/CommandLineProofScript.sml	72	2611	47	1466	34502	
+DoubleFFI	basis/DoubleFFIScript.sml	64	2210	39	1065	26112	yes
+HashtableProof	basis/HashtableProofScript.sml	65	2321	40	1176	28933	yes
+HoodMelvilleQueue	translator/okasaki-examples/HoodMelvilleQueueScript.sml	45	2081	20	936	21274	yes
+ImplicitQueue	translator/okasaki-examples/ImplicitQueueScript.sml	45	2094	20	949	21403	yes
+LazyPairingHeap	translator/okasaki-examples/LazyPairingHeapScript.sml	46	2107	21	962	21566	yes
+LeftistHeap	translator/okasaki-examples/LeftistHeapScript.sml	46	2102	21	957	21472	yes
+ListProof	basis/ListProofScript.sml	45	2082	20	937	21176	yes
+PairingHeap	translator/okasaki-examples/PairingHeapScript.sml	46	2104	21	959	21471	yes
+PhysicistsQueue	translator/okasaki-examples/PhysicistsQueueScript.sml	45	2088	20	943	21262	yes
+RealTimeQueue	translator/okasaki-examples/RealTimeQueueScript.sml	45	2088	20	943	21261	yes
+RedBlackSet	translator/okasaki-examples/RedBlackSetScript.sml	46	2113	21	968	21724	yes
+RuntimeProof	basis/RuntimeProofScript.sml	46	2159	21	1014	21601	
+San	compiler/backend/San/SanScript.sml	25	934	13	76	5146	yes
+SplayHeap	translator/okasaki-examples/SplayHeapScript.sml	46	2107	21	962	21627	yes
+TextIOProof	basis/TextIOProofScript.sml	76	3145	51	2000	46191	
+UnbalancedSet	translator/okasaki-examples/UnbalancedSetScript.sml	46	2097	21	952	21370	yes
+UnsafeProof	basis/UnsafeProofScript.sml	90	3286	65	2141	51169	yes
+Word8ArrayProof	basis/Word8ArrayProofScript.sml	57	2191	32	1046	24438	
+ag32BootstrapProof	compiler/bootstrap/compilation/ag32/proofs/ag32BootstrapProofScript.sml	391	16309	363	14881	467886	yes
+ag32_basis_ffiProof	compiler/backend/ag32/proofs/ag32_basis_ffiProofScript.sml	294	12967	269	11822	383876	
+ag32_configProof	compiler/backend/ag32/proofs/ag32_configProofScript.sml	286	12681	261	11536	364838	
+ag32_ffi_codeProof	compiler/backend/ag32/proofs/ag32_ffi_codeProofScript.sml	22	676	15	212	12570	
+ag32_ffi_returnSpec	compiler/backend/ag32/proofs/ag32_ffi_returnSpecScript.sml	21	625	14	161	8479	
+ag32_machine_config	compiler/backend/ag32/proofs/ag32_machine_configScript.sml	288	12746	263	11601	368711	
+ag32_memoryProof	compiler/backend/ag32/proofs/ag32_memoryProofScript.sml	289	12770	264	11625	370033	
+ag32_prog	compiler/backend/ag32/proofs/ag32_progScript.sml	19	604	12	140	7662	
+ag32_targetProof	compiler/encoders/ag32/proofs/ag32_targetProofScript.sml	12	519	6	55	3257	
+alt_semantics	semantics/alt_semantics/proofs/alt_semanticsScript.sml	37	1363	14	320	11857	
+arm7_configProof	compiler/backend/arm7/proofs/arm7_configProofScript.sml	287	12721	262	11576	365838	yes
+arm7_eval_encode	compiler/encoders/arm7/arm7_eval_encodeScript.sml	11	500	5	36	1627	yes
+arm7_targetProof	compiler/encoders/arm7/proofs/arm7_targetProofScript.sml	12	564	6	100	3334	
+arm8BootstrapProof	compiler/bootstrap/compilation/arm8/proofs/arm8BootstrapProofScript.sml	411	16834	379	15308	472517	yes
+arm8ReplProof	compiler/bootstrap/compilation/arm8/proofs/arm8ReplProofScript.sml	384	16075	356	14647	450437	
+arm8_asl_configProof	compiler/backend/arm8_asl/arm8_asl_configProofScript.sml	290	12747	265	11602	370883	
+arm8_asl_targetProof	compiler/encoders/arm8_asl/proofs/arm8_asl_targetProofScript.sml	14	590	8	126	8461	
+arm8_configProof	compiler/backend/arm8/proofs/arm8_configProofScript.sml	287	12703	262	11558	365575	
+arm8_targetProof	compiler/encoders/arm8/proofs/arm8_targetProofScript.sml	12	549	6	85	3204	
+arm8_targetProofLemmas	compiler/encoders/arm8/proofs/arm8_targetProofLemmasScript.sml	11	521	5	57	1847	yes
+array_global_stateProg	translator/monadic/examples/array_global_stateProgScript.sml	43	2252	18	1107	22356	yes
+array_local_stateProg	translator/monadic/examples/array_local_stateProgScript.sml	43	2252	18	1107	22480	yes
+asmSignedTests	compiler/encoders/tests/asmSignedTestsScript.sml	17	513	11	49	4517	yes
+assert_shapeProg	translator/monadic/examples/assert_shapeProgScript.sml	43	2252	18	1107	22239	yes
+backendProof	compiler/backend/proofs/backendProofScript.sml	284	12652	259	11507	363912	
+backend_ag32_cv	cv_translator/backend_ag32_cvScript.sml	132	2842	107	1697	58765	yes
+backend_arm7	compiler/backend/cv_compute/backend_arm7Script.sml	11	499	5	35	1519	yes
+backend_arm8_cv	cv_translator/backend_arm8_cvScript.sml	131	2856	106	1711	58312	yes
+backend_itreeProof	compiler/backend/proofs/backend_itreeProofScript.sml	302	13043	277	11898	378185	yes
+backend_mips	compiler/backend/cv_compute/backend_mipsScript.sml	11	500	5	36	1558	yes
+backend_riscv_cv	cv_translator/backend_riscv_cvScript.sml	131	2845	106	1700	58036	yes
+backend_x64_cv	cv_translator/backend_x64_cvScript.sml	131	2848	106	1703	58154	yes
+backend_x64_eval	cv_translator/backend_x64_evalScript.sml	1	0	1	0	13	yes
+benchmark	translator/okasaki-examples/benchmarkScript.sml	45	2082	20	937	21345	yes
+bigClock	semantics/alt_semantics/proofs/bigClockScript.sml	15	812	4	58	2534	
+bigSmallEquiv	semantics/alt_semantics/proofs/bigSmallEquivScript.sml	22	1086	10	228	8103	
+bigSmallInvariants	semantics/alt_semantics/proofs/bigSmallInvariantsScript.sml	11	470	3	0	1376	
+bigStepProps	semantics/alt_semantics/proofs/bigStepPropsScript.sml	15	863	3	5	1195	
+bvi_inlineProof	compiler/backend/proofs/bvi_inlineProofScript.sml	35	1109	25	367	11603	
+bvi_letProof	compiler/backend/proofs/bvi_letProofScript.sml	35	1055	25	313	9960	
+bvi_tailrecProof	compiler/backend/proofs/bvi_tailrecProofScript.sml	35	1147	25	405	12989	
+bvi_tailrec_test	compiler/backend/tests/bvi_tailrec_testScript.sml	12	509	6	45	1888	yes
+bvi_tmcProof	compiler/backend/proofs/bvi_tmcProofScript.sml	35	1262	25	520	17191	
+bvi_to_dataProof	compiler/backend/proofs/bvi_to_dataProofScript.sml	204	4596	179	3451	111361	
+bvl_constProof	compiler/backend/proofs/bvl_constProofScript.sml	33	1046	23	304	9467	
+bvl_handleProof	compiler/backend/proofs/bvl_handleProofScript.sml	35	1111	25	369	10720	
+bvl_inlineProof	compiler/backend/proofs/bvl_inlineProofScript.sml	37	1165	27	423	13402	
+bvl_jumpProof	compiler/backend/proofs/bvl_jumpProofScript.sml	32	1012	22	270	8666	yes
+bvl_to_bviProof	compiler/backend/proofs/bvl_to_bviProofScript.sml	50	1843	40	1101	35831	
+cfTactics	characteristic/cfTacticsScript.sml	39	1987	14	842	15454	yes
+cf_examples	characteristic/examples/cf_examplesScript.sml	89	3282	64	2137	51108	yes
+cf_tutorial	characteristic/examples/cf_tutorialScript.sml	89	3264	64	2119	50918	yes
+clos_annotateProof	compiler/backend/proofs/clos_annotateProofScript.sml	20	1120	10	378	8996	yes
+clos_callProof	compiler/backend/proofs/clos_callProofScript.sml	20	1197	10	455	12233	yes
+clos_constantProof	compiler/backend/proofs/clos_constantProofScript.sml	30	949	20	207	7204	yes
+clos_fvsProof	compiler/backend/proofs/clos_fvsProofScript.sml	19	1061	9	319	7596	
+clos_interpProof	compiler/backend/proofs/clos_interpProofScript.sml	19	1060	9	318	8513	
+clos_knownProof	compiler/backend/proofs/clos_knownProofScript.sml	29	1463	19	721	18681	yes
+clos_knownProps	compiler/backend/proofs/clos_knownPropsScript.sml	16	538	10	74	2895	
+clos_letopProof	compiler/backend/proofs/clos_letopProofScript.sml	19	1063	9	321	7712	
+clos_mtiProof	compiler/backend/proofs/clos_mtiProofScript.sml	19	1101	9	359	8636	yes
+clos_numberProof	compiler/backend/proofs/clos_numberProofScript.sml	19	1070	9	328	8143	yes
+clos_opProof	compiler/backend/proofs/clos_opProofScript.sml	19	1102	9	360	8393	
+clos_op_test	compiler/backend/tests/clos_op_testScript.sml	11	486	5	22	1313	yes
+clos_ticksProof	compiler/backend/proofs/clos_ticksProofScript.sml	19	1070	9	328	7893	
+clos_to_bvlProof	compiler/backend/proofs/clos_to_bvlProofScript.sml	33	1517	23	775	22057	
+cmlNTProps	compiler/parsing/proofs/cmlNTPropsScript.sml	8	580	2	99	1199	
+cmlPtreeConversionProps	semantics/proofs/cmlPtreeConversionPropsScript.sml	12	556	2	61	1199	yes
+cmlTests	compiler/parsing/tests/cmlTestsScript.sml	14	529	4	34	2350	yes
+compilerProof	compiler/proofs/compilerProofScript.sml	297	13289	272	12144	387020	yes
+compiler_replProof	compiler/bootstrap/translation/proofs/compiler_replProofScript.sml	292	7812	264	6384	189812	
+computeProof	candle/prover/compute/computeProofScript.sml	26	2184	17	1677	40859	
+compute_evalProof	candle/prover/compute/compute_evalProofScript.sml	21	2120	12	1613	39032	
+compute_execProof	candle/prover/compute/compute_execProofScript.sml	24	2169	15	1662	40104	
+compute_syntaxProof	candle/prover/compute/compute_syntaxProofScript.sml	19	2070	10	1563	36755	
+dafny_compilerCompile	compiler/dafny/compilation/dafny_compilerCompileScript.sml	103	3267	78	2122	52543	yes
+dafny_compilerProof	compiler/dafny/proofs/dafny_compilerProofScript.sml	38	1743	24	881	23566	yes
+dafny_freshenProof	compiler/dafny/proofs/dafny_freshenProofScript.sml	13	696	10	232	5551	
+dafny_remove_assertProof	compiler/dafny/proofs/dafny_remove_assertProofScript.sml	9	521	6	57	1610	
+dafny_to_cakemlProof	compiler/dafny/proofs/dafny_to_cakemlProofScript.sml	25	1282	13	424	11124	
+dafny_vcgProof	compiler/dafny/vcg/dafny_vcgProofScript.sml	16	961	13	497	12112	
+dafny_vcg_example	compiler/dafny/vcg/examples/dafny_vcg_exampleScript.sml	32	1695	7	550	9284	yes
+data_liveProof	compiler/backend/proofs/data_liveProofScript.sml	199	4432	174	3287	105778	
+data_monad	compiler/backend/semantics/data_monadScript.sml	198	4267	173	3122	101536	yes
+data_simpProof	compiler/backend/proofs/data_simpProofScript.sml	199	4423	174	3278	104792	
+data_spaceProof	compiler/backend/proofs/data_spaceProofScript.sml	199	4426	174	3281	105325	
+data_to_wordProof	compiler/backend/proofs/data_to_wordProofScript.sml	236	8079	211	6934	227839	
+data_to_word_assign_blockProof	compiler/backend/proofs/data_to_word_assign_blockProofScript.sml	215	6582	190	5437	167111	
+data_to_word_assign_commonProof	compiler/backend/proofs/data_to_word_assign_commonProofScript.sml	214	6492	189	5347	160924	
+data_to_word_assign_globProof	compiler/backend/proofs/data_to_word_assign_globProofScript.sml	215	6500	190	5355	161200	
+data_to_word_assign_intProof	compiler/backend/proofs/data_to_word_assign_intProofScript.sml	217	6591	192	5446	167416	
+data_to_word_assign_memProof	compiler/backend/proofs/data_to_word_assign_memProofScript.sml	215	6657	190	5512	171602	
+data_to_word_assign_miscProof	compiler/backend/proofs/data_to_word_assign_miscProofScript.sml	215	6510	190	5365	162021	
+data_to_word_assign_thunkProof	compiler/backend/proofs/data_to_word_assign_thunkProofScript.sml	215	6499	190	5354	161197	
+data_to_word_assign_wordProof	compiler/backend/proofs/data_to_word_assign_wordProofScript.sml	215	6552	190	5407	164559	
+data_to_word_bignumProof	compiler/backend/proofs/data_to_word_bignumProofScript.sml	216	6542	191	5397	164279	
+data_to_word_gcProof	compiler/backend/proofs/data_to_word_gcProofScript.sml	213	6350	188	5205	158879	
+data_to_word_memoryProof	compiler/backend/proofs/data_to_word_memoryProofScript.sml	211	5864	186	4719	147507	
+data_to_word_syntaxProof	compiler/backend/proofs/data_to_word_syntaxProofScript.sml	215	5976	190	4831	153333	
+determ	semantics/alt_semantics/proofs/determScript.sml	11	482	3	12	1307	
+envRel	compiler/inference/proofs/envRelScript.sml	23	1479	8	573	12490	
+evaluateProps	semantics/proofs/evaluatePropsScript.sml	12	858	0	0	0	
+example_91	translator/other-examples/example_91Script.sml	3	43	3	43	1102	yes
+example_balanced_bst	translator/other-examples/example_balanced_bstScript.sml	1	0	1	0	42	yes
+example_copying_gc	translator/other-examples/example_copying_gcScript.sml	2	1	2	1	126	yes
+example_fmapProg	translator/other-examples/example_fmapProgScript.sml	59	2192	34	1047	24915	yes
+example_parser_gen	translator/other-examples/example_parser_genScript.sml	46	2081	21	936	21382	yes
+example_primality_test	translator/other-examples/example_primality_testScript.sml	45	2089	20	944	21266	yes
+example_qsort	translator/other-examples/example_qsortScript.sml	3	43	3	43	1105	yes
+example_regexp_matcher	translator/other-examples/example_regexp_matcherScript.sml	33	1723	8	578	9305	yes
+exceptionProg	translator/monadic/examples/exceptionProgScript.sml	43	2252	18	1107	22268	yes
+exception_arity_testProg	translator/monadic/examples/exception_arity_testProgScript.sml	43	2252	18	1107	22272	yes
+fibProg	translator/monadic/examples/fibProgScript.sml	89	3262	64	2117	50728	yes
+flat_patternProof	compiler/backend/proofs/flat_patternProofScript.sml	24	1222	12	364	8693	
+flat_ticksProof	compiler/backend/proofs/flat_ticksProofScript.sml	20	1064	8	206	5311	
+flat_to_closProof	compiler/backend/proofs/flat_to_closProofScript.sml	25	1408	13	550	15366	
+floyd_warshallProg	translator/monadic/examples/floyd_warshallProgScript.sml	43	2265	18	1120	22650	yes
+fmap_cv	cv_translator/fmap_cvScript.sml	2	56	1	13	223	yes
+funBigStepEquiv	semantics/alt_semantics/proofs/funBigStepEquivScript.sml	18	934	6	76	3208	
+gramProps	semantics/proofs/gramPropsScript.sml	7	495	1	14	351	
+holConsistency	candle/overloading/semantics/holConsistencyScript.sml	16	1538	11	995	32011	yes
+holKernelProof	candle/overloading/monadic/holKernelProofScript.sml	17	1930	8	1423	34298	
+holKernelProof@candle/standard/monadic/holKernelProofScript.sml	candle/standard/monadic/holKernelProofScript.sml	14	964	3	211	5413	
+holSoundness	candle/overloading/semantics/holSoundnessScript.sml	10	1287	5	744	19072	
+holSoundness@candle/standard/semantics/holSoundnessScript.sml	candle/standard/semantics/holSoundnessScript.sml	10	845	0	0	0	
+inferComplete	compiler/inference/proofs/inferCompleteScript.sml	28	1643	13	737	21763	
+inferSound	compiler/inference/proofs/inferSoundScript.sml	27	1580	12	674	19151	
+infer_eComplete	compiler/inference/proofs/infer_eCompleteScript.sml	24	1532	9	626	15779	
+infer_eSound	compiler/inference/proofs/infer_eSoundScript.sml	24	1501	9	595	13836	
+interp	semantics/alt_semantics/proofs/interpScript.sml	16	823	5	69	3075	
+itree_semanticsEquiv	semantics/alt_semantics/proofs/itree_semanticsEquivScript.sml	30	1234	7	191	6727	
+itree_semanticsProps	semantics/alt_semantics/proofs/itree_semanticsPropsScript.sml	18	1001	6	143	4838	
+jrhSet	candle/set-theory/jrhSetScript.sml	1	60	1	60	769	yes
+lab_filterProof	compiler/backend/proofs/lab_filterProofScript.sml	40	1353	15	208	7948	
+lab_to_targetProof	compiler/backend/proofs/lab_to_targetProofScript.sml	43	1852	18	707	21221	
+lexerTests	compiler/parsing/tests/lexerTestsScript.sml	7	493	2	15	694	yes
+linear_scanProof	compiler/backend/reg_alloc/proofs/linear_scanProofScript.sml	13	816	5	346	13100	
+littleTheoriesSyntaxNewSystem	candle/standard/syntax/little_theories/littleTheoriesSyntaxNewSystemScript.sml	10	1183	4	436	8475	yes
+mips_configProof	compiler/backend/mips/proofs/mips_configProofScript.sml	287	12690	262	11545	365282	yes
+mips_targetProof	compiler/encoders/mips/proofs/mips_targetProofScript.sml	12	534	6	70	2832	
+ml_cyclicityCheckerProg	candle/overloading/ml_checker/ml_cyclicityCheckerProgScript.sml	102	4758	76	3576	86258	yes
+ml_hol_init	candle/overloading/ml_kernel/ml_hol_initScript.sml	102	4758	76	3576	86010	yes
+ml_hol_init@candle/standard/ml_kernel/ml_hol_initScript.sml	candle/standard/ml_kernel/ml_hol_initScript.sml	101	3794	73	2366	57120	yes
+ml_module_demo	translator/ml_module_demoScript.sml	1	0	1	0	32	yes
+ml_monadStore	translator/monadic/ml_monadStoreScript.sml	42	2098	17	953	17241	yes
+ml_pmatch_demo	translator/ml_pmatch_demoScript.sml	34	1717	9	572	9439	yes
+ml_translator_demo	translator/ml_translator_demoScript.sml	32	1691	7	546	8438	yes
+ml_translator_test	translator/ml_translator_testScript.sml	32	1695	7	550	9623	yes
+monadic_array_searchProg	translator/monadic/examples/monadic_array_searchProgScript.sml	43	2252	18	1107	22297	yes
+monadic_doubleArgProg	translator/monadic/examples/monadic_doubleArgProgScript.sml	43	2253	18	1108	22257	yes
+monadic_enc32	compiler/encoders/monadic_enc/monadic_enc32Script.sml	16	521	8	51	2237	yes
+monadic_helloProg	translator/monadic/examples/monadic_helloProgScript.sml	89	3263	64	2118	50726	yes
+monadic_ptr_eq	translator/monadic/examples/monadic_ptr_eqScript.sml	44	2265	19	1120	22512	yes
+namespaceProps	semantics/proofs/namespacePropsScript.sml	6	584	0	0	0	
+parserProof	compiler/parsing/proofs/parserProofScript.sml	24	760	7	243	7262	yes
+pattern_exh_tests	compiler/backend/pattern_matching/pattern_exh_testsScript.sml	12	577	4	107	1727	yes
+pegComplete	compiler/parsing/proofs/pegCompleteScript.sml	12	725	5	241	7096	
+pegSound	compiler/parsing/proofs/pegSoundScript.sml	10	559	3	75	2625	
+pegexec_cml_fo	compiler/parsing/pegexec_cml_foScript.sml	9	510	2	26	2481	yes
+poly_array_sortProg	translator/monadic/examples/poly_array_sortProgScript.sml	43	2286	18	1141	23542	yes
+ppKernel	candle/overloading/ml_kernel/ppKernelScript.sml	102	4757	76	3575	86084	yes
+ppKernel@candle/standard/ml_kernel/ppKernelScript.sml	candle/standard/ml_kernel/ppKernelScript.sml	100	3615	72	2187	53638	yes
+primSemEnv	semantics/proofs/primSemEnvScript.sml	22	939	0	0	0	
+printingTest	compiler/printing/test/printingTestScript.sml	104	3760	79	2615	61876	yes
+profiler_test	profiler/profiler_testScript.sml	1	0	1	0	24	yes
+ref_stateProg	translator/monadic/examples/ref_stateProgScript.sml	43	2252	18	1107	22278	yes
+reg_allocProof	compiler/backend/reg_alloc/proofs/reg_allocProofScript.sml	11	622	3	152	5547	
+replProof	compiler/bootstrap/compilation/x64/proofs/replProofScript.sml	384	16070	356	14642	450628	
+riscv_configProof	compiler/backend/riscv/proofs/riscv_configProofScript.sml	287	12688	262	11543	365271	yes
+riscv_targetProof	compiler/encoders/riscv/proofs/riscv_targetProofScript.sml	12	531	6	67	2783	
+runProg	translator/monadic/examples/runProgScript.sml	43	2252	18	1107	22319	yes
+runtime_check_test	candle/standard/ml_kernel/runtime_check_testScript.sml	38	2003	10	575	10265	yes
+scheme_compileCorrect	compiler/scheme/proofs/scheme_compileCorrectScript.sml	37	1468	12	323	8786	
+scheme_compilerCompile	compiler/scheme/compilation/scheme_compilerCompileScript.sml	95	3273	70	2128	51901	yes
+scheme_semanticsProps	compiler/scheme/proofs/scheme_semanticsPropsScript.sml	6	504	3	40	1520	
+scheme_to_cakeProof	compiler/scheme/proofs/scheme_to_cakeProofScript.sml	36	1455	11	310	8236	
+scheme_to_cake_env	compiler/scheme/proofs/scheme_to_cake_envScript.sml	35	1396	10	251	5753	
+scheme_to_machine_code_correct	compiler/scheme/proofs/scheme_to_machine_code_correctScript.sml	292	12779	267	11634	369216	yes
+semanticPrimitivesProps	semantics/proofs/semanticPrimitivesPropsScript.sml	10	742	0	0	0	
+semanticsProps	semantics/proofs/semanticsPropsScript.sml	26	1169	1	24	356	
+shift_lit_test	compiler/backend/tests/shift_lit_testScript.sml	91	1151	80	665	35644	yes
+simpleIO	semantics/ffi/simpleIOScript.sml	5	464	1	0	49	yes
+smallStepProps	semantics/alt_semantics/proofs/smallStepPropsScript.sml	16	960	4	102	3177	
+source_adjust_decsProof	compiler/backend/proofs/source_adjust_decsProofScript.sml	15	929	3	71	2429	
+source_cv	semantics/proofs/source_cvScript.sml	8	505	3	41	915	
+source_dceProof	compiler/backend/proofs/source_dceProofScript.sml	16	1032	4	174	4898	
+source_dce_test	compiler/backend/tests/source_dce_testScript.sml	7	490	2	26	750	yes
+source_eval_initProof	compiler/backend/proofs/source_eval_initProofScript.sml	26	1144	6	251	6262	
+source_eval_oracleProof	compiler/backend/proofs/source_eval_oracleProofScript.sml	15	1033	3	175	4991	
+source_eval_semProof	compiler/backend/proofs/source_eval_semProofScript.sml	23	970	3	77	2326	
+source_letProof	compiler/backend/proofs/source_letProofScript.sml	17	942	5	84	2738	
+source_lift_constsProof	compiler/backend/proofs/source_lift_constsProofScript.sml	18	1256	6	398	11206	
+source_lift_consts_test	compiler/backend/tests/source_lift_consts_testScript.sml	12	536	3	54	2247	yes
+source_to_flatProof	compiler/backend/proofs/source_to_flatProofScript.sml	31	1669	19	811	22237	
+source_to_sourceProof	compiler/backend/proofs/source_to_sourceProofScript.sml	23	1393	11	535	14547	
+stack_allocProof	compiler/backend/proofs/stack_allocProofScript.sml	40	1311	32	841	36740	
+stack_namesProof	compiler/backend/proofs/stack_namesProofScript.sml	18	665	10	195	6368	
+stack_rawcallProof	compiler/backend/proofs/stack_rawcallProofScript.sml	35	762	27	292	19208	
+stack_removeProof	compiler/backend/proofs/stack_removeProofScript.sml	37	1451	12	306	10907	
+stack_to_labProof	compiler/backend/proofs/stack_to_labProofScript.sml	222	7370	197	6225	193284	
+test_assumProg	translator/monadic/examples/test_assumProgScript.sml	43	2254	18	1109	22310	yes
+test_precondProg	translator/monadic/examples/test_precondProgScript.sml	43	2252	18	1107	22360	yes
+test_run	translator/monadic/examples/test_runScript.sml	43	2253	18	1108	22422	yes
+typeSound	semantics/proofs/typeSoundScript.sml	25	1145	0	0	0	
+typeSoundInvariants	semantics/proofs/typeSoundInvariantsScript.sml	11	610	0	0	0	
+typeSysProps	semantics/proofs/typeSysPropsScript.sml	13	894	0	0	0	
+type_dCanon	compiler/inference/proofs/type_dCanonScript.sml	23	1493	8	587	13382	
+type_eDeterm	compiler/inference/proofs/type_eDetermScript.sml	26	1564	11	658	17763	
+weakening	semantics/proofs/weakeningScript.sml	14	934	0	0	0	
+wordConvsProof	compiler/backend/proofs/wordConvsProofScript.sml	25	769	17	299	12580	
+wordShiftProps	semantics/proofs/wordShiftPropsScript.sml	11	493	1	7	96	yes
+wordShiftTypeCheck	compiler/inference/tests/wordShiftTypeCheckScript.sml	28	1510	13	604	12883	yes
+word_allocProof	compiler/backend/proofs/word_allocProofScript.sml	23	1411	15	941	38052	
+word_bignumProof	compiler/backend/proofs/word_bignumProofScript.sml	20	944	12	474	16466	
+word_copyProof	compiler/backend/proofs/word_copyProofScript.sml	20	940	12	470	15346	
+word_cseProof	compiler/backend/proofs/word_cseProofScript.sml	20	1002	12	532	18253	
+word_cse_test	compiler/backend/tests/word_cse_testScript.sml	11	489	6	25	1995	yes
+word_depthProof	compiler/backend/proofs/word_depthProofScript.sml	20	877	12	407	14539	
+word_elimProof	compiler/backend/proofs/word_elimProofScript.sml	20	919	12	449	15272	
+word_gcFunctions	compiler/backend/proofs/word_gcFunctionsScript.sml	35	1120	27	650	27050	
+word_instProof	compiler/backend/proofs/word_instProofScript.sml	22	1005	14	535	17510	
+word_removeProof	compiler/backend/proofs/word_removeProofScript.sml	20	898	12	428	14038	
+word_simpProof	compiler/backend/proofs/word_simpProofScript.sml	20	966	12	496	15659	
+word_to_stackProof	compiler/backend/proofs/word_to_stackProofScript.sml	42	2073	17	928	31149	
+word_to_wordProof	compiler/backend/proofs/word_to_wordProofScript.sml	40	2099	32	1629	56939	
+word_unreachProof	compiler/backend/proofs/word_unreachProofScript.sml	14	516	7	52	3037	
+word_unreach_test	compiler/backend/tests/word_unreach_testScript.sml	11	480	6	16	1158	yes
+x64BootstrapProof	compiler/bootstrap/compilation/x64/proofs/x64BootstrapProofScript.sml	408	16789	376	15263	467467	yes
+x64_configProof	compiler/backend/x64/proofs/x64_configProofScript.sml	287	12705	262	11560	365863	
+x64_eval_encode	compiler/encoders/x64/x64_eval_encodeScript.sml	11	503	5	39	1699	yes
+x64_targetProof	compiler/encoders/x64/proofs/x64_targetProofScript.sml	12	547	6	83	3310	
+xcf	characteristic/xcfScript.sml	39	1972	14	827	15327	yes

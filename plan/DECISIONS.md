@@ -203,20 +203,21 @@ P3. **GPT arms on milestones 1 and 2, before M3.**
     *Why:* this gives two like-for-like comparisons of the Claude-led and GPT-led loops, each under the protocol of its
     milestone. Keeping the released base unchanged avoids re-releasing two proved milestones; later milestones import it,
     which is disclosed.
-P4. **One 4-way milestone on compiler code: `flat_elimProof` (`flat_remove_semantics`)** (author, 4 December: "one more 4
-    way comparison" in a suitable later milestone; candidate chosen by the orchestrating session). Opus, Sonnet, Astra and
-    Sol each translate it from one frozen base. Both auditors audit all four translations (Opus and Astra, same prompt),
-    so every arm has a common auditor; same-family audits are reported separately. Neon samples, settle; Opus repairs the
-    Opus translation and Astra the Astra translation; Astra proves both repaired translations; Opus proves raw Opus and
-    Astra proves raw Astra. Sonnet and Sol are measured only. The repaired Astra translation is released (P1).
-    *Why this target:* it is the smallest compiler-side closure (scan of compiler proof theories against M1-M2,
-    `plan/v3.5_proposal/compiler_closures_c98da7f.tsv`: 166 new theorems, 6 scripts, 4,891 lines; recount at the pin
-    before freezing) that has the shape of most later compiler milestones: a new intermediate language with its
-    semantics (`flatLang`, `flatSem`, `flatProps`) and a pass proved to preserve it. Smaller candidates are instruction-set
-    encoders (depend on external ISA models), the parser (`pegSound`) or `source_to_sourceProof` (122 theorems, but it
-    stays inside the M1 source semantics, so it tests little of what changes in the compiler). flatLang is needed later
-    anyway (`source_to_flat`), so the work is reused. *Why both auditors on all four arms:* a common auditor is what
-    makes finding counts comparable across all four translators (P6); at 166 theorems the extra audits cost about US$30.
+P4. **One 4-way milestone on compiler code: `flat_ticksProof`, as M4** (author, 4 December: "one more 4 way comparison"
+    in a suitable later milestone; host first proposed by the orchestrating session as `flat_elimProof`, which does not
+    exist at the CakeML pin 080a3bd (added upstream later); `flat_ticksProof` is the host in Astra's milestone split, P10).
+    Opus, Sonnet, Astra and Sol each translate it from one frozen base. Both auditors audit all four translations (Opus
+    and Astra, same prompt), so every arm has a common auditor; same-family audits are reported separately. Neon samples,
+    settle; Opus repairs the Opus translation and Astra the Astra translation; Astra proves both repaired translations;
+    Opus proves raw Opus and Astra proves raw Astra. Sonnet and Sol are measured only. The repaired Astra translation is
+    released (P1).
+    *Why this target:* 206 new theorems in 8 scripts (`flatLang`, `flatSem`, `flatProps`, `backendProps`, the tick pass
+    and its correctness proof), under the 381-theorem cap. It has the shape of most later compiler milestones: a new
+    intermediate language with its semantics and a pass proved to preserve it. Its closure is disjoint from M3, so all four
+    arms start from the same Claude-made M1-M2 base. It must come before `source_to_flatProof`, which would absorb it.
+    `word_unreachProof` (52 theorems) gives too little IL work; `source_to_sourceProof` stays inside the source semantics.
+    *Why both auditors on all four arms:* a common auditor is what makes finding counts comparable across all four
+    translators (P6); at 206 theorems the extra audits cost about US$35.
 P5. **Roles from M3 (except the P4 milestone).** Astra translates; Opus audits (stage 1, merged, repair deltas); Neon
     samples Opus's findings (DECISIONS 14); scripts, Astra witness checks and the author settle; Astra repairs (at most 3
     rounds); Astra proves the repaired translation and its raw translation (direct baseline).
@@ -241,9 +242,30 @@ P9. **Cost (US$ per theorem; logic-side rates from the M1-M2 ledgers).** Routine
     US$4.6-6.7k for the rest of the core (about 20,000 theorems); Claude (audits) about US$0.8k. Claude-led measured: 0.38.
     Compiler proofs can cost more (Astra on the M1 `do_app` group: about 0.94). One-off: M1 GPT arms about US$180-290
     (Astra stage 2, Opus audit, repairs, Astra proofs of 1,131 theorems); M2 GPT arms about US$120-160; 4-way milestone
-    about US$170-300 (four translations, eight audits, four proofs of 166 theorems; upper end allows a compiler factor
+    about US$170-300 (four translations, eight audits, four proofs of 206 theorems; upper end allows a compiler factor
     of up to 2). The 8-part sensitivity check (DECISIONS 26) moves to the Astra translation. DECISIONS 1, 4 and 5 apply to
     M1-M2 and the P4 milestone only.
     *Insight:* per theorem, the GPT-led routine costs 0.6-0.9 of the Claude-led one; the saving is small because Astra's
     list price is twice Opus's and the design proves twice when repairs change statements. What changes is who carries
     the cost: Claude falls to about a seventh of it. The M1-M2 GPT ledgers replace the proxies before M3.
+P10. **Milestone split M3-M26 (proposed by Astra, author to decide).** 24 milestones cover the 20,142 core theorems left
+    after M1-M2 (642 core scripts at the pin; core = without examples/, pancake/, tutorial/). Counts recomputed by script
+    from Astra's end theories (`plan/v3.5_proposal/milestones/milestones_r2.tsv`): every core script covered once, no
+    non-core script pulled in. Order: M3 README's source results (`bigSmallEquiv`, `pegComplete`, `inferSound`; 1,143);
+    M4 4-way `flat_ticksProof` (206); M5-M7 translator, CF and basis (911, 758, 903); M8 source passes and front-end
+    completion (1,084); M9-M13 backend from flatLang to stackLang (991, 1,239, 843, 1,184, 1,097); M14-M15 Candle
+    overloading (1,055, 1,044); M16 the theory `compiler` with the translated compiler and cv equations (764); M17-M20
+    data, lab, word and stack passes (838, 972, 1,071, 477); M21 `backendProof` and `compilerProof` with Scheme (404); M22
+    encoders and targets (650); M23 Dafny (773); M24 Candle standard kernel (674); M25 REPL (616); M26 bootstraps (445).
+    *Why:* each milestone ends at named correctness theorems and stays at 400-1,250 new theorems (except the small M4),
+    the range M1-M2 ran end to end in 1-3 days. Astra's first split had milestones of 86 to 3,119 theorems because two
+    cross-cutting imports were hidden: `simpleIO` and the alternative semantics import the whole basis, CF and translator,
+    and the theory `compiler` imports the translated compiler (`bootstrap/translation/*Prog`) and the overloading Candle
+    kernel (because the compiler ships the Candle REPL). Round 2 moved the basis before the source passes and the Candle
+    overloading development before `compiler` (M14-M16).
+    Open points for the author: (a) M18 is one 778-theorem script (22,559 lines), which a split by whole module cannot
+    divide; (b) translator output (`*Prog`), cv equations, bootstrap scripts and tests (about 1,100 theorems, 136 scripts)
+    are generated or computational; Astra proposes keeping their correctness theorems and checking evaluation results by
+    kernel-checked computation in Lean, with tests counted as tests; (c) HOL4 library theories are not in the counts,
+    and M22 needs HOL4's L3 machine models (`examples/l3-machine-code`), which may be large.
+

@@ -269,3 +269,24 @@ P10. **Milestone split M3-M26 (proposed by Astra, author to decide).** 24 milest
     kernel-checked computation in Lean, with tests counted as tests; (c) HOL4 library theories are not in the counts,
     and M22 needs HOL4's L3 machine models (`examples/l3-machine-code`), which may be large.
 
+P11. **Neon audits a sample of modules independently (proposed by the orchestrating session, 4 December; author to
+    decide).** Besides reviewing Opus's findings (DECISIONS 14), Gemini Neon audits a fixed sample of modules with the
+    same audit prompt and units as the main auditor, blind to every other audit; its independent audit of a module runs
+    before it reviews any finding on that module. Sample, drawn with a fixed seed before any audit of the milestone:
+    M1 GPT arms: 8 of 25 modules (stratified by theorem count), on both Astra and Sol; M2 GPT arms: all 7 modules, on
+    Astra and Sol; M4 (4-way): all 8 modules on all four translations; other milestones: 20% of new modules, at least 3,
+    stratified by theorem count. About 180 module audits in all. Neon-only findings are settled like any other
+    (scripts, witness checks, author).
+    *Why:* with two independent auditors from different families on the same modules, the settled errors found by Opus
+    only, Neon only and both give a capture-recapture estimate (Chapman) of the errors both auditors miss; the
+    deterministic scan gives a known subset (TYVARS-LOST) on which each auditor's recall can be checked directly (on M1
+    Sol, Astra and Opus together missed 32 of 97 scan cases). Shared blind spots make the estimate a lower bound, which
+    the paper states. Using the same modules on every arm of M1, M2 and M4 keeps the arms comparable under one more
+    auditor; a sample is enough because the aim is an estimate, not finding every error.
+    *Budget:* Phase 2 has no Neon token cap (the 12.9 M reservation was for the Phase 1 study, which used 52.8 M on
+    53 units in one day without hitting a limit); Neon runs on the author's Google subscription through `agy`, whose quota
+    is not published. Phase 2 has used 14.6 M Neon tokens in 29 calls (median 0.24 M, mean 0.52 M per reviewed module,
+    mostly cache reads); Astra and Opus used about 0.6-0.7 M per audited module on M1 Sol. At 0.5-1 M per module audit,
+    the sample needs about 90-180 M tokens over the whole migration, about 4-8 M per routine milestone (less than the
+    13.6 M of the M1 review sample) and about 16-32 M for M4. No limit has been hit so far; if `agy` refuses, the sample is
+    cut by stratum, not dropped, and the cut is reported.

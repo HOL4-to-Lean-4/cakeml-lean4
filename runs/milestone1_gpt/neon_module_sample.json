@@ -1,0 +1,92 @@
+{
+ "milestone": "milestone1",
+ "seed": 20261204,
+ "n": 8,
+ "of": 25,
+ "rule": "plan v3.5 P11: strata of near-equal size by theorem count, one module per stratum",
+ "strata": [
+  [
+   "semantics/astScript.sml:0",
+   "semantics/ffi/ffiScript.sml:0",
+   "semantics/fpSemScript.sml:0"
+  ],
+  [
+   "semantics/namespaceScript.sml:0",
+   "semantics/primTypesScript.sml:0",
+   "semantics/semanticsScript.sml:0"
+  ],
+  [
+   "semantics/tokensScript.sml:0",
+   "semantics/gramScript.sml:2",
+   "semantics/proofs/primSemEnvScript.sml:2"
+  ],
+  [
+   "semantics/tokenUtilsScript.sml:3",
+   "semantics/typeSystemScript.sml:4",
+   "semantics/semanticPrimitivesScript.sml:6"
+  ],
+  [
+   "semantics/cmlPtreeConversionScript.sml:11",
+   "semantics/evaluateScript.sml:12",
+   "semantics/lexer_funScript.sml:14"
+  ],
+  [
+   "semantics/proofs/typeSoundInvariantsScript.sml:16",
+   "basis/pure/mllistScript.sml:43",
+   "semantics/proofs/weakeningScript.sml:62"
+  ],
+  [
+   "semantics/proofs/typeSoundScript.sml:63",
+   "semantics/proofs/evaluatePropsScript.sml:105",
+   "basis/pure/mlstringScript.sml:119"
+  ],
+  [
+   "semantics/proofs/namespacePropsScript.sml:122",
+   "semantics/proofs/semanticPrimitivesPropsScript.sml:152",
+   "semantics/proofs/typeSysPropsScript.sml:168",
+   "misc/miscScript.sml:304"
+  ]
+ ],
+ "modules": [
+  {
+   "script": "semantics/fpSemScript.sml",
+   "module": "CakeML.Semantics.FpSem",
+   "theorems": 0
+  },
+  {
+   "script": "semantics/primTypesScript.sml",
+   "module": "CakeML.Semantics.PrimTypes",
+   "theorems": 0
+  },
+  {
+   "script": "semantics/tokensScript.sml",
+   "module": "CakeML.Semantics.Tokens",
+   "theorems": 0
+  },
+  {
+   "script": "semantics/typeSystemScript.sml",
+   "module": "CakeML.Semantics.TypeSystem",
+   "theorems": 4
+  },
+  {
+   "script": "semantics/cmlPtreeConversionScript.sml",
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "theorems": 11
+  },
+  {
+   "script": "semantics/proofs/typeSoundInvariantsScript.sml",
+   "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "theorems": 16
+  },
+  {
+   "script": "semantics/proofs/typeSoundScript.sml",
+   "module": "CakeML.Semantics.Proofs.TypeSound",
+   "theorems": 63
+  },
+  {
+   "script": "semantics/proofs/namespacePropsScript.sml",
+   "module": "CakeML.Semantics.Proofs.NamespaceProps",
+   "theorems": 122
+  }
+ ]
+}

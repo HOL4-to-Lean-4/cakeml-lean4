@@ -1,0 +1,67 @@
+{
+ "milestone": "milestone2",
+ "seed": 20261204,
+ "n": 7,
+ "of": 7,
+ "rule": "plan v3.5 P11: strata of near-equal size by theorem count, one module per stratum",
+ "strata": [
+  [
+   "candle/standard/semantics/holSemanticsScript.sml:0"
+  ],
+  [
+   "candle/standard/syntax/holSyntaxScript.sml:9"
+  ],
+  [
+   "candle/standard/semantics/holSoundnessScript.sml:11"
+  ],
+  [
+   "candle/syntax-lib/holSyntaxLibScript.sml:37"
+  ],
+  [
+   "candle/set-theory/setSpecScript.sml:42"
+  ],
+  [
+   "candle/standard/semantics/holSemanticsExtraScript.sml:45"
+  ],
+  [
+   "candle/standard/syntax/holSyntaxExtraScript.sml:237"
+  ]
+ ],
+ "modules": [
+  {
+   "script": "candle/standard/semantics/holSemanticsScript.sml",
+   "module": "CakeML.Candle.Standard.Semantics.HolSemantics",
+   "theorems": 0
+  },
+  {
+   "script": "candle/standard/syntax/holSyntaxScript.sml",
+   "module": "CakeML.Candle.Standard.Syntax.HolSyntax",
+   "theorems": 9
+  },
+  {
+   "script": "candle/standard/semantics/holSoundnessScript.sml",
+   "module": "CakeML.Candle.Standard.Semantics.HolSoundness",
+   "theorems": 11
+  },
+  {
+   "script": "candle/syntax-lib/holSyntaxLibScript.sml",
+   "module": "CakeML.Candle.SyntaxLib.HolSyntaxLib",
+   "theorems": 37
+  },
+  {
+   "script": "candle/set-theory/setSpecScript.sml",
+   "module": "CakeML.Candle.SetTheory.SetSpec",
+   "theorems": 42
+  },
+  {
+   "script": "candle/standard/semantics/holSemanticsExtraScript.sml",
+   "module": "CakeML.Candle.Standard.Semantics.HolSemanticsExtra",
+   "theorems": 45
+  },
+  {
+   "script": "candle/standard/syntax/holSyntaxExtraScript.sml",
+   "module": "CakeML.Candle.Standard.Syntax.HolSyntaxExtra",
+   "theorems": 237
+  }
+ ]
+}

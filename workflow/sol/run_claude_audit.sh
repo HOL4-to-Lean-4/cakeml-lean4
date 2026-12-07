@@ -7,7 +7,7 @@
 # Writes OUT_DIR/<unit>.{jsonl,err,last}; split_batches.py is not needed (units are per module, as in milestone 1).
 set -euo pipefail
 R=$(realpath "$1"); O=$(realpath -m "$2"); PAR=${3:-5}; M=${4:-claude-opus-5-5}
-mkdir -p "$O"; J=/root/claude_audit_job; mkdir -p "$J"
+mkdir -p "$O"; J=/root/claude_audit_job/$(basename "$O"); mkdir -p "$J"   # one job folder per output: concurrent audits of two arms share module names
 cat > "$J/settings.json" <<'S'
 {"permissions": {"allow": ["Read(./**)", "Glob", "Grep"],
  "deny": ["Read(//home/**)", "Read(//root/work/**)", "Read(//root/upstream/**)", "Read(//mnt/**)", "Read(//root/m1tools/**)",

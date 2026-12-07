@@ -1,0 +1,30 @@
+#!/bin/bash
+# Astra prover of one part: first run, then (plan v3.5 P7) continuation rounds in new sessions with a fixed prompt while
+# theorems of the part are still `sorry`, at most 4 rounds; a round that changes no file ends the rounds. Gateway refusals
+# make codex_astra.sh wait (GW_WAIT) on GPT_HH. usage: drive_astra_prove.sh PROVE_ROOT
+set -uo pipefail
+R=$(realpath "$1"); HERE=$(cd "$(dirname "$0")" && pwd); export GW_WAIT=${GW_WAIT:-21600} ASTRA_GATEWAY=GPT_HH
+open_count() { python3 - "$R" <<'PY'
+import re, sys, os
+r = sys.argv[1]; b = open(os.path.join(r, "ws", "BRIEF.md")).read()
+m = re.search(r"Prove only the `sorry` theorems in these files \(paths under `lean/`\): (.*?)\. Theorems", b, re.S)
+n = 0
+for f in re.findall(r"`([^`]+\.lean)`", m.group(1)):
+    t = open(os.path.join(r, "ws", "lean", f), errors="replace").read()
+    n += len(re.findall(r"\bsorry\b", re.sub(r"/-.*?-/|--[^\n]*", "", t, flags=re.S)))
+print(n)
+PY
+}
+python3 "$HERE/preflight_prover.py" "$R/ws" > "$R/preflight.log" 2>&1 || { echo "PREFLIGHT FAILED $R"; exit 1; }
+[ -s "$R/astra.last" ] || bash "$HERE/run_astra_prover.sh" "$R" gpt-6.2-astra ws/BRIEF.md astra
+echo "Continue the task of ws/BRIEF.md from where you stopped: some theorems of your part are still \`sorry\`. Check the current state of lean/ first. Same rules as before." > "$R/continue_prompt.md"
+for k in 1 2 3 4; do
+  n=$(open_count); echo "$(date -u +%FT%TZ) $(basename $R): $n sorry left before round k$k"
+  [ "$n" -eq 0 ] && break
+  h0=$(find "$R/ws/lean" -name '*.lean' -newer "$R/continue_prompt.md" | wc -l)
+  touch "$R/continue_prompt.md"
+  bash "$HERE/run_astra_prover.sh" "$R" gpt-6.2-astra continue_prompt.md "astra.k$k"
+  ch=$(find "$R/ws/lean" -name '*.lean' -newer "$R/continue_prompt.md" | wc -l)
+  echo "$(date -u +%FT%TZ) round k$k changed $ch files"; [ "$ch" -eq 0 ] && break
+done
+echo "$(date -u +%FT%TZ) $(basename $R) final: $(open_count) sorry left"

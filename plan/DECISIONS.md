@@ -317,3 +317,24 @@ P12. **Milestones run in dependency waves, not strictly one after another** (orc
     intended, since briefs are fixed. *Comparability:* M4 runs on the M1-M2 base for all four arms whether or not M3
     runs beside it, so the 4-way comparison is unchanged; every run records the commit of the base it started from.
 
+
+## 7 December 2026: running the GPT arms of M1-M2 (plan v3.5 P3; orchestrating session, small details under the author's rule of 3 December)
+
+30. **Word widths as a `Nat` index are not lost polymorphism.** Astra maps HOL4's `'a word` to `BitVec w` with `w : Nat` and
+    `[NeZero w]` (the released Opus translation uses `word α`). The type-variable scan then reports TYVARS-LOST for every
+    declaration whose only type variable is a word width (11 of the 15 reports on Astra's merged M1 translation, e.g.
+    `misc.shift_left`, `semanticPrimitivesProps.shift_lookup`). These are listed separately and not counted or repaired.
+    *Why:* every HOL4 instance has a width `dimindex(:'a) ≥ 1` and every Lean width `w ≥ 1` is some HOL4 instance, so the two
+    quantify over the same words; the contract treats a faithful change of representation as no violation. Neither Opus nor
+    Neon flagged these declarations, which agrees. A declaration where the width type also occurs elsewhere would not be
+    covered by this rule; none was found.
+31. **Settled M1 Astra findings for repair round 1:** the two Opus findings (`sem_env.v_fupd`, `state.ffi_fupd`, type-changing
+    record updates; Neon accepted both) and the scan's third case of the same kind (`semantics.state.sem_st_fupd`, blocking
+    under DECISIONS 12). *Why:* DECISIONS 10 and 12: accepted findings and blocking scan failures are repaired.
+32. **M2 stage 1: no stage-1 repair.** Opus found no violation in the stage-1 definitions of Astra or Sol. Astra's sealed audit
+    of Sol's stage 1 reported datatype internals (DECISIONS 29, not counted) and three tier-2 choice cases (`instance`,
+    `fresh`, `fresh_term`), the same three it reported on Sonnet in M2. Sol is measured only, so like Sonnet it is not repaired.
+    *Why:* DECISIONS 18 repairs accepted stage-1 findings of the arm that is released or proved; the Astra arm had none.
+33. **Opus stage-1 audits of M2 were run twice; only the second counts.** The first run audited both arms at once from one job
+    folder, and units with the same module name overwrote each other (`run_claude_audit.sh` now uses a folder per output).
+    *Why:* the first answers cannot be tied to one arm. They are kept in the raw repository as invalid.

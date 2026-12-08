@@ -361,3 +361,11 @@ P12. **Milestones run in dependency waves, not strictly one after another** (orc
     ALL_DISTINCT_alist_to_fmap_REVERSE ...]`) as matching a HOL4 proof window: the lemma names are those of the Lean
     translation in the workspace, and Astra ran in a mount namespace without the HOL4 sources; it is listed as a false alarm.
     *Why:* the faults were in the setup, not the model; counting them would score the prover on the environment.
+38. **Seven HOL4 comment lines of the frozen M1 base are removed from the M2 prover workspaces.** The workspaces passed the
+    blocking preflight when they were built, but its default index (all manifests and the HOL4 library) flags 7 lines in the
+    `HOL4:` comments of the Claude-made M1 base (`Evaluate`, `TypeSystem`, `Weakening`, `TypeSound`: record-update text such as
+    `<|v := nsEmpty; ...|>` that also occurs in HOL4 proofs). `workflow/strip_flagged.py` replaces such lines with
+    `(HOL4 text removed)` only inside comments (a flagged line in code would stop it) and the preflight is then run again and
+    passes; the prover starts only after that.
+    *Why:* the rule is that provers never see HOL4 proof text; when the check flags text, removing it keeps the rule without
+    judging whether the match is real. It touches comments only, so no statement or definition changes.

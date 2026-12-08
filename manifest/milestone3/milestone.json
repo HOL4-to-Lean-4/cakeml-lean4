@@ -1,0 +1,14 @@
+{
+ "milestone": "milestone3",
+ "target_script": "semantics/alt_semantics/proofs/bigSmallEquivScript.sml, compiler/parsing/proofs/pegCompleteScript.sml, compiler/inference/proofs/inferSoundScript.sml",
+ "target_theorem": "small_big_decs_equiv, completeness, infer_prog_sound",
+ "description": "three source-language results of CakeML: the equivalence of the big-step and small-step semantics (theorem small_big_decs_equiv), the completeness of the PEG parser (theorem completeness) and the soundness of type inference (theorem infer_prog_sound)",
+ "base": [
+  "milestone1"
+ ],
+ "hol4_examples": [
+  "examples/pl-semantics/lprefix_lub",
+  "examples/formal-languages/context-free",
+  "examples/algorithms/unification/triangular/first-order"
+ ]
+}

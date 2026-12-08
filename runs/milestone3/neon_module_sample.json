@@ -1,0 +1,80 @@
+{
+ "milestone": "milestone3",
+ "seed": 20261204,
+ "n": 6,
+ "of": 27,
+ "rule": "plan v3.5 P11: strata of near-equal size by theorem count, one module per stratum",
+ "strata": [
+  [
+   "compiler/inference/infer_tScript.sml:0",
+   "semantics/alt_semantics/bigStepScript.sml:0",
+   "semantics/alt_semantics/proofs/bigSmallInvariantsScript.sml:0",
+   "semantics/alt_semantics/smallStepScript.sml:0"
+  ],
+  [
+   "semantics/alt_semantics/proofs/bigStepPropsScript.sml:5",
+   "semantics/alt_semantics/proofs/funBigStepEquivScript.sml:7",
+   "compiler/inference/proofs/type_eDetermScript.sml:10",
+   "semantics/alt_semantics/proofs/interpScript.sml:11",
+   "semantics/alt_semantics/proofs/determScript.sml:12"
+  ],
+  [
+   "semantics/proofs/gramPropsScript.sml:14",
+   "compiler/inference/proofs/inferSoundScript.sml:16",
+   "compiler/parsing/cmlPEGScript.sml:19",
+   "compiler/inference/proofs/infer_eSoundScript.sml:22"
+  ],
+  [
+   "compiler/inference/inferScript.sml:26",
+   "translator/monadic/monad_base/ml_monadBaseScript.sml:27",
+   "basis/pure/mlvectorScript.sml:29",
+   "basis/pure/mlintScript.sml:42",
+   "compiler/parsing/proofs/pegSoundScript.sml:42"
+  ],
+  [
+   "semantics/alt_semantics/proofs/bigClockScript.sml:46",
+   "compiler/inference/proofs/infer_eCompleteScript.sml:53",
+   "compiler/inference/proofs/envRelScript.sml:54",
+   "semantics/alt_semantics/proofs/bigSmallEquivScript.sml:57"
+  ],
+  [
+   "compiler/parsing/proofs/pegCompleteScript.sml:81",
+   "compiler/parsing/proofs/cmlNTPropsScript.sml:85",
+   "semantics/alt_semantics/proofs/smallStepPropsScript.sml:90",
+   "compiler/inference/inferPropsScript.sml:171",
+   "compiler/inference/unifyScript.sml:224"
+  ]
+ ],
+ "modules": [
+  {
+   "script": "semantics/alt_semantics/smallStepScript.sml",
+   "module": "CakeML.Semantics.AltSemantics.SmallStep",
+   "theorems": 0
+  },
+  {
+   "script": "semantics/alt_semantics/proofs/bigStepPropsScript.sml",
+   "module": "CakeML.Semantics.AltSemantics.Proofs.BigStepProps",
+   "theorems": 5
+  },
+  {
+   "script": "compiler/parsing/cmlPEGScript.sml",
+   "module": "CakeML.Compiler.Parsing.CmlPEG",
+   "theorems": 19
+  },
+  {
+   "script": "compiler/inference/inferScript.sml",
+   "module": "CakeML.Compiler.Inference.Infer",
+   "theorems": 26
+  },
+  {
+   "script": "compiler/inference/proofs/infer_eCompleteScript.sml",
+   "module": "CakeML.Compiler.Inference.Proofs.InferEComplete",
+   "theorems": 53
+  },
+  {
+   "script": "compiler/parsing/proofs/cmlNTPropsScript.sml",
+   "module": "CakeML.Compiler.Parsing.Proofs.CmlNTProps",
+   "theorems": 85
+  }
+ ]
+}

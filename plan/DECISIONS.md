@@ -382,3 +382,25 @@ P12. **Milestones run in dependency waves, not strictly one after another** (orc
     (7 in 1). All three audits report 0 findings.
     *Why:* P5 asks for a re-audit of every repair; auditing only the changed declarations keeps the scope to what the
     repair could have broken.
+
+
+## 8 December 2026: milestone 3 (plan v3.5 P5; orchestrating session, small details under the author's rule of 3 December)
+
+The author gave the go for M3 on 8 December (15:44 UTC). Roles as P5: Astra translates, repairs and proves (also its raw
+translation, P1); Opus audits; Neon audits a blind module sample (P11) and reviews a sample of Opus's findings
+(DECISIONS 14). The workflow is unchanged; the author rejected a scan for Astra's `↔` precedence trap (8 December), so
+that the workflow stays the same across milestones and the M4 four-way comparison is not tilted towards one model.
+41. **M3 manifest.** `manifest/milestone3/theories.tsv` lists the 27 new scripts of P10's M3 (1,143 theorems, 34,350 lines),
+    computed from `plan/v3.5/milestones/scripts.tsv` as the closure of `bigSmallEquiv`, `pegComplete` and `inferSound` minus
+    the M1-M2 scripts, in dependency order. Base: milestone 1 (no M3 script imports a milestone-2 script); the frozen
+    base project is the released `lean/` (M1 and M2). HOL4 example theories given to the translator: `lprefix_lub`
+    (big/small-step equivalence), `context-free` (PEG) and the triangular first-order unification library (`unify`).
+    *Why:* P10 fixes the scripts; the examples are the HOL4 libraries these scripts load beyond HOL4's `src`.
+42. **Neon module sample: 6 of 27 modules** (`runs/milestone3/neon_module_sample.json`, seed 20261204, drawn before any
+    audit): `SmallStep`, `BigStepProps`, `CmlPEG`, `Infer`, `InferEComplete`, `CmlNTProps` (188 theorems).
+    *Why:* P11 asks for 20% of new modules, at least 3; 20% of 27 is 5.4, rounded up so that the sample is at least 20%.
+43. **Gateway: GPT_HH first, SSS when GPT_HH does not answer the probe** (`GATEWAY="GPT_HH SSS"` in every M3 GPT job;
+    `codex_astra.sh` probes before each run and records the gateway in `meta.json`). At the start of M3 GPT_HH answered
+    503; SSS answered with the requested model.
+    *Why:* the author's order of gateways (29 November; DECISIONS 34 used SSS only for the M1-M2 GPT arms); the model and
+    the briefs are the same on both routes, and cost is priced at OpenAI's list prices whichever route ran (DECISIONS 35).

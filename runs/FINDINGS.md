@@ -1,0 +1,63 @@
+# Cross-milestone findings for the paper
+
+This note collects findings that span milestones and arms. Each entry names its sources. It is extended after every
+milestone; counts are copied from the milestone `RESULTS.md` files, which stay authoritative.
+
+## F1. Each translator model has its own systematic error
+
+The errors of each translator are not spread evenly over error classes. Each model repeats one or two kinds of
+mistake, and the kinds differ between models.
+
+| Translator | Repeated error | Evidence |
+|---|---|---|
+| Sonnet 5.5 | Lost polymorphism (a HOL4 type variable fixed to one type) | M1 scan before repair: 121 blocking cases. M2: 1. |
+| Opus 5.5 | Lost polymorphism, fewer cases | M1 scan before repair: 29. M2: 0. |
+| Sol (GPT-6.2) | Lost polymorphism; concrete choice terms where HOL4 leaves a value open | M1 scan: 97. M2: its 3 counted findings are the V-C tier-2 choice errors on `holSemantics.instance`, `holSyntaxExtra.fresh` and `fresh_term`, the same 3 that Sonnet made. Opus avoided them by making these constants opaque. |
+| Astra (GPT-6.2) | `↔` precedence: HOL4 `A ⇒ (B ⇔ C)` or `A = (B ⇔ C)` written without brackets, which Lean parses as `(A → B) ↔ C` or `(A = B) ↔ C` | M1: 2 of the 4 errors in the raw translation (`Boolv_11`, `simple_val_rel_rewrites`). M2: all 7 errors (`holSyntaxExtra`). Neither Claude translation showed this error. Lost polymorphism: 3 in M1 (record updates), 0 in M2. |
+
+Lost polymorphism is therefore not a Claude-only error: Sol, a GPT model, shows it at a rate between Opus and Sonnet.
+It looks like a property of the task (HOL4 leaves type variables implicit, and the translator must make them
+explicit), which some models handle well (Astra) and others do not. The `↔` precedence trap, by contrast, has so far
+appeared only in Astra's translations.
+
+**Insight for teams adopting the workflow.** A team that knows the systematic error of its own translator could add a
+cheap check for it, for example a syntactic scan for unbracketed `↔` under `→` or `=` when the translator is Astra. The
+study does not add such model-specific checks: the workflow stays fixed across milestones and arms, so that the
+milestone-4 comparison of the four translators is not biased towards one model's known trap (author's decision,
+8 December 2026). The generic type-variable scan stays, because it was in the frozen workflow from the start.
+
+Sources: `runs/milestone1/RESULTS.md`, `runs/milestone1_sol/RESULTS.md`, `runs/milestone1_gpt/RESULTS.md` (result 2 and
+the counts table), `runs/milestone2/RESULTS.md`, `runs/milestone2_gpt/RESULTS.md` (results 1 and 2).
+
+## F2. Proving every raw statement catches errors that all audits miss
+
+The study proves the raw (unrepaired) translation, a design kept from study 1. In milestone 1 this found errors that
+reading did not:
+
+- Astra's raw translation had 4 false statements, which the Astra prover refuted with Lean-checked counterexamples:
+  `Boolv_11` and `simple_val_rel_rewrites` (`↔` precedence, see F1), and `ptree_Expr_def'` and `ptree_Expr_pevaled`
+  (a `return` inside a `match` in `do` notation skips the final `bind_loc`). Opus's full audit reported none of the 4.
+  Neon's blind sample of 8 modules included `CmlPtreeConversion`, which holds the 2 `ptree_Expr` errors, and Neon
+  reported nothing there either. (`semanticPrimitivesProps`, which holds the other 2, was not in Neon's sample.)
+- The Opus baseline prover refuted `evaluateProps.pmatch_not_type_error_EQ` in the unrepaired Opus translation (false for
+  an empty type). The Astra audit had already reported it, and the repair had fixed it.
+
+In milestone 2 the prover and both auditors found exactly the same 7 Astra errors, so there proving confirmed the audit
+count instead of adding to it.
+
+**Consequence for the error estimate.** The two-auditor capture-recapture (Chapman) estimate assumes that auditors miss
+errors independently. In the M1 Astra sample both auditors reported 0 and the estimate was 0, while the sample held 2
+real errors that both missed. Auditors can share a blind spot, so an audit-only estimate undercounts exactly those
+errors. A prover that attempts every statement is a check of a different kind and should be reported next to the
+audit-based estimate, not replaced by it.
+
+Sources: `runs/milestone1_gpt/RESULTS.md` (result 2, `neon/overlap_astra.json`), `runs/milestone1/RESULTS.md`,
+`runs/milestone2_gpt/RESULTS.md` (result 1).
+
+## F3. Auditors miss errors they avoid as translators
+
+In M2 Opus reported 0 findings on Sol's translation at both stages, while Astra's sealed audit and Neon's blind audit
+both reported Sol's 3 choice-term errors. Opus avoids this error as a translator (it made the constants opaque) but did
+not flag it in another model's work. A cheap translator therefore needs an auditor that knows its error class.
+
+Source: `runs/milestone2_gpt/RESULTS.md` (result 2).

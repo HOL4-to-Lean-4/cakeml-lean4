@@ -150,6 +150,9 @@ def main():
         io.open(os.path.join(L, rel), "w", encoding="utf-8", newline="\n").write(t)
     # 2. Batteries from the repository (never from the translation)
     shutil.copytree(a.packages, os.path.join(L, ".lake", "packages"), ignore=shutil.ignore_patterns(".git", "docs", "*.md.bak"), symlinks=False)
+    bg = os.path.join(a.packages, "batteries", ".git")  # Lake checks the package URL through git (see preflight_prover.py)
+    if os.path.isdir(bg):
+        shutil.copytree(bg, os.path.join(L, ".lake", "packages", "batteries", ".git"), symlinks=False)
     # 3. HOL4 statements without proofs
     sd = os.path.join(ws, "hol4_statements")
     os.makedirs(sd)

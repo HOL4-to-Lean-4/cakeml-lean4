@@ -22,6 +22,10 @@ import hol4proof, modules
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FORBIDDEN_NAME = ["*Script.sml", "*Theory.sml", "*Theory.sig", "*Theory.dat", "*Theory.ui", "*Theory.uo", "Holmakefile", "*.sml", "*.sig", "*.ML",
                   "holbuild.toml", "holproject.toml", "holextra.manifest.toml"]
+# Batteries' own git folder is allowed (8 Dec 2026): without it Lake sees a changed package URL, deletes Batteries and tries
+# to clone it again, which fails without network (M1 GPT-arm raw provers). It holds only the Batteries repository; its text
+# files are still scanned.
+BATTERIES_GIT = {"lean/.lake/packages/batteries/.git"}
 FORBIDDEN_DIR = ["hol4", "HOL4-src", "HOL4", "cakeml", "CakeML-src", ".git", ".hol", "upstream", "vendor", "runs", "proofs_hol4"]
 # Layout of a prover workspace (relative to its root). Everything else is unexpected.
 ALLOWED_ROOT_FILES = {"BRIEF.md"}
@@ -67,7 +71,7 @@ def main():
             if os.path.islink(full):
                 bad.append((os.path.join(rel_root, d), 0, "SYMLINK", "directory symlink"))
                 dirs.remove(d)
-            elif d in FORBIDDEN_DIR:
+            elif d in FORBIDDEN_DIR and not (d == ".git" and os.path.relpath(full, ws).replace(os.sep, "/") in BATTERIES_GIT):
                 bad.append((os.path.relpath(full, ws), 0, "FORBIDDEN-DIR", d))
                 dirs.remove(d)
         if rel_root == "." and not a.no_inventory:

@@ -15,10 +15,10 @@ for f in re.findall(r"`([^`]+\.lean)`", m.group(1)):
 print(n)
 PY
 }
-python3 "$HERE/preflight_prover.py" "$R/ws" > "$R/preflight.log" 2>&1 || { echo "PREFLIGHT FAILED $R"; exit 1; }
+[ -n "${SKIP_PREFLIGHT:-}" ] || python3 "$HERE/preflight_prover.py" "$R/ws" > "$R/preflight.log" 2>&1 || { echo "PREFLIGHT FAILED $R"; exit 1; }   # SKIP_PREFLIGHT: resume of a workspace that already holds the prover's own proofs
 [ -s "$R/astra.last" ] || bash "$HERE/run_astra_prover.sh" "$R" gpt-6.2-astra ws/BRIEF.md astra
 echo "Continue the task of ws/BRIEF.md from where you stopped: some theorems of your part are still \`sorry\`. Check the current state of lean/ first. Same rules as before." > "$R/continue_prompt.md"
-for k in 1 2 3 4; do
+for k in $(seq ${FIRST_K:-1} 4); do
   n=$(open_count); echo "$(date -u +%FT%TZ) $(basename $R): $n sorry left before round k$k"
   [ "$n" -eq 0 ] && break
   h0=$(find "$R/ws/lean" -name '*.lean' -newer "$R/continue_prompt.md" | wc -l)

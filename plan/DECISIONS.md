@@ -343,7 +343,8 @@ P12. **Milestones run in dependency waves, not strictly one after another** (orc
     Both gpt-6.2-astra and gpt-6.2-sol answer on SSS and report their own names. Each call's `meta.json` records the gateway.
     *Why:* the author's choice; the model and the briefs do not change, only the route, so the runs stay comparable.
 35. **Cost at OpenAI's official API prices** (author, 8 December: "cost shall be calculated based on openai's official price"),
-    whichever gateway ran the call, from the per-run token counts (input, cached input, output). The input tokens that the SSS
-    gateway adds to every request (about 15k, measured by the probe call) are reported as a separate line.
+    whichever gateway ran the call, from the per-run token counts (input, cached input, output), all tokens counted alike.
+    The author (8 December 02:06): the input the SSS gateway adds to each request is like a standard system prompt and is
+    not reported separately.
     *Why:* gateway charges differ and are not public; official prices make the GPT arms comparable with each other and with
-    the Claude arms (priced at Anthropic's API prices). The gateway's added tokens come from the route, not from the model's work.
+    the Claude arms (priced at Anthropic's API prices).

@@ -3,7 +3,7 @@
 # theorems of the part are still `sorry`, at most 4 rounds; a round that changes no file ends the rounds. Gateway refusals
 # make codex_astra.sh wait (GW_WAIT) on GPT_HH. usage: drive_astra_prove.sh PROVE_ROOT
 set -uo pipefail
-R=$(realpath "$1"); HERE=$(cd "$(dirname "$0")" && pwd); export GW_WAIT=${GW_WAIT:-21600} ASTRA_GATEWAY=GPT_HH
+R=$(realpath "$1"); HERE=$(cd "$(dirname "$0")" && pwd); export GW_WAIT=${GW_WAIT:-21600} ASTRA_GATEWAY=${GATEWAY:-GPT_HH}
 open_count() { python3 - "$R" <<'PY'
 import re, sys, os
 r = sys.argv[1]; b = open(os.path.join(r, "ws", "BRIEF.md")).read()

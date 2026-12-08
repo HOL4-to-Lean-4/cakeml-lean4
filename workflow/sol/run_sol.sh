@@ -13,7 +13,7 @@ GWSRC=$(realpath "$GWSRC")
 STAGE=$(mktemp -d /run/sol_stage.XXXX); cp "$GWSRC"/astra.py "$GWSRC"/codex_astra.sh "$STAGE"/; cp "$P" "$STAGE/PROMPT.md"
 OUTD=$(dirname "$OUT"); mkdir -p "$OUTD"
 HIDE="/home /root/work /root/upstream /root/astra_ws /root/m1tools /root/m1raw /mnt /root/.claude /root/.codex /tmp ${SOL_HIDE_EXTRA:-}"
-export R W STAGE HIDE MODEL OUT OUTD
+export R W STAGE HIDE MODEL OUT OUTD GATEWAY
 date -u +%FT%TZ > "$OUT.start"
 unshare -m --propagation private bash -c '
   set -e
@@ -21,6 +21,6 @@ unshare -m --propagation private bash -c '
   for d in $HIDE; do [ -e "$d" ] && mount -t tmpfs -o mode=0755 none "$d"; done
   mkdir -p /tmp
   cd /run/sol_job/ws
-  ASTRA_GATEWAY=GPT_HH SANDBOX=workspace-write PATH="$HOME/.elan/bin:$PATH" bash "$STAGE/codex_astra.sh" /run/sol_job/ws "/run/sol_out/$(basename "$OUT")" "$MODEL" < "$STAGE/PROMPT.md"
+  ASTRA_GATEWAY=${GATEWAY:-GPT_HH} SANDBOX=workspace-write PATH="$HOME/.elan/bin:$PATH" bash "$STAGE/codex_astra.sh" /run/sol_job/ws "/run/sol_out/$(basename "$OUT")" "$MODEL" < "$STAGE/PROMPT.md"
 ' && rc=0 || rc=$?
 rm -rf "$STAGE"; echo "rc=$rc" > "$OUT.done"; date -u +%FT%TZ >> "$OUT.done"; exit $rc

@@ -338,3 +338,12 @@ P12. **Milestones run in dependency waves, not strictly one after another** (orc
 33. **Opus stage-1 audits of M2 were run twice; only the second counts.** The first run audited both arms at once from one job
     folder, and units with the same module name overwrote each other (`run_claude_audit.sh` now uses a folder per output).
     *Why:* the first answers cannot be tied to one arm. They are kept in the raw repository as invalid.
+34. **Gateway SSS for the rest of the M1-M2 GPT arms** (author, 8 December 02:01 UTC: "run milestone 1 and 2's GPT via SS").
+    GPT_HH refused every call from 7 December 15:03 UTC (503, then 429 "Upstream rate limit exceeded", then 502) for 11 hours.
+    Both gpt-6.2-astra and gpt-6.2-sol answer on SSS and report their own names. Each call's `meta.json` records the gateway.
+    *Why:* the author's choice; the model and the briefs do not change, only the route, so the runs stay comparable.
+35. **Cost at OpenAI's official API prices** (author, 8 December: "cost shall be calculated based on openai's official price"),
+    whichever gateway ran the call, from the per-run token counts (input, cached input, output). The input tokens that the SSS
+    gateway adds to every request (about 15k, measured by the probe call) are reported as a separate line.
+    *Why:* gateway charges differ and are not public; official prices make the GPT arms comparable with each other and with
+    the Claude arms (priced at Anthropic's API prices). The gateway's added tokens come from the route, not from the model's work.

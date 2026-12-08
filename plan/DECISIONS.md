@@ -348,3 +348,16 @@ P12. **Milestones run in dependency waves, not strictly one after another** (orc
     not reported separately.
     *Why:* gateway charges differ and are not public; official prices make the GPT arms comparable with each other and with
     the Claude arms (priced at Anthropic's API prices).
+36. **M2 Astra findings settled by Lean's parse.** Opus reported 7 V-P findings on Astra's M2 translation, all of one kind:
+    HOL4 `A ⇒ (B ⇔ C)` written as `A → B ↔ C`, which Lean parses as `(A → B) ↔ C` (`→` binds tighter than `↔`), a
+    different and in all 7 cases false statement. Lean's own `#check` with `pp.parens` shows that parse for each, so the
+    script settles them as confirmed; Neon reviews a sample of 2 as DECISIONS 14 requires. Sol's M2 translation has no
+    such case by Opus's audit.
+    *Why:* DECISIONS 10: a fixed check settles findings it can decide; the parse is decided by Lean itself.
+37. **Prover resumes after infrastructure faults.** M1 raw part A's round k1 ran while Batteries was missing (the prover
+    workspace lacked Batteries' git folder; Lake deleted the package and could not re-clone it offline), and the
+    repaired-translation parts B and C were cut by a container restart. These rounds were rerun from the workspace state
+    and do not count towards P7's 4 rounds. The preflight flags one line of Astra's own part-A proof (`rw [FUPDATE_LIST_alist_to_fmap,
+    ALL_DISTINCT_alist_to_fmap_REVERSE ...]`) as matching a HOL4 proof window: the lemma names are those of the Lean
+    translation in the workspace, and Astra ran in a mount namespace without the HOL4 sources; it is listed as a false alarm.
+    *Why:* the faults were in the setup, not the model; counting them would score the prover on the environment.

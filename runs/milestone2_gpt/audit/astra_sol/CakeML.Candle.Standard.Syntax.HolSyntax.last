@@ -1,0 +1,58 @@
+{
+  "module": "CakeML.Candle.Standard.Syntax.HolSyntax",
+  "checked": 102,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "holSyntax.type_CONS",
+      "kind": "definition",
+      "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntax.lean:22",
+      "hol4": "hol4/export/NAMES_TEMPLATE.tsv:164",
+      "class": "V-C",
+      "explanation": "Lean proves `type_CONS (.inl x) = Tyvar x` by reduction. HOL4 lists `type_CONS` as a constant, but no saved statement mentions it. Interpreting it as a constant function would preserve every exported statement while falsifying this equation for some `x`.",
+      "repair": "opaque type_CONS : Sum mlstring (mlstring × List type) → type := fun\n  | .inl x => Tyvar x\n  | .inr (x, args) => Tyapp x args",
+      "confidence": 1,
+      "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntax\nopen holSyntax\nexample (x : mlstring.mlstring) : type_CONS (.inl x) = Tyvar x := rfl",
+      "hol4_check": null
+    },
+    {
+      "id": "F2",
+      "declaration": "holSyntax.term_CONS",
+      "kind": "definition",
+      "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntax.lean:67",
+      "hol4": "hol4/export/NAMES_TEMPLATE.tsv:175",
+      "class": "V-C",
+      "explanation": "Lean proves `term_CONS (.inl (x, ty)) = Var x ty` by reduction. No saved HOL4 statement mentions `term_CONS`. Exchanging its `Var` and `Const` branches preserves all saved statements and falsifies this equation for every `x` and `ty`.",
+      "repair": "opaque term_CONS : Sum (mlstring × type) (Sum (mlstring × type) (Sum (term × term) (term × term))) → term := fun\n  | .inl (x, ty) => Var x ty\n  | .inr (.inl (x, ty)) => Const x ty\n  | .inr (.inr (.inl (s, t))) => Comb s t\n  | .inr (.inr (.inr (v, t))) => Abs v t",
+      "confidence": 1,
+      "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntax\nopen holSyntax\nexample (x : mlstring.mlstring) (ty : holSyntax.type) : term_CONS (.inl (x, ty)) = Var x ty := rfl",
+      "hol4_check": null
+    },
+    {
+      "id": "F3",
+      "declaration": "holSyntax.update_ABS",
+      "kind": "definition",
+      "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntax.lean:475",
+      "hol4": "hol4/export/holSyntax.txt:168",
+      "class": "V-C",
+      "explanation": "Lean proves `update_ABS (.inl ([], p)) = ConstSpec [] p`. HOL4 saves the two inverse laws and `update_CONS = update_ABS`. Composing `update_ABS` with a permutation of updates, adjusting `update_REP` by the inverse permutation, and retaining the alias preserves those laws. A permutation exchanging `ConstSpec [] p` with `NewAxiom p` changes the result on this input.",
+      "repair": "private structure UpdatePermutation where\n  fwd : update → update\n  rev : update → update\n  fwd_rev : ∀ u, fwd (rev u) = u\n  rev_fwd : ∀ u, rev (fwd u) = u\n\nprivate opaque updatePermutation : UpdatePermutation :=\n  ⟨id, id, fun _ => rfl, fun _ => rfl⟩\n\ndef update_ABS (r : update_rep) : update :=\n  updatePermutation.fwd <| match r with\n    | .inl (eqs, p) => ConstSpec eqs p\n    | .inr (.inl (n, p, a, b)) => TypeDefn n p a b\n    | .inr (.inr (.inl (n, k))) => NewType n k\n    | .inr (.inr (.inr (.inl (n, ty)))) => NewConst n ty\n    | .inr (.inr (.inr (.inr p))) => NewAxiom p",
+      "confidence": 1,
+      "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntax\nopen holSyntax\nexample (p : term) : update_ABS (.inl ([], p)) = ConstSpec [] p := rfl",
+      "hol4_check": null
+    },
+    {
+      "id": "F4",
+      "declaration": "holSyntax.update_REP",
+      "kind": "definition",
+      "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntax.lean:482",
+      "hol4": "hol4/export/holSyntax.txt:168",
+      "class": "V-C",
+      "explanation": "Lean proves `update_REP (ConstSpec [] p) = .inl ([], p)`. HOL4 requires `update_REP` to invert `update_ABS` but leaves the representation of this particular update open. Exchanging the representations of `ConstSpec [] p` and `NewAxiom p` in both directions preserves the saved inverse laws.",
+      "repair": "def update_REP (u : update) : update_rep :=\n  match updatePermutation.rev u with\n  | .ConstSpec eqs p => .inl (eqs, p)\n  | .TypeDefn n p a r => .inr (.inl (n, p, a, r))\n  | .NewType n k => .inr (.inr (.inl (n, k)))\n  | .NewConst n ty => .inr (.inr (.inr (.inl (n, ty))))\n  | .NewAxiom p => .inr (.inr (.inr (.inr p)))",
+      "confidence": 1,
+      "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntax\nopen holSyntax\nexample (p : term) : update_REP (ConstSpec [] p) = .inl ([], p) := rfl",
+      "hol4_check": null
+    }
+  ]
+}

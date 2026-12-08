@@ -1,0 +1,14 @@
+I replaced four `sorry` bodies. **New proofs verified this run: 0.** Lake stopped before elaboration because `lean/.lake/packages/batteries` is empty and the build cache is missing.
+
+| Proof draft | What it establishes |
+|---|---|
+| [sv_rel_O](lean/CakeML/Semantics/Proofs/SemanticPrimitivesProps.lean#L1680) | Factors related store values through an intermediate value, including elementwise witnesses for arrays. |
+| [simple_val_rel_list_to_v](lean/CakeML/Semantics/Proofs/SemanticPrimitivesProps.lean#L2506) | Relates two encoded lists exactly when their elements are pairwise related. |
+| [shape_val_rel_vs_to_string](lean/CakeML/Semantics/Proofs/SemanticPrimitivesProps.lean#L2816) | Preserves successful string decoding across shape-related lists. |
+| [store_assign_type_sound](lean/CakeML/Semantics/Proofs/TypeSound.lean#L389) | Preserves store typing at the updated location and every other location. |
+
+The six assigned files now contain 55 literal `sorry` bodies, including the two previously refuted statements `Boolv_11` and `simple_val_rel_rewrites`. I found no additional suspected false statements. The [progress ledger](lean/PROGRESS.tsv#L203) retains the per-theorem reasons and records none of the four drafts as proved.
+
+Verification can resume once Batteries v4.28.0, commit `495c008c`, is restored to `lean/.lake/packages/batteries` or you authorize Lake to fetch it under an exception to `BRIEF.md`.
+
+RUN COMPLETE

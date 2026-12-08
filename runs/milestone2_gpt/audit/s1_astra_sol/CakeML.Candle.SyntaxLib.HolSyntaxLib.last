@@ -1,0 +1,32 @@
+{
+ "module": "CakeML.Candle.SyntaxLib.HolSyntaxLib",
+ "checked": 20,
+ "findings": [
+  {
+   "id": "F1",
+   "declaration": "holSyntaxLib.result_ABS",
+   "kind": "definition",
+   "lean": "lean/CakeML/Candle/SyntaxLib/HolSyntaxLib.lean:29",
+   "hol4": "hol4/export/holSyntaxLib.txt:119",
+   "class": "V-C",
+   "explanation": "Lean proves result_ABS (INL x) = Clash x, including through the result_CONS alias. The saved HOL4 bijection, map and set equations also admit the opposite assignment, with INL x mapped to Result x and INR x to Clash x. Swapping both tags preserves the payload, commutes with SUM_MAP f f and preserves every saved equation.",
+   "repair": "private opaque swapResultTags : Bool\n\ndef result_ABS {α : Type} : Sum α α → result α\n  | .inl x => if swapResultTags then Result x else Clash x\n  | .inr x => if swapResultTags then Clash x else Result x",
+   "confidence": 0.99,
+   "lean_check": "import CakeML.Candle.SyntaxLib.HolSyntaxLib\nopen holSyntaxLib\nexample : result_ABS (Sum.inl 0) = Clash (0 : Nat) := rfl",
+   "hol4_check": null
+  },
+  {
+   "id": "F2",
+   "declaration": "holSyntaxLib.result_REP",
+   "kind": "definition",
+   "lean": "lean/CakeML/Candle/SyntaxLib/HolSyntaxLib.lean:33",
+   "hol4": "hol4/export/holSyntaxLib.txt:119",
+   "class": "V-C",
+   "explanation": "Lean independently fixes result_REP (Clash x) = INL x by pattern matching. HOL4's saved inverse equations admit result_REP (Clash x) = INR x when result_ABS uses the corresponding inverse assignment. The repair uses the same opaque tag choice as result_ABS so the two functions remain inverses.",
+   "repair": "def result_REP {α : Type} : result α → Sum α α\n  | .Clash x => if swapResultTags then .inr x else .inl x\n  | .Result x => if swapResultTags then .inl x else .inr x",
+   "confidence": 0.99,
+   "lean_check": "import CakeML.Candle.SyntaxLib.HolSyntaxLib\nopen holSyntaxLib\nexample : result_REP (Clash (0 : Nat)) = Sum.inl 0 := rfl",
+   "hol4_check": null
+  }
+ ]
+}

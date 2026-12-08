@@ -1,0 +1,7 @@
+Proved **275 of 275** assigned theorems across all six files. No assigned theorems remain unproved, none were refuted, and I found no statement I suspect is wrong. [Progress log](/run/astra_job/ws/lean/PROGRESS.tsv)
+
+Lean 4.28.0 checked all 275 proofs together offline, using in-memory replacements for Batteries’ `List.Forall₂` and `List.splitOn`. `#print axioms` reported no `sorryAx` dependency for any proof.
+
+The full project build remains unverified. `cd lean && lake build` stopped before compilation because the local Batteries package was unavailable and Lake’s clone attempt exited with code 128.
+
+RUN COMPLETE

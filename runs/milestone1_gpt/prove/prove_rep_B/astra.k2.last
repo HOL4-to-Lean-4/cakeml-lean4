@@ -1,0 +1,10 @@
+The six assigned files have **274 proved theorems and 2 refuted statements**. The two refuted statements are the only remaining `sorry`s. This run verified the existing work and added no proofs. Of the 274 proofs, 44 are recorded as relying on `sorry` elsewhere in the project.
+
+Lean checked both refutations in [Refuted.lean](./lean/CakeML/Aux/M1PartB/Refuted.lean):
+
+- `semanticPrimitivesProps.Boolv_11` would imply `False` from `Boolv False = Boolv False`.
+- `semanticPrimitivesProps.simple_val_rel_rewrites` would imply `False` from a simple value relation that relates `Boolv False` to itself.
+
+The full `lake build` passed all 55 jobs. No assigned statements remain unresolved or are suspected false without a proof.
+
+RUN COMPLETE

@@ -1,0 +1,10 @@
+**274 assigned theorems proved, 2 refuted, 0 unresolved.** The full project build passed all 55 jobs.
+
+The last proof, `typeSound.exp_type_sound`, covers all 20 cases of expression evaluation and pattern matching. It depends transitively on admitted typing and weakening lemmas, recorded as `uses_sorry=yes` in the [progress log](C:/Users/zoe/ws/lean/PROGRESS.tsv). [Proof](C:/Users/zoe/ws/lean/CakeML/Semantics/Proofs/TypeSound.lean:2675)
+
+The only remaining `sorry` statements in the six assigned files have checked negations. Both counterexamples are independent of `sorryAx`.
+
+- `semanticPrimitivesProps.Boolv_11` — the frozen equivalence makes `Boolv False = Boolv False` imply `False`. [Counterexample](C:/Users/zoe/ws/lean/CakeML/Aux/M1PartB/Refuted.lean:6)
+- `semanticPrimitivesProps.simple_val_rel_rewrites` — its Boolean clause implies `False` for a value related to itself. [Counterexample](C:/Users/zoe/ws/lean/CakeML/Aux/M1PartB/Refuted.lean:10)
+
+RUN COMPLETE

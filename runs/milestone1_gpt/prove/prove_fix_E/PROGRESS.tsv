@@ -1,0 +1,5 @@
+2026-12-08T11:47:51Z	misc.DISTINCT_FUPDATE_LIST_UNION	proved	no	Reversed the distinct-key list and used disjointness at each lookup.
+2026-12-08T11:57:12Z	cmlPtreeConversion.ptree_Expr_def'	proved	no	Checked all fifteen parser equations by nonterminal, child-list shape, token guards, and recursive parse results.
+2026-12-08T12:01:18Z	semanticPrimitivesProps.Boolv_11	proved	no	Split on both propositions and distinguished the constructor stamps.
+2026-12-08T12:01:18Z	semanticPrimitivesProps.simple_val_rel_rewrites	proved	no	Specialized the defining relation to each value constructor and both boolean stamps.
+2026-12-08T12:07:21Z	typeSound.nsAll2_add_tenvE_mask_append	proved	no	Rewrote value lookups and module-absence conditions in both directions of nsAll2.

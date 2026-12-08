@@ -1,0 +1,22 @@
+**291 of 303 theorems proved** in `CakeML/Misc/Misc.lean`. Lean 4.28.0 checked all 291 proofs together against the local definitions, and none depends on `sorryAx`. The frozen statements and definitions matched the originals. All 303 outcomes are recorded in [PROGRESS.tsv](<C:/Users/jason53/ws/lean/PROGRESS.tsv>).
+
+**The full project build remains unverified.** On the first check, Lake reported a URL mismatch and removed the local Batteries checkout. The final `cd lean && lake build` stopped before compiling CakeML because Lake could not restore the pinned dependency. The 291 proofs passed a standalone Lean check.
+
+| Unproved theorem | Reason |
+|---|---|
+| `LIST_REL_MEM` | Its statement requires the unavailable Batteries relation `List.Forall₂`. |
+| `LIST_REL_GENLIST_I` | Its statement requires `List.Forall₂`. |
+| `LIST_REL_lookup_fromList_MAP` | Its statement requires `List.Forall₂`. |
+| `LIST_REL_FRONT_LAST` | Its statement requires `List.Forall₂`. |
+| `EVERY2_RC_same` | Its statement requires `List.Forall₂`. |
+| `splitlines_next` | The frozen `splitlines` definition requires the unavailable Batteries function `List.splitOn`. |
+| `splitlines_nil` | Checking the empty-input case requires `List.splitOn`. |
+| `splitlines_eq_nil` | Checking when the result is empty requires `List.splitOn`. |
+| `splitlines_CONS_FST_SPLITP` | Identifying the first line requires `List.splitOn`. |
+| `LIST_REL_IMP_LAST` | Its statement requires `List.Forall₂`. |
+| `LIST_REL_oEL` | Its statement requires `List.Forall₂`. |
+| `LIST_REL_MAP_FST` | Its statement requires `List.Forall₂`. |
+
+No theorems were refuted. I found no statement I suspect is false.
+
+RUN COMPLETE

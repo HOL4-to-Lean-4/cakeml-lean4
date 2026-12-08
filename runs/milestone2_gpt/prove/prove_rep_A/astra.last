@@ -1,0 +1,7 @@
+Proved all **237** assigned theorems in `HolSyntaxExtra.lean`. Lean’s axiom audit confirmed that none depends on `sorry`, including transitively.
+
+The full project build passed all 76 jobs. Every frozen statement and definition matched the original. The results are recorded in [PROGRESS.tsv](<C:/Users/chloe/ws/lean/PROGRESS.tsv>).
+
+No assigned theorems remain unproved or were refuted. I found no suspect statements.
+
+RUN COMPLETE

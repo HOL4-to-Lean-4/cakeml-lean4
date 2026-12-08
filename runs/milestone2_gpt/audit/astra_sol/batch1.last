@@ -1,0 +1,68 @@
+[
+  {
+    "module": "CakeML.Candle.SetTheory.SetSpec",
+    "checked": 73,
+    "findings": []
+  },
+  {
+    "module": "CakeML.Candle.SyntaxLib.HolSyntaxLib",
+    "checked": 60,
+    "findings": [
+      {
+        "id": "F1",
+        "declaration": "holSyntaxLib.result_ABS",
+        "kind": "definition",
+        "lean": "lean/CakeML/Candle/SyntaxLib/HolSyntaxLib.lean:61",
+        "hol4": "hol4/export/holSyntaxLib.txt:119",
+        "class": "V-C",
+        "explanation": "Lean proves `result_ABS (Sum.inl x) = Clash x` by reduction. The saved ABS/REP equations require an inverse pair. Exchanging the two sum tags in both maps preserves those equations, the saved resultMAP equation, and the resultSET equations because both constructors carry the same payload type. With that exchange, `result_ABS (Sum.inl x) = Result x` instead.",
+        "repair": "private axiom clashUsesLeft : Bool\n\ndef result_ABS {α : Type} : Sum α α → result α\n  | .inl x => if clashUsesLeft then Clash x else Result x\n  | .inr x => if clashUsesLeft then Result x else Clash x",
+        "confidence": 0.99,
+        "lean_check": "import CakeML.Candle.SyntaxLib.HolSyntaxLib\nopen holSyntaxLib\nexample (x : Nat) : result_ABS (Sum.inl x) = Clash x := rfl",
+        "hol4_check": null
+      },
+      {
+        "id": "F2",
+        "declaration": "holSyntaxLib.result_REP",
+        "kind": "definition",
+        "lean": "lean/CakeML/Candle/SyntaxLib/HolSyntaxLib.lean:65",
+        "hol4": "hol4/export/holSyntaxLib.txt:119",
+        "class": "V-C",
+        "explanation": "Lean proves `result_REP (Clash x) = Sum.inl x` by reduction. HOL4’s saved equations also admit `result_REP (Clash x) = INR x` with `Result` encoded on the left and result_ABS changed inversely. Taking the union of the two payload sets in resultSET and mapping the same function over both tags in resultMAP preserve this freedom.",
+        "repair": "def result_REP {α : Type} : result α → Sum α α\n  | .Clash x => if clashUsesLeft then .inl x else .inr x\n  | .Result x => if clashUsesLeft then .inr x else .inl x",
+        "confidence": 0.99,
+        "lean_check": "import CakeML.Candle.SyntaxLib.HolSyntaxLib\nopen holSyntaxLib\nexample (x : Nat) : result_REP (Clash x) = Sum.inl x := rfl",
+        "hol4_check": null
+      }
+    ]
+  },
+  {
+    "module": "CakeML.Candle.Standard.Semantics.HolSemantics",
+    "checked": 43,
+    "findings": [
+      {
+        "id": "F3",
+        "declaration": "holSemantics.«instance»",
+        "kind": "definition",
+        "lean": "lean/CakeML/Candle/Standard/Semantics/HolSemantics.lean:78",
+        "hol4": "hol4/export/holSemantics.txt:85",
+        "class": "V-C",
+        "explanation": "At `FEMPTY`, Lean proves by `rfl` that `instance` returns the value of `HOL.SELECT` applied to its full specification and evaluated at the same arguments. HOL4 saves a conditional equation whose premise requires a successful lookup. For a carrier such as `num`, changing a witness’s value at `FEMPTY` preserves every clause of that specification. With the choice operator held fixed, HOL4 therefore leaves the displayed equality open.",
+        "repair": "private def instanceSpec (f : tmsig → interpretation U → mlstring → type → tyval U → U) : Prop :=\n  ∀ s i name ty ty₀ tyin,\n    FLOOKUP s name = some ty₀ ∧ ty = TYPE_SUBST tyin ty₀ →\n    f s i name ty = fun τ =>\n      tmaof i name (MAP (typesem (tyaof i) τ ∘ TYPE_SUBST tyin ∘ Tyvar)\n        (MAP implode (STRING_SORT (MAP explode (tyvars ty₀)))))\n\nprivate opaque instanceWitness : { f // instanceSpec (U := U) f } := by sorry\n\ndef «instance» : tmsig → interpretation U → mlstring → type → tyval U → U :=\n  (instanceWitness (U := U)).val\n\ntheorem instance_def : instanceSpec («instance» (U := U)) :=\n  (instanceWitness (U := U)).property",
+        "confidence": 0.99,
+        "lean_check": "import CakeML.Candle.Standard.Semantics.HolSemantics\nopen HOL holSyntax holSyntaxLib holSemantics mlstring\nprivate abbrev AuditFn := tmsig → interpretation Nat → mlstring.mlstring → holSyntax.type → tyval Nat → Nat\nprivate def auditSpec (f : AuditFn) : Prop :=\n  ∀ s i name ty ty₀ tyin,\n    FLOOKUP s name = some ty₀ ∧ ty = TYPE_SUBST tyin ty₀ →\n    f s i name ty = fun τ =>\n      tmaof i name (MAP (typesem (tyaof i) τ ∘ TYPE_SUBST tyin ∘ Tyvar)\n        (MAP implode (STRING_SORT (MAP explode (tyvars ty₀)))))\nexample (i : interpretation Nat) (n : mlstring.mlstring) (t : holSyntax.type) (τ : tyval Nat) :\n    holSemantics.«instance» FEMPTY i n t τ = (HOL.SELECT auditSpec) FEMPTY i n t τ := rfl",
+        "hol4_check": null
+      }
+    ]
+  },
+  {
+    "module": "CakeML.Candle.Standard.Semantics.HolSemanticsExtra",
+    "checked": 46,
+    "findings": []
+  },
+  {
+    "module": "CakeML.Candle.Standard.Semantics.HolSoundness",
+    "checked": 11,
+    "findings": []
+  }
+]

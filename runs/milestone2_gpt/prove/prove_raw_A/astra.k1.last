@@ -1,0 +1,17 @@
+Of the 237 assigned theorems, **230 are proved and 7 are refuted**. This run added no proofs. Lean verified the existing counterexamples for all seven remaining `sorry` declarations, and the full `lake build` succeeded (76 jobs). [Refutation proofs](C:/Users/anna61/ws/lean/CakeML/Aux/M2PartA/Refuted.lean)
+
+All seven statements parse as `(P → Q) ↔ R`. Each counterexample makes `P` and `R` false, so the left side is true and the equivalence fails.
+
+| Refuted theorem | Counterexample |
+|---|---|
+| `VFREE_IN_ACONV` | A variable and a constant are not alpha-equivalent, and the variable is absent from the constant. |
+| `hypset_ok_eq` | `[v, v]` fails `hypset_ok`, and its underlying set differs from that of `[]`. |
+| `VFREE_IN_VSUBST` | With empty substitution, an ill-typed constant self-application has no free variable to witness the existential. |
+| `term_ok_equation` | The empty signature fails `is_std_sig` and has no declaration for the chosen constant. |
+| `dbVFREE_IN_VFREE_IN` | A constant self-application is ill-typed and contains no free occurrence of the chosen variable. |
+| `dbterm_ACONV` | An ill-typed application and a constant have different `dbterm []` representations. |
+| `ACONV_db` | An ill-typed application and a constant have different `db` representations. |
+
+No assigned statement remains unresolved or merely suspected false.
+
+RUN COMPLETE

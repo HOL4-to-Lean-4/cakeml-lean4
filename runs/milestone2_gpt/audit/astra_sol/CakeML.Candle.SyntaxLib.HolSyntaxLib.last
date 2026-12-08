@@ -1,0 +1,32 @@
+{
+ "module": "CakeML.Candle.SyntaxLib.HolSyntaxLib",
+ "checked": 60,
+ "findings": [
+  {
+   "id": "F1",
+   "declaration": "holSyntaxLib.result_ABS",
+   "kind": "definition",
+   "lean": "lean/CakeML/Candle/SyntaxLib/HolSyntaxLib.lean:61",
+   "hol4": "hol4/export/holSyntaxLib.txt:119",
+   "class": "V-C",
+   "explanation": "Lean proves `result_ABS (Sum.inl x) = Clash x` by reduction. The saved ABS/REP equations require an inverse pair. Exchanging the two sum tags in both maps preserves those equations, the saved resultMAP equation, and the resultSET equations because both constructors carry the same payload type. With that exchange, `result_ABS (Sum.inl x) = Result x` instead.",
+   "repair": "private axiom clashUsesLeft : Bool\n\ndef result_ABS {α : Type} : Sum α α → result α\n  | .inl x => if clashUsesLeft then Clash x else Result x\n  | .inr x => if clashUsesLeft then Result x else Clash x",
+   "confidence": 0.99,
+   "lean_check": "import CakeML.Candle.SyntaxLib.HolSyntaxLib\nopen holSyntaxLib\nexample (x : Nat) : result_ABS (Sum.inl x) = Clash x := rfl",
+   "hol4_check": null
+  },
+  {
+   "id": "F2",
+   "declaration": "holSyntaxLib.result_REP",
+   "kind": "definition",
+   "lean": "lean/CakeML/Candle/SyntaxLib/HolSyntaxLib.lean:65",
+   "hol4": "hol4/export/holSyntaxLib.txt:119",
+   "class": "V-C",
+   "explanation": "Lean proves `result_REP (Clash x) = Sum.inl x` by reduction. HOL4’s saved equations also admit `result_REP (Clash x) = INR x` with `Result` encoded on the left and result_ABS changed inversely. Taking the union of the two payload sets in resultSET and mapping the same function over both tags in resultMAP preserve this freedom.",
+   "repair": "def result_REP {α : Type} : result α → Sum α α\n  | .Clash x => if clashUsesLeft then .inl x else .inr x\n  | .Result x => if clashUsesLeft then .inr x else .inl x",
+   "confidence": 0.99,
+   "lean_check": "import CakeML.Candle.SyntaxLib.HolSyntaxLib\nopen holSyntaxLib\nexample (x : Nat) : result_REP (Clash x) = Sum.inl x := rfl",
+   "hol4_check": null
+  }
+ ]
+}

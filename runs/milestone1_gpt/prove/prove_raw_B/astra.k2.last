@@ -1,0 +1,19 @@
+Proved **7 more theorems**. Of the 276 assigned statements, **267 are proved, 7 remain open, and 2 are refuted**. The full `lake build` passed all 42 jobs.
+
+The new proofs cover FFI-state replacement on failure and success, pattern and shape type soundness, expression constructor checks, constructor-environment construction, and datatype allocation. All seven depend transitively on admitted project lemmas. I also repaired the existing typed-list append proof and removed the admitted namespace dependency from `pmatch_nsAppend`. Lean’s axiom audit now shows that **242 of the 267 proofs have no `sorry` dependency**. [Progress log](C:/Users/jason53/ws/lean/PROGRESS.tsv)
+
+**Open theorems**
+
+| Theorem | Remaining proof obligation |
+|---|---|
+| `semanticPrimitivesProps.do_app_cases` | Show that the expanded case statement agrees with `do_app` for every opcode. |
+| `semanticPrimitivesProps.simple_val_rel_do_app_rev_NONE` | Show that related arguments and stores preserve primitive-call failure in the reverse direction. |
+| `semanticPrimitivesProps.simple_val_rel_do_app_rev_SOME` | Construct a matching successful call with a related result and updated store. |
+| `semanticPrimitivesProps.shape_val_rel_do_app` | Prove forward simulation for primitive calls on shape-related values and stores. |
+| `typeSound.op_type_sound` | Establish typed results and store extensions across the primitive opcodes. |
+| `typeSound.exp_type_sound` | Complete the mutual soundness proof for expression evaluation and match evaluation. |
+| `typeSound.decs_type_sound_no_check` | Carry the store and constructor-map invariants through declaration evaluation. |
+
+**Refuted** — `semanticPrimitivesProps.Boolv_11` and `semanticPrimitivesProps.simple_val_rel_rewrites`. I rechecked both negation proofs with the project toolchain. I found no additional statement to flag as suspect. [Refutation proofs](C:/Users/jason53/ws/lean/CakeML/Aux/M1PartB/Boolv.lean)
+
+RUN COMPLETE

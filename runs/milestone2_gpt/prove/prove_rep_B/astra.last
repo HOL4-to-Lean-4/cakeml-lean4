@@ -1,0 +1,7 @@
+Proved all **45** assigned theorems in `HolSemanticsExtra.lean`. The whole project built successfully with `cd lean && lake build` (77 jobs).
+
+Lean verified that 40 proofs are independent of `sorry`. The other five use earlier project theorems that still contain `sorry`, as recorded in `lean/PROGRESS.tsv`.
+
+No assigned theorems remain unproved. None were refuted or are suspected to be incorrect.
+
+RUN COMPLETE

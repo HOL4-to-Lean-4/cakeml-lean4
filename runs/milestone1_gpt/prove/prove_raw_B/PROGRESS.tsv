@@ -1,0 +1,355 @@
+2026-12-08T02:12:48Z	mllist.merge_tail_MEM	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.mergesortN_tail_MEM	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.sort3_tail_sort3	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.sort2_tail_sort2	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.mergetail_merge	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.merge_tail_acc	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.mergesort_tail_MEM	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.merge_tail_PERM	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.sort2_tail_PERM	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.sort3_tail_PERM	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.mergesortN_tail_PERM	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.sort_thm	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.sort_SORTED	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.sort_MEM	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.sort_PERM	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.sort_LENGTH	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.sort_SORTS	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.sort_set	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.MAPI_thm_gen	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.MAPI_thm	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.mapPartial_thm	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.index_find_thm	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.FIND_thm	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.partition_aux_thm	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.partition_pos_thm	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.partition_neg_thm	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.foldli_aux_thm	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.foldl_intro	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.foldli_thm	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.tabulate_aux_GENLIST	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.tabulate_GENLIST	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.collate_equal_thm	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.collate_short_thm	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.collate_long_thm	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.collate_cpn_reln_thm	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.LENGTH_AUX_THM	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.list_compare_def	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.map_rev'_lemma	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.map_rev_thm	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.filter_rev'_lemma	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.filter_rev_thm	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.flat_rev'_lemma	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:12:48Z	mllist.flat_rev_thm	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:14:35Z	gram.disjneq	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:14:35Z	gram.validSym_incompatibility	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:14:35Z	gram.nt_distinct_ths	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:17:45Z	typeSystem.open_tenv_success_components	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:17:45Z	typeSystem.tveLookup_tveMask	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:17:45Z	typeSystem.num_tvs_tveMask	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:17:45Z	typeSystem.tveMask_bind_tvar	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.with_same_v	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.unchanged_env	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.with_same_clock	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.extend_dec_env_assoc	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.lit_same_type_refl	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.lit_same_type_sym	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.pmatch_nsAppend_No_match	proved	yes	Uses pmatch_nsAppend.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.pmatch_nsAppend_Match	proved	yes	Uses pmatch_nsAppend.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.pair_case_eq	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.pair_lam_lem	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.build_rec_env_help_lem	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.build_rec_env_merge	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.do_con_check_nsAll2	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.do_con_check_build_conv	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.map_error_result_Rtype_error	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.map_error_result_I	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.map_result_Rval	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.map_result_Rerr	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.exc_rel_raise1	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.exc_rel_raise2	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.exc_rel_type_error1	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.exc_rel_type_error2	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.exc_rel_refl	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.exc_rel_trans	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.result_rel_Rval	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.result_rel_Rerr1	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.result_rel_Rerr2	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.result_rel_refl	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.result_rel_trans	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.EVERY_sv_every_MAP_map_sv	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.EVERY_sv_every_EVERY_store_vs	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.EVERY_store_vs_intro	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.map_sv_compose	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.find_recfun_ALOOKUP	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.nat_to_v_11	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.prim_type_cases	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.do_conversion_check_type	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.is_clos_iff	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.ctor_same_type_refl	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.result_rel_Rval2	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.do_conversion_INL	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.find_recfun_mem	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.find_recfun_defined	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.extend_dec_env_build_rec_env	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.extend_dec_env_sing	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.build_rec_env_nsBindList	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.build_rec_env_nsBindList_names	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.default_index_bounds	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.index_witness_shapes	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.pmatch_Pcon_con_arity	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.do_arith_check_type	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.do_arith_INL	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.witnessed_index_arith	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.witnessed_index_comparison	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.string_index_witnesses	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.find_recfun_el	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.FV_pes_MAP	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.FV_defs_MAP	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.recursive_bindings_lookup	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:28:02Z	semanticPrimitivesProps.nsLookup_build_rec_env	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:29:08Z	typeSound.fst_triple	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:29:08Z	typeSound.disjoint_image	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:29:08Z	typeSound.sing_list	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:29:08Z	typeSound.v_unchanged	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:29:08Z	typeSound.check_dup_ctors_thm	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:29:08Z	typeSound.same_type_refl	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:29:08Z	typeSound.type_funs_fst	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:29:08Z	typeSound.remove_lambda_prod	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:29:08Z	typeSound.store_type_extension_weakS	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:29:08Z	typeSound.store_type_extension_refl	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:29:08Z	typeSound.store_type_extension_trans	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:29:08Z	typeSound.do_eq_Boolv	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:29:08Z	typeSound.same_ctor_and_same_tid	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:29:08Z	typeSound.nsOpen_add_tenvE	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:29:08Z	typeSound.nsLookup_nsAppend_bind_mask	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:29:08Z	typeSound.nsLookupMod_add_tenvE_none	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:29:08Z	typeSound.pmatch_list_REPLICATE_Pany	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:29:08Z	typeSound.pmatch_ConsA_store	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:29:08Z	typeSound.check_ctor_tenv_dups	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:29:08Z	typeSound.nsLookup_add_tenvE_mask_append	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:33:22Z	semanticPrimitivesProps.EVERY_copy_array	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:33:22Z	semanticPrimitivesProps.do_opapp_cases	proved	no	Lean 4.28 source check. Lake dependency unavailable.
+2026-12-08T02:34:05Z	typeSound.type_ctor_nsAll2_before_open	proved	yes	Uses namespaceProps.nsAll2_before_nsOpen.
+2026-12-08T02:34:05Z	typeSound.nsAll2_add_tenvE_mask_append	proved	yes	Uses namespaceProps.nsLookupMod_nsAppend_none.
+2026-12-08T02:41:09Z	evaluate.full_evaluate_ind	proved	yes	Uses evaluate_clock in decrease arguments.
+2026-12-08T02:52:23Z	evaluate.fix_clock_IMP	proved	no	Checked with Lean 4.28.0.
+2026-12-08T02:52:23Z	evaluate.fix_clock_do_eval_res	proved	no	Checked with Lean 4.28.0.
+2026-12-08T02:52:23Z	evaluate.fix_clock_evaluate	proved	yes	Uses evaluate_clock transitively.
+2026-12-08T02:52:23Z	evaluate.full_evaluate_def	proved	yes	Uses evaluate_clock transitively.
+2026-12-08T02:52:23Z	evaluate.evaluate_def	proved	yes	Uses evaluate_clock transitively.
+2026-12-08T02:52:23Z	evaluate.evaluate_match_def	proved	no	Checked with Lean 4.28.0.
+2026-12-08T02:52:23Z	evaluate.evaluate_decs_def	proved	yes	Uses evaluate_clock transitively.
+2026-12-08T02:52:23Z	evaluate.evaluate_ind	proved	yes	Uses evaluate_clock transitively.
+2026-12-08T02:52:23Z	evaluate.evaluate_match_ind	proved	no	Checked with Lean 4.28.0.
+2026-12-08T02:52:23Z	evaluate.evaluate_decs_ind	proved	no	Checked with Lean 4.28.0.
+2026-12-08T03:02:48Z	evaluate.evaluate_clock	proved	no	Checked with Lean 4.28.0; closes evaluator dependencies.
+2026-12-08T03:02:48Z	evaluate.fix_clock_evaluate	proved	no	Rechecked with evaluate_clock proved.
+2026-12-08T03:02:48Z	evaluate.full_evaluate_def	proved	no	Rechecked with evaluate_clock proved.
+2026-12-08T03:02:48Z	evaluate.full_evaluate_ind	proved	no	Rechecked with evaluate_clock proved.
+2026-12-08T03:02:48Z	evaluate.evaluate_def	proved	no	Rechecked with evaluate_clock proved.
+2026-12-08T03:02:48Z	evaluate.evaluate_decs_def	proved	no	Rechecked with evaluate_clock proved.
+2026-12-08T03:02:48Z	evaluate.evaluate_ind	proved	no	Rechecked with evaluate_clock proved.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.LIST_REL_copy_array	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.LIST_REL_copy_array_SOME	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.LIST_REL_copy_array_SOME_forward	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.sv_rel_refl	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.sv_rel_cases	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.sv_rel_mono	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.sv_rel_store_v_same_type	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.LIST_REL_OPTREL_store_lookup	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.LIST_REL_store_lookup	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.LIST_REL_store_assign_NONE	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.LIST_REL_store_assign_SOME	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.simple_val_rel_vr	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.simple_val_rel_cases	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.simple_val_rel_check_type	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.shape_val_rel_cases	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.shape_val_rel_check_type	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.store_assign_sv_rel	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.store_assign_NONE_Refv	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.store_assign_NONE_W8	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.store_assign_NONE_Varray	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.store_assign_Thunk_NONE	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.store_assign_Thunk_SOME	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.store_assign_SOME_Refv	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.store_assign_SOME_W8	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.store_assign_SOME_Varray	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.store_assign_SOME_Varray_LUPDATE	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.LIST_REL_sv_rel_store_lookup	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.simple_val_rel_check_type_refl	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.shape_val_rel_check_type_refl	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.simple_val_rel_check_type_iff	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.LIST_REL_check_type	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.LIST_REL_EVERY_check_type	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.simple_val_rel_check_type_split	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.simple_val_rel_Boolv	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.simple_val_rel_dest_Litv	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:08:25Z	semanticPrimitivesProps.shape_val_rel_EVERY_check_type	proved	no	Source-checked with a local Forall₂ inductive; Batteries integration pending.
+2026-12-08T03:11:08Z	semanticPrimitivesProps.sv_rel_trans	proved	no	Checked with the local Forall₂ declaration.
+2026-12-08T03:11:08Z	semanticPrimitivesProps.LIST_REL_store_vs_intro	proved	no	Checked with the local Forall₂ declaration.
+2026-12-08T03:11:08Z	semanticPrimitivesProps.vr_v_to_list_NONE	proved	yes	Uses the corresponding general relation theorem.
+2026-12-08T03:11:08Z	semanticPrimitivesProps.vr_v_to_list_SOME	proved	yes	Uses the corresponding general relation theorem.
+2026-12-08T03:11:08Z	semanticPrimitivesProps.simple_val_rel_thunk_op_NONE	proved	yes	Uses the corresponding general relation theorem.
+2026-12-08T03:11:08Z	semanticPrimitivesProps.simple_val_rel_thunk_op_SOME	proved	yes	Uses the corresponding general relation theorem.
+2026-12-08T03:11:08Z	semanticPrimitivesProps.shape_val_rel_do_eq_eq	proved	yes	Uses the corresponding general relation theorem.
+2026-12-08T03:11:08Z	semanticPrimitivesProps.shape_val_rel_list_to_v	proved	no	Checked with the local Forall₂ declaration.
+2026-12-08T03:11:08Z	semanticPrimitivesProps.store_assign_OPTREL_sv_rel	proved	no	Checked with the local Forall₂ declaration.
+2026-12-08T03:11:08Z	semanticPrimitivesProps.LIST_REL_sv_rel_store_assign	proved	no	Checked with the local Forall₂ declaration.
+2026-12-08T03:11:08Z	semanticPrimitivesProps.simple_val_rel_unsafe_index_bound	proved	no	Checked with the local Forall₂ declaration.
+2026-12-08T03:11:08Z	semanticPrimitivesProps.shape_val_rel_unsafe_index_bound	proved	no	Checked with the local Forall₂ declaration.
+2026-12-08T03:11:08Z	semanticPrimitivesProps.simple_val_rel_index_witness_length	proved	no	Checked with the local Forall₂ declaration.
+2026-12-08T03:11:08Z	semanticPrimitivesProps.shape_val_rel_index_witness_length	proved	no	Checked with the local Forall₂ declaration.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.Boolv_11	refuted	no	Exact negation checked as Refuted.Boolv_11 in CakeML/Aux/M1PartB/Boolv.lean.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.pmatch_append	unproved	no	The recursive list-pattern case still needs the accumulator append law.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.pmatch_extend	unproved	no	The binding-prefix witness is missing for nested patterns.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.pmatch_nsAppend	unproved	no	Successful matches and nonmatches still need joint preservation under namespace extension.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.pmatch_acc	unproved	no	The reverse implication for matching with an appended accumulator remains open.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.do_app_cases	unproved	no	The opcode-by-opcode equivalence with the expanded disjunction remains open.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.do_app_NONE_ffi	unproved	no	Failure preservation across FFI states remains open.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.do_app_SOME_ffi_same	unproved	no	Successful primitive calls still need a proof of FFI-state replacement.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.do_app_ffi_unchanged	unproved	no	The non-FFI opcode cases still need the FFI projection invariant.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.do_app_ffi_changed	unproved	no	The changed-state case still needs the external call and event witnesses.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.do_app_not_timeout	unproved	no	The primitive abort cases still need timeout exclusion.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.do_app_type_error	unproved	no	State preservation on primitive abort remains open.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.check_exp_constructors_nsAll2	unproved	no	Constructor-check preservation still needs induction over nested expressions.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.sv_rel_O	unproved	no	Factoring related arrays through an intermediate list remains open.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.do_eq_sym	unproved	no	The mutual symmetry proof for values and value lists remains open.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.do_eq_trans	unproved	no	The mutual transitivity proof for three values or lists remains open.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.simple_val_rel_do_eq	unproved	no	Agreement with self-comparison remains open for recursive values.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.simple_val_rel_do_eq_2	unproved	no	The two-pair equality simulation remains open.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.vr_v_to_char_list	unproved	no	Character decoding still needs preservation through related lists.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.LIST_REL_vr_vs_to_string	unproved	no	String decoding still needs agreement for related list elements.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.vr_v_to_list	unproved	no	The recursive decoder still needs a proof relating both optional results.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.simple_val_rel_do_test	unproved	no	The primitive test cases still need comparison preservation.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.simple_val_rel_bad_thunk_update	unproved	no	The thunk validity check still needs transport across related stores.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.simple_val_rel_thunk_op	unproved	no	The thunk branches still need related result and store witnesses.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.simple_val_rel_unsafe_index_ops	unproved	no	The arithmetic and test branches still need a proof for related integer operands.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.simple_val_rel_do_compare	unproved	no	Comparison preservation still needs mutual induction on values and lists.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.simple_val_rel_do_app_rev_NONE	unproved	no	Failure simulation remains open across the primitive opcodes.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.simple_val_rel_rewrites	refuted	no	Exact negation checked as Refuted.simple_val_rel_rewrites in CakeML/Aux/M1PartB/Boolv.lean.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.simple_val_rel_list_to_v	unproved	no	The converse relating constructed list values to their elements remains open.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.simple_val_rel_do_app_rev_SOME	unproved	no	Successful primitive simulation still needs related result and store witnesses.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.shape_val_rel_do_eq	unproved	no	Equality preservation remains open for the recursive shape cases.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.shape_val_rel_do_compare	unproved	no	Comparison preservation remains open for shape-related values and lists.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.shape_val_rel_do_test	unproved	no	Successful primitive tests still need transport along the shape relation.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.shape_val_rel_v_to_list	unproved	no	The recursive list decoder still needs a related output witness.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.shape_val_rel_v_to_char_list	unproved	no	Character-list decoding still needs transport along the shape relation.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.shape_val_rel_vs_to_string	unproved	no	String decoding still needs transport along the shape relation.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.shape_val_rel_bad_thunk_update	unproved	no	The shape-based thunk validity argument remains open.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.shape_val_rel_thunk_op	unproved	no	The forward simulation of thunk operations remains open.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.shape_val_rel_unsafe_index_ops	unproved	no	The primitive index operations still need shape-related operand cases.
+2026-12-08T03:30:51Z	semanticPrimitivesProps.shape_val_rel_do_app	unproved	no	The forward simulation of primitive application remains open.
+2026-12-08T03:30:51Z	typeSound.list_rel_flat	proved	no	Lean dependency audit on the complete concatenated source.
+2026-12-08T03:30:51Z	typeSound.EVERY_LIST_REL_local	proved	no	Lean dependency audit on the complete concatenated source.
+2026-12-08T03:30:51Z	typeSound.prim_canonical_values_thm	unproved	no	The primitive canonical-forms proof still needs inversion of value typing.
+2026-12-08T03:30:51Z	typeSound.has_lists_v_to_list	unproved	no	Decoding a typed list still needs typed element and character witnesses.
+2026-12-08T03:30:51Z	typeSound.ctor_canonical_values_thm	unproved	no	The constructor and stamp cases still need typing inversion.
+2026-12-08T03:30:51Z	typeSound.eq_same_type	unproved	no	Excluding equality type errors still needs mutual value/list inversion.
+2026-12-08T03:30:51Z	typeSound.type_env_conv_thm	proved	no	Lean dependency audit on the complete concatenated source.
+2026-12-08T03:30:51Z	typeSound.type_recfun_env_help	unproved	no	The typing derivation still needs alignment with the recursive closure bindings.
+2026-12-08T03:30:51Z	typeSound.type_recfun_env	proved	yes	Lean dependency audit on the complete concatenated source.
+2026-12-08T03:30:51Z	typeSound.type_v_Boolv	proved	no	Lean dependency audit on the complete concatenated source.
+2026-12-08T03:30:51Z	typeSound.opapp_type_sound	unproved	no	The closure cases still need a typed function-body witness.
+2026-12-08T03:30:51Z	typeSound.store_assign_type_sound	unproved	no	Preservation of store typing across assignment remains open.
+2026-12-08T03:30:51Z	typeSound.store_alloc_type_sound	unproved	no	Allocation still needs a store-type extension and fresh lookup witness.
+2026-12-08T03:30:51Z	typeSound.type_v_list_to_v	proved	no	Lean dependency audit on the complete concatenated source.
+2026-12-08T03:30:51Z	typeSound.type_v_list_to_v_APPEND	unproved	no	Typing concatenated list values remains open.
+2026-12-08T03:30:51Z	typeSound.prim_canonical_Boolv_thm	proved	yes	Lean dependency audit on the complete concatenated source.
+2026-12-08T03:30:51Z	typeSound.prim_canonical_Boolv_cases	proved	yes	Lean dependency audit on the complete concatenated source.
+2026-12-08T03:30:51Z	typeSound.op_type_sound	unproved	no	The typed result and store witnesses remain open across primitive opcodes.
+2026-12-08T03:30:51Z	typeSound.build_conv_type_sound	unproved	no	Constructor instantiation still needs the substituted argument typing proof.
+2026-12-08T03:30:51Z	typeSound.pat_type_sound	unproved	no	The mutual pattern proof still needs typed output bindings.
+2026-12-08T03:30:51Z	typeSound.lookup_var_sound	unproved	no	Variable lookup still needs the instantiated value-typing witness.
+2026-12-08T03:30:51Z	typeSound.EVERY_REPLICATE	proved	no	Lean dependency audit on the complete concatenated source.
+2026-12-08T03:30:51Z	typeSound.EVERY_LIST_REL	proved	no	Lean dependency audit on the complete concatenated source.
+2026-12-08T03:30:51Z	typeSound.type_all_env_extend	proved	yes	Lean dependency audit on the complete concatenated source.
+2026-12-08T03:30:51Z	typeSound.type_v_nsAll2_before_open	proved	yes	Lean dependency audit on the complete concatenated source.
+2026-12-08T03:30:51Z	typeSound.type_all_env_before_open	proved	yes	Lean dependency audit on the complete concatenated source.
+2026-12-08T03:30:51Z	typeSound.type_all_env_open_mask	proved	yes	Lean dependency audit on the complete concatenated source.
+2026-12-08T03:30:51Z	typeSound.type_v_t_of_check_type	proved	yes	Lean dependency audit on the complete concatenated source.
+2026-12-08T03:30:51Z	typeSound.shape_type_sound	unproved	no	The mutual proof from shape typing to successful runtime checks remains open.
+2026-12-08T03:30:51Z	typeSound.exp_type_sound	unproved	no	The evaluator induction still needs expression-level preservation.
+2026-12-08T03:30:51Z	typeSound.build_tdefs_build_tenv	unproved	no	The generated constructor namespaces still need a lookup correspondence.
+2026-12-08T03:30:51Z	typeSound.type_sound_invariant_union	proved	no	Lean dependency audit on the complete concatenated source.
+2026-12-08T03:30:51Z	typeSound.dopen_type_sound_invariant	proved	yes	Lean dependency audit on the complete concatenated source.
+2026-12-08T03:30:51Z	typeSound.type_e_con_check	unproved	no	The mutual typing induction still needs constructor checks for expressions and function bodies.
+2026-12-08T03:30:51Z	typeSound.datatype_allocation_type_sound	unproved	no	The allocated constructor map still needs its signature and invariant proofs.
+2026-12-08T03:30:51Z	typeSound.datatype_allocation_type_sound_retarget	proved	yes	Lean dependency audit on the complete concatenated source.
+2026-12-08T03:30:51Z	typeSound.type_all_env_module	proved	yes	Lean dependency audit on the complete concatenated source.
+2026-12-08T03:30:51Z	typeSound.decs_type_sound_no_check	unproved	no	Declaration evaluation still needs the store and constructor-map invariants.
+2026-12-08T03:30:51Z	typeSound.decs_type_sound	proved	yes	Lean dependency audit on the complete concatenated source.
+2026-12-08T03:30:51Z	typeSound.semantics_type_sound	proved	yes	Lean dependency audit on the complete concatenated source.
+2026-12-08T03:44:59Z	semanticPrimitivesProps.simple_val_rel_do_eq_2	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:44:59Z	semanticPrimitivesProps.simple_val_rel_do_compare	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:44:59Z	semanticPrimitivesProps.shape_val_rel_do_eq	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:44:59Z	semanticPrimitivesProps.shape_val_rel_do_compare	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:44:59Z	semanticPrimitivesProps.simple_val_rel_do_eq	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:44:59Z	semanticPrimitivesProps.vr_v_to_char_list	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:44:59Z	semanticPrimitivesProps.LIST_REL_vr_vs_to_string	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:44:59Z	semanticPrimitivesProps.vr_v_to_list	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:44:59Z	semanticPrimitivesProps.shape_val_rel_v_to_list	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:44:59Z	semanticPrimitivesProps.shape_val_rel_v_to_char_list	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:44:59Z	semanticPrimitivesProps.simple_val_rel_do_test	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:44:59Z	semanticPrimitivesProps.shape_val_rel_do_test	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:44:59Z	semanticPrimitivesProps.simple_val_rel_bad_thunk_update	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:44:59Z	semanticPrimitivesProps.simple_val_rel_unsafe_index_ops	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:44:59Z	semanticPrimitivesProps.shape_val_rel_bad_thunk_update	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:44:59Z	semanticPrimitivesProps.shape_val_rel_unsafe_index_ops	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:44:59Z	semanticPrimitivesProps.do_eq_sym	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:44:59Z	semanticPrimitivesProps.do_eq_trans	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:47:24Z	semanticPrimitivesProps.pmatch_append	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:47:24Z	semanticPrimitivesProps.pmatch_extend	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:47:24Z	semanticPrimitivesProps.pmatch_nsAppend	proved	yes	Uses namespaceProps.nsLookup_nsAppend_some.
+2026-12-08T03:47:24Z	semanticPrimitivesProps.pmatch_acc	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:55:57Z	typeSound.prim_canonical_values_thm	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:55:57Z	typeSound.store_alloc_type_sound	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:55:57Z	typeSound.type_v_list_to_v_APPEND	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:55:57Z	typeSound.has_lists_v_to_list	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:55:57Z	typeSound.ctor_canonical_values_thm	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T03:55:57Z	typeSound.build_conv_type_sound	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T04:00:28Z	typeSound.lookup_var_sound	proved	yes	Uses the lookup and type substitution lemmas in TypeSysProps.
+2026-12-08T04:00:28Z	typeSound.type_recfun_env_help	proved	no	Offline Lean 4.28 source check and axiom audit.
+2026-12-08T04:00:28Z	typeSound.opapp_type_sound	proved	yes	Uses namespace binding, recursive function lookup and typing lemmas.
+2026-12-08T04:13:24Z	semanticPrimitivesProps.do_app_NONE_ffi	proved	yes	Uses do_app_cases for non-FFI transport and the external-call specification. Full Lake build passed.
+2026-12-08T04:13:24Z	semanticPrimitivesProps.do_app_SOME_ffi_same	proved	yes	Uses do_app_cases. A successful nonempty external call appends an event. Full Lake build passed.
+2026-12-08T04:13:24Z	typeSound.shape_type_sound	proved	yes	Uses pattern soundness, pattern-list lengths and primitive canonical forms. Full Lake build passed.
+2026-12-08T04:13:24Z	typeSound.type_e_con_check	proved	yes	Uses the namespace opening, flipping and append lemmas in the expression typing induction. Full Lake build passed.
+2026-12-08T04:14:53Z	typeSound.build_tdefs_build_tenv	proved	yes	Uses mem_type_def_to_ctMap and the namespace append and association-list lemmas. Full Lake build passed.
+2026-12-08T04:16:29Z	typeSound.pat_type_sound	proved	yes	Mutual proof over patterns and lists. Uses type_ps_length and type_v_weakening. Full Lake build passed.
+2026-12-08T04:23:02Z	semanticPrimitivesProps.vr_v_to_list_NONE	proved	no	Verified installed project proof and transitive dependencies with Lake and #print axioms.
+2026-12-08T04:23:02Z	semanticPrimitivesProps.vr_v_to_list_SOME	proved	no	Verified installed project proof and transitive dependencies with Lake and #print axioms.
+2026-12-08T04:23:02Z	semanticPrimitivesProps.simple_val_rel_thunk_op_NONE	proved	no	Verified installed project proof and transitive dependencies with Lake and #print axioms.
+2026-12-08T04:23:02Z	semanticPrimitivesProps.simple_val_rel_thunk_op_SOME	proved	no	Verified installed project proof and transitive dependencies with Lake and #print axioms.
+2026-12-08T04:23:02Z	semanticPrimitivesProps.shape_val_rel_do_eq_eq	proved	no	Verified installed project proof and transitive dependencies with Lake and #print axioms.
+2026-12-08T04:23:02Z	semanticPrimitivesProps.do_app_ffi_unchanged	proved	yes	Verified installed project proof and transitive dependencies with Lake and #print axioms.
+2026-12-08T04:23:02Z	semanticPrimitivesProps.do_app_ffi_changed	proved	yes	Verified installed project proof and transitive dependencies with Lake and #print axioms.
+2026-12-08T04:23:02Z	semanticPrimitivesProps.do_app_not_timeout	proved	yes	Verified installed project proof and transitive dependencies with Lake and #print axioms.
+2026-12-08T04:23:02Z	semanticPrimitivesProps.do_app_type_error	proved	yes	Verified installed project proof and transitive dependencies with Lake and #print axioms.
+2026-12-08T04:23:02Z	semanticPrimitivesProps.check_exp_constructors_nsAll2	proved	yes	Verified installed project proof and transitive dependencies with Lake and #print axioms.
+2026-12-08T04:23:02Z	semanticPrimitivesProps.sv_rel_O	proved	no	Verified installed project proof and transitive dependencies with Lake and #print axioms.
+2026-12-08T04:23:02Z	semanticPrimitivesProps.simple_val_rel_thunk_op	proved	no	Verified installed project proof and transitive dependencies with Lake and #print axioms.
+2026-12-08T04:23:02Z	semanticPrimitivesProps.simple_val_rel_list_to_v	proved	no	Verified installed project proof and transitive dependencies with Lake and #print axioms.
+2026-12-08T04:23:02Z	semanticPrimitivesProps.shape_val_rel_vs_to_string	proved	no	Verified installed project proof and transitive dependencies with Lake and #print axioms.
+2026-12-08T04:23:02Z	semanticPrimitivesProps.shape_val_rel_thunk_op	proved	no	Verified installed project proof and transitive dependencies with Lake and #print axioms.
+2026-12-08T04:23:02Z	typeSound.eq_same_type	proved	no	Verified installed project proof and transitive dependencies with Lake and #print axioms.
+2026-12-08T04:23:02Z	typeSound.type_recfun_env	proved	no	Verified installed project proof and transitive dependencies with Lake and #print axioms.
+2026-12-08T04:23:02Z	typeSound.store_assign_type_sound	proved	no	Verified installed project proof and transitive dependencies with Lake and #print axioms.
+2026-12-08T04:23:02Z	typeSound.prim_canonical_Boolv_thm	proved	no	Verified installed project proof and transitive dependencies with Lake and #print axioms.
+2026-12-08T04:23:02Z	typeSound.prim_canonical_Boolv_cases	proved	no	Verified installed project proof and transitive dependencies with Lake and #print axioms.
+2026-12-08T04:23:02Z	typeSound.type_v_t_of_check_type	proved	no	Verified installed project proof and transitive dependencies with Lake and #print axioms.
+2026-12-08T04:23:02Z	typeSound.datatype_allocation_type_sound	proved	yes	Uses constructor-map membership, signature preservation, namespace and weakening lemmas. Full Lake build passed.
+2026-12-08T04:24:47Z	semanticPrimitivesProps.pmatch_nsAppend_No_match	proved	no	Namespace lookup preservation proved directly. Full build and transitive axiom audit passed.
+2026-12-08T04:24:47Z	semanticPrimitivesProps.pmatch_nsAppend_Match	proved	no	Namespace lookup preservation proved directly. Full build and transitive axiom audit passed.
+2026-12-08T04:24:47Z	semanticPrimitivesProps.pmatch_nsAppend	proved	no	Namespace lookup preservation proved directly. Full build and transitive axiom audit passed.
+2026-12-08T04:41:45Z	semanticPrimitivesProps.simple_val_rel_do_app_rev_NONE	proved	no	Checked opcode simulation and transitive axioms in the built module.
+2026-12-08T04:41:45Z	semanticPrimitivesProps.simple_val_rel_do_app_rev_SOME	proved	no	Checked opcode simulation and transitive axioms in the built module.
+2026-12-08T04:41:45Z	semanticPrimitivesProps.shape_val_rel_do_app	proved	no	Checked opcode simulation and transitive axioms in the built module.
+2026-12-08T04:52:21Z	semanticPrimitivesProps.do_app_cases	proved	no	All opcode cases checked against do_app. The built theorem has no placeholder dependency.
+2026-12-08T05:00:54Z	typeSound.op_type_sound	proved	yes	Built TypeSound and audited the theorem. Primitive comparison uses the imported do_compare_eq_iff.
+2026-12-08T05:00:54Z	semanticPrimitivesProps.do_app_ffi_unchanged	proved	no	Reaudited after proving do_app_cases.
+2026-12-08T05:00:54Z	semanticPrimitivesProps.do_app_ffi_changed	proved	no	Reaudited after proving do_app_cases.
+2026-12-08T05:00:54Z	semanticPrimitivesProps.do_app_not_timeout	proved	no	Reaudited after proving do_app_cases.
+2026-12-08T05:00:54Z	semanticPrimitivesProps.do_app_type_error	proved	no	Reaudited after proving do_app_cases.
+2026-12-08T05:05:51Z	typeSound.decs_type_sound_no_check	proved	yes	Declaration induction checked, including exception allocation and signature preservation. Uses expression soundness and imported lemmas.
+2026-12-08T05:15:13Z	typeSound.exp_type_sound	proved	yes	Mutual evaluator induction checked in the target module. Uses imported typing and weakening lemmas with transitive placeholder dependencies.

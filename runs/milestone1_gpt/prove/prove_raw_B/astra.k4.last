@@ -1,0 +1,10 @@
+Across the six assigned files, **274 theorems are proved and 2 are refuted**. The full `lake build` passed all 46 jobs. No new proof was needed this run.
+
+The two remaining `sorry` declarations are the refuted statements. Lean verified that each existing refutation proves the exact negation of the frozen statement, without depending on `sorryAx`.
+
+- `semanticPrimitivesProps.Boolv_11` — The final `↔ b2` falls outside the quantifier. Instantiating the resulting implicit proposition with `True` and both Boolean arguments with `False` makes reflexivity imply `False`.
+- `semanticPrimitivesProps.simple_val_rel_rewrites` — Its Boolean clause has the same scope issue. The counterexample uses a simple value relation that relates `Boolv False` to itself, making that clause imply `False`.
+
+Both counterexamples are in [Boolv.lean](./lean/CakeML/Aux/M1PartB/Boolv.lean). No other assigned theorem remains open or is suspected false.
+
+RUN COMPLETE

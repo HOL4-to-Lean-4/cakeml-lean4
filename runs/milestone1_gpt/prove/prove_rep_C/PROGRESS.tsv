@@ -1,0 +1,290 @@
+2026-12-08T04:10:25Z	namespaceProps.mk_id_11	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.id_to_mods_mk_id	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.id_to_namemods_mk_id	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.mk_id_surj	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.mk_id_thm	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsAll_mono	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsSub_mono	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsSub_mono2	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsAll2_mono	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsLookup_nsEmpty	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsLookupMod_nsEmpty	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsOpen_nil	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsOpen_cons	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsOpen_eq_some	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsLookupMod_append	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsLookup_after_nsLookupMod	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsLookupMod_after_nsLookupMod	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsAll_after_nsLookupMod	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsLookup_after_nsOpen	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsLookupMod_after_nsOpen	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsAll_after_nsOpen	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsOpen_some_from_same_mod_domain	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsAll2_flip	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsAll2_before_nsOpen	proved	yes	Uses nsAll2_after_nsOpen
+2026-12-08T04:10:25Z	namespaceProps.nsAppend_nsEmpty	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.alist_to_ns_nil	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsSub_nsEmpty	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsAll_nsEmpty	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsAll2_nsEmpty	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsDom_nsEmpty	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsDomMod_nsEmpty	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsMap_nsEmpty	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsBind_nsEmpty	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsLookup_Bind_v_some	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.alist_to_ns_cons	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsAppend_nsBind	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsAppend_alist_to_ns	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsAppend_assoc	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsLookup_nsBind	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsAppend_nsSing	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsLookup_nsSing	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsAll_nsSing	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsMap_nsSing	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsLookupMod_nsSing	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsBind_11	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsDom_nsSing	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsDomMod_nsBind	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsDomMod_nsSing	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsLookupMod_alist_to_ns	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.alist_to_ns_11	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsLookup_alist_to_ns_some	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsLookup_alist_to_ns_none	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsLookup_nsLift	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsLookupMod_nsLift	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsLookup_nsLift_append	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsAppend_to_nsBindList	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.eALL_T	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsLookup_nsAll	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsAll_nsAppend	proved	yes	Uses nsLookup_nsAppend_some
+2026-12-08T04:10:25Z	namespaceProps.nsAll_nsBind	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsAll_nsOptBind	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsAll_nsAppend_left	proved	yes	Uses nsLookup_nsAppend_some
+2026-12-08T04:10:25Z	namespaceProps.nsSub_refl	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.alist_rel_restr_thm	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsMap_alist_to_ns	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsMap_nsAppend	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsOpen_nsMap	proved	yes	Uses nsLookupMod_nsMap
+2026-12-08T04:10:25Z	namespaceProps.nsLift_nsMap	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsLookup_nsDom	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsDomMod_alist_to_ns	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.«lemma»	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsBindList_clauses	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsBindList_append	proved	no	Checked by Lake
+2026-12-08T04:10:25Z	namespaceProps.nsBindList_long_lookup	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsAll2_after_nsOpen	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsAll2_nsSing	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsDom_nsBind	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsLookup_to_nsLookupMod	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsDom_alist_to_ns	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsLookup_nsAppend_none	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsLookup_nsAppend_some	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsLookupMod_nsAppend_none	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsLookupMod_nsAppend_some	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsAll_alist_to_ns	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsAll_nsLift	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsSub_conj	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsSub_nsBind	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsSub_nsAppend2	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.alistSub_cong	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsLookup_FOLDR_nsLift	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsAll2_conj	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsAll2_nsLookup1	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsAll2_nsLookup2	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsAll2_nsLookup_none	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsAll2_nsBind	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsAll2_nsBindList	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsAll2_alist_to_ns	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsLookupMod_nsMap	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsLookup_nsMap	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsAll_nsMap	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsSub_nsMap	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsDom_nsLift	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsDomMod_nsLift	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsBindList_short_lookup	proved	no	Checked by Lake
+2026-12-08T04:13:17Z	namespaceProps.nsBindList_global_bind_commute_lookup	proved	no	Checked by Lake
+2026-12-08T04:16:06Z	namespaceProps.nsDom_nsAppend_alist	proved	no	Checked by Lake
+2026-12-08T04:16:06Z	namespaceProps.nsSub_nsAppend_lift	proved	no	Checked by Lake
+2026-12-08T04:16:06Z	namespaceProps.nsLookup_FOLDR_nsLift_some	proved	no	Checked by Lake
+2026-12-08T04:16:06Z	namespaceProps.nsLookupMod_FOLDR_nsLift_none	proved	no	Checked by Lake
+2026-12-08T04:16:06Z	namespaceProps.nsAll2_nsAppend	proved	no	Checked by Lake
+2026-12-08T04:16:06Z	namespaceProps.nsAll2_nsLift	proved	no	Checked by Lake
+2026-12-08T04:16:06Z	namespaceProps.nsMap_compose	proved	no	Checked by Lake
+2026-12-08T04:16:06Z	namespaceProps.nsMap_I	proved	no	Checked by Lake
+2026-12-08T04:16:06Z	namespaceProps.nsDom_nsAppend_equal	proved	no	Checked by Lake
+2026-12-08T04:16:06Z	namespaceProps.nsDom_nsAppend_flat	proved	no	Checked by Lake
+2026-12-08T04:16:06Z	namespaceProps.nsDomMod_nsAppend_flat	proved	no	Checked by Lake
+2026-12-08T04:16:06Z	namespaceProps.nsBindList_LIST_REL_lookup	proved	no	Checked by Lake
+2026-12-08T04:16:06Z	namespaceProps.ALOOKUP_LIST_REL_OPTREL	proved	no	Checked by Lake
+2026-12-08T04:16:06Z	namespaceProps.namespace_lookup_self_rel	proved	no	Checked by Lake
+2026-12-08T04:16:06Z	namespaceProps.nsLookup_namespaceSET3	proved	no	Checked by Lake
+2026-12-08T04:18:03Z	cmlPtreeConversion.detuplify_pmatch	proved	no	Checked by Lake
+2026-12-08T04:18:03Z	cmlPtreeConversion.ptree_Plist_thm	proved	no	Checked by Lake
+2026-12-08T04:18:03Z	cmlPtreeConversion.dumb1	proved	no	Checked by Lake
+2026-12-08T04:18:03Z	cmlPtreeConversion.dumb2	proved	no	Checked by Lake
+2026-12-08T04:18:03Z	cmlPtreeConversion.ptree_ModPath_StructName	proved	no	Checked by Lake
+2026-12-08T04:18:03Z	cmlPtreeConversion.ptree_ModPath_LongidT	proved	no	Checked by Lake
+2026-12-08T04:18:03Z	cmlPtreeConversion.ptree_ModPath_nonempty	proved	no	Checked by Lake
+2026-12-08T04:19:52Z	weakening.weak_tenvE_refl	proved	no	Checked by Lake
+2026-12-08T04:19:52Z	weakening.weak_tenv_refl	proved	yes	Uses typeSysProps.deBruijn_subst_id
+2026-12-08T04:19:52Z	weakening.weakS_refl	proved	no	Checked by Lake
+2026-12-08T04:19:52Z	weakening.weakS_bind	proved	no	Checked by Lake
+2026-12-08T04:19:52Z	weakening.weak_tenvE_freevars	proved	yes	Uses typeSysProps.check_freevars_add
+2026-12-08T04:19:52Z	weakening.weak_tenvE_bind	proved	no	Checked by Lake
+2026-12-08T04:19:52Z	weakening.weak_tenvE_opt_bind	proved	no	Checked by Lake
+2026-12-08T04:19:52Z	weakening.weak_tenvE_bind_tvar	proved	no	Checked by Lake
+2026-12-08T04:19:52Z	weakening.weak_tenvE_bind_var_list	proved	no	Checked by Lake
+2026-12-08T04:19:52Z	weakening.eLookupC_weak	proved	no	Checked by Lake
+2026-12-08T04:19:52Z	weakening.eLookupV_weak	proved	no	Checked by Lake
+2026-12-08T04:19:52Z	weakening.weak_ns_mods_refl	proved	no	Checked by Lake
+2026-12-08T04:19:52Z	weakening.weak_ns_mods_nsAppend	proved	no	Checked by Lake
+2026-12-08T04:19:52Z	weakening.weak_ns_mods_open	proved	no	Checked by Lake
+2026-12-08T04:19:52Z	weakening.nsSub_nsAppend_same_domain	proved	no	Checked by Lake
+2026-12-08T04:19:52Z	weakening.weak_extend_same_domain	proved	no	Checked by Lake
+2026-12-08T04:19:52Z	weakening.weak_tenvE_mask	proved	yes	Uses typeSystem.tveLookup_tveMask and num_tvs_tveMask
+2026-12-08T04:19:52Z	weakening.type_e_weakening	proved	yes	Uses type_e_weakening_lem
+2026-12-08T04:19:52Z	weakening.gt_0	proved	no	Checked by Lake
+2026-12-08T04:19:52Z	weakening.weak_ctMap_lookup	proved	no	Checked by Lake
+2026-12-08T04:19:52Z	weakening.weakCT_refl	proved	no	Checked by Lake
+2026-12-08T04:19:52Z	weakening.weakCT_trans	proved	no	Checked by Lake
+2026-12-08T04:19:52Z	weakening.disjoint_env_weakCT	proved	no	Checked by Lake
+2026-12-08T04:19:52Z	weakening.weakCT2	proved	no	Checked by Lake
+2026-12-08T04:19:52Z	weakening.type_tenv_ctor_weakening	proved	no	Checked by Lake
+2026-12-08T04:19:52Z	weakening.type_tenv_val_weakening_lemma	proved	no	Checked by Lake
+2026-12-08T04:19:52Z	weakening.remove_lambda_prod	proved	no	Checked by Lake
+2026-12-08T04:19:52Z	weakening.type_all_env_weakening	proved	yes	Uses type_v_weakening
+2026-12-08T04:19:52Z	weakening.type_sv_weakening	proved	yes	Uses type_v_weakening
+2026-12-08T04:19:52Z	weakening.type_s_weakening	proved	yes	Uses type_sv_weakening
+2026-12-08T04:19:52Z	weakening.weak_tenv_extend_dec_tenv	proved	yes	Uses weak_tenv_refl
+2026-12-08T04:19:52Z	weakening.weak_extend_dec_tenv	proved	yes	Uses weak_tenv_refl
+2026-12-08T04:20:36Z	primSemEnv.prim_sem_env_eq	proved	yes	Uses evaluate.evaluate_decs_def
+2026-12-08T04:23:28Z	evaluateProps.evaluate_no_ptr_eq_preserves_oracle	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.evaluate_no_ptr_eq_with_oracle	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.call_FFI_LENGTH	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.call_FFI_rel_consts	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.RTC_call_FFI_rel_consts	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.io_events_mono_refl	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.io_events_mono_trans	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.io_events_mono_antisym	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.call_FFI_rel_io_events_mono	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.do_eval_res_ffi	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.do_eval_res_with_ffi	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.evaluate_call_FFI_rel_imp	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.evaluate_decs_call_FFI_rel	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.evaluate_decs_call_FFI_rel_imp	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.do_app_io_events_mono	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.evaluate_io_events_mono	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.evaluate_io_events_mono_imp	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.is_clock_io_mono_cong	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.is_clock_io_mono_return	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.is_clock_io_mono_err	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.pair_CASE_eq_forall	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.dec_inc_clock	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.is_clock_io_mono_acc_safe	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.is_clock_io_mono_if_safe	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.is_clock_io_mono_option_case_safe	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.is_clock_io_mono_match_case_safe	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.is_clock_io_mono_match_case_pair_safe	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.is_clock_io_mono_evaluate_decs	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.is_clock_io_mono_extra	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.is_clock_io_mono_extra_mono	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.evaluate_add_to_clock	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.evaluate_match_add_to_clock	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.list_result_eq_Rval	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.list_result_eq_Rerr	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.result_rel_list_result	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.list_result_inj	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.evaluate_nil	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.evaluate_sing	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.evaluate_decs_nil	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.evaluate_match_list_result	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.evaluate_decs_add_to_clock	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.add_lemma	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.with_clock_ffi	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.evaluate_add_to_clock_io_events_mono	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.evaluate_decs_add_to_clock_io_events_mono	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.evaluate_decs_ffi_mono_clock	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.evaluate_next_type_stamp_mono	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.evaluate_next_exn_stamp_mono	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.do_eval_res_stamps	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.evaluate_set_clock	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.evaluate_decs_set_clock	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.evaluate_minimal_clock	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.evaluate_match_minimal_clock	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.can_pmatch_all_EVERY	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.same_type_trans	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.evaluate_refs_length_mono	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.combine_dec_result_eq_Rerr	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.do_eval_NONE	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.same_type_sym	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.do_app_ffi_mono	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.Apps_append	proved	no	Checked by Lake
+2026-12-08T04:23:28Z	evaluateProps.evaluate_constant_list	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.evaluate_known_value_list	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:23:28Z	evaluateProps.do_eval_res_clock	proved	no	Checked by Lake
+2026-12-08T04:26:40Z	evaluateProps.do_app_call_FFI_rel	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:26:40Z	evaluateProps.is_clock_io_mono_do_eval_res	proved	no	Checked by Lake
+2026-12-08T04:26:40Z	evaluateProps.evaluate_cons	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:26:40Z	evaluateProps.evaluate_append	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:26:40Z	evaluateProps.evaluate_decs_cons	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:26:40Z	evaluateProps.evaluate_decs_append	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:26:40Z	evaluateProps.evaluate_case_eqs	proved	no	Checked by Lake
+2026-12-08T04:26:40Z	evaluateProps.evaluate_App_PtrEq	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:26:40Z	evaluateProps.ptr_eq_sound	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:26:40Z	evaluateProps.call_FFI_return_unchanged	proved	no	Checked by Lake
+2026-12-08T04:26:40Z	evaluateProps.do_app_ffi_unchanged	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:26:40Z	evaluateProps.is_clock_io_mono_set_clock	proved	no	Checked by Lake
+2026-12-08T04:26:40Z	evaluateProps.is_clock_io_mono_minimal	proved	no	Checked by Lake
+2026-12-08T04:26:40Z	evaluateProps.evaluate_set_init_clock	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:26:40Z	evaluateProps.evaluate_add_history	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:26:40Z	evaluateProps.evaluate_let_known_value	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:26:40Z	evaluateProps.evaluate_letrec_duplicate	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:26:40Z	evaluateProps.evaluate_letrec_distinct	proved	yes	Uses project lemmas with sorryAx (verified by #print axioms)
+2026-12-08T04:28:12Z	weakening.weak_tenvE_bind_tvar2	proved	yes	Uses typeSysProps.tveLookup_no_tvs
+2026-12-08T04:28:12Z	weakening.weak_open_tenv	proved	no	Checked by Lake
+2026-12-08T04:28:12Z	weakening.weak_open_tenv_exists	proved	no	Checked by Lake
+2026-12-08T04:28:12Z	weakening.type_p_weakening	proved	yes	Uses typeSysProps.check_freevars_add
+2026-12-08T04:28:12Z	weakening.type_shape_weakening	proved	yes	Uses type_p_weakening
+2026-12-08T04:31:59Z	evaluateProps.evaluate_length	proved	yes	Uses evaluate.evaluate_ind and evaluate.evaluate_def
+2026-12-08T04:31:59Z	evaluateProps.evaluate_decs_clock_determ	proved	yes	Uses is_clock_io_mono_evaluate_decs
+2026-12-08T04:31:59Z	evaluateProps.pmatch_not_type_error_EQ	proved	no	Checked by Lake
+2026-12-08T04:31:59Z	evaluateProps.evaluate_Apps_Rerr	proved	yes	Uses evaluate_def and evaluate_cons
+2026-12-08T04:31:59Z	evaluateProps.evaluate_Apps_f_err	proved	yes	Uses evaluate_def and evaluate_cons
+2026-12-08T04:34:40Z	cmlPtreeConversion.ptree_Expr_pevaled	proved	yes	Uses ptree_Expr_def'
+2026-12-08T04:34:40Z	cmlPtreeConversion.ptree_Expr_others	proved	yes	Uses ptree_Expr_def'
+2026-12-08T04:35:41Z	weakening.type_v_weakening	proved	yes	Uses type_e_weakening and free-variable weakening
+2026-12-08T04:37:12Z	weakening.type_e_weakening_lem	proved	yes	Uses deBruijn_subst2, check_freevars_subst and preceding weakening lemmas
+2026-12-08T04:38:18Z	weakening.type_d_weakening	proved	yes	Uses type_d_tenv_ok_helper, extend_dec_tenv_ok and preceding weakening lemmas
+2026-12-08T04:43:18Z	evaluateProps.is_clock_io_mono_check	proved	no	Checked by Lake
+2026-12-08T04:43:18Z	evaluateProps.is_clock_io_mono_do_app_simple	proved	yes	Uses do_app_refs_length and do_app_io_events_mono
+2026-12-08T04:43:18Z	evaluateProps.evaluate_ffi_etc_intro	proved	yes	Uses evaluate_ffi_intro, evaluate_set_next_stamps and both no-eval simulations
+2026-12-08T04:58:36Z	evaluateProps.evaluate_call_FFI_rel	proved	yes	Uses full_evaluate_ind, evaluate_def, evaluate_decs_def and do_app_ffi_changed
+2026-12-08T04:58:36Z	evaluateProps.is_clock_io_mono_bind	proved	no	Checked by Lake
+2026-12-08T04:58:36Z	evaluateProps.do_app_refs_length	proved	yes	Uses semanticPrimitivesProps.do_app_cases
+2026-12-08T04:58:36Z	evaluateProps.do_app_SOME_ffi_same_oracle_state	proved	yes	Uses do_app_cases and do_app_SOME_ffi_same
+2026-12-08T04:58:36Z	evaluateProps.evaluate_Apps_Funs	proved	yes	Uses evaluate_def and evaluate_ind
+2026-12-08T04:58:36Z	evaluateProps.evaluate_Apps_Funs_timeout	proved	yes	Uses evaluate_def and evaluate_ind
+2026-12-08T04:58:36Z	evaluateProps.evaluate_Apps	proved	yes	Uses evaluate_def, evaluate_Apps_Funs and evaluate_Apps_Funs_timeout
+2026-12-08T05:01:58Z	primSemEnv.prim_type_sound_invariants	proved	yes	Uses prim_sem_env_eq (evaluate_decs_def)
+2026-12-08T05:20:44Z	evaluateProps.evaluate_no_ptr_eq	proved	yes	Uses evaluate_ind and evaluate_def
+2026-12-08T05:21:25Z	namespaceProps.nsAll2_before_nsOpen	proved	no	Updated after final #print axioms audit
+2026-12-08T05:21:25Z	namespaceProps.nsAll_nsAppend	proved	no	Updated after final #print axioms audit
+2026-12-08T05:21:25Z	namespaceProps.nsAll_nsAppend_left	proved	no	Updated after final #print axioms audit
+2026-12-08T05:21:25Z	namespaceProps.nsOpen_nsMap	proved	no	Updated after final #print axioms audit
+2026-12-08T05:21:25Z	cmlPtreeConversion.ptree_Pattern_pevaled	unproved	no	Nested pattern-parser recursion still needs a usable node equation.
+2026-12-08T05:21:25Z	cmlPtreeConversion.ptree_Expr_def'	unproved	no	The mutually recursive expression and declaration parsers still need their joint node equations.
+2026-12-08T05:21:25Z	evaluateProps.is_clock_io_mono_evaluate	unproved	no	The primitive clock laws still need to be composed over all evaluator branches.
+2026-12-08T05:21:25Z	evaluateProps.evaluate_set_next_stamps	unproved	no	The mutual induction still needs to propagate endpoint stamp equality through intermediate states.
+2026-12-08T05:21:25Z	evaluateProps.evaluate_ffi_intro	unproved	no	The replay proof still needs to propagate unchanged FFI state and the FFI-error exclusion through recursive calls.
+2026-12-08T05:21:25Z	evaluateProps.eval_no_eval_simulation	unproved	no	The induction still needs to replay non-type-error outcomes with the replacement eval state.
+2026-12-08T05:21:25Z	evaluateProps.eval_no_eval_oracle	unproved	no	Replay with a replacement eval oracle is still open in the evaluator’s thunk and dynamic-evaluation cases.
+2026-12-08T05:21:25Z	evaluateProps.evaluate_history_irrelevance	unproved	no	Primitive FFI history replacement is proved. The evaluator induction still needs to compose the event suffixes.
+2026-12-08T05:26:05Z	cmlPtreeConversion.ptree_Pattern_pevaled	proved	no	Uses the generated pattern-parser equation and case analysis on child lists and tokens.
+2026-12-08T05:28:12Z	cmlPtreeConversion.ptree_Expr_def'	refuted	no	Refuted.ptree_Expr_def' checks an application of two integer literals. Its parser omits the outer location annotation.
+2026-12-08T05:46:12Z	evaluateProps.eval_no_eval_oracle	proved	yes	Uses full_evaluate_ind, evaluate_def, and evaluate_decs_def.
+2026-12-08T05:50:57Z	evaluateProps.eval_no_eval_simulation	proved	yes	Uses full_evaluate_ind, evaluate_def, and evaluate_decs_def.
+2026-12-08T05:54:54Z	evaluateProps.evaluate_history_irrelevance	proved	yes	Lifts prefixing over evaluator calls, then replays the empty-history run. Uses evaluator equations and primitive FFI lemmas.
+2026-12-08T06:02:50Z	evaluateProps.evaluate_set_next_stamps	proved	yes	Uses full_evaluate_ind, evaluator equations, and stamp monotonicity from is_clock_io_mono_evaluate.
+2026-12-08T07:11:42Z	evaluateProps.is_clock_io_mono_evaluate	proved	yes	Composes clock laws for each branch of full_evaluate_ind using evaluate_def and evaluate_decs_def.
+2026-12-08T07:11:42Z	evaluateProps.evaluate_ffi_intro	proved	yes	Uses full_evaluate_ind, evaluator equations and primitive FFI replay. Event-history monotonicity forces intermediate FFI states to agree.
+2026-12-08T07:14:10Z	cmlPtreeConversion.ptree_Expr_pevaled	refuted	no	The nEapp clause requires an outer location annotation on an application of two integer literals. Refuted.ptree_Expr_pevaled checks the counterexample directly against the parser.

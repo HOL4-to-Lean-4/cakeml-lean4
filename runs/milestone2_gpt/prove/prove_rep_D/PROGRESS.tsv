@@ -1,0 +1,48 @@
+2026-12-08T08:51:38Z	holSyntaxLib.ALPHAVARS_REFL	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.ALPHAVARS_MEM	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.REV_ASSOCD_thm	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.REV_ASSOCD_ALOOKUP	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.PRIMED_INFINITE	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.REV_ASSOCD_FILTER	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.REV_ASSOCD_MEM	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.tyvar_inst_exists	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.RESULT_eq_suff	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.MEM_LIST_INSERT	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.MEM_LIST_UNION	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.MEM_FOLDR_LIST_UNION	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.LIST_UNION_NIL	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.set_LIST_UNION	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.LIST_UNION_NIL_2	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.LIST_UNION_same	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.ALL_DISTINCT_LIST_UNION	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.NOT_IS_CLASH_IS_RESULT	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.IS_CLASH_IMP	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.NOT_IS_CLASH_IMP	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.IS_RESULT_IMP	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.NOT_IS_RESULT_IMP_Clash	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.IS_RESULT_IMP_Result	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.NOT_IS_CLASH_IMP_Result	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.LENGTH_INORDER_INSERT	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.ALL_DISTINCT_INORDER_INSERT	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.ALL_DISTINCT_FOLDR_INORDER_INSERT	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.MEM_FOLDR_INORDER_INSERT	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.PERM_STRING_SORT	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.LENGTH_STRING_SORT	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.MEM_STRING_SORT	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.ALL_DISTINCT_STRING_SORT	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.STRING_SORT_SORTED	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.STRING_SORT_EQ	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.set_MAP_implode_STRING_SORT_MAP_explode	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.mlstring_sort_eq	proved	no	Checked by module build.
+2026-12-08T08:51:38Z	holSyntaxLib.mlstring_sort_nil	proved	no	Checked by module build.
+2026-12-08T08:53:27Z	holSoundness.binary_inference_rule	proved	yes	Uses MEM_term_union, EVERY_term_union, hypset_ok_term_union, term_ok_welltyped and termsem_aconv.
+2026-12-08T08:53:27Z	holSoundness.ASSUME_correct	proved	no	Directly from the definitions.
+2026-12-08T08:53:27Z	holSoundness.REFL_correct	proved	yes	Uses term_ok_equation, EQUATION_HAS_TYPE_BOOL, term_ok_welltyped, termsem_equation and boolean_eq_true.
+2026-12-08T08:53:27Z	holSoundness.EQ_MP_correct	proved	yes	Uses binary_inference_rule, typing lemmas, termsem_equation, boolean_eq_true and termsem_aconv.
+2026-12-08T08:53:27Z	holSoundness.MK_COMB_correct	proved	yes	Uses binary_inference_rule, WELLTYPED_CLAUSES, term_ok_equation and semantic equality.
+2026-12-08T08:53:27Z	holSoundness.proves_sound	proved	yes	Induction using the nine local inference-rule soundness lemmas; inherits their external dependencies.
+2026-12-08T08:55:25Z	holSoundness.ABS_correct	proved	yes	Uses termsem_frees, termsem_typesem, abstract_eq, typing lemmas and termsem_equation.
+2026-12-08T08:55:25Z	holSoundness.BETA_correct	proved	yes	Uses apply_abstract, termsem_typesem, typing lemmas and termsem_equation.
+2026-12-08T08:55:25Z	holSoundness.DEDUCT_ANTISYM_correct	proved	yes	Uses term union/removal, termsem_aconv, termsem_typesem, typesem_Bool, mem_two and semantic equality.
+2026-12-08T08:55:25Z	holSoundness.INST_correct	proved	yes	Uses term_image lemmas, term_ok_VSUBST, VSUBST_HAS_TYPE, termsem_VSUBST and termsem_typesem.
+2026-12-08T08:55:25Z	holSoundness.INST_TYPE_correct	proved	yes	Uses term_image lemmas, term_ok_INST, INST_HAS_TYPE, type_ok_TYPE_SUBST, typesem_TYPE_SUBST, typesem_inhabited and termsem_INST.

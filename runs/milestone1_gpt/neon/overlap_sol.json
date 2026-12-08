@@ -1,0 +1,981 @@
+{
+ "summary": {
+  "modules": [
+   "CakeML.Semantics.CmlPtreeConversion",
+   "CakeML.Semantics.FpSem",
+   "CakeML.Semantics.PrimTypes",
+   "CakeML.Semantics.Proofs.NamespaceProps",
+   "CakeML.Semantics.Proofs.TypeSound",
+   "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "CakeML.Semantics.Tokens",
+   "CakeML.Semantics.TypeSystem"
+  ],
+  "internal_listed": 18,
+  "counted": {
+   "neon": 50,
+   "opus": 41,
+   "astra": 42
+  },
+  "union": 50,
+  "neon&opus": {
+   "both": 41,
+   "only_neon": 9,
+   "only_opus": 0,
+   "chapman_estimate": 50.0
+  },
+  "neon&astra": {
+   "both": 42,
+   "only_neon": 8,
+   "only_astra": 0,
+   "chapman_estimate": 50.0
+  },
+  "opus&astra": {
+   "both": 33,
+   "only_opus": 8,
+   "only_astra": 9,
+   "chapman_estimate": 52.1
+  }
+ },
+ "rows": [
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "PCstate0_ABS",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C",
+    "astra": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "PCstate0_CONS",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C",
+    "astra": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "PCstate0_REP",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C",
+    "astra": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "let_dec_ABS",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C",
+    "astra": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "let_dec_CONS",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C",
+    "astra": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "let_dec_REP",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C",
+    "astra": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "mFUPD_HD",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_ConstructorName",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_Dconstructor",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_Eliteral",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_FQV",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_ModPath",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_ModPath_LongidT",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_ModPath_StructName",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_ModPath_nonempty",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_Op",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_OpID",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_OptTypEqn",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_PTbase",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_PType",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_Pattern",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_PbaseList1",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_Plist",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_Plist_thm",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_StructName",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_TbaseList",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_Tyop",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_Type",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_TypeList1",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_Typelist2",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_TyvarN",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_UQConstructorName",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_UQTyop",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "ptree_V",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "singleSymP",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "tokcheck",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.CmlPtreeConversion",
+   "declaration": "tokcheckl",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.FpSem",
+   "declaration": "fp_top_comp",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.Proofs.NamespaceProps",
+   "declaration": "alistSub_cong",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.Proofs.NamespaceProps",
+   "declaration": "nsAll2_nsLookup_none",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.Proofs.TypeSound",
+   "declaration": "nsAll2_add_tenvE_mask_append",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.Proofs.TypeSound",
+   "declaration": "nsLookupMod_add_tenvE_none",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.Proofs.TypeSound",
+   "declaration": "nsLookup_add_tenvE_mask_append",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.Proofs.TypeSound",
+   "declaration": "nsOpen_add_tenvE",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.Proofs.TypeSound",
+   "declaration": "type_ctor_nsAll2_before_open",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.Proofs.TypeSound",
+   "declaration": "type_env_conv_thm",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.Proofs.TypeSound",
+   "declaration": "type_v_nsAll2_before_open",
+   "found_by": [
+    "astra",
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "declaration": "add_tenvE",
+   "found_by": [
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "declaration": "consistent_ctMap",
+   "found_by": [
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "declaration": "ctMap_has_bools",
+   "found_by": [
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "declaration": "ctMap_has_exns",
+   "found_by": [
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "declaration": "store_t_ABS",
+   "found_by": [
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "declaration": "store_t_CONS",
+   "found_by": [
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "declaration": "store_t_REP",
+   "found_by": [
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "declaration": "tenv_abbrev_ok",
+   "found_by": [
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "declaration": "tenv_ctor_ok",
+   "found_by": [
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "declaration": "tenv_val_ok",
+   "found_by": [
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "declaration": "type_ctor",
+   "found_by": [
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.Tokens",
+   "declaration": "path_CONS",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C",
+    "astra": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.Tokens",
+   "declaration": "token_ABS",
+   "found_by": [
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.Tokens",
+   "declaration": "token_CONS",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C",
+    "astra": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.Tokens",
+   "declaration": "token_REP",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C",
+    "astra": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.TypeSystem",
+   "declaration": "build_ctor_tenv",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "astra": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.TypeSystem",
+   "declaration": "t_CONS",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C",
+    "astra": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.TypeSystem",
+   "declaration": "tenv_val_exp_CONS",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C",
+    "astra": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.TypeSystem",
+   "declaration": "type_env_ABS",
+   "found_by": [
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.TypeSystem",
+   "declaration": "type_env_CONS",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C",
+    "astra": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Semantics.TypeSystem",
+   "declaration": "type_env_REP",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C",
+    "astra": "V-C"
+   }
+  }
+ ]
+}

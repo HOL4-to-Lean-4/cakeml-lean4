@@ -1,0 +1,311 @@
+2026-12-08T04:12:47Z	mlstring.INFINITE_mlstring	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.strsub_unsafe_eq_strsub	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.concat_nil	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.explode_aux_thm	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.explode_thm	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.explode_implode	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.implode_explode	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.explode_11	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.implode_BIJ	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.explode_BIJ	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.LENGTH_explode	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.concat_thm	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.strlen_implode	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.strlen_substring	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.strlen_extract_le	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.strsub_substring_0_thm	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.substring_full	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.substring_too_long	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.concat_cons	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.strcat_thm	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.strcat_assoc	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.strcat_o	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.strcat_nil	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.mlstring_common_prefix	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.mlstring_common_char_prefix	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.mlstring_common_suffix	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.concat_append	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.implode_STRCAT	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.explode_strcat	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.strlen_strcat	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.explode_toString	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.strlen_toString	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.translate_aux_thm	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.translate_thm	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.splitl_SPLITL	proved	yes	splitl_aux_SPLITP
+2026-12-08T04:12:47Z	mlstring.tokens_filter	proved	yes	tokens_aux_filter
+2026-12-08T04:12:47Z	mlstring.TOKENS_eq_tokens	proved	yes	TOKENS_eq_tokens_aux
+2026-12-08T04:12:47Z	mlstring.TOKENS_eq_tokens_sym	proved	yes	TOKENS_eq_tokens_aux via TOKENS_eq_tokens
+2026-12-08T04:12:47Z	mlstring.substring_1_strsub	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.substring_0	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.substring_add	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.tokens_alt	proved	yes	tokens_alt_tokens_alt_aux
+2026-12-08T04:12:47Z	mlstring.fields_filter	proved	yes	fields_aux_filter
+2026-12-08T04:12:47Z	mlstring.fields_length	proved	yes	fields_aux_length
+2026-12-08T04:12:47Z	mlstring.fields_alt	proved	yes	fields_alt_fields_alt_aux
+2026-12-08T04:12:47Z	mlstring.exists_mlstring	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.isSubstring_aux_lemma	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.strlit_STRCAT	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.compare_thm	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.compare_aux_refl	proved	yes	compare_aux_spec
+2026-12-08T04:12:47Z	mlstring.compare_aux_equal	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.take_prefix	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.mlstring_lt_inv_image	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.TotOrd_compare	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.good_cmp_compare	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.mlstring_lt_antisym	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.mlstring_lt_cases	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.mlstring_lt_nonrefl	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.mlstring_lt_trans	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.mlstring_le_thm	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.mlstring_gt_thm	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.mlstring_ge_thm	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.transitive_mlstring_le	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.antisymmetric_mlstring_le	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.char_lt_total	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.string_lt_total	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.total_mlstring_le	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.transitive_mlstring_lt	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.strlit_le_strlit	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.irreflexive_mlstring_lt	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.trichotomous_mlstring_lt	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.StrongLinearOrder_mlstring_lt	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.fast_lt_nonrefl	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.fast_lt_trans	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.fast_le_thm	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.fast_gt_thm	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.fast_ge_thm	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.transitive_fast_le	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.antisymmetric_fast_le	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.total_fast_le	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.transitive_fast_lt	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.irreflexive_fast_lt	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.trichotomous_fast_lt	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.StrongLinearOrder_fast_lt	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.fast_compare_thm	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.TotOrd_fast_compare	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.collate_aux_less_thm	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.collate_aux_equal_thm	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.collate_aux_greater_thm	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.collate_thm	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.str_app_list_opt_test	proved	no	Lean checked
+2026-12-08T04:12:47Z	mlstring.concat_sing	proved	no	Lean checked
+2026-12-08T04:14:30Z	lexer_fun.read_while_thm	proved	no	Lean checked
+2026-12-08T04:14:30Z	lexer_fun.read_char_as_3digits_reduces	proved	no	Lean checked
+2026-12-08T04:14:30Z	lexer_fun.read_string_thm	proved	no	Lean checked
+2026-12-08T04:14:30Z	lexer_fun.skip_comment_thm	proved	no	Lean checked
+2026-12-08T04:14:30Z	lexer_fun.read_FFIcall_reduces_input	proved	no	Lean checked
+2026-12-08T04:14:30Z	lexer_fun.read_REPLcommand_reduces_input	proved	no	Lean checked
+2026-12-08T04:14:30Z	lexer_fun.lem1	proved	no	Lean checked
+2026-12-08T04:14:30Z	lexer_fun.lem2	proved	no	Lean checked
+2026-12-08T04:14:30Z	lexer_fun.read_while_EMPTY	proved	no	Lean checked
+2026-12-08T04:14:30Z	lexer_fun.NOT_NIL_EXISTS_CONS	proved	no	Lean checked
+2026-12-08T04:14:30Z	lexer_fun.read_Ident_LESS	proved	no	Lean checked
+2026-12-08T04:14:30Z	lexer_fun.next_sym_LESS	proved	no	Lean checked
+2026-12-08T04:14:30Z	lexer_fun.next_token_LESS	proved	no	Lean checked
+2026-12-08T04:14:30Z	lexer_fun.toplevel_semi_dex_non0	proved	no	Lean checked
+2026-12-08T04:14:37Z	tokenUtils.destLongidT_EQ_SOME	proved	no	Lean checked
+2026-12-08T04:14:37Z	tokenUtils.destAlphaT_EQ_SOME	proved	no	Lean checked
+2026-12-08T04:14:37Z	tokenUtils.destSymbolT_EQ_SOME	proved	no	Lean checked
+2026-12-08T04:18:21Z	semanticPrimitives.check_exp_constructors_open	proved	no	Lean checked
+2026-12-08T04:18:21Z	semanticPrimitives.compare_int_eq_zero	proved	no	Lean checked
+2026-12-08T04:18:21Z	semanticPrimitives.compare_lit_eq	proved	no	Lean checked
+2026-12-08T04:18:21Z	semanticPrimitives.compare_stamp_eq	proved	no	Lean checked
+2026-12-08T04:18:21Z	semanticPrimitives.do_compare_eq	proved	no	Lean checked
+2026-12-08T04:18:21Z	semanticPrimitives.do_compare_eq_iff	proved	no	Lean checked
+2026-12-08T04:18:55Z	typeSoundInvariants.datatype_signature_member	proved	no	Lean checked
+2026-12-08T04:18:55Z	typeSoundInvariants.preserves_datatype_signatures_refl	proved	no	Lean checked
+2026-12-08T04:18:55Z	typeSoundInvariants.preserves_datatype_signatures_mono	proved	no	Lean checked
+2026-12-08T04:18:55Z	typeSoundInvariants.preserves_datatype_signatures_trans	proved	no	Lean checked
+2026-12-08T04:18:55Z	typeSoundInvariants.preserves_datatype_signatures_fresh	proved	no	Lean checked
+2026-12-08T04:18:55Z	typeSoundInvariants.preserves_datatype_signatures_funion	proved	no	Lean checked
+2026-12-08T04:18:55Z	typeSoundInvariants.preserves_datatype_signatures_exn	proved	no	Lean checked
+2026-12-08T04:18:55Z	typeSoundInvariants.datatype_signature_empty	proved	no	Lean checked
+2026-12-08T04:18:55Z	typeSoundInvariants.datatype_signature_funion_new	proved	no	Lean checked
+2026-12-08T04:18:55Z	typeSoundInvariants.type_v_reference	proved	no	Lean checked
+2026-12-08T04:18:55Z	typeSoundInvariants.type_all_env_reference	proved	no	Lean checked
+2026-12-08T04:18:55Z	typeSoundInvariants.type_s_reference	proved	no	Lean checked
+2026-12-08T04:18:55Z	typeSoundInvariants.constructor_type_stamp_index	proved	no	Lean checked
+2026-12-08T04:18:55Z	typeSoundInvariants.type_sound_invariant_reserve	proved	no	Lean checked
+2026-12-08T04:18:55Z	typeSoundInvariants.type_sound_invariant_clock	proved	no	Lean checked
+2026-12-08T04:18:55Z	typeSoundInvariants.type_sound_invariant_retarget	proved	no	Lean checked
+2026-12-08T04:21:24Z	mlstring.tokens_aux_filter	proved	no	Lean checked
+2026-12-08T04:21:24Z	mlstring.tokens_filter	proved	no	Lean checked
+2026-12-08T04:21:24Z	mlstring.fields_aux_filter	proved	no	Lean checked
+2026-12-08T04:21:24Z	mlstring.fields_filter	proved	no	Lean checked
+2026-12-08T04:21:24Z	mlstring.fields_aux_length	proved	no	Lean checked
+2026-12-08T04:21:24Z	mlstring.fields_length	proved	no	Lean checked
+2026-12-08T04:21:24Z	mlstring.str_findi_range	proved	no	Lean checked
+2026-12-08T04:21:24Z	mlstring.contains_thm	proved	no	Lean checked
+2026-12-08T04:21:24Z	mlstring.isprefix_strcat	proved	no	Lean checked
+2026-12-08T04:21:24Z	mlstring.compare_aux_spec	proved	no	Lean checked
+2026-12-08T04:21:24Z	mlstring.compare_aux_refl	proved	no	Lean checked
+2026-12-08T04:21:24Z	mlstring.compare_aux_sym	proved	no	Lean checked
+2026-12-08T04:21:24Z	mlstring.string_lt_take_mono	proved	no	Lean checked
+2026-12-08T04:21:24Z	mlstring.string_lt_remove_take	proved	no	Lean checked
+2026-12-08T04:21:24Z	mlstring.string_prefix_le	proved	no	Lean checked
+2026-12-08T04:21:24Z	mlstring.ALL_DISTINCT_MAP_implode	proved	no	Lean checked
+2026-12-08T04:21:24Z	mlstring.ALL_DISTINCT_MAP_explode	proved	no	Lean checked
+2026-12-08T04:28:54Z	mlstring.splitl_aux_SPLITP	proved	no	Lean checked
+2026-12-08T04:28:54Z	mlstring.splitl_SPLITL	proved	no	Lean checked
+2026-12-08T04:28:54Z	mlstring.TOKENS_eq_tokens_aux	proved	no	Lean checked
+2026-12-08T04:28:54Z	mlstring.TOKENS_eq_tokens	proved	no	Lean checked
+2026-12-08T04:28:54Z	mlstring.TOKENS_eq_tokens_sym	proved	no	Lean checked
+2026-12-08T04:28:54Z	mlstring.tokens_append	proved	no	Lean checked
+2026-12-08T04:28:54Z	mlstring.tokens_alt_tokens_alt_aux	proved	no	Lean checked
+2026-12-08T04:28:54Z	mlstring.tokens_alt	proved	no	Lean checked
+2026-12-08T04:28:54Z	mlstring.fields_alt_fields_alt_aux	proved	no	Lean checked
+2026-12-08T04:28:54Z	mlstring.fields_alt	proved	no	Lean checked
+2026-12-08T04:28:54Z	mlstring.OLEAST_LE_STEP	proved	yes	misc.OLEAST_SOME_IMP
+2026-12-08T04:28:54Z	mlstring.str_findi_OLEAST	proved	yes	misc.OLEAST_SOME_IMP via OLEAST_LE_STEP
+2026-12-08T04:28:54Z	mlstring.isprefix_thm_aux	proved	no	Lean checked
+2026-12-08T04:28:54Z	mlstring.isprefix_thm	proved	no	Lean checked
+2026-12-08T04:28:54Z	mlstring.isStringThere_SEG	proved	no	Lean checked
+2026-12-08T04:28:54Z	mlstring.isSubstring_SEG	proved	no	Lean checked
+2026-12-08T04:28:54Z	mlstring.isSubString_spec	proved	no	Lean checked
+2026-12-08T04:28:54Z	mlstring.str_app_list_opt_thm	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.unchanged_tenv	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.extend_dec_tenv_assoc	proved	yes	namespaceProps.nsAppend_assoc
+2026-12-08T04:29:31Z	typeSysProps.tenv_val_ok_nsEmpty	proved	yes	namespaceProps.nsAll_nsEmpty
+2026-12-08T04:29:31Z	typeSysProps.tenv_ctor_ok_nsEmpty	proved	yes	namespaceProps.nsAll_nsEmpty
+2026-12-08T04:29:31Z	typeSysProps.tenv_abbrev_ok_nsEmpty	proved	yes	namespaceProps.nsAll_nsEmpty
+2026-12-08T04:29:31Z	typeSysProps.tenv_ok_empty	proved	yes	namespaceProps.nsAll_nsEmpty
+2026-12-08T04:29:31Z	typeSysProps.type_pes_cons	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.check_freevars_add	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.check_freevars_subst_single	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.check_freevars_subst_list	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.deBruijn_inc0	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.deBruijn_inc_deBruijn_inc	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.deBuijn_inc_lem1	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.type_subst_deBruijn_inc_single	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.type_subst_deBruijn_inc_list	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.check_freevars_deBruijn_inc	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.nil_deBruijn_inc	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.deBruijn_subst_check_freevars	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.deBruijn_subst_check_freevars2	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.check_freevars_subst_inc	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.check_freevars_subst	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.type_subst_deBruijn_subst_single	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.type_subst_deBruijn_subst_list	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.check_freevars_lem	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.nil_deBruijn_subst	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.type_e_subst_lem3	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.deBruijn_subst_freevars	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.tenv_abbrev_ok_lookup	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.tenv_abbrev_ok_merge	proved	yes	namespaceProps.nsAll_nsAppend
+2026-12-08T04:29:31Z	typeSysProps.type_ctor_long	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.tenv_ctor_ok_merge	proved	yes	namespaceProps.nsAll_nsAppend
+2026-12-08T04:29:31Z	typeSysProps.tenv_ctor_ok_lookup	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.bind_tvar_rewrites	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.bind_tvar0	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.tveLookup_subst_none	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.tveLookup_db_merge_none	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.tveLookup_inc_none	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.tveLookup_freevars	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.tveLookup_bvl	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.bind_var_list_append	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.num_tvs_bind_var_list	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.num_tvs_db_merge	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.num_tvs_deBruijn_subst_tenvE	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.tveLookup_inc_some	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.tveLookup_add_inc	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.tenv_val_exp_ok_db_merge	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.deBruijn_subst_E_bvl	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.db_merge_bvl	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.tveLookup_db_merge_some	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.type_ps_length	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.type_p_tenvV_indep	proved	yes	type_p_tenvV_indep0
+2026-12-08T04:29:31Z	typeSysProps.type_es_length	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.type_funs_MAP_FST	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.tenv_val_exp_ok_tveMask	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.tveMask_db_merge	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.tveMask_deBruijn_subst_tenvE	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.extend_dec_tenv_ok	proved	yes	namespaceProps.nsAll_nsAppend
+2026-12-08T04:29:31Z	typeSysProps.deBruijn_subst_t_of	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.o_f_FRANGE2	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.ctMap_ok_lookup	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.type_def_to_ctMap_new_signature	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.add_tenvE_bvl	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.remove_lambda_prod	proved	no	Lean checked
+2026-12-08T04:29:31Z	typeSysProps.type_d_tenv_ok	proved	yes	type_d_tenv_ok_helper and namespaceProps.nsAll_nsAppend
+2026-12-08T04:29:31Z	typeSysProps.type_ds_empty	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.type_d_tids_disjoint	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.deBruijn_subst2	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.type_e_subst_lem5	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.subst_inc_cancel	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.deBruijn_subst_id	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.check_freevars_type_name_subst	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.tenv_val_exp_ok_bvl	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.tveLookup_subst_some	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.tveLookup_freevars_subst	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.tveLookup_freevars_local	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.tveLookup_no_tvs	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.type_p_freevars	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.type_p_bvl	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.type_p_tenvV_indep0	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.type_p_tenvV_indep	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.type_es_list_rel	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.tenv_val_exp_ok_bvl_tvs	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.tenv_val_exp_ok_bvl_funs	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.tenv_ok_open_tenv	proved	yes	namespaceProps.nsAll_after_nsOpen
+2026-12-08T04:38:43Z	typeSysProps.type_funs_Tfn	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.type_funs_lookup	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.type_funs_find_recfun	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.type_recfun_lookup	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.type_funs_distinct	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.type_funs_tenv_exp_ok	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.mem_type_def_to_ctMap	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.type_def_to_ctMap_mem	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.type_def_to_ctMap_preserves	proved	yes	misc.FUPDATE_LIST_alist_to_fmap
+2026-12-08T04:38:43Z	typeSysProps.fupdate2_union	proved	yes	misc.FUPDATE_LIST_alist_to_fmap
+2026-12-08T04:38:43Z	typeSysProps.all_distinct_map_fst_lemma	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.check_ctor_tenv_change_tenvT	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.check_ctor_tenv_EVERY	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.nsLookup_add_tenvE1	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.nsLookup_add_tenvE2	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.nsLookup_add_tenvE3	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.tenv_val_ok_add_tenvE	proved	yes	namespaceProps.nsAll_nsBind
+2026-12-08T04:38:43Z	typeSysProps.add_tenvE_nsAppend	proved	yes	namespaceProps.nsAppend_nsEmpty and nsAppend_nsBind
+2026-12-08T04:38:43Z	typeSysProps.type_d_check_uniq	proved	no	Lean checked
+2026-12-08T04:38:43Z	typeSysProps.type_ds_sing	proved	yes	namespaceProps.nsAppend_nsEmpty
+2026-12-08T04:56:04Z	typeSysProps.type_e_subst_lem7	proved	no	Verified transitive dependencies with Lean
+2026-12-08T04:56:04Z	typeSysProps.type_op_cases	proved	no	Verified transitive dependencies with Lean
+2026-12-08T04:56:04Z	typeSysProps.type_p_subst	proved	no	Verified transitive dependencies with Lean
+2026-12-08T04:56:04Z	typeSysProps.type_e_freevars	proved	yes	Verified transitive dependencies with Lean
+2026-12-08T04:56:04Z	typeSysProps.type_op_subst	proved	no	Verified transitive dependencies with Lean
+2026-12-08T04:56:04Z	typeSysProps.type_shape_subst	proved	no	Verified transitive dependencies with Lean
+2026-12-08T04:56:04Z	typeSysProps.type_e_subst	proved	yes	Verified transitive dependencies with Lean
+2026-12-08T04:56:04Z	typeSysProps.type_e_subst_lem	proved	yes	Verified transitive dependencies with Lean
+2026-12-08T04:56:04Z	typeSysProps.ctMap_ok_merge_imp	proved	no	Verified transitive dependencies with Lean
+2026-12-08T04:56:04Z	typeSysProps.ctMap_ok_type_defs	proved	yes	Verified transitive dependencies with Lean
+2026-12-08T04:56:04Z	typeSysProps.type_v_freevars	proved	yes	Verified transitive dependencies with Lean
+2026-12-08T04:56:04Z	typeSysProps.type_subst	proved	yes	Verified transitive dependencies with Lean
+2026-12-08T04:56:04Z	typeSysProps.check_ctor_tenv_ok	proved	yes	Verified transitive dependencies with Lean
+2026-12-08T04:56:04Z	typeSysProps.nsMap_build_ctor_tenv	proved	yes	Verified transitive dependencies with Lean
+2026-12-08T04:56:04Z	typeSysProps.type_d_tenv_ok_helper	proved	yes	Verified transitive dependencies with Lean
+2026-12-08T05:00:25Z	mlstring.OLEAST_LE_STEP	proved	no	Lean checked all transitive axiom dependencies
+2026-12-08T05:00:25Z	mlstring.str_findi_OLEAST	proved	no	Lean checked all transitive axiom dependencies
+2026-12-08T05:00:25Z	typeSysProps.extend_dec_tenv_assoc	proved	no	Lean checked all transitive axiom dependencies
+2026-12-08T05:00:25Z	typeSysProps.tenv_val_ok_nsEmpty	proved	no	Lean checked all transitive axiom dependencies
+2026-12-08T05:00:25Z	typeSysProps.tenv_ctor_ok_nsEmpty	proved	no	Lean checked all transitive axiom dependencies
+2026-12-08T05:00:25Z	typeSysProps.tenv_abbrev_ok_nsEmpty	proved	no	Lean checked all transitive axiom dependencies
+2026-12-08T05:00:25Z	typeSysProps.tenv_ok_empty	proved	no	Lean checked all transitive axiom dependencies
+2026-12-08T05:00:25Z	typeSysProps.tenv_abbrev_ok_merge	proved	no	Lean checked all transitive axiom dependencies
+2026-12-08T05:00:25Z	typeSysProps.tenv_ctor_ok_merge	proved	no	Lean checked all transitive axiom dependencies
+2026-12-08T05:00:25Z	typeSysProps.type_e_freevars	proved	no	Lean checked all transitive axiom dependencies
+2026-12-08T05:00:25Z	typeSysProps.extend_dec_tenv_ok	proved	no	Lean checked all transitive axiom dependencies
+2026-12-08T05:00:25Z	typeSysProps.tenv_ok_open_tenv	proved	no	Lean checked all transitive axiom dependencies
+2026-12-08T05:00:25Z	typeSysProps.type_e_subst	proved	no	Lean checked all transitive axiom dependencies
+2026-12-08T05:00:25Z	typeSysProps.type_e_subst_lem	proved	no	Lean checked all transitive axiom dependencies
+2026-12-08T05:00:25Z	typeSysProps.type_def_to_ctMap_preserves	proved	no	Lean checked all transitive axiom dependencies
+2026-12-08T05:00:25Z	typeSysProps.fupdate2_union	proved	no	Lean checked all transitive axiom dependencies
+2026-12-08T05:00:25Z	typeSysProps.ctMap_ok_type_defs	proved	no	Lean checked all transitive axiom dependencies
+2026-12-08T05:00:25Z	typeSysProps.tenv_val_ok_add_tenvE	proved	no	Lean checked all transitive axiom dependencies
+2026-12-08T05:00:25Z	typeSysProps.add_tenvE_nsAppend	proved	no	Lean checked all transitive axiom dependencies
+2026-12-08T05:00:25Z	typeSysProps.type_v_freevars	proved	no	Lean checked all transitive axiom dependencies
+2026-12-08T05:00:25Z	typeSysProps.type_subst	proved	no	Lean checked all transitive axiom dependencies
+2026-12-08T05:00:25Z	typeSysProps.check_ctor_tenv_ok	proved	no	Lean checked all transitive axiom dependencies
+2026-12-08T05:00:25Z	typeSysProps.nsMap_build_ctor_tenv	proved	no	Lean checked all transitive axiom dependencies
+2026-12-08T05:00:25Z	typeSysProps.type_d_tenv_ok_helper	proved	no	Lean checked all transitive axiom dependencies
+2026-12-08T05:00:25Z	typeSysProps.type_d_tenv_ok	proved	no	Lean checked all transitive axiom dependencies
+2026-12-08T05:00:25Z	typeSysProps.type_ds_sing	proved	no	Lean checked all transitive axiom dependencies

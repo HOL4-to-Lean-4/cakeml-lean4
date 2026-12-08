@@ -1,0 +1,5 @@
+Proved all **275 theorems** in the six assigned files. Lean verified that none of the proofs depend on `sorry`, directly or transitively. The final `cd lean && lake build` succeeded, and `lean/PROGRESS.tsv` records every result.
+
+No assigned theorems remain unproved. None were refuted or are suspected to be false.
+
+RUN COMPLETE

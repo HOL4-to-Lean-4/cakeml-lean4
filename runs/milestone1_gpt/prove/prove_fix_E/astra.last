@@ -1,0 +1,7 @@
+Proved all **5 of 5** assigned theorems. The full project built successfully with `cd lean && lake build`. Lean’s axiom check confirmed that none of the five proofs depends on `sorryAx`. Each result is recorded in `lean/PROGRESS.tsv`.
+
+- Unproved theorems — none.
+- Refuted theorems — none.
+- Assigned statements suspected to be wrong — none.
+
+RUN COMPLETE

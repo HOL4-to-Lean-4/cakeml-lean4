@@ -1,0 +1,1539 @@
+level	check	where	line	detail
+info	TYVARS	CakeML.Misc.Misc	0	misc$v2w_sing -> misc.v2w_sing: HOL4 1 type variable(s), Lean 2 type binder(s)
+info	TYVARS	CakeML.Misc.Misc	0	misc$SWAP_IMP -> misc.SWAP_IMP: HOL4 0 type variable(s), Lean 3 type binder(s)
+info	MISSING-THM	misc	0	misc$steps_rel_def -> misc.steps_rel_def
+info	MISSING-THM	misc	0	misc$SmartAppend_def -> misc.SmartAppend_def
+info	MISSING-THM	misc	0	misc$shift_right_def -> misc.shift_right_def
+info	MISSING-THM	misc	0	misc$shift_left_def -> misc.shift_left_def
+info	MISSING-THM	misc	0	misc$Lnext_def -> misc.Lnext_def
+info	MISSING-THM	misc	0	misc$is_subseq_def -> misc.is_subseq_def
+info	TYVARS	CakeML.Misc.Misc	0	misc$IMP_IMP -> misc.IMP_IMP: HOL4 0 type variable(s), Lean 3 type binder(s)
+info	TYVARS	CakeML.Misc.Misc	0	misc$good_dimindex_get_byte_set_byte -> misc.good_dimindex_get_byte_set_byte: HOL4 1 type variable(s), Lean 2 type binder(s)
+info	TYVARS	CakeML.Misc.Misc	0	misc$get_byte_set_byte_diff -> misc.get_byte_set_byte_diff: HOL4 1 type variable(s), Lean 2 type binder(s)
+info	MISSING-THM	misc	0	misc$eq_shape_def -> misc.eq_shape_def
+info	MISSING-THM	misc	0	misc$copy_shape_def -> misc.copy_shape_def
+info	MISSING-THM	misc	0	misc$arith_shift_right_def -> misc.arith_shift_right_def
+info	MISSING-THM	misc	0	misc$any_word64_ror_def -> misc.any_word64_ror_def
+info	MISSING-THM	misc	0	misc$anub_def -> misc.anub_def
+info	MISSING-CONST	misc	0	misc$app_list_size -> -
+info	MISSING-CONST	misc	0	misc$app_list_CONS -> -
+info	MISSING-CONST	misc	0	misc$app_list_CASE -> -
+info	MISSING-CONST	misc	0	misc$app_listSET -> -
+info	MISSING-CONST	misc	0	misc$app_listREL -> -
+info	MISSING-CONST	misc	0	misc$app_listMAP -> -
+info	MISSING-THM	namespace	0	namespace$nsMap_def -> namespace.nsMap_def
+info	MISSING-THM	namespace	0	namespace$nsLookupMod_def -> namespace.nsLookupMod_def
+info	MISSING-THM	namespace	0	namespace$nsLookup_def -> namespace.nsLookup_def
+info	MISSING-THM	namespace	0	namespace$nsAppend_def -> namespace.nsAppend_def
+info	MISSING-CONST	namespace	0	namespace$namespace_size -> -
+info	MISSING-CONST	namespace	0	namespace$namespace_CONS -> -
+info	MISSING-CONST	namespace	0	namespace$namespace_CASE -> -
+info	MISSING-CONST	namespace	0	namespace$namespaceREL -> -
+info	MISSING-CONST	namespace	0	namespace$namespaceMAP -> -
+info	MISSING-CONST	namespace	0	namespace$id_size -> -
+info	MISSING-CONST	namespace	0	namespace$id_CONS -> -
+info	MISSING-CONST	namespace	0	namespace$id_CASE -> -
+info	MISSING-CONST	namespace	0	namespace$idSET2 -> -
+info	MISSING-CONST	namespace	0	namespace$idSET1 -> -
+info	MISSING-CONST	namespace	0	namespace$idREL -> -
+info	MISSING-CONST	namespace	0	namespace$idMAP -> -
+info	MISSING-CONST	namespace	0	namespace$Short -> namespace.Short
+info	MISSING-CONST	namespace	0	namespace$Long -> namespace.Long
+info	MISSING-CONST	namespace	0	namespace$Bind -> namespace.Bind
+info	MISSING-THM	mllist	0	mllist$tabulate_aux_def -> mllist.tabulate_aux_def
+info	TYVARS	CakeML.Basis.Pure.Mllist	0	mllist$sort3_tail_sort3 -> mllist.sort3_tail_sort3: HOL4 1 type variable(s), Lean 2 type binder(s)
+info	TYVARS	CakeML.Basis.Pure.Mllist	0	mllist$sort3_tail_PERM -> mllist.sort3_tail_PERM: HOL4 1 type variable(s), Lean 2 type binder(s)
+info	TYVARS	CakeML.Basis.Pure.Mllist	0	mllist$sort2_tail_sort2 -> mllist.sort2_tail_sort2: HOL4 1 type variable(s), Lean 2 type binder(s)
+info	TYVARS	CakeML.Basis.Pure.Mllist	0	mllist$sort2_tail_PERM -> mllist.sort2_tail_PERM: HOL4 1 type variable(s), Lean 2 type binder(s)
+info	TYVARS	CakeML.Basis.Pure.Mllist	0	mllist$mergetail_merge -> mllist.mergetail_merge: HOL4 1 type variable(s), Lean 2 type binder(s)
+info	TYVARS	CakeML.Basis.Pure.Mllist	0	mllist$mergesortN_tail_PERM -> mllist.mergesortN_tail_PERM: HOL4 1 type variable(s), Lean 2 type binder(s)
+info	TYVARS	CakeML.Basis.Pure.Mllist	0	mllist$mergesortN_tail_MEM -> mllist.mergesortN_tail_MEM: HOL4 1 type variable(s), Lean 2 type binder(s)
+info	TYVARS	CakeML.Basis.Pure.Mllist	0	mllist$merge_tail_PERM -> mllist.merge_tail_PERM: HOL4 1 type variable(s), Lean 2 type binder(s)
+info	TYVARS	CakeML.Basis.Pure.Mllist	0	mllist$merge_tail_MEM -> mllist.merge_tail_MEM: HOL4 1 type variable(s), Lean 2 type binder(s)
+info	TYVARS	CakeML.Basis.Pure.Mllist	0	mllist$merge_tail_acc -> mllist.merge_tail_acc: HOL4 1 type variable(s), Lean 2 type binder(s)
+info	MISSING-THM	mllist	0	mllist$intersperse_def -> mllist.intersperse_def
+info	MISSING-THM	mllist	0	mllist$collate_def -> mllist.collate_def
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$translate_thm -> mlstring.translate_thm: missing in Lean ['mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$tokens_filter -> mlstring.tokens_filter: missing in Lean ['mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$TOKENS_eq_tokens_sym -> mlstring.TOKENS_eq_tokens_sym: missing in Lean ['mlstring.implode']; extra in Lean []
+info	MISSING-THM	mlstring	0	mlstring$tokens_aux_def -> mlstring.tokens_aux_def
+info	MISSING-THM	mlstring	0	mlstring$tokens_alt_aux_def -> mlstring.tokens_alt_aux_def
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$substring_too_long -> mlstring.substring_too_long: missing in Lean ['mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$substring_0 -> mlstring.substring_0: missing in Lean ['mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$strlit_STRCAT -> mlstring.strlit_STRCAT: missing in Lean ['mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$strlit_le_strlit -> mlstring.strlit_le_strlit: missing in Lean ['mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$strlen_implode -> mlstring.strlen_implode: missing in Lean ['mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$strcat_thm -> mlstring.strcat_thm: missing in Lean ['mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$strcat_nil -> mlstring.strcat_nil: missing in Lean ['mlstring.implode']; extra in Lean []
+info	MISSING-THM	mlstring	0	mlstring$str_findi_def -> mlstring.str_findi_def
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$splitl_SPLITL -> mlstring.splitl_SPLITL: missing in Lean ['mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$splitl_aux_SPLITP -> mlstring.splitl_aux_SPLITP: missing in Lean ['mlstring.implode']; extra in Lean []
+info	MISSING-THM	mlstring	0	mlstring$splitl_aux_def -> mlstring.splitl_aux_def
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$mlstring_common_char_prefix -> mlstring.mlstring_common_char_prefix: missing in Lean ['mlstring.implode']; extra in Lean []
+info	MISSING-THM	mlstring	0	mlstring$make_app_list_ann_def -> mlstring.make_app_list_ann_def
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$isSubstring_SEG -> mlstring.isSubstring_SEG: missing in Lean ['mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$isStringThere_SEG -> mlstring.isStringThere_SEG: missing in Lean ['mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$implode_STRCAT -> mlstring.implode_STRCAT: missing in Lean ['mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$implode_explode -> mlstring.implode_explode: missing in Lean ['mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$implode_BIJ -> mlstring.implode_BIJ: missing in Lean ['mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$fields_filter -> mlstring.fields_filter: missing in Lean ['mlstring.implode']; extra in Lean []
+info	MISSING-THM	mlstring	0	mlstring$fields_alt_aux_def -> mlstring.fields_alt_aux_def
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$explode_thm -> mlstring.explode_thm: missing in Lean ['mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$explode_implode -> mlstring.explode_implode: missing in Lean ['mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$explode_aux_thm -> mlstring.explode_aux_thm: missing in Lean ['mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$exists_mlstring -> mlstring.exists_mlstring: missing in Lean ['mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$concat_thm -> mlstring.concat_thm: missing in Lean ['mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$concat_nil -> mlstring.concat_nil: missing in Lean ['mlstring.implode']; extra in Lean []
+info	MISSING-THM	mlstring	0	mlstring$compare_aux_def -> mlstring.compare_aux_def
+info	STMT-CONSTS	CakeML.Basis.Pure.Mlstring	0	mlstring$ALL_DISTINCT_MAP_implode -> mlstring.ALL_DISTINCT_MAP_implode: missing in Lean ['mlstring.implode']; extra in Lean []
+info	MISSING-CONST	mlstring	0	mlstring$mlstring_size -> -
+info	MISSING-CONST	mlstring	0	mlstring$mlstring_REP -> -
+info	MISSING-CONST	mlstring	0	mlstring$mlstring_CONS -> -
+info	MISSING-CONST	mlstring	0	mlstring$mlstring_CASE -> -
+info	MISSING-CONST	mlstring	0	mlstring$mlstring_ABS -> -
+info	MISSING-CONST	mlstring	0	mlstring$implode -> mlstring.implode
+info	MISSING-CONST	mlstring	0	mlstring$app_list_ann_size -> -
+info	MISSING-CONST	mlstring	0	mlstring$app_list_ann_CONS -> -
+info	MISSING-CONST	mlstring	0	mlstring$app_list_ann_CASE -> -
+info	MISSING-CONST	mlstring	0	mlstring$app_list_annSET -> -
+info	MISSING-CONST	mlstring	0	mlstring$app_list_annREL -> -
+info	MISSING-CONST	mlstring	0	mlstring$app_list_annMAP -> -
+info	MISSING-CONST	mlstring	0	mlstring$Small -> mlstring.Small
+info	MISSING-CONST	mlstring	0	mlstring$BigList -> mlstring.BigList
+info	MISSING-CONST	mlstring	0	mlstring$BigAppend -> mlstring.BigAppend
+info	MISSING-CONST	tokens	0	tokens$token_size -> -
+info	MISSING-CONST	tokens	0	tokens$token_REP -> -
+info	MISSING-CONST	tokens	0	tokens$token_CONS -> -
+info	MISSING-CONST	tokens	0	tokens$token_CASE -> -
+info	MISSING-CONST	tokens	0	tokens$token_ABS -> -
+info	MISSING-CONST	tokens	0	tokens$path_size -> -
+info	MISSING-CONST	tokens	0	tokens$path_CONS -> -
+info	MISSING-CONST	tokens	0	tokens$path_CASE -> -
+info	MISSING-CONST	tokens	0	tokens$WordT -> tokens.WordT
+info	MISSING-CONST	tokens	0	tokens$WithtypeT -> tokens.WithtypeT
+info	MISSING-CONST	tokens	0	tokens$WithT -> tokens.WithT
+info	MISSING-CONST	tokens	0	tokens$WhitespaceT -> tokens.WhitespaceT
+info	MISSING-CONST	tokens	0	tokens$WhileT -> tokens.WhileT
+info	MISSING-CONST	tokens	0	tokens$WhereT -> tokens.WhereT
+info	MISSING-CONST	tokens	0	tokens$ValT -> tokens.ValT
+info	MISSING-CONST	tokens	0	tokens$UnderbarT -> tokens.UnderbarT
+info	MISSING-CONST	tokens	0	tokens$TyvarT -> tokens.TyvarT
+info	MISSING-CONST	tokens	0	tokens$TypeT -> tokens.TypeT
+info	MISSING-CONST	tokens	0	tokens$ThenT -> tokens.ThenT
+info	MISSING-CONST	tokens	0	tokens$SymbolT -> tokens.SymbolT
+info	MISSING-CONST	tokens	0	tokens$StructureT -> tokens.StructureT
+info	MISSING-CONST	tokens	0	tokens$StructT -> tokens.StructT
+info	MISSING-CONST	tokens	0	tokens$StringT -> tokens.StringT
+info	MISSING-CONST	tokens	0	tokens$StarT -> tokens.StarT
+info	MISSING-CONST	tokens	0	tokens$SignatureT -> tokens.SignatureT
+info	MISSING-CONST	tokens	0	tokens$SigT -> tokens.SigT
+info	MISSING-CONST	tokens	0	tokens$SharingT -> tokens.SharingT
+info	MISSING-CONST	tokens	0	tokens$SemicolonT -> tokens.SemicolonT
+info	MISSING-CONST	tokens	0	tokens$SealT -> tokens.SealT
+info	MISSING-CONST	tokens	0	tokens$RparT -> tokens.RparT
+info	MISSING-CONST	tokens	0	tokens$RecT -> tokens.RecT
+info	MISSING-CONST	tokens	0	tokens$RealT -> tokens.RealT
+info	MISSING-CONST	tokens	0	tokens$RbrackT -> tokens.RbrackT
+info	MISSING-CONST	tokens	0	tokens$RbraceT -> tokens.RbraceT
+info	MISSING-CONST	tokens	0	tokens$RaiseT -> tokens.RaiseT
+info	MISSING-CONST	tokens	0	tokens$REPLIDT -> tokens.REPLIDT
+info	MISSING-CONST	tokens	0	tokens$OrelseT -> tokens.OrelseT
+info	MISSING-CONST	tokens	0	tokens$OpenT -> tokens.OpenT
+info	MISSING-CONST	tokens	0	tokens$OpT -> tokens.OpT
+info	MISSING-CONST	tokens	0	tokens$OfT -> tokens.OfT
+info	MISSING-CONST	tokens	0	tokens$NewlineT -> tokens.NewlineT
+info	MISSING-CONST	tokens	0	tokens$Mod -> tokens.Mod
+info	MISSING-CONST	tokens	0	tokens$LparT -> tokens.LparT
+info	MISSING-CONST	tokens	0	tokens$LongidT -> tokens.LongidT
+info	MISSING-CONST	tokens	0	tokens$LocalT -> tokens.LocalT
+info	MISSING-CONST	tokens	0	tokens$LexErrorT -> tokens.LexErrorT
+info	MISSING-CONST	tokens	0	tokens$LetT -> tokens.LetT
+info	MISSING-CONST	tokens	0	tokens$LbrackT -> tokens.LbrackT
+info	MISSING-CONST	tokens	0	tokens$LbraceT -> tokens.LbraceT
+info	MISSING-CONST	tokens	0	tokens$IntT -> tokens.IntT
+info	MISSING-CONST	tokens	0	tokens$IncludeT -> tokens.IncludeT
+info	MISSING-CONST	tokens	0	tokens$InT -> tokens.InT
+info	MISSING-CONST	tokens	0	tokens$IfT -> tokens.IfT
+info	MISSING-CONST	tokens	0	tokens$HexintT -> tokens.HexintT
+info	MISSING-CONST	tokens	0	tokens$HashT -> tokens.HashT
+info	MISSING-CONST	tokens	0	tokens$HandleT -> tokens.HandleT
+info	MISSING-CONST	tokens	0	tokens$FunT -> tokens.FunT
+info	MISSING-CONST	tokens	0	tokens$FnT -> tokens.FnT
+info	MISSING-CONST	tokens	0	tokens$FFIT -> tokens.FFIT
+info	MISSING-CONST	tokens	0	tokens$ExceptionT -> tokens.ExceptionT
+info	MISSING-CONST	tokens	0	tokens$EqualsT -> tokens.EqualsT
+info	MISSING-CONST	tokens	0	tokens$EqtypeT -> tokens.EqtypeT
+info	MISSING-CONST	tokens	0	tokens$EndT -> tokens.EndT
+info	MISSING-CONST	tokens	0	tokens$End -> tokens.End
+info	MISSING-CONST	tokens	0	tokens$ElseT -> tokens.ElseT
+info	MISSING-CONST	tokens	0	tokens$DotsT -> tokens.DotsT
+info	MISSING-CONST	tokens	0	tokens$DatatypeT -> tokens.DatatypeT
+info	MISSING-CONST	tokens	0	tokens$DarrowT -> tokens.DarrowT
+info	MISSING-CONST	tokens	0	tokens$CommaT -> tokens.CommaT
+info	MISSING-CONST	tokens	0	tokens$ColonT -> tokens.ColonT
+info	MISSING-CONST	tokens	0	tokens$CharT -> tokens.CharT
+info	MISSING-CONST	tokens	0	tokens$CaseT -> tokens.CaseT
+info	MISSING-CONST	tokens	0	tokens$BarT -> tokens.BarT
+info	MISSING-CONST	tokens	0	tokens$AsT -> tokens.AsT
+info	MISSING-CONST	tokens	0	tokens$ArrowT -> tokens.ArrowT
+info	MISSING-CONST	tokens	0	tokens$AndalsoT -> tokens.AndalsoT
+info	MISSING-CONST	tokens	0	tokens$AndT -> tokens.AndT
+info	MISSING-CONST	tokens	0	tokens$AlphaT -> tokens.AlphaT
+info	MISSING-THM	ast	0	ast$pat_bindings_def -> ast.pat_bindings_def
+info	MISSING-THM	ast	0	ast$every_exp_def -> ast.every_exp_def
+info	MISSING-THM	ast	0	ast$dopen_free_dec_def -> ast.dopen_free_dec_def
+info	MISSING-CONST	ast	0	ast$word_size_size -> -
+info	MISSING-CONST	ast	0	ast$word_size_CASE -> -
+info	MISSING-CONST	ast	0	ast$word_size2num -> -
+info	MISSING-CONST	ast	0	ast$thunk_op_size -> -
+info	MISSING-CONST	ast	0	ast$thunk_op_REP -> -
+info	MISSING-CONST	ast	0	ast$thunk_op_CONS -> -
+info	MISSING-CONST	ast	0	ast$thunk_op_CASE -> -
+info	MISSING-CONST	ast	0	ast$thunk_op_ABS -> -
+info	MISSING-CONST	ast	0	ast$thunk_mode_size -> -
+info	MISSING-CONST	ast	0	ast$thunk_mode_CASE -> -
+info	MISSING-CONST	ast	0	ast$thunk_mode2num -> -
+info	MISSING-CONST	ast	0	ast$test_size -> -
+info	MISSING-CONST	ast	0	ast$test_REP -> -
+info	MISSING-CONST	ast	0	ast$test_CONS -> -
+info	MISSING-CONST	ast	0	ast$test_CASE -> -
+info	MISSING-CONST	ast	0	ast$test_ABS -> -
+info	MISSING-CONST	ast	0	ast$shift_size -> -
+info	MISSING-CONST	ast	0	ast$shift_CASE -> -
+info	MISSING-CONST	ast	0	ast$shift2num -> -
+info	MISSING-CONST	ast	0	ast$shape_assert_size -> -
+info	MISSING-CONST	ast	0	ast$shape_assert_CONS -> -
+info	MISSING-CONST	ast	0	ast$shape_assert_CASE -> -
+info	MISSING-CONST	ast	0	ast$prim_type_size -> -
+info	MISSING-CONST	ast	0	ast$prim_type_REP -> -
+info	MISSING-CONST	ast	0	ast$prim_type_CONS -> -
+info	MISSING-CONST	ast	0	ast$prim_type_CASE -> -
+info	MISSING-CONST	ast	0	ast$prim_type_ABS -> -
+info	MISSING-CONST	ast	0	ast$pat_size -> -
+info	MISSING-CONST	ast	0	ast$pat_CONS -> -
+info	MISSING-CONST	ast	0	ast$pat_CASE -> -
+info	MISSING-CONST	ast	0	ast$opb_size -> -
+info	MISSING-CONST	ast	0	ast$opb_CASE -> -
+info	MISSING-CONST	ast	0	ast$opb2num -> -
+info	MISSING-CONST	ast	0	ast$op_size -> -
+info	MISSING-CONST	ast	0	ast$op_REP -> -
+info	MISSING-CONST	ast	0	ast$op_CONS -> -
+info	MISSING-CONST	ast	0	ast$op_CASE -> -
+info	MISSING-CONST	ast	0	ast$op_ABS -> -
+info	MISSING-CONST	ast	0	ast$num2word_size -> -
+info	MISSING-CONST	ast	0	ast$num2thunk_mode -> -
+info	MISSING-CONST	ast	0	ast$num2shift -> -
+info	MISSING-CONST	ast	0	ast$num2opb -> -
+info	MISSING-CONST	ast	0	ast$num2lop -> -
+info	MISSING-CONST	ast	0	ast$num2div_round -> -
+info	MISSING-CONST	ast	0	ast$lop_size -> -
+info	MISSING-CONST	ast	0	ast$lop_CASE -> -
+info	MISSING-CONST	ast	0	ast$lop2num -> -
+info	MISSING-CONST	ast	0	ast$locs_size -> -
+info	MISSING-CONST	ast	0	ast$locs_REP -> -
+info	MISSING-CONST	ast	0	ast$locs_CONS -> -
+info	MISSING-CONST	ast	0	ast$locs_CASE -> -
+info	MISSING-CONST	ast	0	ast$locs_ABS -> -
+info	MISSING-CONST	ast	0	ast$lit_size -> -
+info	MISSING-CONST	ast	0	ast$lit_REP -> -
+info	MISSING-CONST	ast	0	ast$lit_CONS -> -
+info	MISSING-CONST	ast	0	ast$lit_CASE -> -
+info	MISSING-CONST	ast	0	ast$lit_ABS -> -
+info	MISSING-CONST	ast	0	ast$exp_size -> -
+info	MISSING-CONST	ast	0	ast$exp_CONS -> -
+info	MISSING-CONST	ast	0	ast$exp_CASE -> -
+info	MISSING-CONST	ast	0	ast$div_round_size -> -
+info	MISSING-CONST	ast	0	ast$div_round_CASE -> -
+info	MISSING-CONST	ast	0	ast$div_round2num -> -
+info	MISSING-CONST	ast	0	ast$dec_size -> -
+info	MISSING-CONST	ast	0	ast$dec_CONS -> -
+info	MISSING-CONST	ast	0	ast$dec_CASE -> -
+info	MISSING-CONST	ast	0	ast$ast_t_size -> -
+info	MISSING-CONST	ast	0	ast$ast_t_CONS -> -
+info	MISSING-CONST	ast	0	ast$ast_t_CASE -> -
+info	MISSING-CONST	ast	0	ast$arith_size -> -
+info	MISSING-CONST	ast	0	ast$arith_REP -> -
+info	MISSING-CONST	ast	0	ast$arith_CONS -> -
+info	MISSING-CONST	ast	0	ast$arith_CASE -> -
+info	MISSING-CONST	ast	0	ast$arith_ABS -> -
+info	MISSING-CONST	ast	0	ast$XorAw8Str_unsafe -> ast.XorAw8Str_unsafe
+info	MISSING-CONST	ast	0	ast$Xor -> ast.Xor
+info	MISSING-CONST	ast	0	ast$WordT -> ast.WordT
+info	MISSING-CONST	ast	0	ast$Word8 -> ast.Word8
+info	MISSING-CONST	ast	0	ast$Word64 -> ast.Word64
+info	MISSING-CONST	ast	0	ast$W8 -> ast.W8
+info	MISSING-CONST	ast	0	ast$W64 -> ast.W64
+info	MISSING-CONST	ast	0	ast$Vsub_unsafe -> ast.Vsub_unsafe
+info	MISSING-CONST	ast	0	ast$Vsub -> ast.Vsub
+info	MISSING-CONST	ast	0	ast$Vlength -> ast.Vlength
+info	MISSING-CONST	ast	0	ast$VfromList -> ast.VfromList
+info	MISSING-CONST	ast	0	ast$UpdateThunk -> ast.UpdateThunk
+info	MISSING-CONST	ast	0	ast$UnsafeIndexTest -> ast.UnsafeIndexTest
+info	MISSING-CONST	ast	0	ast$UnsafeIndexArith -> ast.UnsafeIndexArith
+info	MISSING-CONST	ast	0	ast$TupleA -> ast.TupleA
+info	MISSING-CONST	ast	0	ast$TowardsZero -> ast.TowardsZero
+info	MISSING-CONST	ast	0	ast$ThunkOp -> ast.ThunkOp
+info	MISSING-CONST	ast	0	ast$Test -> ast.Test
+info	MISSING-CONST	ast	0	ast$Tannot -> ast.Tannot
+info	MISSING-CONST	ast	0	ast$Sub -> ast.Sub
+info	MISSING-CONST	ast	0	ast$Strsub_unsafe -> ast.Strsub_unsafe
+info	MISSING-CONST	ast	0	ast$Strsub -> ast.Strsub
+info	MISSING-CONST	ast	0	ast$Strlen -> ast.Strlen
+info	MISSING-CONST	ast	0	ast$Strcat -> ast.Strcat
+info	MISSING-CONST	ast	0	ast$StrT -> ast.StrT
+info	MISSING-CONST	ast	0	ast$StrScanNeq -> ast.StrScanNeq
+info	MISSING-CONST	ast	0	ast$StrScanEq -> ast.StrScanEq
+info	MISSING-CONST	ast	0	ast$StrLit -> ast.StrLit
+info	MISSING-CONST	ast	0	ast$Sqrt -> ast.Sqrt
+info	MISSING-CONST	ast	0	ast$Shift -> ast.Shift
+info	MISSING-CONST	ast	0	ast$RoundDown -> ast.RoundDown
+info	MISSING-CONST	ast	0	ast$Ror -> ast.Ror
+info	MISSING-CONST	ast	0	ast$Raise -> ast.Raise
+info	MISSING-CONST	ast	0	ast$Pvar -> ast.Pvar
+info	MISSING-CONST	ast	0	ast$PtrEq -> ast.PtrEq
+info	MISSING-CONST	ast	0	ast$Ptannot -> ast.Ptannot
+info	MISSING-CONST	ast	0	ast$PrimA -> ast.PrimA
+info	MISSING-CONST	ast	0	ast$Pref -> ast.Pref
+info	MISSING-CONST	ast	0	ast$PolyCompare -> ast.PolyCompare
+info	MISSING-CONST	ast	0	ast$Plit -> ast.Plit
+info	MISSING-CONST	ast	0	ast$Pcon -> ast.Pcon
+info	MISSING-CONST	ast	0	ast$Pas -> ast.Pas
+info	MISSING-CONST	ast	0	ast$Pany -> ast.Pany
+info	MISSING-CONST	ast	0	ast$Orelse -> ast.Orelse
+info	MISSING-CONST	ast	0	ast$Or -> ast.Or
+info	MISSING-CONST	ast	0	ast$Opref -> ast.Opref
+info	MISSING-CONST	ast	0	ast$Open -> ast.Open
+info	MISSING-CONST	ast	0	ast$Opderef -> ast.Opderef
+info	MISSING-CONST	ast	0	ast$Opassign -> ast.Opassign
+info	MISSING-CONST	ast	0	ast$Opapp -> ast.Opapp
+info	MISSING-CONST	ast	0	ast$NotEvaluated -> ast.NotEvaluated
+info	MISSING-CONST	ast	0	ast$Not -> ast.Not
+info	MISSING-CONST	ast	0	ast$NoLocs -> ast.NoLocs
+info	MISSING-CONST	ast	0	ast$Neg -> ast.Neg
+info	MISSING-CONST	ast	0	ast$Mul -> ast.Mul
+info	MISSING-CONST	ast	0	ast$Mod -> ast.Mod
+info	MISSING-CONST	ast	0	ast$Mat -> ast.Mat
+info	MISSING-CONST	ast	0	ast$Lt -> ast.Lt
+info	MISSING-CONST	ast	0	ast$Lsr -> ast.Lsr
+info	MISSING-CONST	ast	0	ast$Lsl -> ast.Lsl
+info	MISSING-CONST	ast	0	ast$Log -> ast.Log
+info	MISSING-CONST	ast	0	ast$Locs -> ast.Locs
+info	MISSING-CONST	ast	0	ast$Lit -> ast.Lit
+info	MISSING-CONST	ast	0	ast$ListAppend -> ast.ListAppend
+info	MISSING-CONST	ast	0	ast$ListA -> ast.ListA
+info	MISSING-CONST	ast	0	ast$Letrec -> ast.Letrec
+info	MISSING-CONST	ast	0	ast$Let -> ast.Let
+info	MISSING-CONST	ast	0	ast$Leq -> ast.Leq
+info	MISSING-CONST	ast	0	ast$Lannot -> ast.Lannot
+info	MISSING-CONST	ast	0	ast$IntT -> ast.IntT
+info	MISSING-CONST	ast	0	ast$IntLit -> ast.IntLit
+info	MISSING-CONST	ast	0	ast$Implode -> ast.Implode
+info	MISSING-CONST	ast	0	ast$If -> ast.If
+info	MISSING-CONST	ast	0	ast$Ident -> ast.Ident
+info	MISSING-CONST	ast	0	ast$Handle -> ast.Handle
+info	MISSING-CONST	ast	0	ast$Gt -> ast.Gt
+info	MISSING-CONST	ast	0	ast$Geq -> ast.Geq
+info	MISSING-CONST	ast	0	ast$Fun -> ast.Fun
+info	MISSING-CONST	ast	0	ast$FromTo -> ast.FromTo
+info	MISSING-CONST	ast	0	ast$ForceThunk -> ast.ForceThunk
+info	MISSING-CONST	ast	0	ast$Float64T -> ast.Float64T
+info	MISSING-CONST	ast	0	ast$Float64 -> ast.Float64
+info	MISSING-CONST	ast	0	ast$FMA -> ast.FMA
+info	MISSING-CONST	ast	0	ast$FFI -> ast.FFI
+info	MISSING-CONST	ast	0	ast$Explode -> ast.Explode
+info	MISSING-CONST	ast	0	ast$Evaluated -> ast.Evaluated
+info	MISSING-CONST	ast	0	ast$Eval -> ast.Eval
+info	MISSING-CONST	ast	0	ast$Equality -> ast.Equality
+info	MISSING-CONST	ast	0	ast$Equal -> ast.Equal
+info	MISSING-CONST	ast	0	ast$Env_id -> ast.Env_id
+info	MISSING-CONST	ast	0	ast$Dtype -> ast.Dtype
+info	MISSING-CONST	ast	0	ast$Dtabbrev -> ast.Dtabbrev
+info	MISSING-CONST	ast	0	ast$Dopen -> ast.Dopen
+info	MISSING-CONST	ast	0	ast$Dmod -> ast.Dmod
+info	MISSING-CONST	ast	0	ast$Dlocal -> ast.Dlocal
+info	MISSING-CONST	ast	0	ast$Dletrec -> ast.Dletrec
+info	MISSING-CONST	ast	0	ast$Dlet -> ast.Dlet
+info	MISSING-CONST	ast	0	ast$Div -> ast.Div
+info	MISSING-CONST	ast	0	ast$Dexn -> ast.Dexn
+info	MISSING-CONST	ast	0	ast$Denv -> ast.Denv
+info	MISSING-CONST	ast	0	ast$CopyVecVec -> ast.CopyVecVec
+info	MISSING-CONST	ast	0	ast$CopyVecArr -> ast.CopyVecArr
+info	MISSING-CONST	ast	0	ast$CopyStrStr -> ast.CopyStrStr
+info	MISSING-CONST	ast	0	ast$CopyStrAw8 -> ast.CopyStrAw8
+info	MISSING-CONST	ast	0	ast$CopyAw8Str -> ast.CopyAw8Str
+info	MISSING-CONST	ast	0	ast$CopyAw8Aw8 -> ast.CopyAw8Aw8
+info	MISSING-CONST	ast	0	ast$CopyArrVec -> ast.CopyArrVec
+info	MISSING-CONST	ast	0	ast$CopyArrArr -> ast.CopyArrArr
+info	MISSING-CONST	ast	0	ast$ConsA -> ast.ConsA
+info	MISSING-CONST	ast	0	ast$ConfigGC -> ast.ConfigGC
+info	MISSING-CONST	ast	0	ast$Con -> ast.Con
+info	MISSING-CONST	ast	0	ast$Compare -> ast.Compare
+info	MISSING-CONST	ast	0	ast$CharT -> ast.CharT
+info	MISSING-CONST	ast	0	ast$Char -> ast.Char
+info	MISSING-CONST	ast	0	ast$BoolT -> ast.BoolT
+info	MISSING-CONST	ast	0	ast$Aw8update_unsafe -> ast.Aw8update_unsafe
+info	MISSING-CONST	ast	0	ast$Aw8updateBit_unsafe -> ast.Aw8updateBit_unsafe
+info	MISSING-CONST	ast	0	ast$Aw8updateBit -> ast.Aw8updateBit
+info	MISSING-CONST	ast	0	ast$Aw8update -> ast.Aw8update
+info	MISSING-CONST	ast	0	ast$Aw8sub_unsafe -> ast.Aw8sub_unsafe
+info	MISSING-CONST	ast	0	ast$Aw8subBit_unsafe -> ast.Aw8subBit_unsafe
+info	MISSING-CONST	ast	0	ast$Aw8subBit -> ast.Aw8subBit
+info	MISSING-CONST	ast	0	ast$Aw8sub -> ast.Aw8sub
+info	MISSING-CONST	ast	0	ast$Aw8length -> ast.Aw8length
+info	MISSING-CONST	ast	0	ast$Aw8alloc -> ast.Aw8alloc
+info	MISSING-CONST	ast	0	ast$Aw8ScanNeq -> ast.Aw8ScanNeq
+info	MISSING-CONST	ast	0	ast$Aw8ScanEq -> ast.Aw8ScanEq
+info	MISSING-CONST	ast	0	ast$Aupdate_unsafe -> ast.Aupdate_unsafe
+info	MISSING-CONST	ast	0	ast$Aupdate -> ast.Aupdate
+info	MISSING-CONST	ast	0	ast$Atvar -> ast.Atvar
+info	MISSING-CONST	ast	0	ast$Attup -> ast.Attup
+info	MISSING-CONST	ast	0	ast$Atfun -> ast.Atfun
+info	MISSING-CONST	ast	0	ast$Atapp -> ast.Atapp
+info	MISSING-CONST	ast	0	ast$Asub_unsafe -> ast.Asub_unsafe
+info	MISSING-CONST	ast	0	ast$Asub -> ast.Asub
+info	MISSING-CONST	ast	0	ast$Assert -> ast.Assert
+info	MISSING-CONST	ast	0	ast$Asr -> ast.Asr
+info	MISSING-CONST	ast	0	ast$Arith -> ast.Arith
+info	MISSING-CONST	ast	0	ast$App -> ast.App
+info	MISSING-CONST	ast	0	ast$AnyA -> ast.AnyA
+info	MISSING-CONST	ast	0	ast$Andalso -> ast.Andalso
+info	MISSING-CONST	ast	0	ast$And -> ast.And
+info	MISSING-CONST	ast	0	ast$AltCompare -> ast.AltCompare
+info	MISSING-CONST	ast	0	ast$AllocThunk -> ast.AllocThunk
+info	MISSING-CONST	ast	0	ast$Alength -> ast.Alength
+info	MISSING-CONST	ast	0	ast$Add -> ast.Add
+info	MISSING-CONST	ast	0	ast$Absolute -> ast.Absolute
+info	MISSING-CONST	ast	0	ast$AallocFixed -> ast.AallocFixed
+info	MISSING-CONST	ast	0	ast$AallocEmpty -> ast.AallocEmpty
+info	MISSING-CONST	ast	0	ast$Aalloc -> ast.Aalloc
+info	MISSING-CONST	ffi	0	ffi$shmem_op_size -> -
+info	MISSING-CONST	ffi	0	ffi$shmem_op_CASE -> -
+info	MISSING-CONST	ffi	0	ffi$shmem_op2num -> -
+info	MISSING-CONST	ffi	0	ffi$recordtype.ffi_state.seldef.oracle_fupd -> -
+info	MISSING-CONST	ffi	0	ffi$recordtype.ffi_state.seldef.io_events_fupd -> -
+info	MISSING-CONST	ffi	0	ffi$recordtype.ffi_state.seldef.ffi_state_fupd -> -
+info	MISSING-CONST	ffi	0	ffi$outcome_size -> -
+info	MISSING-CONST	ffi	0	ffi$outcome_REP -> -
+info	MISSING-CONST	ffi	0	ffi$outcome_CONS -> -
+info	MISSING-CONST	ffi	0	ffi$outcome_CASE -> -
+info	MISSING-CONST	ffi	0	ffi$outcome_ABS -> -
+info	MISSING-CONST	ffi	0	ffi$oracle_result_size -> -
+info	MISSING-CONST	ffi	0	ffi$oracle_result_REP -> -
+info	MISSING-CONST	ffi	0	ffi$oracle_result_CONS -> -
+info	MISSING-CONST	ffi	0	ffi$oracle_result_CASE -> -
+info	MISSING-CONST	ffi	0	ffi$oracle_result_ABS -> -
+info	MISSING-CONST	ffi	0	ffi$oracle_resultSET -> -
+info	MISSING-CONST	ffi	0	ffi$oracle_resultREL -> -
+info	MISSING-CONST	ffi	0	ffi$oracle_resultMAP -> -
+info	MISSING-CONST	ffi	0	ffi$num2shmem_op -> -
+info	MISSING-CONST	ffi	0	ffi$num2ffi_outcome -> -
+info	MISSING-CONST	ffi	0	ffi$io_event_size -> -
+info	MISSING-CONST	ffi	0	ffi$io_event_REP -> -
+info	MISSING-CONST	ffi	0	ffi$io_event_CONS -> -
+info	MISSING-CONST	ffi	0	ffi$io_event_CASE -> -
+info	MISSING-CONST	ffi	0	ffi$io_event_ABS -> -
+info	MISSING-CONST	ffi	0	ffi$final_event_size -> -
+info	MISSING-CONST	ffi	0	ffi$final_event_REP -> -
+info	MISSING-CONST	ffi	0	ffi$final_event_CONS -> -
+info	MISSING-CONST	ffi	0	ffi$final_event_CASE -> -
+info	MISSING-CONST	ffi	0	ffi$final_event_ABS -> -
+info	MISSING-CONST	ffi	0	ffi$ffiname_size -> -
+info	MISSING-CONST	ffi	0	ffi$ffiname_REP -> -
+info	MISSING-CONST	ffi	0	ffi$ffiname_CONS -> -
+info	MISSING-CONST	ffi	0	ffi$ffiname_CASE -> -
+info	MISSING-CONST	ffi	0	ffi$ffiname_ABS -> -
+info	MISSING-CONST	ffi	0	ffi$ffi_state_size -> -
+info	MISSING-CONST	ffi	0	ffi$ffi_state_REP -> -
+info	MISSING-CONST	ffi	0	ffi$ffi_state_CONS -> -
+info	MISSING-CONST	ffi	0	ffi$ffi_state_CASE -> -
+info	MISSING-CONST	ffi	0	ffi$ffi_state_ABS -> -
+info	MISSING-CONST	ffi	0	ffi$ffi_result_size -> -
+info	MISSING-CONST	ffi	0	ffi$ffi_result_REP -> -
+info	MISSING-CONST	ffi	0	ffi$ffi_result_CONS -> -
+info	MISSING-CONST	ffi	0	ffi$ffi_result_CASE -> -
+info	MISSING-CONST	ffi	0	ffi$ffi_result_ABS -> -
+info	MISSING-CONST	ffi	0	ffi$ffi_outcome_size -> -
+info	MISSING-CONST	ffi	0	ffi$ffi_outcome_CASE -> -
+info	MISSING-CONST	ffi	0	ffi$ffi_outcome2num -> -
+info	MISSING-CONST	ffi	0	ffi$behaviour_size -> -
+info	MISSING-CONST	ffi	0	ffi$behaviour_REP -> -
+info	MISSING-CONST	ffi	0	ffi$behaviour_CONS -> -
+info	MISSING-CONST	ffi	0	ffi$behaviour_CASE -> -
+info	MISSING-CONST	ffi	0	ffi$behaviour_ABS -> -
+info	MISSING-CONST	ffi	0	ffi$Terminate -> ffi.Terminate
+info	MISSING-CONST	ffi	0	ffi$Success -> ffi.Success
+info	MISSING-CONST	ffi	0	ffi$SharedMem -> ffi.SharedMem
+info	MISSING-CONST	ffi	0	ffi$Resource_limit_hit -> ffi.Resource_limit_hit
+info	MISSING-CONST	ffi	0	ffi$Oracle_return -> ffi.Oracle_return
+info	MISSING-CONST	ffi	0	ffi$Oracle_final -> ffi.Oracle_final
+info	MISSING-CONST	ffi	0	ffi$MappedWrite -> ffi.MappedWrite
+info	MISSING-CONST	ffi	0	ffi$MappedRead -> ffi.MappedRead
+info	MISSING-CONST	ffi	0	ffi$IO_event -> ffi.IO_event
+info	MISSING-CONST	ffi	0	ffi$Final_event -> ffi.Final_event
+info	MISSING-CONST	ffi	0	ffi$Fail -> ffi.Fail
+info	MISSING-CONST	ffi	0	ffi$FFI_return -> ffi.FFI_return
+info	MISSING-CONST	ffi	0	ffi$FFI_outcome -> ffi.FFI_outcome
+info	MISSING-CONST	ffi	0	ffi$FFI_final -> ffi.FFI_final
+info	MISSING-CONST	ffi	0	ffi$FFI_failed -> ffi.FFI_failed
+info	MISSING-CONST	ffi	0	ffi$FFI_diverged -> ffi.FFI_diverged
+info	MISSING-CONST	ffi	0	ffi$ExtCall -> ffi.ExtCall
+info	MISSING-CONST	ffi	0	ffi$Diverge -> ffi.Diverge
+info	MISSING-CONST	fpSem	0	fpSem$num2fp_uop -> -
+info	MISSING-CONST	fpSem	0	fpSem$num2fp_top -> -
+info	MISSING-CONST	fpSem	0	fpSem$num2fp_cmp -> -
+info	MISSING-CONST	fpSem	0	fpSem$num2fp_bop -> -
+info	MISSING-CONST	fpSem	0	fpSem$fp_uop_size -> -
+info	MISSING-CONST	fpSem	0	fpSem$fp_uop_CASE -> -
+info	MISSING-CONST	fpSem	0	fpSem$fp_uop2num -> -
+info	MISSING-CONST	fpSem	0	fpSem$fp_top_size -> -
+info	MISSING-CONST	fpSem	0	fpSem$fp_top_CASE -> -
+info	MISSING-CONST	fpSem	0	fpSem$fp_top2num -> -
+info	MISSING-CONST	fpSem	0	fpSem$fp_cmp_size -> -
+info	MISSING-CONST	fpSem	0	fpSem$fp_cmp_CASE -> -
+info	MISSING-CONST	fpSem	0	fpSem$fp_cmp2num -> -
+info	UNMAPPED-CONST	fpSem	0	fpSem$fp_cmp
+info	MISSING-CONST	fpSem	0	fpSem$fp_bop_size -> -
+info	MISSING-CONST	fpSem	0	fpSem$fp_bop_CASE -> -
+info	MISSING-CONST	fpSem	0	fpSem$fp_bop2num -> -
+info	MISSING-CONST	fpSem	0	fpSem$FP_Sub -> fpSem.FP_Sub
+info	MISSING-CONST	fpSem	0	fpSem$FP_Sqrt -> fpSem.FP_Sqrt
+info	MISSING-CONST	fpSem	0	fpSem$FP_Neg -> fpSem.FP_Neg
+info	MISSING-CONST	fpSem	0	fpSem$FP_Mul -> fpSem.FP_Mul
+info	MISSING-CONST	fpSem	0	fpSem$FP_LessEqual -> fpSem.FP_LessEqual
+info	MISSING-CONST	fpSem	0	fpSem$FP_Less -> fpSem.FP_Less
+info	MISSING-CONST	fpSem	0	fpSem$FP_GreaterEqual -> fpSem.FP_GreaterEqual
+info	MISSING-CONST	fpSem	0	fpSem$FP_Greater -> fpSem.FP_Greater
+info	MISSING-CONST	fpSem	0	fpSem$FP_Fma -> fpSem.FP_Fma
+info	MISSING-CONST	fpSem	0	fpSem$FP_Equal -> fpSem.FP_Equal
+info	MISSING-CONST	fpSem	0	fpSem$FP_Div -> fpSem.FP_Div
+info	MISSING-CONST	fpSem	0	fpSem$FP_Add -> fpSem.FP_Add
+info	MISSING-CONST	fpSem	0	fpSem$FP_Abs -> fpSem.FP_Abs
+info	MISSING-THM	lexer_fun	0	lexer_fun$toplevel_semi_dex_def -> lexer_fun.toplevel_semi_dex_def
+info	MISSING-THM	lexer_fun	0	lexer_fun$split_top_level_semi_def -> lexer_fun.split_top_level_semi_def
+info	MISSING-THM	lexer_fun	0	lexer_fun$skip_comment_def -> lexer_fun.skip_comment_def
+info	MISSING-THM	lexer_fun	0	lexer_fun$read_string_def -> lexer_fun.read_string_def
+info	MISSING-THM	lexer_fun	0	lexer_fun$read_Ident_def -> lexer_fun.read_Ident_def
+info	MISSING-THM	lexer_fun	0	lexer_fun$next_sym_def -> lexer_fun.next_sym_def
+info	MISSING-THM	lexer_fun	0	lexer_fun$next_loc_def -> lexer_fun.next_loc_def
+info	MISSING-THM	lexer_fun	0	lexer_fun$next_line_def -> lexer_fun.next_line_def
+info	MISSING-THM	lexer_fun	0	lexer_fun$mkCharS_def -> lexer_fun.mkCharS_def
+info	MISSING-THM	lexer_fun	0	lexer_fun$lexer_fun_aux_def -> lexer_fun.lexer_fun_aux_def
+info	MISSING-CONST	lexer_fun	0	lexer_fun$symbol_size -> -
+info	MISSING-CONST	lexer_fun	0	lexer_fun$symbol_REP -> -
+info	MISSING-CONST	lexer_fun	0	lexer_fun$symbol_CONS -> -
+info	MISSING-CONST	lexer_fun	0	lexer_fun$symbol_CASE -> -
+info	MISSING-CONST	lexer_fun	0	lexer_fun$symbol_ABS -> -
+info	MISSING-CONST	lexer_fun	0	lexer_fun$WordS -> lexer_fun.WordS
+info	MISSING-CONST	lexer_fun	0	lexer_fun$StringS -> lexer_fun.StringS
+info	MISSING-CONST	lexer_fun	0	lexer_fun$OtherS -> lexer_fun.OtherS
+info	MISSING-CONST	lexer_fun	0	lexer_fun$NumberS -> lexer_fun.NumberS
+info	MISSING-CONST	lexer_fun	0	lexer_fun$LongS -> lexer_fun.LongS
+info	MISSING-CONST	lexer_fun	0	lexer_fun$FFIS -> lexer_fun.FFIS
+info	MISSING-CONST	lexer_fun	0	lexer_fun$ErrorS -> lexer_fun.ErrorS
+info	MISSING-CONST	lexer_fun	0	lexer_fun$CharS -> lexer_fun.CharS
+info	MISSING-THM	tokenUtils	0	tokenUtils$isWordT_def -> tokenUtils.isWordT_def
+info	MISSING-THM	tokenUtils	0	tokenUtils$isWhitespaceT_def -> tokenUtils.isWhitespaceT_def
+info	MISSING-THM	tokenUtils	0	tokenUtils$isTyvarT_def -> tokenUtils.isTyvarT_def
+info	MISSING-THM	tokenUtils	0	tokenUtils$isSymbolT_def -> tokenUtils.isSymbolT_def
+info	MISSING-THM	tokenUtils	0	tokenUtils$isString_def -> tokenUtils.isString_def
+info	MISSING-THM	tokenUtils	0	tokenUtils$isLongidT_def -> tokenUtils.isLongidT_def
+info	MISSING-THM	tokenUtils	0	tokenUtils$isInt_def -> tokenUtils.isInt_def
+info	MISSING-THM	tokenUtils	0	tokenUtils$isCharT_def -> tokenUtils.isCharT_def
+info	MISSING-THM	tokenUtils	0	tokenUtils$isAlphaT_def -> tokenUtils.isAlphaT_def
+info	MISSING-THM	tokenUtils	0	tokenUtils$isAlphaSym_def -> tokenUtils.isAlphaSym_def
+info	MISSING-THM	tokenUtils	0	tokenUtils$destWordT_def -> tokenUtils.destWordT_def
+info	MISSING-THM	tokenUtils	0	tokenUtils$destTyvarPT_def -> tokenUtils.destTyvarPT_def
+info	MISSING-THM	tokenUtils	0	tokenUtils$destTOK_def -> tokenUtils.destTOK_def
+info	STMT-CONSTS	CakeML.Semantics.TokenUtils	0	tokenUtils$destSymbolT_EQ_SOME -> tokenUtils.destSymbolT_EQ_SOME: missing in Lean ['tokens.SymbolT']; extra in Lean []
+info	MISSING-THM	tokenUtils	0	tokenUtils$destSymbolT_def -> tokenUtils.destSymbolT_def
+info	MISSING-THM	tokenUtils	0	tokenUtils$destStringT_def -> tokenUtils.destStringT_def
+info	MISSING-THM	tokenUtils	0	tokenUtils$destREPLIDT_def -> tokenUtils.destREPLIDT_def
+info	STMT-CONSTS	CakeML.Semantics.TokenUtils	0	tokenUtils$destLongidT_EQ_SOME -> tokenUtils.destLongidT_EQ_SOME: missing in Lean ['tokens.LongidT']; extra in Lean []
+info	MISSING-THM	tokenUtils	0	tokenUtils$destLongidT_def -> tokenUtils.destLongidT_def
+info	MISSING-THM	tokenUtils	0	tokenUtils$destLf_def -> tokenUtils.destLf_def
+info	MISSING-THM	tokenUtils	0	tokenUtils$destIntT_def -> tokenUtils.destIntT_def
+info	MISSING-THM	tokenUtils	0	tokenUtils$destFFIT_def -> tokenUtils.destFFIT_def
+info	MISSING-THM	tokenUtils	0	tokenUtils$destCharT_def -> tokenUtils.destCharT_def
+info	STMT-CONSTS	CakeML.Semantics.TokenUtils	0	tokenUtils$destAlphaT_EQ_SOME -> tokenUtils.destAlphaT_EQ_SOME: missing in Lean ['tokens.AlphaT']; extra in Lean []
+info	MISSING-THM	tokenUtils	0	tokenUtils$destAlphaT_def -> tokenUtils.destAlphaT_def
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsSub_nsBind -> namespaceProps.nsSub_nsBind: missing in Lean ['namespace.Short']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsSub_nsAppend_lift -> namespaceProps.nsSub_nsAppend_lift: missing in Lean ['namespace.Long']; extra in Lean []
+info	MISSING-THM	namespaceProps	0	namespaceProps$nsSub_compute_def -> namespaceProps.nsSub_compute_def
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsLookup_to_nsLookupMod -> namespaceProps.nsLookup_to_nsLookupMod: missing in Lean ['namespace.Short']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsLookup_nsSing -> namespaceProps.nsLookup_nsSing: missing in Lean ['namespace.Short']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsLookup_nsLift_append -> namespaceProps.nsLookup_nsLift_append: missing in Lean ['namespace.Long', 'namespace.Short']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsLookup_nsLift -> namespaceProps.nsLookup_nsLift: missing in Lean ['-']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsLookup_nsBind -> namespaceProps.nsLookup_nsBind: missing in Lean ['namespace.Short']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsLookup_FOLDR_nsLift -> namespaceProps.nsLookup_FOLDR_nsLift: missing in Lean ['namespace.Short']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsLookup_Bind_v_some -> namespaceProps.nsLookup_Bind_v_some: missing in Lean ['namespace.Bind', 'namespace.Short']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsLookup_alist_to_ns_some -> namespaceProps.nsLookup_alist_to_ns_some: missing in Lean ['namespace.Short']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsLookup_alist_to_ns_none -> namespaceProps.nsLookup_alist_to_ns_none: missing in Lean ['namespace.Short']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsDom_nsSing -> namespaceProps.nsDom_nsSing: missing in Lean ['namespace.Short']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsDom_nsLift -> namespaceProps.nsDom_nsLift: missing in Lean ['namespace.Long']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsDom_nsBind -> namespaceProps.nsDom_nsBind: missing in Lean ['namespace.Short']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsDom_nsAppend_alist -> namespaceProps.nsDom_nsAppend_alist: missing in Lean ['namespace.Short']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsDom_alist_to_ns -> namespaceProps.nsDom_alist_to_ns: missing in Lean ['namespace.Short']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsBindList_short_lookup -> namespaceProps.nsBindList_short_lookup: missing in Lean ['namespace.Short']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsBindList_long_lookup -> namespaceProps.nsBindList_long_lookup: missing in Lean ['namespace.Long']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsAll_nsSing -> namespaceProps.nsAll_nsSing: missing in Lean ['namespace.Short']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsAll_nsOptBind -> namespaceProps.nsAll_nsOptBind: missing in Lean ['namespace.Short']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsAll_nsLift -> namespaceProps.nsAll_nsLift: missing in Lean ['namespace.Long']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsAll_nsBind -> namespaceProps.nsAll_nsBind: missing in Lean ['namespace.Short']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsAll_alist_to_ns -> namespaceProps.nsAll_alist_to_ns: missing in Lean ['namespace.Short']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsAll2_nsSing -> namespaceProps.nsAll2_nsSing: missing in Lean ['namespace.Short']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsAll2_nsLift -> namespaceProps.nsAll2_nsLift: missing in Lean ['namespace.Long']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsAll2_nsBindList -> namespaceProps.nsAll2_nsBindList: missing in Lean ['namespace.Short']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsAll2_nsBind -> namespaceProps.nsAll2_nsBind: missing in Lean ['namespace.Short']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$nsAll2_alist_to_ns -> namespaceProps.nsAll2_alist_to_ns: missing in Lean ['namespace.Short']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.NamespaceProps	0	namespaceProps$namespace_lookup_self_rel -> namespaceProps.namespace_lookup_self_rel: missing in Lean ['namespace.Bind']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Gram	0	gram$nt_distinct_ths -> gram.nt_distinct_ths: missing in Lean ['gram.nAddOps', 'gram.nAndFDecls', 'gram.nCompOps', 'gram.nConstructorName', 'gram.nDType', 'gram.nDconstructor']; extra in Lean []
+info	MISSING-THM	gram	0	gram$isLongModidT_def -> gram.isLongModidT_def
+info	TYVARS	CakeML.Semantics.Gram	0	gram$disjneq -> gram.disjneq: HOL4 1 type variable(s), Lean 2 type binder(s)
+info	MISSING-CONST	gram	0	gram$num2MMLnonT -> -
+info	MISSING-CONST	gram	0	gram$nV -> gram.nV
+info	MISSING-CONST	gram	0	gram$nUQTyOp -> gram.nUQTyOp
+info	MISSING-CONST	gram	0	gram$nUQConstructorName -> gram.nUQConstructorName
+info	MISSING-CONST	gram	0	gram$nTyvarN -> gram.nTyvarN
+info	MISSING-CONST	gram	0	gram$nTypeName -> gram.nTypeName
+info	MISSING-CONST	gram	0	gram$nTypeList2 -> gram.nTypeList2
+info	MISSING-CONST	gram	0	gram$nTypeList1 -> gram.nTypeList1
+info	MISSING-CONST	gram	0	gram$nTypeDec -> gram.nTypeDec
+info	MISSING-CONST	gram	0	gram$nTypeAbbrevDec -> gram.nTypeAbbrevDec
+info	MISSING-CONST	gram	0	gram$nType -> gram.nType
+info	MISSING-CONST	gram	0	gram$nTyVarList -> gram.nTyVarList
+info	MISSING-CONST	gram	0	gram$nTyOp -> gram.nTyOp
+info	MISSING-CONST	gram	0	gram$nTopLevelDecs -> gram.nTopLevelDecs
+info	MISSING-CONST	gram	0	gram$nTbaseList -> gram.nTbaseList
+info	MISSING-CONST	gram	0	gram$nTbase -> gram.nTbase
+info	MISSING-CONST	gram	0	gram$nStructure -> gram.nStructure
+info	MISSING-CONST	gram	0	gram$nStructName -> gram.nStructName
+info	MISSING-CONST	gram	0	gram$nSpecLineList -> gram.nSpecLineList
+info	MISSING-CONST	gram	0	gram$nSpecLine -> gram.nSpecLine
+info	MISSING-CONST	gram	0	gram$nSignatureValue -> gram.nSignatureValue
+info	MISSING-CONST	gram	0	gram$nRelOps -> gram.nRelOps
+info	MISSING-CONST	gram	0	gram$nPtuple -> gram.nPtuple
+info	MISSING-CONST	gram	0	gram$nPcons -> gram.nPcons
+info	MISSING-CONST	gram	0	gram$nPbaseList1 -> gram.nPbaseList1
+info	MISSING-CONST	gram	0	gram$nPbase -> gram.nPbase
+info	MISSING-CONST	gram	0	gram$nPatternList -> gram.nPatternList
+info	MISSING-CONST	gram	0	gram$nPattern -> gram.nPattern
+info	MISSING-CONST	gram	0	gram$nPas -> gram.nPas
+info	MISSING-CONST	gram	0	gram$nPapp -> gram.nPapp
+info	MISSING-CONST	gram	0	gram$nPType -> gram.nPType
+info	MISSING-CONST	gram	0	gram$nPTbase -> gram.nPTbase
+info	MISSING-CONST	gram	0	gram$nPEsfx -> gram.nPEsfx
+info	MISSING-CONST	gram	0	gram$nPEs -> gram.nPEs
+info	MISSING-CONST	gram	0	gram$nPE -> gram.nPE
+info	MISSING-CONST	gram	0	gram$nPConApp -> gram.nPConApp
+info	MISSING-CONST	gram	0	gram$nOptionalSignatureAscription -> gram.nOptionalSignatureAscription
+info	MISSING-CONST	gram	0	gram$nOptTypEqn -> gram.nOptTypEqn
+info	MISSING-CONST	gram	0	gram$nOpID -> gram.nOpID
+info	MISSING-CONST	gram	0	gram$nNonETopLevelDecs -> gram.nNonETopLevelDecs
+info	MISSING-CONST	gram	0	gram$nMultOps -> gram.nMultOps
+info	MISSING-CONST	gram	0	gram$nModPath -> gram.nModPath
+info	MISSING-CONST	gram	0	gram$nListOps -> gram.nListOps
+info	MISSING-CONST	gram	0	gram$nLetDecs -> gram.nLetDecs
+info	MISSING-CONST	gram	0	gram$nLetDec -> gram.nLetDec
+info	MISSING-CONST	gram	0	gram$nFQV -> gram.nFQV
+info	MISSING-CONST	gram	0	gram$nFDecl -> gram.nFDecl
+info	MISSING-CONST	gram	0	gram$nEtyped -> gram.nEtyped
+info	MISSING-CONST	gram	0	gram$nEtuple -> gram.nEtuple
+info	MISSING-CONST	gram	0	gram$nEseq -> gram.nEseq
+info	MISSING-CONST	gram	0	gram$nErel -> gram.nErel
+info	MISSING-CONST	gram	0	gram$nEmult -> gram.nEmult
+info	MISSING-CONST	gram	0	gram$nElogicOR -> gram.nElogicOR
+info	MISSING-CONST	gram	0	gram$nElogicAND -> gram.nElogicAND
+info	MISSING-CONST	gram	0	gram$nEliteral -> gram.nEliteral
+info	MISSING-CONST	gram	0	gram$nElistop -> gram.nElistop
+info	MISSING-CONST	gram	0	gram$nElist2 -> gram.nElist2
+info	MISSING-CONST	gram	0	gram$nElist1 -> gram.nElist1
+info	MISSING-CONST	gram	0	gram$nEhandle -> gram.nEhandle
+info	MISSING-CONST	gram	0	gram$nEcomp -> gram.nEcomp
+info	MISSING-CONST	gram	0	gram$nEbefore -> gram.nEbefore
+info	MISSING-CONST	gram	0	gram$nEbase -> gram.nEbase
+info	MISSING-CONST	gram	0	gram$nEapp -> gram.nEapp
+info	MISSING-CONST	gram	0	gram$nEadd -> gram.nEadd
+info	MISSING-CONST	gram	0	gram$nE -> gram.nE
+info	MISSING-CONST	gram	0	gram$nDtypeDecls -> gram.nDtypeDecls
+info	MISSING-CONST	gram	0	gram$nDtypeDecl -> gram.nDtypeDecl
+info	MISSING-CONST	gram	0	gram$nDtypeCons -> gram.nDtypeCons
+info	MISSING-CONST	gram	0	gram$nDecls -> gram.nDecls
+info	MISSING-CONST	gram	0	gram$nDecl -> gram.nDecl
+info	MISSING-CONST	gram	0	gram$nDconstructor -> gram.nDconstructor
+info	MISSING-CONST	gram	0	gram$nDType -> gram.nDType
+info	MISSING-CONST	gram	0	gram$nConstructorName -> gram.nConstructorName
+info	MISSING-CONST	gram	0	gram$nCompOps -> gram.nCompOps
+info	MISSING-CONST	gram	0	gram$nAndFDecls -> gram.nAndFDecls
+info	MISSING-CONST	gram	0	gram$nAddOps -> gram.nAddOps
+info	MISSING-CONST	gram	0	gram$MMLnonT_size -> -
+info	MISSING-CONST	gram	0	gram$MMLnonT_CASE -> -
+info	MISSING-CONST	gram	0	gram$MMLnonT2num -> -
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$xor_bytes_def -> semanticPrimitives.xor_bytes_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$vs_to_string_def -> semanticPrimitives.vs_to_string_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$v_to_list_def -> semanticPrimitives.v_to_list_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$v_to_id_def -> semanticPrimitives.v_to_id_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$v_to_char_list_def -> semanticPrimitives.v_to_char_list_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$update_thunk_def -> semanticPrimitives.update_thunk_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$unsafe_index_bound_def -> semanticPrimitives.unsafe_index_bound_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$the_Litv_Word8_def -> semanticPrimitives.the_Litv_Word8_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$the_Litv_Word64_def -> semanticPrimitives.the_Litv_Word64_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$the_Litv_IntLit_def -> semanticPrimitives.the_Litv_IntLit_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$the_Litv_Float64_def -> semanticPrimitives.the_Litv_Float64_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$the_Litv_Char_def -> semanticPrimitives.the_Litv_Char_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$str_cmp_def -> semanticPrimitives.str_cmp_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$same_type_def -> semanticPrimitives.same_type_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$pmatch_def -> semanticPrimitives.pmatch_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$one_con_check_def -> semanticPrimitives.one_con_check_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$maybe_all_list_def -> semanticPrimitives.maybe_all_list_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$index_witness_length_def -> semanticPrimitives.index_witness_length_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$find_recfun_def -> semanticPrimitives.find_recfun_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$do_eq_def -> semanticPrimitives.do_eq_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$do_conversion_def -> semanticPrimitives.do_conversion_def
+info	STMT-CONSTS	CakeML.Semantics.SemanticPrimitives	0	semanticPrimitives$do_compare_eq_iff -> semanticPrimitives.do_compare_eq_iff: missing in Lean ['semanticPrimitives.Cmp_type_error', 'semanticPrimitives.Cmp_val', 'semanticPrimitives.Eq_type_error', 'semanticPrimitives.Eq_val']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.SemanticPrimitives	0	semanticPrimitives$do_compare_eq -> semanticPrimitives.do_compare_eq: missing in Lean ['-', 'semanticPrimitives.Eq_type_error', 'semanticPrimitives.Eq_val']; extra in Lean []
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$do_compare_def -> semanticPrimitives.do_compare_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$do_arith_def -> semanticPrimitives.do_arith_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$dest_thunk_def -> semanticPrimitives.dest_thunk_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$dest_Litv_def -> semanticPrimitives.dest_Litv_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$data_v_def -> semanticPrimitives.data_v_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$compare_stamp_def -> semanticPrimitives.compare_stamp_def
+info	STMT-CONSTS	CakeML.Semantics.SemanticPrimitives	0	semanticPrimitives$compare_lit_eq -> semanticPrimitives.compare_lit_eq: missing in Lean ['-', 'semanticPrimitives.Eq_type_error', 'semanticPrimitives.Eq_val']; extra in Lean []
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$compare_lit_def -> semanticPrimitives.compare_lit_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$check_type_def -> semanticPrimitives.check_type_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$check_shape_def -> semanticPrimitives.check_shape_def
+info	STMT-CONSTS	CakeML.Semantics.SemanticPrimitives	0	semanticPrimitives$check_exp_constructors_open -> semanticPrimitives.check_exp_constructors_open: missing in Lean ['ast.Open']; extra in Lean []
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$check_exp_constructors_def -> semanticPrimitives.check_exp_constructors_def
+info	MISSING-THM	semanticPrimitives	0	semanticPrimitives$build_tdefs_def -> semanticPrimitives.build_tdefs_def
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$v_size -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$v_CONS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$v_CASE -> -
+info	TYVARS	CakeML.Semantics.SemanticPrimitives	0	semanticPrimitives$str_cmp -> semanticPrimitives.str_cmp: HOL4 0 type variable(s), Lean 1 type binder(s)
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$store_v_size -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$store_v_REP -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$store_v_CONS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$store_v_CASE -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$store_v_ABS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$store_vSET -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$store_vREL -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$store_vMAP -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$state_size -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$state_REP -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$state_CONS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$state_CASE -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$state_ABS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$stamp_size -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$stamp_REP -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$stamp_CONS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$stamp_CASE -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$stamp_ABS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$source_eval_state_size -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$source_eval_state_REP -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$source_eval_state_CONS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$source_eval_state_CASE -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$source_eval_state_ABS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$sem_env_size -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$sem_env_REP -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$sem_env_CONS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$sem_env_CASE -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$sem_env_ABS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$sem_envSET -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$sem_envREL -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$sem_envMAP -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$result_size -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$result_REP -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$result_CONS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$result_CASE -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$result_ABS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$resultSET2 -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$resultSET1 -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$resultREL -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$resultMAP -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$recordtype.state.seldef.refs_fupd -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$recordtype.state.seldef.ptr_eq_oracle_fupd -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$recordtype.state.seldef.next_type_stamp_fupd -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$recordtype.state.seldef.next_exn_stamp_fupd -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$recordtype.state.seldef.ffi_fupd -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$recordtype.state.seldef.eval_state_fupd -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$recordtype.state.seldef.eval_oracle_fupd -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$recordtype.state.seldef.clock_fupd -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$recordtype.source_eval_state.seldef.initialised_fupd -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$recordtype.source_eval_state.seldef.init_ok_fupd -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$recordtype.source_eval_state.seldef.history_fupd -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$recordtype.source_eval_state.seldef.env_id_counter_fupd -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$recordtype.source_eval_state.seldef.decode_decs_fupd -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$recordtype.source_eval_state.seldef.closure_fupd -> -
+info	TYVARS	CakeML.Semantics.SemanticPrimitives	0	semanticPrimitives$recordtype.source_eval_state -> semanticPrimitives.source_eval_state.mk: HOL4 0 type variable(s), Lean 1 type binder(s)
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$recordtype.sem_env.seldef.v_fupd -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$recordtype.sem_env.seldef.c_fupd -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$match_result_size -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$match_result_REP -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$match_result_CONS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$match_result_CASE -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$match_result_ABS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$match_resultSET -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$match_resultREL -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$match_resultMAP -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$exp_or_val_size -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$exp_or_val_REP -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$exp_or_val_CONS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$exp_or_val_CASE -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$exp_or_val_ABS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$error_result_size -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$error_result_REP -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$error_result_CONS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$error_result_CASE -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$error_result_ABS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$error_resultSET -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$error_resultREL -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$error_resultMAP -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$eq_result_size -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$eq_result_REP -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$eq_result_CONS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$eq_result_CASE -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$eq_result_ABS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$dest_thunk_ret_size -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$dest_thunk_ret_REP -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$dest_thunk_ret_CONS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$dest_thunk_ret_CASE -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$dest_thunk_ret_ABS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$cmp_result_size -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$cmp_result_REP -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$cmp_result_CONS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$cmp_result_CASE -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$cmp_result_ABS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$abort_size -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$abort_REP -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$abort_CONS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$abort_CASE -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$abort_ABS -> -
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$W8array -> semanticPrimitives.W8array
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$Vectorv -> semanticPrimitives.Vectorv
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$Varray -> semanticPrimitives.Varray
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$Val -> semanticPrimitives.Val
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$TypeStamp -> semanticPrimitives.TypeStamp
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$Thunk -> semanticPrimitives.Thunk
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$Rval -> semanticPrimitives.Rval
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$Rtype_error -> semanticPrimitives.Rtype_error
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$Rtimeout_error -> semanticPrimitives.Rtimeout_error
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$Rraise -> semanticPrimitives.Rraise
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$Rffi_error -> semanticPrimitives.Rffi_error
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$Rerr -> semanticPrimitives.Rerr
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$Refv -> semanticPrimitives.Refv
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$Recclosure -> semanticPrimitives.Recclosure
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$Rabort -> semanticPrimitives.Rabort
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$NotThunk -> semanticPrimitives.NotThunk
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$No_match -> semanticPrimitives.No_match
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$Match_type_error -> semanticPrimitives.Match_type_error
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$Match -> semanticPrimitives.Match
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$Loc -> semanticPrimitives.Loc
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$Litv -> semanticPrimitives.Litv
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$IsThunk -> semanticPrimitives.IsThunk
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$Exp -> semanticPrimitives.Exp
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$ExnStamp -> semanticPrimitives.ExnStamp
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$Eq_val -> semanticPrimitives.Eq_val
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$Eq_type_error -> semanticPrimitives.Eq_type_error
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$Env -> semanticPrimitives.Env
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$Conv -> semanticPrimitives.Conv
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$Cmp_val -> semanticPrimitives.Cmp_val
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$Cmp_type_error -> semanticPrimitives.Cmp_type_error
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$Closure -> semanticPrimitives.Closure
+info	TYVARS	CakeML.Semantics.SemanticPrimitives	0	semanticPrimitives$Boolv -> semanticPrimitives.Boolv: HOL4 0 type variable(s), Lean 1 type binder(s)
+info	MISSING-CONST	semanticPrimitives	0	semanticPrimitives$BadRef -> semanticPrimitives.BadRef
+info	STMT-CONSTS	CakeML.Semantics.Evaluate	0	evaluate$full_evaluate_ind -> evaluate.full_evaluate_ind: missing in Lean ['-', 'ast.App', 'ast.Assert', 'ast.Con', 'ast.Denv', 'ast.Dexn']; extra in Lean ['semanticPrimitives.sem_env.mk']
+info	STMT-CONSTS	CakeML.Semantics.Evaluate	0	evaluate$full_evaluate_def -> evaluate.full_evaluate_def: missing in Lean ['-', 'ast.App', 'ast.Assert', 'ast.Con', 'ast.Denv', 'ast.Dexn']; extra in Lean ['semanticPrimitives.sem_env.mk', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.mk']
+info	STMT-CONSTS	CakeML.Semantics.Evaluate	0	evaluate$evaluate_match_ind -> evaluate.evaluate_match_ind: missing in Lean ['semanticPrimitives.No_match']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Evaluate	0	evaluate$evaluate_match_def -> evaluate.evaluate_match_def: missing in Lean ['-', 'semanticPrimitives.Rabort', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rraise', 'semanticPrimitives.Rtype_error']; extra in Lean ['semanticPrimitives.sem_env.mk']
+info	STMT-CONSTS	CakeML.Semantics.Evaluate	0	evaluate$evaluate_ind -> evaluate.evaluate_ind: missing in Lean ['-', 'ast.App', 'ast.Assert', 'ast.Con', 'ast.ForceThunk', 'ast.Fun']; extra in Lean ['semanticPrimitives.sem_env.mk']
+info	STMT-CONSTS	CakeML.Semantics.Evaluate	0	evaluate$evaluate_def -> evaluate.evaluate_def: missing in Lean ['-', 'ast.App', 'ast.Assert', 'ast.Con', 'ast.Eval', 'ast.ForceThunk']; extra in Lean ['semanticPrimitives.sem_env.mk', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Evaluate	0	evaluate$evaluate_decs_ind -> evaluate.evaluate_decs_ind: missing in Lean ['ast.Denv', 'ast.Dexn', 'ast.Dlet', 'ast.Dletrec', 'ast.Dlocal', 'ast.Dmod']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Evaluate	0	evaluate$evaluate_decs_def -> evaluate.evaluate_decs_def: missing in Lean ['-', 'ast.Denv', 'ast.Dexn', 'ast.Dlet', 'ast.Dletrec', 'ast.Dlocal']; extra in Lean ['semanticPrimitives.sem_env.mk', 'semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.ptr_eq_oracle']
+info	MISSING-THM	typeSystem	0	typeSystem$type_subst_def -> typeSystem.type_subst_def
+info	MISSING-THM	typeSystem	0	typeSystem$type_shape_def -> typeSystem.type_shape_def
+info	MISSING-THM	typeSystem	0	typeSystem$type_name_subst_def -> typeSystem.type_name_subst_def
+info	MISSING-THM	typeSystem	0	typeSystem$t_of_def -> typeSystem.t_of_def
+info	MISSING-THM	typeSystem	0	typeSystem$supported_test_def -> typeSystem.supported_test_def
+info	MISSING-THM	typeSystem	0	typeSystem$supported_conversion_def -> typeSystem.supported_conversion_def
+info	MISSING-THM	typeSystem	0	typeSystem$supported_arith_def -> typeSystem.supported_arith_def
+info	MISSING-THM	typeSystem	0	typeSystem$is_value_def -> typeSystem.is_value_def
+info	MISSING-THM	typeSystem	0	typeSystem$deBruijn_subst_def -> typeSystem.deBruijn_subst_def
+info	MISSING-THM	typeSystem	0	typeSystem$deBruijn_inc_def -> typeSystem.deBruijn_inc_def
+info	MISSING-THM	typeSystem	0	typeSystem$check_type_names_def -> typeSystem.check_type_names_def
+info	MISSING-THM	typeSystem	0	typeSystem$check_freevars_def -> typeSystem.check_freevars_def
+info	MISSING-THM	typeSystem	0	typeSystem$check_freevars_ast_def -> typeSystem.check_freevars_ast_def
+info	MISSING-THM	typeSystem	0	typeSystem$check_ctor_tenv_def -> typeSystem.check_ctor_tenv_def
+info	MISSING-THM	typeSystem	0	typeSystem$build_ctor_tenv_def -> typeSystem.build_ctor_tenv_def
+info	MISSING-THM	typeSystem	0	typeSystem$bind_var_list_def -> typeSystem.bind_var_list_def
+info	MISSING-CONST	typeSystem	0	typeSystem$type_env_size -> -
+info	MISSING-CONST	typeSystem	0	typeSystem$type_env_REP -> -
+info	MISSING-CONST	typeSystem	0	typeSystem$type_env_CONS -> -
+info	MISSING-CONST	typeSystem	0	typeSystem$type_env_CASE -> -
+info	MISSING-CONST	typeSystem	0	typeSystem$type_env_ABS -> -
+info	TYVARS	CakeML.Semantics.TypeSystem	0	typeSystem$type_ds -> typeSystem.type_ds: HOL4 0 type variable(s), Lean 1 type binder(s)
+info	TYVARS	CakeML.Semantics.TypeSystem	0	typeSystem$type_d -> typeSystem.type_d: HOL4 0 type variable(s), Lean 1 type binder(s)
+info	MISSING-CONST	typeSystem	0	typeSystem$tenv_val_exp_size -> -
+info	MISSING-CONST	typeSystem	0	typeSystem$tenv_val_exp_CONS -> -
+info	MISSING-CONST	typeSystem	0	typeSystem$tenv_val_exp_CASE -> -
+info	MISSING-CONST	typeSystem	0	typeSystem$t_size -> -
+info	MISSING-CONST	typeSystem	0	typeSystem$t_CONS -> -
+info	MISSING-CONST	typeSystem	0	typeSystem$t_CASE -> -
+info	MISSING-CONST	typeSystem	0	typeSystem$recordtype.type_env.seldef.v_fupd -> -
+info	MISSING-CONST	typeSystem	0	typeSystem$recordtype.type_env.seldef.t_fupd -> -
+info	MISSING-CONST	typeSystem	0	typeSystem$recordtype.type_env.seldef.c_fupd -> -
+info	MISSING-CONST	typeSystem	0	typeSystem$Tvar_db -> typeSystem.Tvar_db
+info	MISSING-CONST	typeSystem	0	typeSystem$Tvar -> typeSystem.Tvar
+info	MISSING-CONST	typeSystem	0	typeSystem$Tapp -> typeSystem.Tapp
+info	MISSING-CONST	typeSystem	0	typeSystem$Empty -> typeSystem.Empty
+info	MISSING-CONST	typeSystem	0	typeSystem$Bind_tvar -> typeSystem.Bind_tvar
+info	MISSING-CONST	typeSystem	0	typeSystem$Bind_name -> typeSystem.Bind_name
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSoundInvariants	0	typeSoundInvariants$type_v_reference -> typeSoundInvariants.type_v_reference: missing in Lean ['semanticPrimitives.Loc', 'typeSoundInvariants.Ref_t']; extra in Lean []
+info	MISSING-THM	typeSoundInvariants	0	typeSoundInvariants$type_sv_def -> typeSoundInvariants.type_sv_def
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSoundInvariants	0	typeSoundInvariants$type_sound_invariant_clock -> typeSoundInvariants.type_sound_invariant_clock: missing in Lean ['-']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSoundInvariants	0	typeSoundInvariants$type_s_reference -> typeSoundInvariants.type_s_reference: missing in Lean ['semanticPrimitives.Refv', 'typeSoundInvariants.Ref_t']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSoundInvariants	0	typeSoundInvariants$type_all_env_reference -> typeSoundInvariants.type_all_env_reference: missing in Lean ['semanticPrimitives.Loc', 'typeSoundInvariants.Ref_t']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSoundInvariants	0	typeSoundInvariants$preserves_datatype_signatures_funion -> typeSoundInvariants.preserves_datatype_signatures_funion: missing in Lean ['semanticPrimitives.TypeStamp']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSoundInvariants	0	typeSoundInvariants$preserves_datatype_signatures_fresh -> typeSoundInvariants.preserves_datatype_signatures_fresh: missing in Lean ['semanticPrimitives.TypeStamp']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSoundInvariants	0	typeSoundInvariants$preserves_datatype_signatures_exn -> typeSoundInvariants.preserves_datatype_signatures_exn: missing in Lean ['semanticPrimitives.ExnStamp']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSoundInvariants	0	typeSoundInvariants$datatype_signature_member -> typeSoundInvariants.datatype_signature_member: missing in Lean ['semanticPrimitives.TypeStamp']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSoundInvariants	0	typeSoundInvariants$datatype_signature_empty -> typeSoundInvariants.datatype_signature_empty: missing in Lean ['semanticPrimitives.TypeStamp']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSoundInvariants	0	typeSoundInvariants$constructor_type_stamp_index -> typeSoundInvariants.constructor_type_stamp_index: missing in Lean ['semanticPrimitives.TypeStamp']; extra in Lean []
+info	MISSING-CONST	typeSoundInvariants	0	typeSoundInvariants$store_t_size -> -
+info	MISSING-CONST	typeSoundInvariants	0	typeSoundInvariants$store_t_REP -> -
+info	MISSING-CONST	typeSoundInvariants	0	typeSoundInvariants$store_t_CONS -> -
+info	MISSING-CONST	typeSoundInvariants	0	typeSoundInvariants$store_t_CASE -> -
+info	MISSING-CONST	typeSoundInvariants	0	typeSoundInvariants$store_t_ABS -> -
+info	MISSING-CONST	typeSoundInvariants	0	typeSoundInvariants$W8array_t -> typeSoundInvariants.W8array_t
+info	MISSING-CONST	typeSoundInvariants	0	typeSoundInvariants$Varray_t -> typeSoundInvariants.Varray_t
+info	MISSING-CONST	typeSoundInvariants	0	typeSoundInvariants$Ref_t -> typeSoundInvariants.Ref_t
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$tuplify_def -> cmlPtreeConversion.tuplify_def
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$tokcheckl_def -> cmlPtreeConversion.tokcheckl_def
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$to_locs_def -> cmlPtreeConversion.to_locs_def
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$strip_loc_expr_def -> cmlPtreeConversion.strip_loc_expr_def
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$singleSymP_def -> cmlPtreeConversion.singleSymP_def
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$ptree_Type_def -> cmlPtreeConversion.ptree_Type_def
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$ptree_TopLevelDecs_def -> cmlPtreeConversion.ptree_TopLevelDecs_def
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$ptree_TbaseList_def -> cmlPtreeConversion.ptree_TbaseList_def
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$ptree_SpeclineList_def -> cmlPtreeConversion.ptree_SpeclineList_def
+info	STMT-CONSTS	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_Plist_thm -> cmlPtreeConversion.ptree_Plist_thm: missing in Lean ['gram.nPattern', 'gram.nPatternList', 'tokens.CommaT']; extra in Lean []
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$ptree_PbaseList1_def -> cmlPtreeConversion.ptree_PbaseList1_def
+info	STMT-CONSTS	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_Pattern_pevaled -> cmlPtreeConversion.ptree_Pattern_pevaled: missing in Lean ['ast.Char', 'ast.IntLit', 'ast.Pany', 'ast.Pas', 'ast.Pcon', 'ast.Plit']; extra in Lean []
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$ptree_Pattern_def -> cmlPtreeConversion.ptree_Pattern_def
+info	STMT-CONSTS	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_ModPath_StructName -> cmlPtreeConversion.ptree_ModPath_StructName: missing in Lean ['gram.nModPath']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_ModPath_LongidT -> cmlPtreeConversion.ptree_ModPath_LongidT: missing in Lean ['gram.nModPath', 'tokens.LongidT']; extra in Lean []
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$ptree_linfix_def -> cmlPtreeConversion.ptree_linfix_def
+info	STMT-CONSTS	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_Expr_pevaled -> cmlPtreeConversion.ptree_Expr_pevaled: missing in Lean ['ast.Andalso', 'ast.Con', 'ast.Handle', 'ast.Ident', 'ast.If', 'ast.Log']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$ptree_Expr_others -> cmlPtreeConversion.ptree_Expr_others: missing in Lean ['ast.Handle', 'ast.If', 'ast.Mat', 'ast.Raise', 'ast.Tannot', 'cmlPtreeConversion.LetFun']; extra in Lean []
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$ptree_Expr_def -> cmlPtreeConversion.ptree_Expr_def
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$ptree_Decl_def -> cmlPtreeConversion.ptree_Decl_def
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$merge_locsopt_def -> cmlPtreeConversion.merge_locsopt_def
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$fixity_lookup_def -> cmlPtreeConversion.fixity_lookup_def
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$EtoPat_def -> cmlPtreeConversion.EtoPat_def
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$Eseq_encode_def -> cmlPtreeConversion.Eseq_encode_def
+info	STMT-CONSTS	CakeML.Semantics.CmlPtreeConversion	0	cmlPtreeConversion$detuplify_pmatch -> cmlPtreeConversion.detuplify_pmatch: missing in Lean ['ast.Attup']; extra in Lean []
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$detuplify_def -> cmlPtreeConversion.detuplify_def
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$destFFIop_def -> cmlPtreeConversion.destFFIop_def
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$dest_Conk_def -> cmlPtreeConversion.dest_Conk_def
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$dePat_def -> cmlPtreeConversion.dePat_def
+info	MISSING-THM	cmlPtreeConversion	0	cmlPtreeConversion$bind_loc_def -> cmlPtreeConversion.bind_loc_def
+info	MISSING-CONST	cmlPtreeConversion	0	cmlPtreeConversion$recordtype.PCstate0.seldef.fixities_fupd -> -
+info	MISSING-CONST	cmlPtreeConversion	0	cmlPtreeConversion$recordtype.PCstate0.seldef.ctr_arities_fupd -> -
+info	MISSING-CONST	cmlPtreeConversion	0	cmlPtreeConversion$let_dec_size -> -
+info	MISSING-CONST	cmlPtreeConversion	0	cmlPtreeConversion$let_dec_REP -> -
+info	MISSING-CONST	cmlPtreeConversion	0	cmlPtreeConversion$let_dec_CONS -> -
+info	MISSING-CONST	cmlPtreeConversion	0	cmlPtreeConversion$let_dec_CASE -> -
+info	MISSING-CONST	cmlPtreeConversion	0	cmlPtreeConversion$let_dec_ABS -> -
+info	MISSING-CONST	cmlPtreeConversion	0	cmlPtreeConversion$PCstate0_size -> -
+info	MISSING-CONST	cmlPtreeConversion	0	cmlPtreeConversion$PCstate0_REP -> -
+info	MISSING-CONST	cmlPtreeConversion	0	cmlPtreeConversion$PCstate0_CONS -> -
+info	MISSING-CONST	cmlPtreeConversion	0	cmlPtreeConversion$PCstate0_CASE -> -
+info	MISSING-CONST	cmlPtreeConversion	0	cmlPtreeConversion$PCstate0_ABS -> -
+info	MISSING-CONST	cmlPtreeConversion	0	cmlPtreeConversion$LetVal -> cmlPtreeConversion.LetVal
+info	MISSING-CONST	cmlPtreeConversion	0	cmlPtreeConversion$LetOpen -> cmlPtreeConversion.LetOpen
+info	MISSING-CONST	cmlPtreeConversion	0	cmlPtreeConversion$LetFun -> cmlPtreeConversion.LetFun
+info	MISSING-CONST	semantics	0	semantics$state_size -> -
+info	MISSING-CONST	semantics	0	semantics$state_REP -> -
+info	MISSING-CONST	semantics	0	semantics$state_CONS -> -
+info	MISSING-CONST	semantics	0	semantics$state_CASE -> -
+info	MISSING-CONST	semantics	0	semantics$state_ABS -> -
+info	MISSING-CONST	semantics	0	semantics$semantics_size -> -
+info	MISSING-CONST	semantics	0	semantics$semantics_REP -> -
+info	MISSING-CONST	semantics	0	semantics$semantics_CONS -> -
+info	MISSING-CONST	semantics	0	semantics$semantics_CASE -> -
+info	MISSING-CONST	semantics	0	semantics$semantics_ABS -> -
+info	MISSING-CONST	semantics	0	semantics$recordtype.state.seldef.type_ids_fupd -> -
+info	MISSING-CONST	semantics	0	semantics$recordtype.state.seldef.tenv_fupd -> -
+info	MISSING-CONST	semantics	0	semantics$recordtype.state.seldef.sem_st_fupd -> -
+info	MISSING-CONST	semantics	0	semantics$recordtype.state.seldef.sem_env_fupd -> -
+info	MISSING-CONST	semantics	0	semantics$IllTyped -> semantics.IllTyped
+info	MISSING-CONST	semantics	0	semantics$Execute -> semantics.Execute
+info	MISSING-CONST	semantics	0	semantics$CannotParse -> semantics.CannotParse
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$witnessed_index_comparison -> semanticPrimitivesProps.witnessed_index_comparison: missing in Lean ['ast.Compare', 'ast.Equal', 'ast.IntLit', 'ast.Lt', 'semanticPrimitives.Litv', 'semanticPrimitives.Vectorv']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$witnessed_index_arith -> semanticPrimitivesProps.witnessed_index_arith: missing in Lean ['ast.Add', 'ast.IntLit', 'semanticPrimitives.Litv', 'semanticPrimitives.Vectorv']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$with_same_v -> semanticPrimitivesProps.with_same_v: missing in Lean ['-', 'semanticPrimitives.sem_env.v']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$with_same_clock -> semanticPrimitivesProps.with_same_clock: missing in Lean ['-', 'semanticPrimitives.state.clock']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$unchanged_env -> semanticPrimitivesProps.unchanged_env: missing in Lean ['-', 'semanticPrimitives.sem_env.c', 'semanticPrimitives.sem_env.v']; extra in Lean []
+info	MISSING-THM	semanticPrimitivesProps	0	semanticPrimitivesProps$sv_rel_def -> semanticPrimitivesProps.sv_rel_def
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$sv_rel_cases -> semanticPrimitivesProps.sv_rel_cases: missing in Lean ['semanticPrimitives.Refv', 'semanticPrimitives.Thunk', 'semanticPrimitives.Varray', 'semanticPrimitives.W8array']; extra in Lean []
+info	MISSING-THM	semanticPrimitivesProps	0	semanticPrimitivesProps$sv_every_def -> semanticPrimitivesProps.sv_every_def
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$string_index_witnesses -> semanticPrimitivesProps.string_index_witnesses: missing in Lean ['ast.Add', 'ast.Compare', 'ast.Equal', 'ast.IntLit', 'ast.Lt', 'ast.StrLit']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$store_assign_Thunk_SOME -> semanticPrimitivesProps.store_assign_Thunk_SOME: missing in Lean ['semanticPrimitives.Thunk']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$store_assign_Thunk_NONE -> semanticPrimitivesProps.store_assign_Thunk_NONE: missing in Lean ['semanticPrimitives.Thunk']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$store_assign_SOME_W8 -> semanticPrimitivesProps.store_assign_SOME_W8: missing in Lean ['semanticPrimitives.W8array']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$store_assign_SOME_Varray_LUPDATE -> semanticPrimitivesProps.store_assign_SOME_Varray_LUPDATE: missing in Lean ['semanticPrimitives.Varray']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$store_assign_SOME_Varray -> semanticPrimitivesProps.store_assign_SOME_Varray: missing in Lean ['semanticPrimitives.Varray']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$store_assign_SOME_Refv -> semanticPrimitivesProps.store_assign_SOME_Refv: missing in Lean ['semanticPrimitives.Refv']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$store_assign_NONE_W8 -> semanticPrimitivesProps.store_assign_NONE_W8: missing in Lean ['semanticPrimitives.W8array']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$store_assign_NONE_Varray -> semanticPrimitivesProps.store_assign_NONE_Varray: missing in Lean ['semanticPrimitives.Varray']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$store_assign_NONE_Refv -> semanticPrimitivesProps.store_assign_NONE_Refv: missing in Lean ['semanticPrimitives.Refv']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$simple_val_rel_vr -> semanticPrimitivesProps.simple_val_rel_vr: missing in Lean ['-', 'semanticPrimitives.Conv', 'semanticPrimitives.Env', 'semanticPrimitives.Vectorv']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$simple_val_rel_rewrites -> semanticPrimitivesProps.simple_val_rel_rewrites: missing in Lean ['semanticPrimitives.Conv', 'semanticPrimitives.Litv', 'semanticPrimitives.Loc', 'semanticPrimitives.Vectorv']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$simple_val_rel_cases -> semanticPrimitivesProps.simple_val_rel_cases: missing in Lean ['semanticPrimitives.Closure', 'semanticPrimitives.Conv', 'semanticPrimitives.Env', 'semanticPrimitives.Litv', 'semanticPrimitives.Loc', 'semanticPrimitives.Recclosure']; extra in Lean []
+info	TYVARS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$simple_val_rel_Boolv -> semanticPrimitivesProps.simple_val_rel_Boolv: HOL4 0 type variable(s), Lean 1 type binder(s)
+info	TYVARS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$shape_val_rel_do_test -> semanticPrimitivesProps.shape_val_rel_do_test: HOL4 0 type variable(s), Lean 1 type binder(s)
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$shape_val_rel_do_test -> semanticPrimitivesProps.shape_val_rel_do_test: missing in Lean ['semanticPrimitives.Eq_val']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$shape_val_rel_cases -> semanticPrimitivesProps.shape_val_rel_cases: missing in Lean ['-', 'semanticPrimitives.Conv', 'semanticPrimitives.Env', 'semanticPrimitives.Vectorv']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$result_rel_Rval2 -> semanticPrimitivesProps.result_rel_Rval2: missing in Lean ['semanticPrimitives.Rval']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$result_rel_Rval -> semanticPrimitivesProps.result_rel_Rval: missing in Lean ['semanticPrimitives.Rval']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$result_rel_Rerr2 -> semanticPrimitivesProps.result_rel_Rerr2: missing in Lean ['semanticPrimitives.Rerr']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$result_rel_Rerr1 -> semanticPrimitivesProps.result_rel_Rerr1: missing in Lean ['semanticPrimitives.Rerr']; extra in Lean []
+info	MISSING-THM	semanticPrimitivesProps	0	semanticPrimitivesProps$result_rel_def -> semanticPrimitivesProps.result_rel_def
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$prim_type_cases -> semanticPrimitivesProps.prim_type_cases: missing in Lean ['ast.BoolT', 'ast.CharT', 'ast.Float64T', 'ast.IntT', 'ast.StrT', 'ast.W64']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$pmatch_Pcon_con_arity -> semanticPrimitivesProps.pmatch_Pcon_con_arity: missing in Lean ['ast.Pcon', 'semanticPrimitives.Match_type_error']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$pmatch_nsAppend_No_match -> semanticPrimitivesProps.pmatch_nsAppend_No_match: missing in Lean ['semanticPrimitives.No_match']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$pmatch_nsAppend_Match -> semanticPrimitivesProps.pmatch_nsAppend_Match: missing in Lean ['semanticPrimitives.Match']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$pmatch_nsAppend -> semanticPrimitivesProps.pmatch_nsAppend: missing in Lean ['semanticPrimitives.Match', 'semanticPrimitives.No_match']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$pmatch_extend -> semanticPrimitivesProps.pmatch_extend: missing in Lean ['semanticPrimitives.Match']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$pmatch_append -> semanticPrimitivesProps.pmatch_append: missing in Lean ['semanticPrimitives.Match']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$pmatch_acc -> semanticPrimitivesProps.pmatch_acc: missing in Lean ['semanticPrimitives.Match', 'semanticPrimitives.Match_type_error', 'semanticPrimitives.No_match']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$nsLookup_build_rec_env -> semanticPrimitivesProps.nsLookup_build_rec_env: missing in Lean ['-', 'semanticPrimitives.Recclosure']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$map_result_Rval -> semanticPrimitivesProps.map_result_Rval: missing in Lean ['semanticPrimitives.Rval']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$map_result_Rerr -> semanticPrimitivesProps.map_result_Rerr: missing in Lean ['semanticPrimitives.Rerr']; extra in Lean []
+info	MISSING-THM	semanticPrimitivesProps	0	semanticPrimitivesProps$map_match_def -> semanticPrimitivesProps.map_match_def
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$map_error_result_Rtype_error -> semanticPrimitivesProps.map_error_result_Rtype_error: missing in Lean ['semanticPrimitives.Rabort']; extra in Lean []
+info	MISSING-THM	semanticPrimitivesProps	0	semanticPrimitivesProps$is_Refv_def -> semanticPrimitivesProps.is_Refv_def
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$is_clos_iff -> semanticPrimitivesProps.is_clos_iff: missing in Lean ['semanticPrimitives.Closure', 'semanticPrimitives.Recclosure']; extra in Lean []
+info	MISSING-THM	semanticPrimitivesProps	0	semanticPrimitivesProps$is_clos_def -> semanticPrimitivesProps.is_clos_def
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$index_witness_shapes -> semanticPrimitivesProps.index_witness_shapes: missing in Lean ['ast.IntLit', 'semanticPrimitives.Litv', 'semanticPrimitives.Loc', 'semanticPrimitives.Varray', 'semanticPrimitives.W8array']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$FV_pes_MAP -> semanticPrimitivesProps.FV_pes_MAP: missing in Lean ['namespace.Short']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$FV_defs_MAP -> semanticPrimitivesProps.FV_defs_MAP: missing in Lean ['namespace.Short']; extra in Lean []
+info	MISSING-THM	semanticPrimitivesProps	0	semanticPrimitivesProps$FV_def -> semanticPrimitivesProps.FV_def
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$extend_dec_env_sing -> semanticPrimitivesProps.extend_dec_env_sing: missing in Lean ['-']; extra in Lean ['semanticPrimitives.sem_env.c', 'semanticPrimitives.sem_env.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$extend_dec_env_build_rec_env -> semanticPrimitivesProps.extend_dec_env_build_rec_env: missing in Lean ['-']; extra in Lean ['semanticPrimitives.sem_env.c', 'semanticPrimitives.sem_env.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$exc_rel_type_error2 -> semanticPrimitivesProps.exc_rel_type_error2: missing in Lean ['semanticPrimitives.Rabort']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$exc_rel_type_error1 -> semanticPrimitivesProps.exc_rel_type_error1: missing in Lean ['semanticPrimitives.Rabort']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$exc_rel_raise2 -> semanticPrimitivesProps.exc_rel_raise2: missing in Lean ['semanticPrimitives.Rraise']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$exc_rel_raise1 -> semanticPrimitivesProps.exc_rel_raise1: missing in Lean ['semanticPrimitives.Rraise']; extra in Lean []
+info	MISSING-THM	semanticPrimitivesProps	0	semanticPrimitivesProps$exc_rel_def -> semanticPrimitivesProps.exc_rel_def
+info	MISSING-THM	semanticPrimitivesProps	0	semanticPrimitivesProps$do_shift_def -> semanticPrimitivesProps.do_shift_def
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$do_opapp_cases -> semanticPrimitivesProps.do_opapp_cases: missing in Lean ['-', 'semanticPrimitives.Closure', 'semanticPrimitives.Recclosure']; extra in Lean ['semanticPrimitives.sem_env.c', 'semanticPrimitives.sem_env.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$do_eq_trans -> semanticPrimitivesProps.do_eq_trans: missing in Lean ['semanticPrimitives.Eq_val']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$do_eq_sym -> semanticPrimitivesProps.do_eq_sym: missing in Lean ['semanticPrimitives.Eq_val']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$do_app_type_error -> semanticPrimitivesProps.do_app_type_error: missing in Lean ['semanticPrimitives.Rabort', 'semanticPrimitives.Rerr']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$do_app_SOME_ffi_same -> semanticPrimitivesProps.do_app_SOME_ffi_same: missing in Lean ['semanticPrimitives.Rabort', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rffi_error']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$do_app_not_timeout -> semanticPrimitivesProps.do_app_not_timeout: missing in Lean ['semanticPrimitives.Rabort', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rtimeout_error']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$do_app_ffi_unchanged -> semanticPrimitivesProps.do_app_ffi_unchanged: missing in Lean ['ast.FFI']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$do_app_ffi_changed -> semanticPrimitivesProps.do_app_ffi_changed: missing in Lean ['ast.FFI', 'ast.StrLit', 'ffi.ExtCall', 'ffi.IO_event', 'ffi.Oracle_return', 'mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$do_app_cases -> semanticPrimitivesProps.do_app_cases: missing in Lean ['-', 'ast.Aalloc', 'ast.AallocEmpty', 'ast.AallocFixed', 'ast.Alength', 'ast.Arith']; extra in Lean []
+info	MISSING-THM	semanticPrimitivesProps	0	semanticPrimitivesProps$ctors_of_dec_def -> semanticPrimitivesProps.ctors_of_dec_def
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$build_rec_env_nsBindList_names -> semanticPrimitivesProps.build_rec_env_nsBindList_names: missing in Lean ['semanticPrimitives.Recclosure']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$build_rec_env_nsBindList -> semanticPrimitivesProps.build_rec_env_nsBindList: missing in Lean ['semanticPrimitives.Recclosure']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$build_rec_env_merge -> semanticPrimitivesProps.build_rec_env_merge: missing in Lean ['semanticPrimitives.Recclosure']; extra in Lean []
+info	TYVARS	CakeML.Semantics.Proofs.SemanticPrimitivesProps	0	semanticPrimitivesProps$Boolv_11 -> semanticPrimitivesProps.Boolv_11: HOL4 0 type variable(s), Lean 2 type binder(s)
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$unchanged_tenv -> typeSysProps.unchanged_tenv: missing in Lean ['-', 'typeSystem.type_env.c', 'typeSystem.type_env.t', 'typeSystem.type_env.v']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$type_recfun_lookup -> typeSysProps.type_recfun_lookup: missing in Lean ['typeSystem.Bind_name']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$type_p_tenvV_indep -> typeSysProps.type_p_tenvV_indep: missing in Lean ['-']; extra in Lean ['typeSystem.type_env.c', 'typeSystem.type_env.mk', 'typeSystem.type_env.t']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$type_op_cases -> typeSysProps.type_op_cases: missing in Lean ['ast.Aalloc', 'ast.AallocEmpty', 'ast.Alength', 'ast.Arith', 'ast.Asub', 'ast.Aupdate']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$type_funs_tenv_exp_ok -> typeSysProps.type_funs_tenv_exp_ok: missing in Lean ['typeSystem.Empty']; extra in Lean []
+info	TYVARS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$type_ds_sing -> typeSysProps.type_ds_sing: HOL4 0 type variable(s), Lean 1 type binder(s)
+info	TYVARS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$type_ds_empty -> typeSysProps.type_ds_empty: HOL4 0 type variable(s), Lean 1 type binder(s)
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$type_ds_empty -> typeSysProps.type_ds_empty: missing in Lean ['-']; extra in Lean ['typeSystem.type_env.mk']
+info	MISSING-THM	typeSysProps	0	typeSysProps$type_def_to_ctMap_def -> typeSysProps.type_def_to_ctMap_def
+info	TYVARS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$type_d_tenv_ok -> typeSysProps.type_d_tenv_ok: HOL4 0 type variable(s), Lean 1 type binder(s)
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$type_ctor_long -> typeSysProps.type_ctor_long: missing in Lean ['namespace.Long']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$tenv_ok_empty -> typeSysProps.tenv_ok_empty: missing in Lean ['-']; extra in Lean ['typeSystem.type_env.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$nsLookup_add_tenvE3 -> typeSysProps.nsLookup_add_tenvE3: missing in Lean ['namespace.Long']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$nsLookup_add_tenvE2 -> typeSysProps.nsLookup_add_tenvE2: missing in Lean ['namespace.Short']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$nsLookup_add_tenvE1 -> typeSysProps.nsLookup_add_tenvE1: missing in Lean ['namespace.Short']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$mem_type_def_to_ctMap -> typeSysProps.mem_type_def_to_ctMap: missing in Lean ['semanticPrimitives.TypeStamp']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$deBruijn_subst_id -> typeSysProps.deBruijn_subst_id: missing in Lean ['typeSystem.Tvar_db']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSysProps	0	typeSysProps$bind_tvar_rewrites -> typeSysProps.bind_tvar_rewrites: missing in Lean ['typeSystem.Bind_name', 'typeSystem.Bind_tvar', 'typeSystem.Empty']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.PrimSemEnv	0	primSemEnv$prim_type_sound_invariants -> primSemEnv.prim_type_sound_invariants: missing in Lean []; extra in Lean ['semanticPrimitives.state.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.PrimSemEnv	0	primSemEnv$prim_sem_env_eq -> primSemEnv.prim_sem_env_eq: missing in Lean ['-', 'mlstring.implode', 'namespace.Bind', 'semanticPrimitives.ExnStamp', 'semanticPrimitives.TypeStamp']; extra in Lean ['semanticPrimitives.sem_env.mk', 'semanticPrimitives.state.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$ptr_eq_sound -> evaluateProps.ptr_eq_sound: missing in Lean ['-', 'ast.App', 'ast.PtrEq', 'semanticPrimitives.Eq_val', 'semanticPrimitives.Rval']; extra in Lean ['semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$pmatch_not_type_error_EQ -> evaluateProps.pmatch_not_type_error_EQ: missing in Lean ['ast.Pany', 'ast.Pcon', 'ast.Pvar', 'semanticPrimitives.Conv', 'semanticPrimitives.Match', 'semanticPrimitives.Match_type_error']; extra in Lean []
+info	MISSING-THM	evaluateProps	0	evaluateProps$no_ptr_eq_def -> evaluateProps.no_ptr_eq_def
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$list_result_eq_Rval -> evaluateProps.list_result_eq_Rval: missing in Lean ['semanticPrimitives.Rval']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$list_result_eq_Rerr -> evaluateProps.list_result_eq_Rerr: missing in Lean ['semanticPrimitives.Rerr']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$is_clock_io_mono_set_clock -> evaluateProps.is_clock_io_mono_set_clock: missing in Lean ['-', 'semanticPrimitives.Rabort', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rtimeout_error']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$is_clock_io_mono_return -> evaluateProps.is_clock_io_mono_return: missing in Lean ['semanticPrimitives.Rval']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$is_clock_io_mono_option_case_safe -> evaluateProps.is_clock_io_mono_option_case_safe: missing in Lean ['-']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$is_clock_io_mono_minimal -> evaluateProps.is_clock_io_mono_minimal: missing in Lean ['-', 'semanticPrimitives.Rabort', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rtimeout_error']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp', 'semanticPrimitives.state.ptr_eq_oracle']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$is_clock_io_mono_match_case_safe -> evaluateProps.is_clock_io_mono_match_case_safe: missing in Lean ['-']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$is_clock_io_mono_match_case_pair_safe -> evaluateProps.is_clock_io_mono_match_case_pair_safe: missing in Lean ['-']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$is_clock_io_mono_if_safe -> evaluateProps.is_clock_io_mono_if_safe: missing in Lean ['-']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$is_clock_io_mono_extra_mono -> evaluateProps.is_clock_io_mono_extra_mono: missing in Lean ['-']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp', 'semanticPrimitives.state.ptr_eq_oracle']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$is_clock_io_mono_extra -> evaluateProps.is_clock_io_mono_extra: missing in Lean ['-', 'semanticPrimitives.Rabort', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rtimeout_error']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$is_clock_io_mono_err -> evaluateProps.is_clock_io_mono_err: missing in Lean ['semanticPrimitives.Rerr']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$is_clock_io_mono_do_app_simple -> evaluateProps.is_clock_io_mono_do_app_simple: missing in Lean ['-', 'semanticPrimitives.Rabort', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rtype_error']; extra in Lean ['semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$is_clock_io_mono_check -> evaluateProps.is_clock_io_mono_check: missing in Lean ['semanticPrimitives.Rabort', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rtimeout_error']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$is_clock_io_mono_bind -> evaluateProps.is_clock_io_mono_bind: missing in Lean ['semanticPrimitives.Rabort', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rtimeout_error']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$is_clock_io_mono_acc_safe -> evaluateProps.is_clock_io_mono_acc_safe: missing in Lean ['-']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_sing -> evaluateProps.evaluate_sing: missing in Lean ['semanticPrimitives.Rval']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_set_next_stamps -> evaluateProps.evaluate_set_next_stamps: missing in Lean ['-']; extra in Lean ['semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.ptr_eq_oracle']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_set_init_clock -> evaluateProps.evaluate_set_init_clock: missing in Lean ['-', 'semanticPrimitives.Rabort', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rtimeout_error']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp', 'semanticPrimitives.state.ptr_eq_oracle']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_set_clock -> evaluateProps.evaluate_set_clock: missing in Lean ['-', 'semanticPrimitives.Rabort', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rtimeout_error']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_no_ptr_eq_with_oracle -> evaluateProps.evaluate_no_ptr_eq_with_oracle: missing in Lean ['-']; extra in Lean ['semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_no_ptr_eq -> evaluateProps.evaluate_no_ptr_eq: missing in Lean ['-']; extra in Lean ['semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_nil -> evaluateProps.evaluate_nil: missing in Lean ['semanticPrimitives.Rval']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_minimal_clock -> evaluateProps.evaluate_minimal_clock: missing in Lean ['-', 'semanticPrimitives.Rabort', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rtimeout_error']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp', 'semanticPrimitives.state.ptr_eq_oracle']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_match_minimal_clock -> evaluateProps.evaluate_match_minimal_clock: missing in Lean ['-', 'semanticPrimitives.Rabort', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rtimeout_error']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp', 'semanticPrimitives.state.ptr_eq_oracle']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_match_add_to_clock -> evaluateProps.evaluate_match_add_to_clock: missing in Lean ['-', 'semanticPrimitives.Rabort', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rtimeout_error']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_letrec_duplicate -> evaluateProps.evaluate_letrec_duplicate: missing in Lean ['ast.Letrec', 'semanticPrimitives.Rabort', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rtype_error']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_letrec_distinct -> evaluateProps.evaluate_letrec_distinct: missing in Lean ['-', 'ast.Letrec']; extra in Lean ['semanticPrimitives.sem_env.c', 'semanticPrimitives.sem_env.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_let_known_value -> evaluateProps.evaluate_let_known_value: missing in Lean ['-', 'ast.Let', 'semanticPrimitives.Rval']; extra in Lean ['semanticPrimitives.sem_env.c', 'semanticPrimitives.sem_env.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_length -> evaluateProps.evaluate_length: missing in Lean ['semanticPrimitives.Rval']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_known_value_list -> evaluateProps.evaluate_known_value_list: missing in Lean ['semanticPrimitives.Rval']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_history_irrelevance -> evaluateProps.evaluate_history_irrelevance: missing in Lean ['-']; extra in Lean ['ffi.ffi_state.ffi_state', 'ffi.ffi_state.mk', 'ffi.ffi_state.oracle', 'semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_ffi_intro -> evaluateProps.evaluate_ffi_intro: missing in Lean ['-', 'semanticPrimitives.Rabort', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rffi_error']; extra in Lean ['semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_ffi_etc_intro -> evaluateProps.evaluate_ffi_etc_intro: missing in Lean ['-', 'semanticPrimitives.Rabort', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rffi_error', 'semanticPrimitives.Rtype_error']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_decs_set_clock -> evaluateProps.evaluate_decs_set_clock: missing in Lean ['-', 'semanticPrimitives.Rabort', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rtimeout_error']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_decs_nil -> evaluateProps.evaluate_decs_nil: missing in Lean ['-', 'semanticPrimitives.Rval']; extra in Lean ['semanticPrimitives.sem_env.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_decs_ffi_mono_clock -> evaluateProps.evaluate_decs_ffi_mono_clock: missing in Lean ['-']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp', 'semanticPrimitives.state.ptr_eq_oracle']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_decs_cons -> evaluateProps.evaluate_decs_cons: missing in Lean ['-', 'semanticPrimitives.Rerr']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_decs_clock_determ -> evaluateProps.evaluate_decs_clock_determ: missing in Lean ['-']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp', 'semanticPrimitives.state.ptr_eq_oracle']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_decs_append -> evaluateProps.evaluate_decs_append: missing in Lean ['-', 'semanticPrimitives.Rerr']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_decs_add_to_clock_io_events_mono -> evaluateProps.evaluate_decs_add_to_clock_io_events_mono: missing in Lean ['-']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp', 'semanticPrimitives.state.ptr_eq_oracle']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_decs_add_to_clock -> evaluateProps.evaluate_decs_add_to_clock: missing in Lean ['-', 'semanticPrimitives.Rabort', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rtimeout_error']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_constant_list -> evaluateProps.evaluate_constant_list: missing in Lean ['semanticPrimitives.Rval']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_cons -> evaluateProps.evaluate_cons: missing in Lean ['-', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rval']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_case_eqs -> evaluateProps.evaluate_case_eqs: missing in Lean ['-', 'semanticPrimitives.Exp', 'semanticPrimitives.Match', 'semanticPrimitives.Match_type_error', 'semanticPrimitives.No_match', 'semanticPrimitives.Rabort']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_Apps_Rerr -> evaluateProps.evaluate_Apps_Rerr: missing in Lean ['semanticPrimitives.Rerr']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_Apps_Funs_timeout -> evaluateProps.evaluate_Apps_Funs_timeout: missing in Lean ['-', 'semanticPrimitives.Closure', 'semanticPrimitives.Rabort', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rtimeout_error', 'semanticPrimitives.Rval']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_Apps_Funs -> evaluateProps.evaluate_Apps_Funs: missing in Lean ['-', 'semanticPrimitives.Closure', 'semanticPrimitives.Rval']; extra in Lean ['semanticPrimitives.sem_env.c', 'semanticPrimitives.sem_env.mk', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_Apps_f_err -> evaluateProps.evaluate_Apps_f_err: missing in Lean ['semanticPrimitives.Rerr', 'semanticPrimitives.Rval']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_Apps -> evaluateProps.evaluate_Apps: missing in Lean ['-', 'ast.Ident', 'semanticPrimitives.Rabort', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rtimeout_error', 'semanticPrimitives.Rval']; extra in Lean ['semanticPrimitives.sem_env.c', 'semanticPrimitives.sem_env.mk', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_append -> evaluateProps.evaluate_append: missing in Lean ['-', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rval']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_App_PtrEq -> evaluateProps.evaluate_App_PtrEq: missing in Lean ['-', 'ast.App', 'ast.PtrEq', 'semanticPrimitives.Rabort', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rtype_error']; extra in Lean ['semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_add_to_clock_io_events_mono -> evaluateProps.evaluate_add_to_clock_io_events_mono: missing in Lean ['-']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp', 'semanticPrimitives.state.ptr_eq_oracle']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_add_to_clock -> evaluateProps.evaluate_add_to_clock: missing in Lean ['-', 'semanticPrimitives.Rabort', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rtimeout_error']; extra in Lean ['semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$evaluate_add_history -> evaluateProps.evaluate_add_history: missing in Lean ['-']; extra in Lean ['ffi.ffi_state.ffi_state', 'ffi.ffi_state.mk', 'ffi.ffi_state.oracle', 'semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$eval_no_eval_simulation -> evaluateProps.eval_no_eval_simulation: missing in Lean ['-', 'semanticPrimitives.Rabort', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rtype_error']; extra in Lean ['semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$eval_no_eval_oracle -> evaluateProps.eval_no_eval_oracle: missing in Lean ['-']; extra in Lean ['semanticPrimitives.state.clock', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk', 'semanticPrimitives.state.next_exn_stamp', 'semanticPrimitives.state.next_type_stamp', 'semanticPrimitives.state.ptr_eq_oracle']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$do_app_SOME_ffi_same_oracle_state -> evaluateProps.do_app_SOME_ffi_same_oracle_state: missing in Lean ['-']; extra in Lean ['ffi.ffi_state.ffi_state', 'ffi.ffi_state.mk', 'ffi.ffi_state.oracle']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$do_app_ffi_unchanged -> evaluateProps.do_app_ffi_unchanged: missing in Lean ['semanticPrimitives.Rabort', 'semanticPrimitives.Rerr', 'semanticPrimitives.Rffi_error']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$combine_dec_result_eq_Rerr -> evaluateProps.combine_dec_result_eq_Rerr: missing in Lean ['semanticPrimitives.Rerr']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$can_pmatch_all_EVERY -> evaluateProps.can_pmatch_all_EVERY: missing in Lean ['semanticPrimitives.Match_type_error']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$call_FFI_return_unchanged -> evaluateProps.call_FFI_return_unchanged: missing in Lean ['ffi.ExtCall', 'ffi.FFI_return', 'mlstring.implode']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.EvaluateProps	0	evaluateProps$call_FFI_LENGTH -> evaluateProps.call_FFI_LENGTH: missing in Lean ['ffi.FFI_return']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$v_unchanged -> typeSound.v_unchanged: missing in Lean ['-', 'typeSystem.type_env.v']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$type_v_list_to_v_APPEND -> typeSound.type_v_list_to_v_APPEND: missing in Lean ['typeSystem.Tapp']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$type_all_env_module -> typeSound.type_all_env_module: missing in Lean ['-']; extra in Lean ['semanticPrimitives.sem_env.mk']
+info	TYVARS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$semantics_type_sound -> typeSound.semantics_type_sound: HOL4 1 type variable(s), Lean 2 type binder(s)
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$semantics_type_sound -> typeSound.semantics_type_sound: missing in Lean ['ffi.Fail']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$prim_canonical_values_thm -> typeSound.prim_canonical_values_thm: missing in Lean ['ast.Char', 'ast.Float64', 'ast.IntLit', 'ast.StrLit', 'ast.Word64', 'ast.Word8']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$pat_type_sound -> typeSound.pat_type_sound: missing in Lean ['semanticPrimitives.Match', 'semanticPrimitives.No_match']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$opapp_type_sound -> typeSound.opapp_type_sound: missing in Lean ['-', 'ast.Opapp']; extra in Lean ['typeSystem.type_env.c', 'typeSystem.type_env.mk', 'typeSystem.type_env.t']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$op_type_sound -> typeSound.op_type_sound: missing in Lean ['-', 'ast.Opapp', 'ast.PtrEq']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$lookup_var_sound -> typeSound.lookup_var_sound: missing in Lean ['-']; extra in Lean ['typeSystem.type_env.c', 'typeSystem.type_env.mk', 'typeSystem.type_env.t']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$exp_type_sound -> typeSound.exp_type_sound: missing in Lean ['-']; extra in Lean ['typeSystem.type_env.c', 'typeSystem.type_env.mk', 'typeSystem.type_env.t']
+info	TYVARS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$EVERY_LIST_REL -> typeSound.EVERY_LIST_REL_local: HOL4 0 type variable(s), Lean 2 type binder(s)
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$EVERY_LIST_REL -> typeSound.EVERY_LIST_REL_local: missing in Lean ['typeSoundInvariants.type_v']; extra in Lean []
+info	TYVARS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$do_eq_Boolv -> typeSound.do_eq_Boolv: HOL4 0 type variable(s), Lean 2 type binder(s)
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$do_eq_Boolv -> typeSound.do_eq_Boolv: missing in Lean ['semanticPrimitives.Eq_val']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$decs_type_sound_no_check -> typeSound.decs_type_sound_no_check: missing in Lean ['-']; extra in Lean []
+info	TYVARS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$decs_type_sound -> typeSound.decs_type_sound: HOL4 1 type variable(s), Lean 2 type binder(s)
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$decs_type_sound -> typeSound.decs_type_sound: missing in Lean ['-']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$datatype_allocation_type_sound_retarget -> typeSound.datatype_allocation_type_sound_retarget: missing in Lean ['-', 'typeSystem.Tapp', 'typeSystem.Tvar']; extra in Lean ['semanticPrimitives.sem_env.mk', 'semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$datatype_allocation_type_sound -> typeSound.datatype_allocation_type_sound: missing in Lean ['-', 'typeSystem.Tapp', 'typeSystem.Tvar']; extra in Lean ['semanticPrimitives.sem_env.mk', 'semanticPrimitives.state.clock', 'semanticPrimitives.state.eval_oracle', 'semanticPrimitives.state.eval_state', 'semanticPrimitives.state.ffi', 'semanticPrimitives.state.mk']
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$ctor_canonical_values_thm -> typeSound.ctor_canonical_values_thm: missing in Lean ['semanticPrimitives.Conv', 'semanticPrimitives.ExnStamp', 'semanticPrimitives.TypeStamp', 'typeSystem.Tapp']; extra in Lean []
+info	STMT-CONSTS	CakeML.Semantics.Proofs.TypeSound	0	typeSound$build_conv_type_sound -> typeSound.build_conv_type_sound: missing in Lean ['typeSystem.Tapp']; extra in Lean []
+info	MISSING-THM	setSpec	0	setSpec$upair_unique -> setSpec.upair_unique
+info	MISSING-THM	setSpec	0	setSpec$upair_inj -> setSpec.upair_inj
+info	MISSING-THM	setSpec	0	setSpec$unit_inj -> setSpec.unit_inj
+info	MISSING-THM	setSpec	0	setSpec$unit_eq_upair -> setSpec.unit_eq_upair
+info	MISSING-THM	setSpec	0	setSpec$union_unique -> setSpec.union_unique
+info	MISSING-THM	setSpec	0	setSpec$tuple_inj -> setSpec.tuple_inj
+info	MISSING-THM	setSpec	0	setSpec$tuple_empty -> setSpec.tuple_empty
+info	MISSING-THM	setSpec	0	setSpec$true_neq_false -> setSpec.true_neq_false
+info	MISSING-THM	setSpec	0	setSpec$separation_unique -> setSpec.separation_unique
+info	MISSING-THM	setSpec	0	setSpec$power_unique -> setSpec.power_unique
+info	MISSING-THM	setSpec	0	setSpec$pair_not_empty -> setSpec.pair_not_empty
+info	MISSING-THM	setSpec	0	setSpec$pair_inj -> setSpec.pair_inj
+info	MISSING-THM	setSpec	0	setSpec$mem_upair -> setSpec.mem_upair
+info	MISSING-THM	setSpec	0	setSpec$mem_unit -> setSpec.mem_unit
+info	MISSING-THM	setSpec	0	setSpec$mem_union -> setSpec.mem_union
+info	MISSING-THM	setSpec	0	setSpec$mem_two -> setSpec.mem_two
+info	MISSING-THM	setSpec	0	setSpec$mem_sub -> setSpec.mem_sub
+info	MISSING-THM	setSpec	0	setSpec$mem_product -> setSpec.mem_product
+info	MISSING-THM	setSpec	0	setSpec$mem_power -> setSpec.mem_power
+info	MISSING-THM	setSpec	0	setSpec$mem_one -> setSpec.mem_one
+info	MISSING-THM	setSpec	0	setSpec$mem_empty -> setSpec.mem_empty
+info	MISSING-THM	setSpec	0	setSpec$mem_boolset -> setSpec.mem_boolset
+info	MISSING-THM	setSpec	0	setSpec$mem_binary_union -> setSpec.mem_binary_union
+info	MISSING-THM	setSpec	0	setSpec$mem_bigcross -> setSpec.mem_bigcross
+info	MISSING-THM	setSpec	0	setSpec$is_upair_upair -> setSpec.is_upair_upair
+info	MISSING-THM	setSpec	0	setSpec$is_union_union -> setSpec.is_union_union
+info	MISSING-THM	setSpec	0	setSpec$is_separation_sub -> setSpec.is_separation_sub
+info	MISSING-THM	setSpec	0	setSpec$is_power_power -> setSpec.is_power_power
+info	MISSING-THM	setSpec	0	setSpec$is_model_is_set_theory -> setSpec.is_model_is_set_theory
+info	MISSING-THM	setSpec	0	setSpec$is_extensional -> setSpec.is_extensional
+info	MISSING-THM	setSpec	0	setSpec$indset_inhabited -> setSpec.indset_inhabited
+info	MISSING-THM	setSpec	0	setSpec$in_funspace_abstract -> setSpec.in_funspace_abstract
+info	MISSING-THM	setSpec	0	setSpec$funspace_inhabited -> setSpec.funspace_inhabited
+info	MISSING-THM	setSpec	0	setSpec$boolean_in_boolset -> setSpec.boolean_in_boolset
+info	MISSING-THM	setSpec	0	setSpec$boolean_eq_true -> setSpec.boolean_eq_true
+info	MISSING-THM	setSpec	0	setSpec$axiom_of_choice -> setSpec.axiom_of_choice
+info	MISSING-THM	setSpec	0	setSpec$apply_in_rng -> setSpec.apply_in_rng
+info	MISSING-THM	setSpec	0	setSpec$apply_abstract_matchable -> setSpec.apply_abstract_matchable
+info	MISSING-THM	setSpec	0	setSpec$apply_abstract -> setSpec.apply_abstract
+info	MISSING-THM	setSpec	0	setSpec$abstract_in_funspace_matchable -> setSpec.abstract_in_funspace_matchable
+info	MISSING-THM	setSpec	0	setSpec$abstract_in_funspace -> setSpec.abstract_in_funspace
+info	MISSING-THM	setSpec	0	setSpec$abstract_eq -> setSpec.abstract_eq
+info	TYVARS	CakeML.Candle.SetTheory.SetSpec	0	setSpec$boolean -> setSpec.boolean: HOL4 1 type variable(s), Lean 2 type binder(s)
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$tyvar_inst_exists -> holSyntaxLib.tyvar_inst_exists
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$STRING_SORT_SORTED -> holSyntaxLib.STRING_SORT_SORTED
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$STRING_SORT_EQ -> holSyntaxLib.STRING_SORT_EQ
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$set_MAP_implode_STRING_SORT_MAP_explode -> holSyntaxLib.set_MAP_implode_STRING_SORT_MAP_explode
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$set_LIST_UNION -> holSyntaxLib.set_LIST_UNION
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$REV_ASSOCD_MEM -> holSyntaxLib.REV_ASSOCD_MEM
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$REV_ASSOCD_FILTER -> holSyntaxLib.REV_ASSOCD_FILTER
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$REV_ASSOCD_ALOOKUP -> holSyntaxLib.REV_ASSOCD_ALOOKUP
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$REV_ASSOCD -> holSyntaxLib.REV_ASSOCD_thm
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$RESULT_eq_suff -> holSyntaxLib.RESULT_eq_suff
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$PRIMED_INFINITE -> holSyntaxLib.PRIMED_INFINITE
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$PERM_STRING_SORT -> holSyntaxLib.PERM_STRING_SORT
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$NOT_IS_RESULT_IMP_Clash -> holSyntaxLib.NOT_IS_RESULT_IMP_Clash
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$NOT_IS_CLASH_IS_RESULT -> holSyntaxLib.NOT_IS_CLASH_IS_RESULT
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$NOT_IS_CLASH_IMP_Result -> holSyntaxLib.NOT_IS_CLASH_IMP_Result
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$NOT_IS_CLASH_IMP -> holSyntaxLib.NOT_IS_CLASH_IMP
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$mlstring_sort_nil -> holSyntaxLib.mlstring_sort_nil
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$mlstring_sort_eq -> holSyntaxLib.mlstring_sort_eq
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$MEM_STRING_SORT -> holSyntaxLib.MEM_STRING_SORT
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$MEM_LIST_UNION -> holSyntaxLib.MEM_LIST_UNION
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$MEM_LIST_INSERT -> holSyntaxLib.MEM_LIST_INSERT
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$MEM_FOLDR_LIST_UNION -> holSyntaxLib.MEM_FOLDR_LIST_UNION
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$MEM_FOLDR_INORDER_INSERT -> holSyntaxLib.MEM_FOLDR_INORDER_INSERT
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$LIST_UNION_same -> holSyntaxLib.LIST_UNION_same
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$LIST_UNION_NIL_2 -> holSyntaxLib.LIST_UNION_NIL_2
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$LIST_UNION_NIL -> holSyntaxLib.LIST_UNION_NIL
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$LENGTH_STRING_SORT -> holSyntaxLib.LENGTH_STRING_SORT
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$IS_RESULT_IMP_Result -> holSyntaxLib.IS_RESULT_IMP_Result
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$IS_RESULT_IMP -> holSyntaxLib.IS_RESULT_IMP
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$IS_CLASH_IMP -> holSyntaxLib.IS_CLASH_IMP
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$ALPHAVARS_REFL -> holSyntaxLib.ALPHAVARS_REFL
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$ALPHAVARS_MEM -> holSyntaxLib.ALPHAVARS_MEM
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$ALL_DISTINCT_STRING_SORT -> holSyntaxLib.ALL_DISTINCT_STRING_SORT
+info	MISSING-THM	holSyntaxLib	0	holSyntaxLib$ALL_DISTINCT_LIST_UNION -> holSyntaxLib.ALL_DISTINCT_LIST_UNION
+info	MISSING-CONST	holSyntaxLib	0	holSyntaxLib$Result -> holSyntaxLib.Result
+info	MISSING-CONST	holSyntaxLib	0	holSyntaxLib$Clash -> holSyntaxLib.Clash
+info	MISSING-THM	holSyntax	0	holSyntax$VFREE_IN_FINITE_ALT -> holSyntax.VFREE_IN_FINITE_ALT
+info	MISSING-THM	holSyntax	0	holSyntax$VFREE_IN_FINITE -> holSyntax.VFREE_IN_FINITE
+info	MISSING-THM	holSyntax	0	holSyntax$VARIANT_THM -> holSyntax.VARIANT_THM
+info	MISSING-THM	holSyntax	0	holSyntax$tyvars_def -> holSyntax.tyvars_def
+info	MISSING-THM	holSyntax	0	holSyntax$TYPE_SUBST_def -> holSyntax.TYPE_SUBST_def
+info	MISSING-THM	holSyntax	0	holSyntax$type_ok_def -> holSyntax.type_ok_def
+info	MISSING-THM	holSyntax	0	holSyntax$term_union_def -> holSyntax.term_union_def
+info	MISSING-THM	holSyntax	0	holSyntax$term_remove_def -> holSyntax.term_remove_def
+info	MISSING-THM	holSyntax	0	holSyntax$term_image_def -> holSyntax.term_image_def
+info	MISSING-THM	holSyntax	0	holSyntax$SIZEOF_VSUBST -> holSyntax.SIZEOF_VSUBST
+info	MISSING-THM	holSyntax	0	holSyntax$sizeof_positive -> holSyntax.sizeof_positive
+info	MISSING-THM	holSyntax	0	holSyntax$PRIMED_NAME_EXISTS -> holSyntax.PRIMED_NAME_EXISTS
+info	MISSING-THM	holSyntax	0	holSyntax$ordav_def -> holSyntax.ordav_def
+info	MISSING-THM	holSyntax	0	holSyntax$orda_def -> holSyntax.orda_def
+info	MISSING-THM	holSyntax	0	holSyntax$INST_CORE_def -> holSyntax.INST_CORE_def
+info	MISSING-THM	holSyntax	0	holSyntax$domain_def -> holSyntax.domain_def
+info	MISSING-THM	holSyntax	0	holSyntax$conexts_of_upd_def -> holSyntax.conexts_of_upd_def
+info	MISSING-THM	holSyntax	0	holSyntax$codomain_def -> holSyntax.codomain_def
+info	MISSING-THM	holSyntax	0	holSyntax$axexts_of_upd_def -> holSyntax.axexts_of_upd_def
+info	MISSING-CONST	holSyntax	0	holSyntax$Var -> holSyntax.Var
+info	MISSING-CONST	holSyntax	0	holSyntax$Tyvar -> holSyntax.Tyvar
+info	MISSING-CONST	holSyntax	0	holSyntax$TypeDefn -> holSyntax.TypeDefn
+info	MISSING-CONST	holSyntax	0	holSyntax$Tyapp -> holSyntax.Tyapp
+info	MISSING-CONST	holSyntax	0	holSyntax$NewType -> holSyntax.NewType
+info	MISSING-CONST	holSyntax	0	holSyntax$NewConst -> holSyntax.NewConst
+info	MISSING-CONST	holSyntax	0	holSyntax$NewAxiom -> holSyntax.NewAxiom
+info	MISSING-CONST	holSyntax	0	holSyntax$ConstSpec -> holSyntax.ConstSpec
+info	MISSING-CONST	holSyntax	0	holSyntax$Const -> holSyntax.Const
+info	MISSING-CONST	holSyntax	0	holSyntax$Comb -> holSyntax.Comb
+info	MISSING-CONST	holSyntax	0	holSyntax$Abs -> holSyntax.Abs
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$WELLTYPED_LEMMA -> holSyntaxExtra.WELLTYPED_LEMMA
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$welltyped_equation -> holSyntaxExtra.welltyped_equation
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$WELLTYPED_CLAUSES -> holSyntaxExtra.WELLTYPED_CLAUSES
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$WELLTYPED -> holSyntaxExtra.WELLTYPED
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$VSUBST_WELLTYPED -> holSyntaxExtra.VSUBST_WELLTYPED
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$VSUBST_thm -> holSyntaxExtra.VSUBST_thm
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$VSUBST_simple_subst -> holSyntaxExtra.VSUBST_simple_subst
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$VSUBST_NIL -> holSyntaxExtra.VSUBST_NIL
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$VSUBST_HAS_TYPE -> holSyntaxExtra.VSUBST_HAS_TYPE
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$VSUBST_dbVSUBST -> holSyntaxExtra.VSUBST_dbVSUBST
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$VFREE_IN_VSUBST -> holSyntaxExtra.VFREE_IN_VSUBST
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$VFREE_IN_types_in -> holSyntaxExtra.VFREE_IN_types_in
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$vfree_in_thm -> holSyntaxExtra.vfree_in_thm
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$VFREE_IN_subterm -> holSyntaxExtra.VFREE_IN_subterm
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$VFREE_IN_RACONV -> holSyntaxExtra.VFREE_IN_RACONV
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$vfree_in_equation -> holSyntaxExtra.vfree_in_equation
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$vfree_in_def -> holSyntaxExtra.vfree_in_def
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$VFREE_IN_ACONV -> holSyntaxExtra.VFREE_IN_ACONV
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$variant_vsubst_thm -> holSyntaxExtra.variant_vsubst_thm
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$variant_inst_thm -> holSyntaxExtra.variant_inst_thm
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$variant_def -> holSyntaxExtra.variant_def
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$updates_upd_DISJOINT -> holSyntaxExtra.updates_upd_DISJOINT
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$updates_upd_ALL_DISTINCT -> holSyntaxExtra.updates_upd_ALL_DISTINCT
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$updates_theory_ok -> holSyntaxExtra.updates_theory_ok
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$updates_proves -> holSyntaxExtra.updates_proves
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$updates_DISJOINT -> holSyntaxExtra.updates_DISJOINT
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$updates_ALL_DISTINCT -> holSyntaxExtra.updates_ALL_DISTINCT
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$tyvars_typeof_subset_tvars -> holSyntaxExtra.tyvars_typeof_subset_tvars
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$tyvars_TYPE_SUBST -> holSyntaxExtra.tyvars_TYPE_SUBST
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$tyvars_Tyapp_MAP_Tyvar -> holSyntaxExtra.tyvars_Tyapp_MAP_Tyvar
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$tyvars_ALL_DISTINCT -> holSyntaxExtra.tyvars_ALL_DISTINCT
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$typeof_equation -> holSyntaxExtra.typeof_equation
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$TYPE_SUBST_tyvars -> holSyntaxExtra.TYPE_SUBST_tyvars
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$TYPE_SUBST_NIL -> holSyntaxExtra.TYPE_SUBST_NIL
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$TYPE_SUBST_compose -> holSyntaxExtra.TYPE_SUBST_compose
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$TYPE_SUBST_Bool -> holSyntaxExtra.TYPE_SUBST_Bool
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$type_ok_types_in -> holSyntaxExtra.type_ok_types_in
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$type_ok_TYPE_SUBST_imp -> holSyntaxExtra.type_ok_TYPE_SUBST_imp
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$type_ok_TYPE_SUBST -> holSyntaxExtra.type_ok_TYPE_SUBST
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$type_ok_extend -> holSyntaxExtra.type_ok_extend
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$type_ok_arities_match -> holSyntaxExtra.type_ok_arities_match
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$type_lt_thm -> holSyntaxExtra.type_lt_thm
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$type_cmp_thm -> holSyntaxExtra.type_cmp_thm
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$type_cmp_refl -> holSyntaxExtra.type_cmp_refl
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$type_cmp_ind -> holSyntaxExtra.type_cmp_ind
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$tymatch_SOME -> holSyntaxExtra.tymatch_SOME
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$tymatch_def -> holSyntaxExtra.tymatch_def
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$tvars_ALL_DISTINCT -> holSyntaxExtra.tvars_ALL_DISTINCT
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$transitive_alpha_lt -> holSyntaxExtra.transitive_alpha_lt
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$trans_equation -> holSyntaxExtra.trans_equation
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$trans -> holSyntaxExtra.trans
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$TotOrd_type_cmp -> holSyntaxExtra.TotOrd_type_cmp
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$TotOrd_term_cmp -> holSyntaxExtra.TotOrd_term_cmp
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$theory_ok_sig -> holSyntaxExtra.theory_ok_sig
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$term_union_thm -> holSyntaxExtra.term_union_thm
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$term_union_replace -> holSyntaxExtra.term_union_replace
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$term_union_insert_remove -> holSyntaxExtra.term_union_insert_remove
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$term_union_insert_mem -> holSyntaxExtra.term_union_insert_mem
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$term_union_insert -> holSyntaxExtra.term_union_insert
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$term_union_idem -> holSyntaxExtra.term_union_idem
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$term_remove_nil -> holSyntaxExtra.term_remove_nil
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$term_remove_exists -> holSyntaxExtra.term_remove_exists
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$term_ok_welltyped -> holSyntaxExtra.term_ok_welltyped
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$term_ok_VSUBST -> holSyntaxExtra.term_ok_VSUBST
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$term_ok_VFREE_IN -> holSyntaxExtra.term_ok_VFREE_IN
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$term_ok_updates -> holSyntaxExtra.term_ok_updates
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$term_ok_type_ok -> holSyntaxExtra.term_ok_type_ok
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$term_ok_raconv -> holSyntaxExtra.term_ok_raconv
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$term_ok_INST_CORE -> holSyntaxExtra.term_ok_INST_CORE
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$term_ok_INST -> holSyntaxExtra.term_ok_INST
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$term_ok_extend -> holSyntaxExtra.term_ok_extend
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$term_ok_equation -> holSyntaxExtra.term_ok_equation
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$term_ok_clauses -> holSyntaxExtra.term_ok_clauses
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$term_ok_aconv -> holSyntaxExtra.term_ok_aconv
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$term_lt_thm -> holSyntaxExtra.term_lt_thm
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$term_image_nil -> holSyntaxExtra.term_image_nil
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$term_cmp_thm -> holSyntaxExtra.term_cmp_thm
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$term_cmp_refl -> holSyntaxExtra.term_cmp_refl
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$term_cmp_ind -> holSyntaxExtra.term_cmp_ind
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$sym_equation -> holSyntaxExtra.sym_equation
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$sym -> holSyntaxExtra.sym
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$swap_ff -> holSyntaxExtra.swap_ff
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$subtype_Tyvar -> holSyntaxExtra.subtype_Tyvar
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$subtype_type_ok -> holSyntaxExtra.subtype_type_ok
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$subtype_Tyapp -> holSyntaxExtra.subtype_Tyapp
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$subterm_welltyped -> holSyntaxExtra.subterm_welltyped
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$subterm_Var -> holSyntaxExtra.subterm_Var
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$subterm_typeof_types_in -> holSyntaxExtra.subterm_typeof_types_in
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$subterm_Const -> holSyntaxExtra.subterm_Const
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$subterm_Comb -> holSyntaxExtra.subterm_Comb
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$subterm_Abs -> holSyntaxExtra.subterm_Abs
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$StrongLinearOrder_type_lt -> holSyntaxExtra.StrongLinearOrder_type_lt
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$StrongLinearOrder_term_lt -> holSyntaxExtra.StrongLinearOrder_term_lt
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$STRING_SORT_SET_TO_LIST_set_tvars -> holSyntaxExtra.STRING_SORT_SET_TO_LIST_set_tvars
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$simple_subst_has_type -> holSyntaxExtra.simple_subst_has_type
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$simple_inst_has_type -> holSyntaxExtra.simple_inst_has_type
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$REV_ASSOCD_MAP_db -> holSyntaxExtra.REV_ASSOCD_MAP_db
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$rename_bvars_welltyped -> holSyntaxExtra.rename_bvars_welltyped
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$rename_bvars_RACONV -> holSyntaxExtra.rename_bvars_RACONV
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$rename_bvars_has_type -> holSyntaxExtra.rename_bvars_has_type
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$rename_bvars_def -> holSyntaxExtra.rename_bvars_def
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$rename_bvars_ACONV -> holSyntaxExtra.rename_bvars_ACONV
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$refl_equation -> holSyntaxExtra.refl_equation
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$RACONV_TYPE -> holSyntaxExtra.RACONV_TYPE
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$RACONV_TRANS -> holSyntaxExtra.RACONV_TRANS
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$RACONV_SYM -> holSyntaxExtra.RACONV_SYM
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$RACONV_REFL -> holSyntaxExtra.RACONV_REFL
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$RACONV_eq_orda -> holSyntaxExtra.RACONV_eq_orda
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$RACONV_dbterm -> holSyntaxExtra.RACONV_dbterm
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$RACONV -> holSyntaxExtra.RACONV
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$proves_theory_ok -> holSyntaxExtra.proves_theory_ok
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$proves_term_ok -> holSyntaxExtra.proves_term_ok
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$proves_ACONV -> holSyntaxExtra.proves_ACONV
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$proveHyp -> holSyntaxExtra.proveHyp
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$ordav_sym -> holSyntaxExtra.ordav_sym
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$ordav_FILTER -> holSyntaxExtra.ordav_FILTER
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$orda_sym -> holSyntaxExtra.orda_sym
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$mlstring_sort_SET_TO_LIST_set_tvars -> holSyntaxExtra.mlstring_sort_SET_TO_LIST_set_tvars
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$MEM_union -> holSyntaxExtra.MEM_union
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$MEM_term_union_imp -> holSyntaxExtra.MEM_term_union_imp
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$MEM_term_union_first -> holSyntaxExtra.MEM_term_union_first
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$MEM_term_union -> holSyntaxExtra.MEM_term_union
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$MEM_term_remove_imp -> holSyntaxExtra.MEM_term_remove_imp
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$MEM_term_remove -> holSyntaxExtra.MEM_term_remove
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$MEM_term_image_imp -> holSyntaxExtra.MEM_term_image_imp
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$MEM_term_image -> holSyntaxExtra.MEM_term_image
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$MEM_frees_EQ -> holSyntaxExtra.MEM_frees_EQ
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$match_type_SOME -> holSyntaxExtra.match_type_SOME
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$MAP_db_FILTER_neq -> holSyntaxExtra.MAP_db_FILTER_neq
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$itlist_def -> holSyntaxExtra.itlist_def
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$is_std_sig_extends -> holSyntaxExtra.is_std_sig_extends
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$is_std_sig_extend -> holSyntaxExtra.is_std_sig_extend
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$is_instance_refl -> holSyntaxExtra.is_instance_refl
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$INST_WELLTYPED -> holSyntaxExtra.INST_WELLTYPED
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$INST_simple_inst -> holSyntaxExtra.INST_simple_inst
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$INST_nil -> holSyntaxExtra.INST_nil
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$INST_HAS_TYPE -> holSyntaxExtra.INST_HAS_TYPE
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$INST_dbINST -> holSyntaxExtra.INST_dbINST
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$INST_CORE_simple_inst -> holSyntaxExtra.INST_CORE_simple_inst
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$INST_CORE_NIL_IS_RESULT -> holSyntaxExtra.INST_CORE_NIL_IS_RESULT
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$INST_CORE_NIL -> holSyntaxExtra.INST_CORE_NIL
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$INST_CORE_HAS_TYPE -> holSyntaxExtra.INST_CORE_HAS_TYPE
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$INST_CORE_dbINST -> holSyntaxExtra.INST_CORE_dbINST
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$INST_CORE_Abs_thm -> holSyntaxExtra.INST_CORE_Abs_thm
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$init_theory_ok -> holSyntaxExtra.init_theory_ok
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$init_ALL_DISTINCT -> holSyntaxExtra.init_ALL_DISTINCT
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$hypset_ok_term_union -> holSyntaxExtra.hypset_ok_term_union
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$hypset_ok_term_remove -> holSyntaxExtra.hypset_ok_term_remove
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$hypset_ok_term_image -> holSyntaxExtra.hypset_ok_term_image
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$hypset_ok_sing -> holSyntaxExtra.hypset_ok_sing
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$hypset_ok_nil -> holSyntaxExtra.hypset_ok_nil
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$hypset_ok_eq -> holSyntaxExtra.hypset_ok_eq
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$hypset_ok_el_less -> holSyntaxExtra.hypset_ok_el_less
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$hypset_ok_cons -> holSyntaxExtra.hypset_ok_cons
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$hypset_ok_append -> holSyntaxExtra.hypset_ok_append
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$hypset_ok_ALL_DISTINCT -> holSyntaxExtra.hypset_ok_ALL_DISTINCT
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$FST_rename_bvars -> holSyntaxExtra.FST_rename_bvars
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$fresh_union -> holSyntaxExtra.fresh_union
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$fresh_names_exist -> holSyntaxExtra.fresh_names_exist
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$frees_def -> holSyntaxExtra.frees_def
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$FLOOKUP_tysof_updates -> holSyntaxExtra.FLOOKUP_tysof_updates
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$FLOOKUP_tysof_extends -> holSyntaxExtra.FLOOKUP_tysof_extends
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$FLOOKUP_tmsof_updates -> holSyntaxExtra.FLOOKUP_tmsof_updates
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$FLOOKUP_tmsof_extends -> holSyntaxExtra.FLOOKUP_tmsof_extends
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$FINITE_VFREE_IN_list -> holSyntaxExtra.FINITE_VFREE_IN_list
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$FINITE_VFREE_IN_2 -> holSyntaxExtra.FINITE_VFREE_IN_2
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$FINITE_VFREE_IN -> holSyntaxExtra.FINITE_VFREE_IN
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$FINITE_MEM_Var -> holSyntaxExtra.FINITE_MEM_Var
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$ff_def -> holSyntaxExtra.ff_def
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$extends_trans -> holSyntaxExtra.extends_trans
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$extends_theory_ok -> holSyntaxExtra.extends_theory_ok
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$extends_sub -> holSyntaxExtra.extends_sub
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$extends_proves -> holSyntaxExtra.extends_proves
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$extends_ind -> holSyntaxExtra.extends_ind
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$extends_ALL_DISTINCT -> holSyntaxExtra.extends_ALL_DISTINCT
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$EXISTS_union -> holSyntaxExtra.EXISTS_union
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$EVERY_term_union -> holSyntaxExtra.EVERY_term_union
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$EVERY_term_remove -> holSyntaxExtra.EVERY_term_remove
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$equation_intro -> holSyntaxExtra.equation_intro
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$EQUATION_HAS_TYPE_BOOL -> holSyntaxExtra.EQUATION_HAS_TYPE_BOOL
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$eqMp_equation -> holSyntaxExtra.eqMp_equation
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$deductAntisym_equation -> holSyntaxExtra.deductAntisym_equation
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$dbVSUBST_nil -> holSyntaxExtra.dbVSUBST_nil
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$dbVSUBST_frees -> holSyntaxExtra.dbVSUBST_frees
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$dbVFREE_IN_VFREE_IN -> holSyntaxExtra.dbVFREE_IN_VFREE_IN
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$dbVFREE_IN_dbVSUBST -> holSyntaxExtra.dbVFREE_IN_dbVSUBST
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$dbVFREE_IN_bind -> holSyntaxExtra.dbVFREE_IN_bind
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$dbterm_RACONV -> holSyntaxExtra.dbterm_RACONV
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$dbterm_db -> holSyntaxExtra.dbterm_db
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$dbterm_bind -> holSyntaxExtra.dbterm_bind
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$dbterm_ACONV -> holSyntaxExtra.dbterm_ACONV
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$dbINST_bind -> holSyntaxExtra.dbINST_bind
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$ConstDef_updates -> holSyntaxExtra.ConstDef_updates
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$bv_names_rename_bvars -> holSyntaxExtra.bv_names_rename_bvars
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$bind_not_free -> holSyntaxExtra.bind_not_free
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$bind_list_aux_clauses -> holSyntaxExtra.bind_list_aux_clauses
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$bind_dbVSUBST_cons -> holSyntaxExtra.bind_dbVSUBST_cons
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$bind_dbVSUBST -> holSyntaxExtra.bind_dbVSUBST
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$arities_match_Tyvar -> holSyntaxExtra.arities_match_Tyvar
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$arities_match_nil -> holSyntaxExtra.arities_match_nil
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$arities_match_length -> holSyntaxExtra.arities_match_length
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$arities_match_def -> holSyntaxExtra.arities_match_def
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$arities_match_append -> holSyntaxExtra.arities_match_append
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$appThm_equation -> holSyntaxExtra.appThm_equation
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$antisymmetric_alpha_lt -> holSyntaxExtra.antisymmetric_alpha_lt
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$ALPHAVARS_TYPE -> holSyntaxExtra.ALPHAVARS_TYPE
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$ALPHAVARS_eq_ordav -> holSyntaxExtra.ALPHAVARS_eq_ordav
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$alpha_lt_trans_ACONV -> holSyntaxExtra.alpha_lt_trans_ACONV
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$alpha_lt_not_refl -> holSyntaxExtra.alpha_lt_not_refl
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$ALOOKUP_MAP_dest_var -> holSyntaxExtra.ALOOKUP_MAP_dest_var
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$addAssum -> holSyntaxExtra.addAssum
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$ACONV_VSUBST -> holSyntaxExtra.ACONV_VSUBST
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$ACONV_TYPE -> holSyntaxExtra.ACONV_TYPE
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$ACONV_TRANS -> holSyntaxExtra.ACONV_TRANS
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$ACONV_SYM -> holSyntaxExtra.ACONV_SYM
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$ACONV_REFL -> holSyntaxExtra.ACONV_REFL
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$ACONV_INST -> holSyntaxExtra.ACONV_INST
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$ACONV_eq_orda -> holSyntaxExtra.ACONV_eq_orda
+info	MISSING-THM	holSyntaxExtra	0	holSyntaxExtra$ACONV_db -> holSyntaxExtra.ACONV_db
+info	MISSING-CONST	holSyntaxExtra	0	holSyntaxExtra$dbVar -> holSyntaxExtra.dbVar
+info	MISSING-CONST	holSyntaxExtra	0	holSyntaxExtra$dbConst -> holSyntaxExtra.dbConst
+info	MISSING-CONST	holSyntaxExtra	0	holSyntaxExtra$dbComb -> holSyntaxExtra.dbComb
+info	MISSING-CONST	holSyntaxExtra	0	holSyntaxExtra$dbBound -> holSyntaxExtra.dbBound
+info	MISSING-CONST	holSyntaxExtra	0	holSyntaxExtra$dbAbs -> holSyntaxExtra.dbAbs
+info	MISSING-THM	holSemantics	0	holSemantics$typesem_def -> holSemantics.typesem_def
+info	MISSING-THM	holSemantics	0	holSemantics$termsem_def -> holSemantics.termsem_def
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$valuation_exists -> holSemanticsExtra.valuation_exists
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$typesem_tyvars -> holSemanticsExtra.typesem_tyvars
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$typesem_TYPE_SUBST -> holSemanticsExtra.typesem_TYPE_SUBST
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$typesem_sig -> holSemanticsExtra.typesem_sig
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$typesem_inhabited -> holSemanticsExtra.typesem_inhabited
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$typesem_Fun -> holSemanticsExtra.typesem_Fun
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$typesem_frees -> holSemanticsExtra.typesem_frees
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$typesem_consts -> holSemanticsExtra.typesem_consts
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$typesem_Bool -> holSemanticsExtra.typesem_Bool
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$termsem_VSUBST -> holSemanticsExtra.termsem_VSUBST
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$termsem_typesem_matchable -> holSemanticsExtra.termsem_typesem_matchable
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$termsem_typesem -> holSemanticsExtra.termsem_typesem
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$termsem_tyfrees -> holSemanticsExtra.termsem_tyfrees
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$termsem_simple_subst -> holSemanticsExtra.termsem_simple_subst
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$termsem_simple_inst -> holSemanticsExtra.termsem_simple_inst
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$termsem_sig -> holSemanticsExtra.termsem_sig
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$termsem_raconv -> holSemanticsExtra.termsem_raconv
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$termsem_INST -> holSemanticsExtra.termsem_INST
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$termsem_frees -> holSemanticsExtra.termsem_frees
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$termsem_extend -> holSemanticsExtra.termsem_extend
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$termsem_equation -> holSemanticsExtra.termsem_equation
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$termsem_Equal -> holSemanticsExtra.termsem_Equal
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$termsem_consts -> holSemanticsExtra.termsem_consts
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$termsem_aconv -> holSemanticsExtra.termsem_aconv
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$term_valuation_exists -> holSemanticsExtra.term_valuation_exists
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$satisfies_sig -> holSemanticsExtra.satisfies_sig
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$satisfies_reduce -> holSemanticsExtra.satisfies_reduce
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$satisfies_extend -> holSemanticsExtra.satisfies_extend
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$models_reduce -> holSemanticsExtra.models_reduce
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$is_valuation_reduce -> holSemanticsExtra.is_valuation_reduce
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$is_valuation_extend_sig -> holSemanticsExtra.is_valuation_extend_sig
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$is_type_valuation_UPDATE_LIST -> holSemanticsExtra.is_type_valuation_UPDATE_LIST
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$is_type_assignment_reduce -> holSemanticsExtra.is_type_assignment_reduce
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$is_term_assignment_reduce -> holSemanticsExtra.is_term_assignment_reduce
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$is_std_interpretation_is_type -> holSemanticsExtra.is_std_interpretation_is_type
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$is_interpretation_reduce -> holSemanticsExtra.is_interpretation_reduce
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$interprets_one -> holSemanticsExtra.interprets_one
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$interprets_nil -> holSemanticsExtra.interprets_nil
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$identity_instance -> holSemanticsExtra.identity_instance
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$extend_valuation_exists -> holSemanticsExtra.extend_valuation_exists
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$equal_on_trans -> holSemanticsExtra.equal_on_trans
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$equal_on_sym -> holSemanticsExtra.equal_on_sym
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$equal_on_refl -> holSemanticsExtra.equal_on_refl
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$equal_on_reduce -> holSemanticsExtra.equal_on_reduce
+info	MISSING-THM	holSemanticsExtra	0	holSemanticsExtra$equal_on_interprets -> holSemanticsExtra.equal_on_interprets
+info	MISSING-THM	holSoundness	0	holSoundness$REFL_correct -> holSoundness.REFL_correct
+info	MISSING-THM	holSoundness	0	holSoundness$proves_sound -> holSoundness.proves_sound
+info	MISSING-THM	holSoundness	0	holSoundness$MK_COMB_correct -> holSoundness.MK_COMB_correct
+info	MISSING-THM	holSoundness	0	holSoundness$INST_TYPE_correct -> holSoundness.INST_TYPE_correct
+info	MISSING-THM	holSoundness	0	holSoundness$INST_correct -> holSoundness.INST_correct
+info	MISSING-THM	holSoundness	0	holSoundness$EQ_MP_correct -> holSoundness.EQ_MP_correct
+info	MISSING-THM	holSoundness	0	holSoundness$DEDUCT_ANTISYM_correct -> holSoundness.DEDUCT_ANTISYM_correct
+info	MISSING-THM	holSoundness	0	holSoundness$binary_inference_rule -> holSoundness.binary_inference_rule
+info	MISSING-THM	holSoundness	0	holSoundness$BETA_correct -> holSoundness.BETA_correct
+info	MISSING-THM	holSoundness	0	holSoundness$ASSUME_correct -> holSoundness.ASSUME_correct
+info	MISSING-THM	holSoundness	0	holSoundness$ABS_correct -> holSoundness.ABS_correct

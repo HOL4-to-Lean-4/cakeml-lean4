@@ -1,0 +1,3 @@
+The remaining proofs are blocked by the missing Batteries dependency. I checked `lean/` and found 12 `sorry`s in `Misc.lean`, matching the unproved entries in `PROGRESS.tsv`. Lean 4.28.0 is available, but `lean/.lake/packages` is empty. Running the target file fails when Lake tries to fetch Batteries, which the brief forbids. I made no proof or progress-file changes because I can’t check them without the dependency.
+
+I asked whether you can restore the pinned Batteries v4.28.0 checkout under `lean/.lake/packages/batteries`. Once it is available, I can resume the proofs and verify them with the required build.

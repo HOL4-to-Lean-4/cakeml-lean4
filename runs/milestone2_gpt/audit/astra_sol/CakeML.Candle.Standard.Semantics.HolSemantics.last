@@ -1,0 +1,19 @@
+{
+ "module": "CakeML.Candle.Standard.Semantics.HolSemantics",
+ "checked": 43,
+ "findings": [
+  {
+   "id": "F3",
+   "declaration": "holSemantics.«instance»",
+   "kind": "definition",
+   "lean": "lean/CakeML/Candle/Standard/Semantics/HolSemantics.lean:78",
+   "hol4": "hol4/export/holSemantics.txt:85",
+   "class": "V-C",
+   "explanation": "At `FEMPTY`, Lean proves by `rfl` that `instance` returns the value of `HOL.SELECT` applied to its full specification and evaluated at the same arguments. HOL4 saves a conditional equation whose premise requires a successful lookup. For a carrier such as `num`, changing a witness’s value at `FEMPTY` preserves every clause of that specification. With the choice operator held fixed, HOL4 therefore leaves the displayed equality open.",
+   "repair": "private def instanceSpec (f : tmsig → interpretation U → mlstring → type → tyval U → U) : Prop :=\n  ∀ s i name ty ty₀ tyin,\n    FLOOKUP s name = some ty₀ ∧ ty = TYPE_SUBST tyin ty₀ →\n    f s i name ty = fun τ =>\n      tmaof i name (MAP (typesem (tyaof i) τ ∘ TYPE_SUBST tyin ∘ Tyvar)\n        (MAP implode (STRING_SORT (MAP explode (tyvars ty₀)))))\n\nprivate opaque instanceWitness : { f // instanceSpec (U := U) f } := by sorry\n\ndef «instance» : tmsig → interpretation U → mlstring → type → tyval U → U :=\n  (instanceWitness (U := U)).val\n\ntheorem instance_def : instanceSpec («instance» (U := U)) :=\n  (instanceWitness (U := U)).property",
+   "confidence": 0.99,
+   "lean_check": "import CakeML.Candle.Standard.Semantics.HolSemantics\nopen HOL holSyntax holSyntaxLib holSemantics mlstring\nprivate abbrev AuditFn := tmsig → interpretation Nat → mlstring.mlstring → holSyntax.type → tyval Nat → Nat\nprivate def auditSpec (f : AuditFn) : Prop :=\n  ∀ s i name ty ty₀ tyin,\n    FLOOKUP s name = some ty₀ ∧ ty = TYPE_SUBST tyin ty₀ →\n    f s i name ty = fun τ =>\n      tmaof i name (MAP (typesem (tyaof i) τ ∘ TYPE_SUBST tyin ∘ Tyvar)\n        (MAP implode (STRING_SORT (MAP explode (tyvars ty₀)))))\nexample (i : interpretation Nat) (n : mlstring.mlstring) (t : holSyntax.type) (τ : tyval Nat) :\n    holSemantics.«instance» FEMPTY i n t τ = (HOL.SELECT auditSpec) FEMPTY i n t τ := rfl",
+   "hol4_check": null
+  }
+ ]
+}

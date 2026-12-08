@@ -1,0 +1,5 @@
+Proved all **51 assigned theorems**: 42 in `SetSpec.lean` and 9 in `HolSyntax.lean`. Lean’s axiom report confirmed that none of the proofs depend on `sorry`. All 51 results are recorded in `lean/PROGRESS.tsv`.
+
+The full project build succeeded. No assigned theorem remains unproved, was refuted, or is suspected to be false.
+
+RUN COMPLETE

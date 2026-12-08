@@ -1,0 +1,279 @@
+2026-12-08T02:07:22Z	namespaceProps.mk_id_11	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.id_to_mods_mk_id	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.id_to_namemods_mk_id	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.mk_id_surj	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.mk_id_thm	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsAll_mono	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsSub_mono	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsSub_mono2	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsAll2_mono	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsLookup_nsEmpty	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsLookupMod_nsEmpty	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsOpen_nil	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsOpen_cons	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsOpen_eq_some	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsAppend_nsEmpty	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.alist_to_ns_nil	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsSub_nsEmpty	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsAll_nsEmpty	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsAll2_nsEmpty	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsDom_nsEmpty	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsDomMod_nsEmpty	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsMap_nsEmpty	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsBind_nsEmpty	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsLookup_Bind_v_some	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.alist_to_ns_cons	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsAppend_nsBind	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsAppend_alist_to_ns	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsAppend_assoc	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsAppend_nsSing	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsMap_nsSing	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsLookupMod_nsSing	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsDomMod_nsBind	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsDomMod_nsSing	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsLookupMod_alist_to_ns	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.alist_to_ns_11	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsLookup_alist_to_ns_some	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsLookup_alist_to_ns_none	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.eALL_T	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsLookup_nsAll	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsSub_refl	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsAll2_nsLookup1	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsAll2_nsLookup2	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsMap_alist_to_ns	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsMap_nsAppend	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsLift_nsMap	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsLookup_nsDom	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsDomMod_alist_to_ns	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.«lemma»	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsBindList_clauses	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:07:22Z	namespaceProps.nsBindList_append	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsLookupMod_append	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsLookup_after_nsLookupMod	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsLookupMod_after_nsLookupMod	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsAll_after_nsLookupMod	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsLookup_after_nsOpen	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsLookupMod_after_nsOpen	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsAll_after_nsOpen	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsOpen_some_from_same_mod_domain	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsAll2_after_nsOpen	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsAll2_flip	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsAll2_before_nsOpen	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsLookup_nsBind	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsBind_11	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsLookup_nsSing	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsAll_nsSing	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsAll2_nsSing	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsDom_nsBind	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsDom_nsSing	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsLookup_to_nsLookupMod	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsLookup_nsLift	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsLookupMod_nsLift	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsLookup_nsLift_append	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsAppend_to_nsBindList	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsAll_nsBind	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsAll_nsOptBind	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsAll_nsLift	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsSub_conj	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsSub_nsBind	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.alist_rel_restr_thm	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.alistSub_cong	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsLookup_FOLDR_nsLift	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsAll2_conj	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsAll2_nsLookup_none	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsAll2_nsBind	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsDom_nsLift	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsDomMod_nsLift	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsBindList_long_lookup	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsBindList_short_lookup	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:09:39Z	namespaceProps.nsBindList_global_bind_commute_lookup	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.nsDom_alist_to_ns	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.nsLookup_nsAppend_none	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.nsLookup_nsAppend_some	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.nsLookupMod_nsAppend_none	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.nsLookupMod_nsAppend_some	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.nsDom_nsAppend_alist	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.nsAll_nsAppend	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.nsAll_alist_to_ns	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.nsAll_nsAppend_left	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.nsMap_compose	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.nsMap_I	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.nsLookupMod_nsMap	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.nsOpen_nsMap	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.nsLookup_nsMap	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.nsAll_nsMap	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.nsSub_nsMap	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.nsLookup_FOLDR_nsLift_some	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.nsDomMod_nsAppend_flat	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.nsDom_nsAppend_flat	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.nsDom_nsAppend_equal	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.nsAll2_nsLift	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.nsSub_nsAppend2	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.nsAll2_nsAppend	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.nsSub_nsAppend_lift	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.namespace_lookup_self_rel	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:07Z	namespaceProps.nsLookup_namespaceSET3	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.weak_tenvE_refl	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.weakS_refl	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.weakS_bind	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.weak_tenvE_freevars	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.weak_tenvE_bind	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.weak_tenvE_opt_bind	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.weak_tenvE_bind_tvar	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.weak_tenvE_bind_tvar2	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.weak_tenvE_bind_var_list	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.eLookupC_weak	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.eLookupV_weak	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.weak_ns_mods_refl	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.weak_ns_mods_open	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.weak_tenvE_mask	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.weak_open_tenv_exists	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.type_e_weakening	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.gt_0	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.weak_ctMap_lookup	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.weakCT_refl	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.weakCT_trans	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.weakCT2	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.disjoint_env_weakCT	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.type_tenv_ctor_weakening	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.type_tenv_val_weakening_lemma	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.remove_lambda_prod	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.type_all_env_weakening	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.type_sv_weakening	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:24:11Z	weakening.type_s_weakening	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_no_ptr_eq_preserves_oracle	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_no_ptr_eq_with_oracle	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.call_FFI_LENGTH	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.call_FFI_rel_consts	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.RTC_call_FFI_rel_consts	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.io_events_mono_refl	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.io_events_mono_trans	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.io_events_mono_antisym	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.call_FFI_rel_io_events_mono	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.do_app_call_FFI_rel	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.do_eval_res_ffi	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.do_eval_res_with_ffi	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_call_FFI_rel_imp	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_decs_call_FFI_rel	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_decs_call_FFI_rel_imp	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.do_app_io_events_mono	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_io_events_mono	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_io_events_mono_imp	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.is_clock_io_mono_cong	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.is_clock_io_mono_return	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.is_clock_io_mono_err	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.pair_CASE_eq_forall	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.dec_inc_clock	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.is_clock_io_mono_acc_safe	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.is_clock_io_mono_if_safe	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.is_clock_io_mono_option_case_safe	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.is_clock_io_mono_match_case_safe	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.is_clock_io_mono_match_case_pair_safe	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.is_clock_io_mono_evaluate_decs	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.is_clock_io_mono_extra	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.is_clock_io_mono_extra_mono	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_add_to_clock	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_match_add_to_clock	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.list_result_eq_Rval	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.list_result_eq_Rerr	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.list_result_inj	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_nil	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_sing	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_cons	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_append	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_decs_nil	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_match_list_result	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_decs_add_to_clock	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.add_lemma	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.with_clock_ffi	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_add_to_clock_io_events_mono	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_decs_add_to_clock_io_events_mono	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_decs_ffi_mono_clock	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_next_type_stamp_mono	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_next_exn_stamp_mono	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_case_eqs	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.do_eval_res_stamps	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.call_FFI_return_unchanged	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.do_app_ffi_unchanged	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.is_clock_io_mono_set_clock	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_set_clock	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_decs_set_clock	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_minimal_clock	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_match_minimal_clock	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.can_pmatch_all_EVERY	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.same_type_trans	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_refs_length_mono	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.combine_dec_result_eq_Rerr	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.do_eval_NONE	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.same_type_sym	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.do_app_ffi_mono	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.Apps_append	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_constant_list	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_let_known_value	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_letrec_duplicate	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.evaluate_letrec_distinct	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:20Z	evaluateProps.do_eval_res_clock	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:25Z	namespaceProps.nsLookupMod_FOLDR_nsLift_none	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:31Z	weakening.weak_tenv_refl	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:31Z	weakening.nsSub_nsAppend_same_domain	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:31Z	weakening.weak_ns_mods_nsAppend	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:31Z	weakening.weak_extend_same_domain	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:31Z	weakening.weak_tenv_extend_dec_tenv	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:31Z	weakening.weak_extend_dec_tenv	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:30:31Z	weakening.weak_open_tenv	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:36:18Z	cmlPtreeConversion.dumb1	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:36:18Z	cmlPtreeConversion.dumb2	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:36:18Z	cmlPtreeConversion.detuplify_pmatch	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:36:18Z	cmlPtreeConversion.ptree_ModPath_StructName	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:36:18Z	cmlPtreeConversion.ptree_ModPath_LongidT	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:36:18Z	cmlPtreeConversion.ptree_ModPath_nonempty	proved	no	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:36:18Z	cmlPtreeConversion.ptree_Plist_thm	proved	no	Isolated equation check. Frozen parser definitions depend on unavailable Batteries token-list checks.
+2026-12-08T02:36:20Z	primSemEnv.prim_sem_env_eq	proved	yes	Isolated source check using evaluate.evaluate_decs_def.
+2026-12-08T02:36:25Z	weakening.type_p_weakening	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:36:25Z	weakening.type_shape_weakening	proved	yes	Lean 4.28.0 isolated source check; Lake dependency unavailable.
+2026-12-08T02:59:46Z	namespaceProps.nsAll2_nsBindList	proved	no	List relation induction. Full build blocked by missing Batteries.
+2026-12-08T02:59:46Z	namespaceProps.nsAll2_alist_to_ns	proved	no	List relation induction. Full build blocked by missing Batteries.
+2026-12-08T02:59:46Z	namespaceProps.nsBindList_LIST_REL_lookup	proved	no	List relation induction. Full build blocked by missing Batteries.
+2026-12-08T02:59:46Z	namespaceProps.ALOOKUP_LIST_REL_OPTREL	proved	no	List relation induction. Full build blocked by missing Batteries.
+2026-12-08T02:59:46Z	evaluateProps.result_rel_list_result	proved	no	Result cases and singleton list relation. Full build blocked by missing Batteries.
+2026-12-08T02:59:46Z	evaluateProps.evaluate_known_value_list	proved	yes	Uses evaluate_cons. Full build blocked by missing Batteries.
+2026-12-08T02:59:46Z	evaluateProps.evaluate_ffi_etc_intro	proved	yes	Uses FFI, stamp and eval-state simulation lemmas. Full build blocked by missing Batteries.
+2026-12-08T02:59:46Z	cmlPtreeConversion.ptree_Expr_others	proved	yes	Projection of ptree_Expr_def'. Full build blocked by missing Batteries.
+2026-12-08T03:19:55Z	evaluateProps.is_clock_io_mono_bind	proved	no	Lean 4.28.0 isolated source and dependency check.
+2026-12-08T03:19:55Z	evaluateProps.is_clock_io_mono_check	proved	no	Lean 4.28.0 isolated source and dependency check.
+2026-12-08T03:19:55Z	evaluateProps.is_clock_io_mono_do_app_simple	proved	yes	Lean 4.28.0 isolated source and dependency check.
+2026-12-08T03:19:55Z	evaluateProps.is_clock_io_mono_do_eval_res	proved	no	Lean 4.28.0 isolated source and dependency check.
+2026-12-08T03:19:55Z	evaluateProps.evaluate_decs_cons	proved	yes	Lean 4.28.0 isolated source and dependency check.
+2026-12-08T03:19:55Z	evaluateProps.evaluate_decs_append	proved	yes	Lean 4.28.0 isolated source and dependency check.
+2026-12-08T03:19:55Z	evaluateProps.evaluate_decs_clock_determ	proved	yes	Lean 4.28.0 isolated source and dependency check.
+2026-12-08T03:19:55Z	evaluateProps.evaluate_App_PtrEq	proved	yes	Lean 4.28.0 isolated source and dependency check.
+2026-12-08T03:19:55Z	evaluateProps.ptr_eq_sound	proved	yes	Lean 4.28.0 isolated source and dependency check.
+2026-12-08T03:19:55Z	evaluateProps.is_clock_io_mono_minimal	proved	no	Lean 4.28.0 isolated source and dependency check.
+2026-12-08T03:19:55Z	evaluateProps.evaluate_set_init_clock	proved	yes	Lean 4.28.0 isolated source and dependency check.
+2026-12-08T03:19:55Z	evaluateProps.pmatch_not_type_error_EQ	proved	no	Lean 4.28.0 isolated source and dependency check.
+2026-12-08T03:19:55Z	evaluateProps.evaluate_add_history	proved	yes	Lean 4.28.0 isolated source and dependency check.
+2026-12-08T03:19:55Z	evaluateProps.evaluate_Apps_Rerr	proved	yes	Lean 4.28.0 isolated source and dependency check.
+2026-12-08T03:19:55Z	evaluateProps.evaluate_Apps_f_err	proved	yes	Lean 4.28.0 isolated source and dependency check.
+2026-12-08T03:19:55Z	cmlPtreeConversion.ptree_Expr_pevaled	proved	yes	Specialized ptree_Expr_def' at each nonterminal; isolated source check.
+2026-12-08T03:33:17Z	evaluateProps.evaluate_Apps_Funs	proved	yes	Isolated Lean 4.28 check. Uses evaluate_def and evaluate_length. Full Lake build blocked by missing Batteries.
+2026-12-08T03:33:17Z	evaluateProps.evaluate_Apps_Funs_timeout	proved	yes	Isolated Lean 4.28 check. Uses evaluate_def and evaluate_length. Full Lake build blocked by missing Batteries.
+2026-12-08T03:33:17Z	evaluateProps.evaluate_Apps	proved	yes	Isolated Lean 4.28 check. Uses evaluate_def and evaluate_length. Full Lake build blocked by missing Batteries.
+2026-12-08T03:37:25Z	evaluateProps.evaluate_length	proved	yes	Isolated Lean 4.28 check. Uses full_evaluate_ind and evaluate_def. Full Lake build blocked by missing Batteries.
+2026-12-08T03:40:11Z	evaluateProps.evaluate_call_FFI_rel	proved	yes	Isolated Lean 4.28 check. Uses evaluator induction, equations, and do_app_call_FFI_rel. Batteries absent.
+2026-12-08T03:45:27Z	evaluateProps.do_app_refs_length	proved	yes	Isolated Lean 4.28 check using do_app_cases, store assignment and thunk cases. Batteries absent.
+2026-12-08T03:46:14Z	evaluateProps.do_app_SOME_ffi_same_oracle_state	proved	yes	Isolated Lean 4.28 check using do_app_cases and the FFI state lemmas. Batteries absent.
+2026-12-08T03:52:39Z	weakening.type_d_weakening	proved	yes	Isolated mutual induction checked for an arbitrary list relation. Uses expression weakening and type_d_tenv_ok_helper. Batteries absent.
+2026-12-08T03:54:33Z	weakening.type_e_weakening_lem	proved	yes	Isolated Lean 4.28 check of all ExprRules, including scheme instantiation and opened environments. Uses imported substitution lemmas. Batteries absent.
+2026-12-08T03:56:24Z	weakening.type_v_weakening	proved	yes	Checked ValRules transport with an abstract monotone list relation. The Batteries instance uses Forall₂ induction. Uses expression and store weakening lemmas. Full build blocked.
+2026-12-08T04:06:26Z	cmlPtreeConversion.ptree_Pattern_pevaled	proved	no	Checked in the project build against the actual Batteries list relation and parser definitions.
+2026-12-08T04:09:35Z	primSemEnv.prim_type_sound_invariants	proved	yes	Constructed the eight-row finite constructor map, checked each invariant, and verified the full Lake build. Uses prim_sem_env_eq and its evaluator dependencies.
+2026-12-08T04:19:48Z	cmlPtreeConversion.ptree_Expr_def'	refuted	no	Refuted.ptree_Expr_def' checks directly. Application of two zero literals returns a bare App where the equation requires an Lannot. Full build succeeded.
+2026-12-08T04:30:24Z	evaluateProps.eval_no_eval_oracle	proved	yes	Checked by full Lake build. Replays the three evaluator entry points by full_evaluate_ind and evaluator equations.
+2026-12-08T04:34:09Z	evaluateProps.eval_no_eval_simulation	proved	yes	Full Lake build checked the shared induction for eval-state and oracle replacement, including propagation of type errors.
+2026-12-08T04:38:51Z	evaluateProps.evaluate_no_ptr_eq	proved	yes	Full Lake build checked expression and match induction. Applications excluded by no_ptr_eq are discharged from the syntax hypothesis.
+2026-12-08T04:42:47Z	evaluateProps.evaluate_history_irrelevance	proved	yes	Checked the full project. Prepending a fixed history commutes with evaluation and primitive calls; evaluating from the empty history supplies the suffix.
+2026-12-08T04:47:41Z	evaluateProps.evaluate_set_next_stamps	proved	yes	Full Lake build checked both stamp fields. Uses clock/I/O monotonicity to show intermediate stamps equal the endpoints.
+2026-12-08T04:50:55Z	evaluateProps.evaluate_ffi_intro	proved	yes	Replay evaluation at an arbitrary replacement FFI state using unchanged I/O history and propagation of foreign errors.
+2026-12-08T04:57:27Z	evaluateProps.is_clock_io_mono_evaluate	proved	yes	Full build checked evaluator induction, composition of clocked recursive calls, thunk updates, and dynamic declaration evaluation.
+2026-12-08T04:58:30Z	cmlPtreeConversion.ptree_Expr_pevaled	refuted	no	Supersedes earlier proof via ptree_Expr_def'. The nEapp clause fails on the same two-literal application. Negation checked from definitions.
+2026-12-08T05:02:41Z	cmlPtreeConversion.ptree_Expr_others	proved	no	Direct proof by parser cases replaces the projection of the refuted equation. Checked by full build; axioms are propext, Classical.choice and Quot.sound.

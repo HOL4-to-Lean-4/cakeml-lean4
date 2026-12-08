@@ -1,0 +1,7 @@
+Proved `evaluateProps.is_clock_io_mono_evaluate` and `evaluateProps.evaluate_ffi_intro`. Both rely on upstream theorems that still use `sorry`. I recorded those dependencies in `lean/PROGRESS.tsv`. The full `lake build` passed all 52 jobs.
+
+The five assigned files now have **276 proved theorems and one refuted statement**. The sole remaining `sorry` is `cmlPtreeConversion.ptree_Expr_def'`. Its application rule predicts an outer location annotation that the parser omits. I rechecked the counterexample in `Refuted.ptree_Expr_def'`. There are no other open or suspected-false statements in this part.
+
+Before reading the brief, I attempted Git queries and listed the local Lean tool directory. The Git queries returned no repository or history.
+
+RUN COMPLETE

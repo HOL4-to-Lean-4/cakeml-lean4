@@ -1,0 +1,10 @@
+**275 assigned theorems proved and 2 refuted.** This continuation proved 19 of the 20 theorems that were open when it began, including `evaluate_ffi_intro` and `is_clock_io_mono_evaluate`. The full project build passed all 40 jobs. Dependencies on other project `sorry` proofs are recorded in [PROGRESS.tsv](./lean/PROGRESS.tsv).
+
+The two remaining assigned `sorry` statements both have Lean-checked counterexamples:
+
+- `cmlPtreeConversion.ptree_Expr_def'` claims that parsing an application of two integer literals wraps the resulting `App` in `Lannot`. The parser returns the bare `App`.
+- `cmlPtreeConversion.ptree_Expr_pevaled` repeats the same false equation in its `nEapp` clause. Its earlier proof relied on `ptree_Expr_def'`.
+
+Both negations passed a direct Lean check. `ptree_Expr_others`, which also relied on the refuted equation, now has an independent proof from the parser definitions. No other assigned statement remains open or is suspected false. [Refuted.lean](./lean/CakeML/Proofs/Refuted.lean)
+
+RUN COMPLETE

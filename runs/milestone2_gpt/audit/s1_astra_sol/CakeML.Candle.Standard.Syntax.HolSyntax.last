@@ -1,0 +1,58 @@
+{
+  "module": "CakeML.Candle.Standard.Syntax.HolSyntax",
+  "checked": 93,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "holSyntax.type_CONS",
+      "kind": "definition",
+      "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntax.lean:22",
+      "hol4": "hol4/cakeml/candle/standard/syntax/holSyntaxScript.sml:12",
+      "class": "V-C",
+      "explanation": "Lean proves `type_CONS (.inl x) = Tyvar x` by reduction. No saved statement mentions `type_CONS`, so changing its value on `.inl x` preserves every exported statement. HOL4 generates the constructor equation under a temporary binding in `bnfFixLib.sml:1196`.",
+      "repair": "axiom type_CONS : Sum mlstring (mlstring × List type) → type",
+      "confidence": 1.0,
+      "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntax\n\nexample (x : mlstring.mlstring) : holSyntax.type_CONS (.inl x) = holSyntax.type.Tyvar x := rfl",
+      "hol4_check": null
+    },
+    {
+      "id": "F2",
+      "declaration": "holSyntax.term_CONS",
+      "kind": "definition",
+      "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntax.lean:63",
+      "hol4": "hol4/cakeml/candle/standard/syntax/holSyntaxScript.sml:48",
+      "class": "V-C",
+      "explanation": "Lean proves `term_CONS (.inl (x, ty)) = Var x ty`. No saved statement mentions `term_CONS`. Interchanging its `Var` and `Const` branches therefore preserves every exported statement and falsifies this equation.",
+      "repair": "axiom term_CONS : Sum (mlstring × type) (Sum (mlstring × type) (Sum (term × term) (term × term))) → term",
+      "confidence": 1.0,
+      "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntax\n\nexample (x : mlstring.mlstring) (ty : holSyntax.type) : holSyntax.term_CONS (.inl (x, ty)) = holSyntax.term.Var x ty := rfl",
+      "hol4_check": null
+    },
+    {
+      "id": "F3",
+      "declaration": "holSyntax.update_ABS",
+      "kind": "definition",
+      "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntax.lean:452",
+      "hol4": "hol4/export/holSyntax.txt:167",
+      "class": "V-C",
+      "explanation": "Lean maps the final sum injection of `p` to `NewAxiom p`. HOL4 saves the two inverse laws and `update_CONS = update_ABS`. Composing `update_ABS` with a permutation of updates, adjusting `update_REP` by the inverse permutation, and retaining the `update_CONS` alias preserves those laws. A permutation moving `NewAxiom p` changes the result on this input.",
+      "repair": "axiom update_ABS : update_rep → update",
+      "confidence": 1.0,
+      "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntax\n\nexample (p : holSyntax.term) : holSyntax.update_ABS (.inr (.inr (.inr (.inr p)))) = holSyntax.update.NewAxiom p := rfl",
+      "hol4_check": "update_CONS = update_ABS"
+    },
+    {
+      "id": "F4",
+      "declaration": "holSyntax.update_REP",
+      "kind": "definition",
+      "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntax.lean:459",
+      "hol4": "hol4/export/holSyntax.txt:167",
+      "class": "V-C",
+      "explanation": "Lean assigns `NewAxiom p` the specific representation `.inr (.inr (.inr (.inr p)))`. The saved inverse laws allow a different representation for that update whenever `update_ABS` decodes it accordingly. The two inverse equations below retain the saved specification with the abstract `update_ABS` from F3.",
+      "repair": "axiom update_REP : update → update_rep\naxiom update_ABS_REP (u : update) : update_ABS (update_REP u) = u\naxiom update_REP_ABS (r : update_rep) : update_REP (update_ABS r) = r",
+      "confidence": 1.0,
+      "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntax\n\nexample (p : holSyntax.term) : holSyntax.update_REP (holSyntax.update.NewAxiom p) = .inr (.inr (.inr (.inr p))) := rfl",
+      "hol4_check": "(!u. update_ABS (update_REP u) = u) /\\ (!r. update_REP (update_ABS r) = r)"
+    }
+  ]
+}

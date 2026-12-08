@@ -1,0 +1,93 @@
+{"module": "CakeML.Candle.Standard.Syntax.HolSyntaxExtra", "checked": 270, "findings": [
+  {
+    "id": "F1",
+    "declaration": "holSyntaxExtra.VFREE_IN_ACONV",
+    "kind": "theorem",
+    "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntaxExtra.lean:552",
+    "hol4": "hol4/cakeml/candle/standard/syntax/holSyntaxExtraScript.sml:964",
+    "class": "V-P",
+    "explanation": "In Lean 4, `→` (precedence 25) binds tighter than `↔` (precedence 20), so the missing parentheses around the biconditional make Lean parse the statement as `(ACONV s t → VFREE_IN (Var x ty) s) ↔ VFREE_IN (Var x ty) t` instead of `ACONV s t → (VFREE_IN (Var x ty) s ↔ VFREE_IN (Var x ty) t)`. The Lean statement is false: for `s = Var x ty` and `t = Const x ty` (with `x = mlit \"x\"`, `ty = Tyvar x`), `ACONV s t` is false so the left side of `↔` holds vacuously, whereas `VFREE_IN (Var x ty) t` is false.",
+    "repair": "theorem VFREE_IN_ACONV :\n    ∀ s t x ty, ACONV s t → (VFREE_IN (Var x ty) s ↔ VFREE_IN (Var x ty) t) := by sorry",
+    "confidence": 1.0,
+    "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntaxExtra\n\nopen holSyntax holSyntaxExtra mlstring\n\ntheorem check_VFREE_IN_ACONV : False := by\n  let x := mlit \"x\"\n  let ty := Tyvar x\n  have h := VFREE_IN_ACONV (Var x ty) (Const x ty) x ty\n  have h2 : Const x ty = Var x ty := h.mp (fun _ => rfl)\n  cases h2\n",
+    "hol4_check": "(∀s t x ty. ACONV s t ⇒ (VFREE_IN (Var x ty) s ⇔ VFREE_IN (Var x ty) t)) ∧ ¬(∀s t x ty. (ACONV s t ⇒ VFREE_IN (Var x ty) s) ⇔ VFREE_IN (Var x ty) t)"
+  },
+  {
+    "id": "F2",
+    "declaration": "holSyntaxExtra.hypset_ok_eq",
+    "kind": "theorem",
+    "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntaxExtra.lean:570",
+    "hol4": "hol4/cakeml/candle/standard/syntax/holSyntaxExtraScript.sml:1008",
+    "class": "V-P",
+    "explanation": "In Lean 4, `→` (precedence 25) binds tighter than `↔` (precedence 20), so the unparenthesized biconditional parses as `(hypset_ok h1 ∧ hypset_ok h2 → h1 = h2) ↔ LIST_TO_SET h1 = LIST_TO_SET h2` instead of `hypset_ok h1 ∧ hypset_ok h2 → (h1 = h2 ↔ LIST_TO_SET h1 = LIST_TO_SET h2)`. The Lean statement is false: for `t = Var (mlit \"x\") (Tyvar (mlit \"x\"))`, `h1 = [t, t]`, and `h2 = []`, `hypset_ok h1` is false (since `¬ alpha_lt t t`) so the left side of `↔` is vacuously true, while `LIST_TO_SET [t, t] = LIST_TO_SET []` is false.",
+    "repair": "theorem hypset_ok_eq :\n    ∀ h1 h2, hypset_ok h1 ∧ hypset_ok h2 → (h1 = h2 ↔ LIST_TO_SET h1 = LIST_TO_SET h2) := by sorry",
+    "confidence": 1.0,
+    "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntaxExtra\n\nopen HOL holSyntax holSyntaxExtra mlstring\n\ntheorem check_hypset_ok_eq : False := by\n  have hnot : ¬ alpha_lt (Var (mlit \"x\") (Tyvar (mlit \"x\"))) (Var (mlit \"x\") (Tyvar (mlit \"x\"))) := by\n    unfold alpha_lt\n    rw [orda, if_pos ⟨rfl, rfl⟩]\n    intro h; cases h\n  have h := hypset_ok_eq [Var (mlit \"x\") (Tyvar (mlit \"x\")), Var (mlit \"x\") (Tyvar (mlit \"x\"))] []\n  have h1 : hypset_ok [Var (mlit \"x\") (Tyvar (mlit \"x\")), Var (mlit \"x\") (Tyvar (mlit \"x\"))] ∧ hypset_ok [] →\n      [Var (mlit \"x\") (Tyvar (mlit \"x\")), Var (mlit \"x\") (Tyvar (mlit \"x\"))] = [] := by\n    rintro ⟨hh, _⟩\n    dsimp [hypset_ok, SORTED] at hh\n    exact False.elim (hnot hh.1)\n  have h2 := h.mp h1\n  have hmem : LIST_TO_SET [Var (mlit \"x\") (Tyvar (mlit \"x\")), Var (mlit \"x\") (Tyvar (mlit \"x\"))]\n      (Var (mlit \"x\") (Tyvar (mlit \"x\"))) := List.Mem.head _\n  rw [h2] at hmem\n  dsimp [LIST_TO_SET] at hmem\n  cases hmem\n",
+    "hol4_check": "(∀h1 h2. hypset_ok h1 ∧ hypset_ok h2 ⇒ (h1 = h2 ⇔ set h1 = set h2)) ∧ ¬(∀h1 h2. (hypset_ok h1 ∧ hypset_ok h2 ⇒ h1 = h2) ⇔ set h1 = set h2)"
+  },
+  {
+    "id": "F3",
+    "declaration": "holSyntaxExtra.VFREE_IN_VSUBST",
+    "kind": "theorem",
+    "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntaxExtra.lean:667",
+    "hol4": "hol4/cakeml/candle/standard/syntax/holSyntaxExtraScript.sml:1326",
+    "class": "V-P",
+    "explanation": "In Lean 4, `→` (precedence 25) binds tighter than `↔` (precedence 20), so this parses as `(welltyped tm → VFREE_IN (Var u uty) (VSUBST ilist tm)) ↔ (∃ y ty, ...)` instead of `welltyped tm → (VFREE_IN (Var u uty) (VSUBST ilist tm) ↔ ∃ y ty, ...)`. The Lean statement is false: for the ill-typed term `tm = Abs (Const x ty) (Const x ty)` (with `x = mlit \"x\"`, `ty = Tyvar x`), `u = x`, `uty = ty`, `ilist = []`, `welltyped tm` is false so the left side of `↔` holds vacuously, while the right existential is false because no `Var` is free in `tm`.",
+    "repair": "theorem VFREE_IN_VSUBST :\n    ∀ tm u uty ilist,\n      welltyped tm →\n      (VFREE_IN (Var u uty) (VSUBST ilist tm) ↔\n      (∃ y ty,\n        VFREE_IN (Var y ty) tm ∧ VFREE_IN (Var u uty) (holSyntaxLib.REV_ASSOCD (Var y ty) ilist (Var y ty)))) := by sorry",
+    "confidence": 1.0,
+    "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntaxExtra\n\nopen holSyntax holSyntaxExtra mlstring\n\ntheorem check_VFREE_IN_VSUBST : False := by\n  let x := mlit \"x\"\n  let ty := Tyvar x\n  let tm := Abs (Const x ty) (Const x ty)\n  have hnot : ¬ welltyped tm := by\n    rintro ⟨rty, ht⟩\n    cases ht\n  have h := VFREE_IN_VSUBST tm x ty []\n  have h2 := h.mp (fun hw => False.elim (hnot hw))\n  rcases h2 with ⟨y, ty', hf, _⟩\n  dsimp [VFREE_IN] at hf\n  cases hf.2\n",
+    "hol4_check": "(∀tm u uty ilist. welltyped tm ⇒ (VFREE_IN (Var u uty) (VSUBST ilist tm) ⇔ ∃y ty. VFREE_IN (Var y ty) tm ∧ VFREE_IN (Var u uty) (REV_ASSOCD (Var y ty) ilist (Var y ty)))) ∧ ¬(∀tm u uty ilist. (welltyped tm ⇒ VFREE_IN (Var u uty) (VSUBST ilist tm)) ⇔ ∃y ty. VFREE_IN (Var y ty) tm ∧ VFREE_IN (Var u uty) (REV_ASSOCD (Var y ty) ilist (Var y ty)))"
+  },
+  {
+    "id": "F4",
+    "declaration": "holSyntaxExtra.term_ok_equation",
+    "kind": "theorem",
+    "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntaxExtra.lean:768",
+    "hol4": "hol4/cakeml/candle/standard/syntax/holSyntaxExtraScript.sml:1698",
+    "class": "V-P",
+    "explanation": "In Lean 4, `→` (precedence 25) binds tighter than `↔` (precedence 20), so this parses as `(is_std_sig sig → term_ok sig (equation s t)) ↔ (term_ok sig s ∧ term_ok sig t ∧ typeof t = typeof s)` instead of `is_std_sig sig → (term_ok sig (equation s t) ↔ term_ok sig s ∧ term_ok sig t ∧ typeof t = typeof s)`. The Lean statement is false: for `sig = (FEMPTY, FEMPTY)`, `s = Var (mlit \"x\") (Tyvar (mlit \"a\"))`, and `t = Var (mlit \"x\") (Tyapp (mlit \"a\") [])`, `is_std_sig sig` is false so the left side of `↔` holds vacuously, while `typeof t = typeof s` on the right is false.",
+    "repair": "theorem term_ok_equation :\n    ∀ sig s t,\n      is_std_sig sig → (term_ok sig (equation s t) ↔ term_ok sig s ∧ term_ok sig t ∧ typeof t = typeof s) := by sorry",
+    "confidence": 1.0,
+    "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntaxExtra\n\nopen HOL holSyntax holSyntaxExtra mlstring\n\ntheorem check_term_ok_equation : False := by\n  let sig0 : sig := (FEMPTY, FEMPTY)\n  let s := Var (mlit \"x\") (Tyvar (mlit \"a\"))\n  let t := Var (mlit \"x\") (Tyapp (mlit \"a\") [])\n  have hnot : ¬ is_std_sig sig0 := by\n    rintro ⟨hfun, _, _⟩\n    dsimp [FLOOKUP, FEMPTY] at hfun\n    cases hfun\n  have h := term_ok_equation sig0 s t\n  have h2 := h.mp (fun hs => False.elim (hnot hs))\n  have heq := h2.2.2\n  dsimp [typeof] at heq\n  cases heq\n",
+    "hol4_check": "(∀sig s t. is_std_sig sig ⇒ (term_ok sig (s === t) ⇔ term_ok sig s ∧ term_ok sig t ∧ typeof t = typeof s)) ∧ ¬(∀sig s t. (is_std_sig sig ⇒ term_ok sig (s === t)) ⇔ term_ok sig s ∧ term_ok sig t ∧ typeof t = typeof s)"
+  },
+  {
+    "id": "F5",
+    "declaration": "holSyntaxExtra.dbVFREE_IN_VFREE_IN",
+    "kind": "theorem",
+    "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntaxExtra.lean:840",
+    "hol4": "hol4/cakeml/candle/standard/syntax/holSyntaxExtraScript.sml:1940",
+    "class": "V-P",
+    "explanation": "In Lean 4, `→` (precedence 25) binds tighter than `↔` (precedence 20), so this parses as `(welltyped tm → dbVFREE_IN (db x) (db tm)) ↔ VFREE_IN x tm` instead of `welltyped tm → (dbVFREE_IN (db x) (db tm) ↔ VFREE_IN x tm)`. The Lean statement is false: for the ill-typed term `tm = Abs (Const n ty) (Const n ty)` and `x = Var n ty` (with `n = mlit \"x\"`, `ty = Tyvar n`), `welltyped tm` is false so the left side of `↔` holds vacuously, whereas `VFREE_IN x tm` is false.",
+    "repair": "theorem dbVFREE_IN_VFREE_IN :\n    ∀ tm x, welltyped tm → (dbVFREE_IN (db x) (db tm) ↔ VFREE_IN x tm) := by sorry",
+    "confidence": 1.0,
+    "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntaxExtra\n\nopen holSyntax holSyntaxExtra mlstring\n\ntheorem check_dbVFREE_IN_VFREE_IN : False := by\n  let n := mlit \"x\"\n  let ty := Tyvar n\n  let tm := Abs (Const n ty) (Const n ty)\n  let x := Var n ty\n  have hnot : ¬ welltyped tm := by\n    rintro ⟨rty, ht⟩\n    cases ht\n  have h := dbVFREE_IN_VFREE_IN tm x\n  have h2 := h.mp (fun hw => False.elim (hnot hw))\n  dsimp [VFREE_IN] at h2\n  cases h2.2\n",
+    "hol4_check": "(∀tm x. welltyped tm ⇒ (dbVFREE_IN (db x) (db tm) ⇔ VFREE_IN x tm)) ∧ ¬(∀tm x. (welltyped tm ⇒ dbVFREE_IN (db x) (db tm)) ⇔ VFREE_IN x tm)"
+  },
+  {
+    "id": "F6",
+    "declaration": "holSyntaxExtra.dbterm_ACONV",
+    "kind": "theorem",
+    "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntaxExtra.lean:914",
+    "hol4": "hol4/cakeml/candle/standard/syntax/holSyntaxExtraScript.sml:2348",
+    "class": "V-P",
+    "explanation": "In Lean 4, `→` (precedence 25) binds tighter than `↔` (precedence 20), so this parses as `(welltyped t1 ∧ welltyped t2 → ACONV t1 t2) ↔ dbterm [] t1 = dbterm [] t2` instead of `welltyped t1 ∧ welltyped t2 → (ACONV t1 t2 ↔ dbterm [] t1 = dbterm [] t2)`. The Lean statement is false: for `t1 = Abs (Const n ty) (Const n ty)` (not welltyped) and `t2 = Const n ty` (with `n = mlit \"x\"`, `ty = Tyvar n`), `welltyped t1 ∧ welltyped t2` is false so the left side of `↔` holds vacuously, while `dbterm [] t1` is `dbAbs ...` and `dbterm [] t2` is `dbConst n ty`.",
+    "repair": "theorem dbterm_ACONV :\n    ∀ t1 t2, welltyped t1 ∧ welltyped t2 → (ACONV t1 t2 ↔ dbterm [] t1 = dbterm [] t2) := by sorry",
+    "confidence": 1.0,
+    "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntaxExtra\n\nopen holSyntax holSyntaxExtra mlstring\n\ntheorem check_dbterm_ACONV : False := by\n  let n := mlit \"x\"\n  let ty := Tyvar n\n  let t1 := Abs (Const n ty) (Const n ty)\n  let t2 := Const n ty\n  have hnot : ¬ welltyped t1 := by\n    rintro ⟨rty, ht⟩\n    cases ht\n  have h := dbterm_ACONV t1 t2\n  have h2 : dbterm [] t1 = dbterm [] t2 := h.mp (fun hw => False.elim (hnot hw.1))\n  dsimp [dbterm] at h2\n  cases h2\n",
+    "hol4_check": "(∀t1 t2. welltyped t1 ∧ welltyped t2 ⇒ (ACONV t1 t2 ⇔ dbterm [] t1 = dbterm [] t2)) ∧ ¬(∀t1 t2. (welltyped t1 ∧ welltyped t2 ⇒ ACONV t1 t2) ⇔ dbterm [] t1 = dbterm [] t2)"
+  },
+  {
+    "id": "F7",
+    "declaration": "holSyntaxExtra.ACONV_db",
+    "kind": "theorem",
+    "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntaxExtra.lean:917",
+    "hol4": "hol4/cakeml/candle/standard/syntax/holSyntaxExtraScript.sml:2357",
+    "class": "V-P",
+    "explanation": "In Lean 4, `→` (precedence 25) binds tighter than `↔` (precedence 20), so this parses as `(welltyped t1 ∧ welltyped t2 → ACONV t1 t2) ↔ db t1 = db t2` instead of `welltyped t1 ∧ welltyped t2 → (ACONV t1 t2 ↔ db t1 = db t2)`. The Lean statement is false: for `t1 = Abs (Const n ty) (Const n ty)` (not welltyped) and `t2 = Const n ty` (with `n = mlit \"x\"`, `ty = Tyvar n`), `welltyped t1 ∧ welltyped t2` is false so the left side of `↔` holds vacuously, while `db t1` is `dbAbs ...` and `db t2` is `dbConst n ty`.",
+    "repair": "theorem ACONV_db :\n    ∀ t1 t2, welltyped t1 ∧ welltyped t2 → (ACONV t1 t2 ↔ db t1 = db t2) := by sorry",
+    "confidence": 1.0,
+    "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntaxExtra\n\nopen holSyntax holSyntaxExtra mlstring\n\ntheorem check_ACONV_db : False := by\n  let n := mlit \"x\"\n  let ty := Tyvar n\n  let t1 := Abs (Const n ty) (Const n ty)\n  let t2 := Const n ty\n  have hnot : ¬ welltyped t1 := by\n    rintro ⟨rty, ht⟩\n    cases ht\n  have h := ACONV_db t1 t2\n  have h2 : db t1 = db t2 := h.mp (fun hw => False.elim (hnot hw.1))\n  dsimp [db] at h2\n  cases h2\n",
+    "hol4_check": "(∀t1 t2. welltyped t1 ∧ welltyped t2 ⇒ (ACONV t1 t2 ⇔ db t1 = db t2)) ∧ ¬(∀t1 t2. (welltyped t1 ∧ welltyped t2 ⇒ ACONV t1 t2) ⇔ db t1 = db t2)"
+  }
+]}

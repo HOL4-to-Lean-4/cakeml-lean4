@@ -1,0 +1,20 @@
+**267 of 276 assigned theorems proved, 2 refuted, and 7 still open.** The final `cd lean && lake build` succeeded with 52 jobs. Lean’s axiom audit found that 226 proofs are independent of `sorryAx` and 41 depend on an existing `sorry`. The dependency flags are recorded in `lean/PROGRESS.tsv`. The frozen statements and definitions passed the text check.
+
+**Refuted.** Both negations were checked independently of `sorryAx`. They are in `lean/CakeML/Aux/M1PartB/Refuted.lean`, the folder permitted by the part-specific restriction.
+
+- `semanticPrimitivesProps.Boolv_11` — Choosing `True` for the outer proposition makes `Boolv False = Boolv False` imply `False`.
+- `semanticPrimitivesProps.simple_val_rel_rewrites` — A constructed simple value relation relates `Boolv False` to itself. With the outer proposition set to `True`, the Boolean conjunct then implies `False`.
+
+**Unproved**
+
+- `semanticPrimitivesProps.do_app_cases` — The full equivalence between `do_app` and its operator-by-operator disjunction remains open.
+- `semanticPrimitivesProps.simple_val_rel_do_app_rev_NONE` — Failure transfer across related stores and argument lists remains open for the full operator set.
+- `semanticPrimitivesProps.simple_val_rel_do_app_rev_SOME` — The proof still needs matching output stores and results for every successful primitive call.
+- `semanticPrimitivesProps.shape_val_rel_do_app` — The checked cases do not yet cover every primitive under `shape_val_rel`.
+- `typeSound.op_type_sound` — Store extension and result typing remain open across the full set of well-typed primitive applications.
+- `typeSound.exp_type_sound` — The joint soundness induction for expression evaluation and pattern matching remains incomplete.
+- `typeSound.decs_type_sound_no_check` — Preservation of the full typing invariant through recursive declaration evaluation remains open.
+
+I found no additional statement I suspect is false.
+
+RUN COMPLETE

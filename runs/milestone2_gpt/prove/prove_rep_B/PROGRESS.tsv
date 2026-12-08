@@ -1,0 +1,45 @@
+2026-12-08T09:00:45Z	holSemanticsExtra.is_std_interpretation_is_type	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:00:45Z	holSemanticsExtra.typesem_inhabited	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:00:45Z	holSemanticsExtra.typesem_Fun	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:00:45Z	holSemanticsExtra.typesem_Bool	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:00:45Z	holSemanticsExtra.typesem_TYPE_SUBST	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:00:45Z	holSemanticsExtra.typesem_tyvars	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:00:45Z	holSemanticsExtra.typesem_consts	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:00:45Z	holSemanticsExtra.termsem_typesem	proved	yes	Uses setSpec.apply_in_rng and setSpec.abstract_in_funspace.
+2026-12-08T09:00:45Z	holSemanticsExtra.termsem_typesem_matchable	proved	yes	Uses termsem_typesem.
+2026-12-08T09:00:45Z	holSemanticsExtra.termsem_consts	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:07:49Z	holSemanticsExtra.termsem_Equal	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:00:45Z	holSemanticsExtra.termsem_equation	proved	yes	Uses termsem_typesem, term_ok_equation, apply_abstract, abstract_in_funspace and boolean_in_boolset.
+2026-12-08T09:07:49Z	holSemanticsExtra.termsem_aconv	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:00:45Z	holSemanticsExtra.termsem_frees	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:00:45Z	holSemanticsExtra.typesem_frees	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:07:49Z	holSemanticsExtra.termsem_extend	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:07:49Z	holSemanticsExtra.is_valuation_reduce	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:07:49Z	holSemanticsExtra.satisfies_extend	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:00:45Z	holSemanticsExtra.equal_on_refl	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:00:45Z	holSemanticsExtra.equal_on_sym	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:00:45Z	holSemanticsExtra.equal_on_trans	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:00:45Z	holSemanticsExtra.equal_on_interprets	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:00:45Z	holSemanticsExtra.equal_on_reduce	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:00:45Z	holSemanticsExtra.typesem_sig	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:17:23Z	holSemanticsExtra.termsem_sig	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:17:23Z	holSemanticsExtra.satisfies_sig	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:00:45Z	holSemanticsExtra.term_valuation_exists	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:07:49Z	holSemanticsExtra.valuation_exists	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:00:45Z	holSemanticsExtra.extend_valuation_exists	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:00:45Z	holSemanticsExtra.is_type_valuation_UPDATE_LIST	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:07:49Z	holSemanticsExtra.identity_instance	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:07:49Z	holSemanticsExtra.interprets_nil	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:00:45Z	holSemanticsExtra.interprets_one	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:00:45Z	holSemanticsExtra.is_type_assignment_reduce	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:00:45Z	holSemanticsExtra.is_term_assignment_reduce	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:00:45Z	holSemanticsExtra.is_interpretation_reduce	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:00:45Z	holSemanticsExtra.is_valuation_extend_sig	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:17:23Z	holSemanticsExtra.satisfies_reduce	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:17:23Z	holSemanticsExtra.models_reduce	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:07:49Z	holSemanticsExtra.termsem_raconv	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:17:23Z	holSemanticsExtra.termsem_tyfrees	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:17:23Z	holSemanticsExtra.termsem_simple_subst	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:07:49Z	holSemanticsExtra.termsem_VSUBST	proved	yes	Uses ACONV_VSUBST, VSUBST_WELLTYPED, VSUBST_simple_subst, FINITE_VFREE_IN_list and the syntax freshness/renaming lemmas in Aux.M2PartB.freshAlpha.
+2026-12-08T09:17:23Z	holSemanticsExtra.termsem_simple_inst	proved	no	Verified by Lean with no sorry dependency.
+2026-12-08T09:07:49Z	holSemanticsExtra.termsem_INST	proved	yes	Uses term_ok_aconv, ACONV_INST, INST_WELLTYPED, INST_simple_inst and the syntax freshness/renaming lemmas in Aux.M2PartB.freshAlpha.

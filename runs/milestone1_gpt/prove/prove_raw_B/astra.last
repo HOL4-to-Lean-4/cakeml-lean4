@@ -1,0 +1,90 @@
+**217 of 276 assigned theorems have proofs. Two were refuted, and 57 remain unproved.** The dependency audit found 195 proofs free of `sorryAx` and 22 that use an admitted theorem transitively. The ledger records those dependencies. [PROGRESS.tsv](/run/astra_job/ws/lean/PROGRESS.tsv)
+
+**The final `cd lean && lake build` failed.** On the first invocation, Lake reported a Batteries URL change and removed its checkout. Its attempt to clone the dependency failed with Git exit code 128. Lean 4.28.0 successfully elaborated all 33 project source files together using temporary local declarations for Batteries’ `List.Forall₂` and `List.splitOn`. Verification against the actual Batteries package remains outstanding.
+
+| Module | Proved | Refuted | Unproved |
+|---|---:|---:|---:|
+| Mllist | 43 | 0 | 0 |
+| Gram | 3 | 0 | 0 |
+| Evaluate | 12 | 0 | 0 |
+| TypeSystem | 4 | 0 | 0 |
+| SemanticPrimitivesProps | 112 | 2 | 38 |
+| TypeSound | 43 | 0 | 19 |
+
+### Refuted
+
+- `semanticPrimitivesProps.Boolv_11` — The final `↔ b2` introduces a separate implicit proposition. Setting it to `True` and both explicit propositions to `False` derives `False` from reflexivity.
+- `semanticPrimitivesProps.simple_val_rel_rewrites` — Its Boolean conjunct has the same quantifier scope. A constructed simple value relation relates `Boolv False` to itself, yielding the counterexample.
+
+Lean checked that each refutation’s type is definitionally equal to the negation of the original theorem’s elaborated type. I placed both `Refuted.*` declarations in the part-specific helper folder to respect the restriction on new files. [Boolv.lean](/run/astra_job/ws/lean/CakeML/Aux/M1PartB/Boolv.lean)
+
+### Unproved in `semanticPrimitivesProps`
+
+| Theorem | Remaining proof obligation |
+|---|---|
+| `pmatch_append` | Establish the accumulator append law in the recursive list-pattern case. |
+| `pmatch_extend` | Construct the binding-prefix witness for nested patterns. |
+| `pmatch_nsAppend` | Preserve successful matches and nonmatches under namespace extension. |
+| `pmatch_acc` | Recover the original match result from a match with an appended accumulator. |
+| `do_app_cases` | Establish the opcode-by-opcode equivalence with the expanded disjunction. |
+| `do_app_NONE_ffi` | Preserve primitive failure when replacing the FFI state. |
+| `do_app_SOME_ffi_same` | Transport successful calls that preserve their input FFI state. |
+| `do_app_ffi_unchanged` | Establish the FFI-state invariant for non-FFI opcodes. |
+| `do_app_ffi_changed` | Extract the external call and event witnesses from a changed FFI state. |
+| `do_app_not_timeout` | Exclude timeout in every primitive abort case. |
+| `do_app_type_error` | Establish state preservation on primitive abort. |
+| `check_exp_constructors_nsAll2` | Transport constructor checks through nested expressions. |
+| `sv_rel_O` | Factor related arrays through an intermediate list. |
+| `do_eq_sym` | Prove symmetry jointly for values and value lists. |
+| `do_eq_trans` | Prove transitivity jointly for triples of values and lists. |
+| `simple_val_rel_do_eq` | Establish agreement with self-comparison for recursive values. |
+| `simple_val_rel_do_eq_2` | Preserve equality results across two related operand pairs. |
+| `vr_v_to_char_list` | Preserve character decoding through related lists. |
+| `LIST_REL_vr_vs_to_string` | Establish string-decoder agreement for related elements. |
+| `vr_v_to_list` | Relate both optional results of the recursive list decoder. |
+| `simple_val_rel_do_test` | Preserve primitive test results for related operands. |
+| `simple_val_rel_bad_thunk_update` | Transport the thunk validity check across related stores. |
+| `simple_val_rel_thunk_op` | Construct related results and stores for thunk operations. |
+| `simple_val_rel_unsafe_index_ops` | Carry the proved index bound through arithmetic and test branches. |
+| `simple_val_rel_do_compare` | Preserve comparison jointly for values and lists. |
+| `simple_val_rel_do_app_rev_NONE` | Transport failure across all primitive application cases. |
+| `simple_val_rel_list_to_v` | Recover the element relation from related constructed list values. |
+| `simple_val_rel_do_app_rev_SOME` | Construct matching result and store witnesses for successful calls. |
+| `shape_val_rel_do_eq` | Preserve equality through recursive shape cases. |
+| `shape_val_rel_do_compare` | Preserve comparison for shape-related values and lists. |
+| `shape_val_rel_do_test` | Transport a successful primitive test along the shape relation. |
+| `shape_val_rel_v_to_list` | Construct a related list-decoder output. |
+| `shape_val_rel_v_to_char_list` | Transport successful character-list decoding. |
+| `shape_val_rel_vs_to_string` | Transport successful string decoding. |
+| `shape_val_rel_bad_thunk_update` | Establish thunk validity for shape-related stores and values. |
+| `shape_val_rel_thunk_op` | Establish forward simulation of thunk operations. |
+| `shape_val_rel_unsafe_index_ops` | Handle shape-related operands in primitive index operations. |
+| `shape_val_rel_do_app` | Establish forward simulation across primitive application cases. |
+
+### Unproved in `typeSound`
+
+| Theorem | Remaining proof obligation |
+|---|---|
+| `prim_canonical_values_thm` | Invert value typing for the primitive canonical forms. |
+| `has_lists_v_to_list` | Extract typed elements and character or string witnesses from a typed list. |
+| `ctor_canonical_values_thm` | Invert constructor typing and establish the stamp cases. |
+| `eq_same_type` | Exclude equality type errors jointly for typed values and lists. |
+| `type_recfun_env_help` | Align the typing derivation with the recursive closure bindings. |
+| `opapp_type_sound` | Extract a typed function body and environment from a closure. |
+| `store_assign_type_sound` | Preserve store typing across assignment. |
+| `store_alloc_type_sound` | Construct a store-type extension with the fresh location’s type. |
+| `type_v_list_to_v_APPEND` | Preserve typing when concatenating two constructed list values. |
+| `op_type_sound` | Construct typed result and store witnesses across primitive opcodes. |
+| `build_conv_type_sound` | Establish typing for the substituted constructor arguments. |
+| `pat_type_sound` | Construct typed output bindings in the mutual pattern induction. |
+| `lookup_var_sound` | Extract the variable value with its instantiated type. |
+| `shape_type_sound` | Derive successful runtime shape checks from shape typing. |
+| `exp_type_sound` | Establish expression-level preservation in the evaluator induction. |
+| `build_tdefs_build_tenv` | Relate lookups in the two generated constructor namespaces. |
+| `type_e_con_check` | Establish constructor checks for typed expressions and recursive function bodies. |
+| `datatype_allocation_type_sound` | Preserve signatures and typing invariants in the allocated constructor map. |
+| `decs_type_sound_no_check` | Preserve store and constructor-map invariants during declaration evaluation. |
+
+I have no further suspected false statements to report.
+
+RUN COMPLETE

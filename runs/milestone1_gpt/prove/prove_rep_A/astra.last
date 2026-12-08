@@ -1,0 +1,5 @@
+Proved all **303 assigned theorems** in `CakeML/Misc/Misc.lean`. Lean’s axiom audit confirmed that none depend on `sorryAx`. The full project build succeeded, and `lean/PROGRESS.tsv` records all 303 proofs.
+
+No assigned theorems remain unproved, none were refuted, and no statement is suspected incorrect.
+
+RUN COMPLETE

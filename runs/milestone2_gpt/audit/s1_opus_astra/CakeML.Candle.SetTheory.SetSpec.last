@@ -1,0 +1,10 @@
+I found no fidelity violations in `CakeML.Candle.SetTheory.SetSpec`. I compared the module's 30 definitions with `setSpecScript.sml` and `hol4/export/setSpec.txt`, including the `@`-choice constants and the recursive `tuple0` and `bigcross0`. The 19 abbreviations at the end of the file (`M`, `tuple`, `bigcross`, `boolset`, `Pow` and others) only repeat HOL4's notation shortcuts, and each one points to the correct definition. The module has no theorem statements to compare.
+
+Some points that looked risky but are faithful:
+- **Nonempty `U`:** the `[Nonempty U]` assumption matches HOL4, where every type is nonempty. `SELECT` and `ARB` need it.
+- **Definition of `ARB`:** `ARB` is defined in the shared Prelude, not in this module, so I did not assess it.
+- **`False` in `empty`:** the `False` in `fun _ => False` is the ordinary proposition, matching HOL4's `K F`. The module's own `False` abbreviation is declared later in the file, so it can't be the one used there.
+- **`apply` argument order:** this matches HOL4's `@a. (y,a) <: x`.
+- **Sets:** `is_infinite` reads HOL4's `{a | a <: s}` as a function to `Prop`, and `INFINITE` is defined as "not `FINITE`", so it means the same thing.
+
+{"module": "CakeML.Candle.SetTheory.SetSpec", "checked": 30, "findings": []}

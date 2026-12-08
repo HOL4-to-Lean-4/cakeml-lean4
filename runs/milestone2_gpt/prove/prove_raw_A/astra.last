@@ -1,0 +1,17 @@
+**230 theorems proved and 7 refuted.** All 237 assigned statements are accounted for. Lean verified that none of the proofs or refutations depends on `sorryAx`. The frozen statements and definitions match the original, and the full project build passed all 76 jobs.
+
+The seven original `sorry` proofs remain in place. In each statement, Lean parses the implication and equivalence as `(P → Q) ↔ R`. Each counterexample makes `P` and `R` false.
+
+| Refuted theorem | Counterexample |
+|---|---|
+| `VFREE_IN_ACONV` | A variable and a constant fail `ACONV`, and the variable is absent from the constant. |
+| `hypset_ok_eq` | `[v, v]` fails `hypset_ok` and has a different underlying set from `[]`. |
+| `VFREE_IN_VSUBST` | With empty substitution, an ill-typed application of a constant to itself has no free variable to witness the right side. |
+| `term_ok_equation` | The empty signature fails `is_std_sig` and contains no declaration for the chosen constant. |
+| `dbVFREE_IN_VFREE_IN` | An ill-typed application of a constant to itself has no free occurrence of the chosen variable. |
+| `dbterm_ACONV` | An ill-typed application and a constant have different `dbterm []` representations. |
+| `ACONV_db` | An ill-typed application and a constant have different `db` representations. |
+
+The part-specific file restriction placed the refutations in [Refuted.lean](C:/Users/chloe/ws/lean/CakeML/Aux/M2PartA/Refuted.lean). Each was checked against the negation of its frozen statement. The per-theorem results are in [PROGRESS.tsv](C:/Users/chloe/ws/lean/PROGRESS.tsv). No other statement is suspected to be wrong.
+
+RUN COMPLETE

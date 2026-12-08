@@ -1,0 +1,7 @@
+Proved all **45 assigned theorems** in `HolSemanticsExtra.lean`. The full project build succeeded.
+
+Lean’s axiom audit confirmed that **40 proofs are independent of `sorry`**. Five rely on unfinished imported lemmas: `termsem_typesem`, `termsem_typesem_matchable`, `termsem_equation`, `termsem_VSUBST`, and `termsem_INST`. Their dependencies are recorded in `lean/PROGRESS.tsv`.
+
+No assigned theorems remain unproved, were refuted, or are suspected incorrect.
+
+RUN COMPLETE

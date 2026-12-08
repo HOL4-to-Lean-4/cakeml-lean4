@@ -1,0 +1,118 @@
+{
+ "summary": {
+  "modules": [
+   "CakeML.Candle.SetTheory.SetSpec",
+   "CakeML.Candle.Standard.Semantics.HolSemantics",
+   "CakeML.Candle.Standard.Semantics.HolSemanticsExtra",
+   "CakeML.Candle.Standard.Semantics.HolSoundness",
+   "CakeML.Candle.Standard.Syntax.HolSyntax",
+   "CakeML.Candle.Standard.Syntax.HolSyntaxExtra",
+   "CakeML.Candle.SyntaxLib.HolSyntaxLib"
+  ],
+  "internal_listed": 0,
+  "counted": {
+   "neon": 7,
+   "opus": 7
+  },
+  "union": 7,
+  "neon&opus": {
+   "both": 7,
+   "only_neon": 0,
+   "only_opus": 0,
+   "chapman_estimate": 7.0
+  }
+ },
+ "rows": [
+  {
+   "module": "CakeML.Candle.Standard.Syntax.HolSyntaxExtra",
+   "declaration": "ACONV_db",
+   "found_by": [
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Candle.Standard.Syntax.HolSyntaxExtra",
+   "declaration": "VFREE_IN_ACONV",
+   "found_by": [
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Candle.Standard.Syntax.HolSyntaxExtra",
+   "declaration": "VFREE_IN_VSUBST",
+   "found_by": [
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Candle.Standard.Syntax.HolSyntaxExtra",
+   "declaration": "dbVFREE_IN_VFREE_IN",
+   "found_by": [
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Candle.Standard.Syntax.HolSyntaxExtra",
+   "declaration": "dbterm_ACONV",
+   "found_by": [
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Candle.Standard.Syntax.HolSyntaxExtra",
+   "declaration": "hypset_ok_eq",
+   "found_by": [
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P"
+   }
+  },
+  {
+   "module": "CakeML.Candle.Standard.Syntax.HolSyntaxExtra",
+   "declaration": "term_ok_equation",
+   "found_by": [
+    "neon",
+    "opus"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-P",
+    "opus": "V-P"
+   }
+  }
+ ]
+}

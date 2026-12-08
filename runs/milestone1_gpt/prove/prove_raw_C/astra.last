@@ -1,0 +1,29 @@
+**256 of the 277 theorem statements in the assigned namespaces have proof bodies.** The 21 remaining `sorry` theorems are:
+
+- `cmlPtreeConversion.ptree_Pattern_pevaled` — needs a full equation proof for the mutually recursive pattern parser.
+- `cmlPtreeConversion.ptree_Expr_def'` — needs the complete parser equations derived from the frozen definitions.
+- `cmlPtreeConversion.ptree_Expr_pevaled` — needs a full equation proof for the mutually recursive expression parser.
+- `evaluateProps.evaluate_no_ptr_eq` — needs recursive evaluator and match proofs.
+- `evaluateProps.evaluate_call_FFI_rel` — needs recursive evaluator proofs tracking FFI calls.
+- `evaluateProps.do_app_refs_length` — needs a case analysis over primitive operations and store updates.
+- `evaluateProps.is_clock_io_mono_evaluate` — needs recursive clock and I/O monotonicity proofs.
+- `evaluateProps.evaluate_length` — needs mutual evaluator proofs for expression lists, matches, and declarations.
+- `evaluateProps.evaluate_set_next_stamps` — needs recursive proofs tracking both stamp fields.
+- `evaluateProps.evaluate_ffi_intro` — needs recursive evaluation proofs across FFI state types.
+- `evaluateProps.eval_no_eval_simulation` — needs recursive proofs for `eval_state` simulation.
+- `evaluateProps.eval_no_eval_oracle` — needs recursive proofs for oracle state simulation.
+- `evaluateProps.do_app_SOME_ffi_same_oracle_state` — needs a case analysis over primitive FFI behavior.
+- `evaluateProps.evaluate_history_irrelevance` — needs recursive proofs relating I/O event histories.
+- `evaluateProps.evaluate_Apps_Funs` — needs the function application and closure evaluation proof.
+- `evaluateProps.evaluate_Apps_Funs_timeout` — needs the timeout case for function application.
+- `evaluateProps.evaluate_Apps` — needs the general application proof, including closure application and argument binding.
+- `primSemEnv.prim_type_sound_invariants` — needs construction and verification of the primitive type invariant map.
+- `weakening.type_e_weakening_lem` — needs induction across expression, expression list, and function typing rules.
+- `weakening.type_v_weakening` — needs induction across the value typing rules.
+- `weakening.type_d_weakening` — needs induction across declaration typing rules, including modules and local declarations.
+
+The proofs of `evaluate_known_value_list` and `evaluate_ffi_etc_intro` use existing `sorry` theorems, as recorded in [PROGRESS.tsv](/run/astra_job/ws/lean/PROGRESS.tsv). No theorem was refuted, and I have no specific statement I suspect is wrong.
+
+The final `cd lean && lake build` attempt stopped when Lake tried to clone Batteries and Git failed. The dependency directory is empty, and the task rules prohibit network and Git access, so a full build could not be completed. The project build therefore remains unverified.
+
+RUN COMPLETE

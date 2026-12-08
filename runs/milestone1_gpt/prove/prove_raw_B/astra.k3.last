@@ -1,0 +1,14 @@
+Proved **7 theorems** in this continuation. The full `cd lean && lake build` succeeded.
+
+Four new proofs are free of `sorry` dependencies in `semanticPrimitivesProps`: `simple_val_rel_do_app_rev_NONE`, `simple_val_rel_do_app_rev_SOME`, `shape_val_rel_do_app`, and `do_app_cases`.
+
+Three new proofs use existing project lemmas with transitive `sorry` dependencies: `typeSound.op_type_sound`, `typeSound.exp_type_sound`, and `typeSound.decs_type_sound_no_check`. Their dependency status is recorded in [PROGRESS.tsv](C:/Users/anna61/ws/lean/PROGRESS.tsv).
+
+Only two `sorry` bodies remain across the six assigned files. Lean verified both existing refutations as exact negations, each free of `sorry` dependencies.
+
+- `semanticPrimitivesProps.Boolv_11` — the translated equivalence implies `False` when both Boolean arguments are `False`.
+- `semanticPrimitivesProps.simple_val_rel_rewrites` — its Boolean clause gives the same contradiction for a relation satisfying `simple_val_rel`.
+
+No other assigned theorem remains open or is suspected to be false.
+
+RUN COMPLETE

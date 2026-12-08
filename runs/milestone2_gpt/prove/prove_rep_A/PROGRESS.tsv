@@ -1,0 +1,331 @@
+2026-12-08T08:59:58Z	holSyntaxExtra.extends_ind	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.ALOOKUP_MAP_dest_var	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.TYPE_SUBST_NIL	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.TYPE_SUBST_Bool	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.is_instance_refl	proved	no	Uses TYPE_SUBST_NIL
+2026-12-08T08:59:58Z	holSyntaxExtra.swap_ff	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.ff_def	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.WELLTYPED_LEMMA	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.WELLTYPED	proved	no	Uses WELLTYPED_LEMMA
+2026-12-08T08:59:58Z	holSyntaxExtra.WELLTYPED_CLAUSES	proved	no	Uses WELLTYPED_LEMMA, WELLTYPED
+2026-12-08T08:59:58Z	holSyntaxExtra.RACONV	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.RACONV_REFL	proved	yes	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.ACONV_REFL	proved	yes	Uses RACONV_REFL
+2026-12-08T08:59:58Z	holSyntaxExtra.ACONV_TRANS	proved	yes	Uses RACONV_TRANS
+2026-12-08T08:59:58Z	holSyntaxExtra.RACONV_SYM	proved	no	Uses RACONV
+2026-12-08T08:59:58Z	holSyntaxExtra.ACONV_SYM	proved	no	Uses RACONV_SYM
+2026-12-08T08:59:58Z	holSyntaxExtra.ACONV_TYPE	proved	no	Uses RACONV_TYPE
+2026-12-08T08:59:58Z	holSyntaxExtra.type_cmp_refl	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.term_cmp_refl	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.StrongLinearOrder_type_lt	proved	yes	Uses irreflexive_type_lt, transitive_type_lt, trichotomous_type_lt
+2026-12-08T08:59:58Z	holSyntaxExtra.StrongLinearOrder_term_lt	proved	yes	Uses irreflexive_term_lt, transitive_term_lt, trichotomous_term_lt
+2026-12-08T08:59:58Z	holSyntaxExtra.StrongLinearOrder_irreflexive	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.irreflexive_mlstring_lt	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.LLEX_irreflexive	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.irreflexive_LLEX_type_lt	proved	yes	Uses LLEX_irreflexive, irreflexive_type_lt
+2026-12-08T08:59:58Z	holSyntaxExtra.ALPHAVARS_eq_ordav	proved	no	Uses ALPHAVARS_ordav, ordav_ALPHAVARS
+2026-12-08T08:59:58Z	holSyntaxExtra.RACONV_eq_orda	proved	yes	Uses RACONV_orda, orda_RACONV
+2026-12-08T08:59:58Z	holSyntaxExtra.ACONV_eq_orda	proved	yes	Uses RACONV_eq_orda
+2026-12-08T08:59:58Z	holSyntaxExtra.undo_zip_map_fst	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.alpha_lt_not_refl	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.VFREE_IN_ACONV	proved	yes	Uses VFREE_IN_RACONV
+2026-12-08T08:59:58Z	holSyntaxExtra.hypset_ok_nil	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.hypset_ok_sing	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.term_union_idem	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.term_union_thm	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.term_remove_nil	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.term_image_nil	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.VSUBST_WELLTYPED	proved	yes	Uses VSUBST_HAS_TYPE
+2026-12-08T08:59:58Z	holSyntaxExtra.INST_WELLTYPED	proved	yes	Uses INST_HAS_TYPE
+2026-12-08T08:59:58Z	holSyntaxExtra.INST_nil	proved	yes	Uses INST_CORE_NIL
+2026-12-08T08:59:58Z	holSyntaxExtra.welltyped_equation	proved	no	Uses WELLTYPED
+2026-12-08T08:59:58Z	holSyntaxExtra.typeof_equation	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.vfree_in_equation	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.equation_intro	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.dbVSUBST_nil	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.dbterm_db	proved	yes	Uses dbterm_bind
+2026-12-08T08:59:58Z	holSyntaxExtra.ACONV_db	proved	yes	Uses dbterm_db, dbterm_ACONV
+2026-12-08T08:59:58Z	holSyntaxExtra.rename_bvars_welltyped	proved	yes	Uses rename_bvars_has_type
+2026-12-08T08:59:58Z	holSyntaxExtra.vfree_in_thm	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.proves_theory_ok	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.theory_ok_sig	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.deductAntisym_equation	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.eqMp_equation	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.refl_equation	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.appThm_equation	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.extends_trans	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.extends_theory_ok	proved	yes	Uses extends_ind, updates_theory_ok
+2026-12-08T08:59:58Z	holSyntaxExtra.FLOOKUP_tysof_extends	proved	yes	Uses extends_ind, FLOOKUP_tysof_updates
+2026-12-08T08:59:58Z	holSyntaxExtra.FLOOKUP_tmsof_extends	proved	yes	Uses extends_ind, FLOOKUP_tmsof_updates
+2026-12-08T08:59:58Z	holSyntaxExtra.updates_proves	proved	yes	Uses update_extension
+2026-12-08T08:59:58Z	holSyntaxExtra.extends_proves	proved	yes	Uses extends_ind, updates_proves
+2026-12-08T08:59:58Z	holSyntaxExtra.arities_match_length	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.arities_match_nil	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.arities_match_Tyvar	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.arities_match_append	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.ALPHAVARS_TYPE	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.RACONV_TYPE	proved	no	Uses ALPHAVARS_TYPE, WELLTYPED_CLAUSES
+2026-12-08T08:59:58Z	holSyntaxExtra.subtype_Tyvar	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.subtype_Tyapp	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.subtype_type_ok	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.subterm_Var	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.subterm_Const	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.subterm_Comb	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.subterm_Abs	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.subterm_welltyped_helper	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.subterm_welltyped	proved	no	Uses subterm_welltyped_helper
+2026-12-08T08:59:58Z	holSyntaxExtra.type_cmp_ind	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.term_cmp_ind	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.ALPHAVARS_ordav	proved	no	Uses term_cmp_refl
+2026-12-08T08:59:58Z	holSyntaxExtra.ordav_ALPHAVARS	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.ordav_FILTER	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.antisymmetric_alpha_lt	proved	yes	Uses orda_sym
+2026-12-08T08:59:58Z	holSyntaxExtra.transitive_alpha_lt	proved	yes	Uses orda_lx_trans
+2026-12-08T08:59:58Z	holSyntaxExtra.VFREE_IN_subterm	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.VSUBST_NIL	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.INST_CORE_NIL_IS_RESULT	proved	yes	Uses INST_CORE_HAS_TYPE
+2026-12-08T08:59:58Z	holSyntaxExtra.INST_HAS_TYPE	proved	yes	Uses INST_CORE_HAS_TYPE, WELLTYPED_LEMMA
+2026-12-08T08:59:58Z	holSyntaxExtra.term_ok_welltyped	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.term_ok_INST	proved	yes	Uses term_ok_INST_CORE, INST_CORE_NIL_IS_RESULT, term_ok_welltyped
+2026-12-08T08:59:58Z	holSyntaxExtra.term_ok_aconv	proved	yes	Uses term_ok_raconv
+2026-12-08T08:59:58Z	holSyntaxExtra.term_ok_VFREE_IN	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.dbVSUBST_frees	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.INST_dbINST	proved	yes	Uses INST_CORE_NIL_IS_RESULT, INST_CORE_dbINST
+2026-12-08T08:59:58Z	holSyntaxExtra.bind_list_aux_clauses	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.dbterm_ACONV	proved	yes	Uses RACONV_dbterm, dbterm_RACONV
+2026-12-08T08:59:58Z	holSyntaxExtra.ACONV_VSUBST	proved	yes	Uses ACONV_db, VSUBST_WELLTYPED, VSUBST_dbVSUBST
+2026-12-08T08:59:58Z	holSyntaxExtra.ACONV_INST	proved	yes	Uses ACONV_db, INST_WELLTYPED, INST_dbINST
+2026-12-08T08:59:58Z	holSyntaxExtra.INST_simple_inst	proved	yes	Uses INST_CORE_simple_inst
+2026-12-08T08:59:58Z	holSyntaxExtra.MEM_union	proved	no	Checked by Lean
+2026-12-08T08:59:58Z	holSyntaxExtra.EXISTS_union	proved	no	Uses MEM_union
+2026-12-08T08:59:58Z	holSyntaxExtra.MEM_frees_EQ	proved	no	Uses MEM_union
+2026-12-08T09:02:20Z	holSyntaxExtra.rename_bvars_welltyped	proved	no	Uses rename_bvars_has_type
+2026-12-08T09:02:20Z	holSyntaxExtra.TYPE_SUBST_compose	proved	no	Checked by Lean
+2026-12-08T09:02:20Z	holSyntaxExtra.alpha_lt_trans_ACONV	proved	yes	Uses orda_lx_trans, ACONV_eq_orda
+2026-12-08T09:02:20Z	holSyntaxExtra.hypset_ok_cons	proved	yes	Uses transitive_alpha_lt
+2026-12-08T09:02:20Z	holSyntaxExtra.hypset_ok_ALL_DISTINCT	proved	yes	Uses hypset_ok_cons, alpha_lt_not_refl
+2026-12-08T09:02:20Z	holSyntaxExtra.MEM_term_union_imp	proved	no	Checked by Lean
+2026-12-08T09:02:20Z	holSyntaxExtra.EVERY_term_union	proved	no	Uses MEM_term_union_imp
+2026-12-08T09:02:20Z	holSyntaxExtra.term_union_sing_lt	proved	no	Uses term_union_thm
+2026-12-08T09:02:20Z	holSyntaxExtra.term_union_insert	proved	yes	Uses term_union_sing_lt, orda_sym, term_union_thm
+2026-12-08T09:02:20Z	holSyntaxExtra.term_union_replace	proved	yes	Uses term_union_thm, ACONV_eq_orda, orda_sym
+2026-12-08T09:02:20Z	holSyntaxExtra.EVERY_term_remove	proved	yes	Uses MEM_term_remove_imp
+2026-12-08T09:02:20Z	holSyntaxExtra.MEM_term_remove	proved	yes	Uses ACONV_eq_orda, hypset_ok_cons
+2026-12-08T09:02:20Z	holSyntaxExtra.term_remove_exists	proved	yes	Uses ACONV_eq_orda
+2026-12-08T09:02:20Z	holSyntaxExtra.hypset_ok_term_image	proved	yes	Uses hypset_ok_nil, hypset_ok_term_union, hypset_ok_sing, hypset_ok_cons
+2026-12-08T09:02:20Z	holSyntaxExtra.tyvars_ALL_DISTINCT	proved	yes	Checked by Lean
+2026-12-08T09:02:20Z	holSyntaxExtra.tvars_ALL_DISTINCT	proved	yes	Uses tyvars_ALL_DISTINCT
+2026-12-08T09:02:20Z	holSyntaxExtra.EQUATION_HAS_TYPE_BOOL	proved	no	Uses WELLTYPED_LEMMA, WELLTYPED
+2026-12-08T09:02:20Z	holSyntaxExtra.bind_not_free	proved	no	Checked by Lean
+2026-12-08T09:02:20Z	holSyntaxExtra.dbVFREE_IN_bind	proved	no	Checked by Lean
+2026-12-08T09:02:20Z	holSyntaxExtra.MAP_db_FILTER_neq	proved	no	Checked by Lean
+2026-12-08T09:02:20Z	holSyntaxExtra.REV_ASSOCD_MAP_db	proved	no	Checked by Lean
+2026-12-08T09:02:20Z	holSyntaxExtra.dbVFREE_IN_dbVSUBST	proved	no	Checked by Lean
+2026-12-08T09:02:20Z	holSyntaxExtra.simple_subst_has_type	proved	yes	Checked by Lean
+2026-12-08T09:02:20Z	holSyntaxExtra.simple_inst_has_type	proved	no	Uses WELLTYPED_LEMMA
+2026-12-08T09:02:20Z	holSyntaxExtra.rename_bvars_has_type	proved	no	Checked by Lean
+2026-12-08T09:02:20Z	holSyntaxExtra.proves_concl_ACONV	proved	yes	Uses proves_term_ok, term_ok_aconv, proves_theory_ok, ACONV_SYM, term_union_thm
+2026-12-08T09:02:20Z	holSyntaxExtra.proves_ACONV	proved	yes	Uses proves_concl_ACONV, proves_ACONV_lemma
+2026-12-08T09:02:20Z	holSyntaxExtra.extends_ALL_DISTINCT	proved	yes	Uses extends_ind, updates_ALL_DISTINCT
+2026-12-08T09:02:20Z	holSyntaxExtra.init_ALL_DISTINCT	proved	no	Checked by Lean
+2026-12-08T09:02:20Z	holSyntaxExtra.updates_upd_ALL_DISTINCT	proved	no	Checked by Lean
+2026-12-08T09:02:20Z	holSyntaxExtra.type_ok_extend	proved	no	Checked by Lean
+2026-12-08T09:02:20Z	holSyntaxExtra.term_ok_extend	proved	no	Uses type_ok_extend
+2026-12-08T09:02:20Z	holSyntaxExtra.is_std_sig_extend	proved	no	Checked by Lean
+2026-12-08T09:02:20Z	holSyntaxExtra.VFREE_IN_types_in	proved	no	Checked by Lean
+2026-12-08T09:02:20Z	holSyntaxExtra.Var_subterm_types_in	proved	no	Uses subterm_Var, subterm_Const, subterm_Comb, subterm_Abs
+2026-12-08T09:02:20Z	holSyntaxExtra.Const_subterm_types_in	proved	no	Uses subterm_Var, subterm_Const, subterm_Comb, subterm_Abs
+2026-12-08T09:02:20Z	holSyntaxExtra.match_type_SOME	proved	yes	Uses tymatch_SOME
+2026-12-08T09:09:47Z	holSyntaxExtra.FLOOKUP_tysof_extends	proved	no	Uses extends_ind, FLOOKUP_tysof_updates
+2026-12-08T09:09:47Z	holSyntaxExtra.FLOOKUP_tmsof_extends	proved	no	Uses extends_ind, FLOOKUP_tmsof_updates
+2026-12-08T09:09:47Z	holSyntaxExtra.extends_ALL_DISTINCT	proved	no	Uses extends_ind, updates_ALL_DISTINCT
+2026-12-08T09:09:47Z	holSyntaxExtra.TYPE_SUBST_tyvars	proved	yes	Checked by Lean
+2026-12-08T09:09:47Z	holSyntaxExtra.TotOrd_type_cmp	proved	yes	Uses StrongLinearOrder_type_lt
+2026-12-08T09:09:47Z	holSyntaxExtra.TotOrd_term_cmp	proved	yes	Uses StrongLinearOrder_term_lt
+2026-12-08T09:09:47Z	holSyntaxExtra.ordav_sym	proved	yes	Uses TotOrd_term_cmp
+2026-12-08T09:09:47Z	holSyntaxExtra.MEM_term_union_first	proved	yes	Uses hypset_ok_cons
+2026-12-08T09:09:47Z	holSyntaxExtra.term_union_insert_mem	proved	yes	Uses term_union_thm, ACONV_eq_orda, ACONV_REFL, hypset_ok_cons, orda_sym
+2026-12-08T09:09:47Z	holSyntaxExtra.hypset_ok_term_remove	proved	yes	Uses hypset_ok_nil, hypset_ok_cons, MEM_term_remove_imp
+2026-12-08T09:09:47Z	holSyntaxExtra.MEM_term_image_imp	proved	no	Uses MEM_term_union_imp
+2026-12-08T09:09:47Z	holSyntaxExtra.tyvars_TYPE_SUBST	proved	yes	Checked by Lean
+2026-12-08T09:09:47Z	holSyntaxExtra.type_ok_TYPE_SUBST	proved	yes	Checked by Lean
+2026-12-08T09:09:47Z	holSyntaxExtra.type_ok_TYPE_SUBST_imp	proved	yes	Checked by Lean
+2026-12-08T09:09:47Z	holSyntaxExtra.term_ok_type_ok	proved	no	Uses WELLTYPED_CLAUSES
+2026-12-08T09:09:47Z	holSyntaxExtra.term_ok_equation	proved	no	Uses EQUATION_HAS_TYPE_BOOL, welltyped_equation, term_ok_type_ok, term_ok_welltyped, WELLTYPED
+2026-12-08T09:09:47Z	holSyntaxExtra.term_ok_clauses	proved	no	Uses term_ok_equation
+2026-12-08T09:09:47Z	holSyntaxExtra.dbVFREE_IN_VFREE_IN	proved	no	Uses WELLTYPED_CLAUSES, dbVFREE_IN_bind
+2026-12-08T09:09:47Z	holSyntaxExtra.FST_rename_bvars	proved	no	Checked by Lean
+2026-12-08T09:09:47Z	holSyntaxExtra.rename_bvars_ACONV	proved	yes	Uses rename_bvars_RACONV
+2026-12-08T09:09:47Z	holSyntaxExtra.bv_names_rename_bvars	proved	no	Uses FST_rename_bvars
+2026-12-08T09:09:47Z	holSyntaxExtra.FINITE_VFREE_IN	proved	no	Checked by Lean
+2026-12-08T09:09:47Z	holSyntaxExtra.FINITE_VFREE_IN_2	proved	no	Checked by Lean
+2026-12-08T09:09:47Z	holSyntaxExtra.FINITE_VFREE_IN_list	proved	no	Uses FINITE_VFREE_IN
+2026-12-08T09:09:47Z	holSyntaxExtra.FINITE_MEM_Var	proved	no	Checked by Lean
+2026-12-08T09:09:47Z	holSyntaxExtra.sym_equation	proved	yes	Uses proves_term_ok, EQUATION_HAS_TYPE_BOOL, theory_ok_sig, proves_theory_ok, term_ok_equation, WELLTYPED, ACONV_REFL, term_union_thm
+2026-12-08T09:09:47Z	holSyntaxExtra.trans_equation	proved	yes	Uses proves_term_ok, EQUATION_HAS_TYPE_BOOL, proves_theory_ok, ACONV_TYPE, WELLTYPED, trans, ACONV_REFL, ACONV_SYM, hypset_ok_term_union, proves_ACONV_lemma, term_union_thm, EVERY_term_union, MEM_term_union_imp, MEM_term_union
+2026-12-08T09:09:47Z	holSyntaxExtra.updates_ALL_DISTINCT	proved	no	Checked by Lean
+2026-12-08T09:09:47Z	holSyntaxExtra.updates_DISJOINT	proved	no	Checked by Lean
+2026-12-08T09:09:47Z	holSyntaxExtra.updates_upd_DISJOINT	proved	no	Uses updates_DISJOINT
+2026-12-08T09:09:47Z	holSyntaxExtra.term_ok_updates	proved	no	Uses term_ok_extend
+2026-12-08T09:09:47Z	holSyntaxExtra.is_std_sig_extends	proved	no	Uses extends_ind, is_std_sig_extend
+2026-12-08T09:09:47Z	holSyntaxExtra.FLOOKUP_tmsof_updates	proved	no	Uses updates_DISJOINT
+2026-12-08T09:09:47Z	holSyntaxExtra.FLOOKUP_tysof_updates	proved	no	Uses updates_DISJOINT
+2026-12-08T09:09:47Z	holSyntaxExtra.extends_sub	proved	no	Uses FLOOKUP_tmsof_extends, FLOOKUP_tysof_extends, extends_ind
+2026-12-08T09:09:47Z	holSyntaxExtra.type_ok_types_in	proved	no	Checked by Lean
+2026-12-08T09:17:00Z	holSyntaxExtra.ACONV_TRANS	proved	no	Uses RACONV_TRANS
+2026-12-08T09:17:00Z	holSyntaxExtra.StrongLinearOrder_type_lt	proved	no	Uses irreflexive_type_lt, transitive_type_lt, trichotomous_type_lt
+2026-12-08T09:17:00Z	holSyntaxExtra.irreflexive_LLEX_type_lt	proved	no	Uses LLEX_irreflexive, irreflexive_type_lt
+2026-12-08T09:17:00Z	holSyntaxExtra.dbterm_db	proved	no	Uses dbterm_bind
+2026-12-08T09:17:00Z	holSyntaxExtra.term_ok_aconv	proved	no	Uses term_ok_raconv
+2026-12-08T09:17:00Z	holSyntaxExtra.TotOrd_type_cmp	proved	no	Uses StrongLinearOrder_type_lt
+2026-12-08T09:17:00Z	holSyntaxExtra.RACONV_TRANS	proved	no	Uses RACONV, trans
+2026-12-08T09:17:00Z	holSyntaxExtra.type_lt_thm	proved	no	Checked by Lean
+2026-12-08T09:17:00Z	holSyntaxExtra.term_lt_thm	proved	no	Checked by Lean
+2026-12-08T09:17:00Z	holSyntaxExtra.irreflexive_type_lt	proved	no	Uses type_lt_thm, irreflexive_mlstring_lt
+2026-12-08T09:17:00Z	holSyntaxExtra.trichotomous_type_lt	proved	no	Uses type_lt_thm, irreflexive_mlstring_lt
+2026-12-08T09:17:00Z	holSyntaxExtra.transitive_type_lt	proved	no	Uses type_lt_thm, trans
+2026-12-08T09:17:00Z	holSyntaxExtra.RACONV_orda	proved	no	Uses ALPHAVARS_ordav, term_cmp_refl, type_cmp_refl
+2026-12-08T09:17:00Z	holSyntaxExtra.orda_RACONV	proved	yes	Uses ACONV_REFL, ordav_ALPHAVARS, TotOrd_term_cmp, TotOrd_type_cmp
+2026-12-08T09:17:00Z	holSyntaxExtra.orda_thm	proved	yes	Uses term_cmp_refl, ACONV_eq_orda, ACONV_REFL, type_cmp_refl, RACONV_orda, RACONV_REFL
+2026-12-08T09:17:00Z	holSyntaxExtra.hypset_ok_append	proved	no	Uses hypset_ok_nil
+2026-12-08T09:17:00Z	holSyntaxExtra.hypset_ok_el_less	proved	yes	Uses hypset_ok_nil, hypset_ok_cons
+2026-12-08T09:17:00Z	holSyntaxExtra.term_union_insert_remove	proved	yes	Uses ACONV_eq_orda, term_union_sing_lt, hypset_ok_cons, alpha_lt_trans_ACONV, ACONV_SYM, orda_sym, term_union_thm
+2026-12-08T09:17:00Z	holSyntaxExtra.MEM_term_remove_imp	proved	yes	Uses ACONV_eq_orda, hypset_ok_cons, ACONV_SYM, ACONV_TRANS, transitive_alpha_lt
+2026-12-08T09:17:00Z	holSyntaxExtra.VSUBST_HAS_TYPE	proved	yes	Checked by Lean
+2026-12-08T09:17:00Z	holSyntaxExtra.tyvars_typeof_subset_tvars	proved	yes	Checked by Lean
+2026-12-08T09:17:00Z	holSyntaxExtra.tyvars_Tyapp_MAP_Tyvar	proved	no	Checked by Lean
+2026-12-08T09:17:00Z	holSyntaxExtra.mlstring_sort_SET_TO_LIST_set_tvars	proved	yes	Uses STRING_SORT_SET_TO_LIST_set_tvars
+2026-12-08T09:17:00Z	holSyntaxExtra.term_ok_VSUBST	proved	yes	Uses VSUBST_WELLTYPED
+2026-12-08T09:17:00Z	holSyntaxExtra.term_ok_raconv	proved	no	Uses ALPHAVARS_TYPE, term_ok_welltyped, WELLTYPED_CLAUSES
+2026-12-08T09:17:00Z	holSyntaxExtra.dbINST_bind	proved	no	Checked by Lean
+2026-12-08T09:17:00Z	holSyntaxExtra.dbterm_bind	proved	no	Uses bind_list_aux_clauses
+2026-12-08T09:17:00Z	holSyntaxExtra.fresh_union	proved	no	Checked by Lean
+2026-12-08T09:17:00Z	holSyntaxExtra.fresh_names_exist	proved	no	Uses fresh_union
+2026-12-08T09:17:00Z	holSyntaxExtra.variant_vsubst_thm	proved	no	Uses vfree_in_thm
+2026-12-08T09:17:00Z	holSyntaxExtra.VSUBST_thm	proved	no	Uses variant_vsubst_thm
+2026-12-08T09:17:00Z	holSyntaxExtra.variant_inst_thm	proved	yes	Uses MEM_frees_EQ
+2026-12-08T09:17:00Z	holSyntaxExtra.sym	proved	yes	Uses proves_term_ok, WELLTYPED_LEMMA, sym_equation
+2026-12-08T09:17:00Z	holSyntaxExtra.trans	proved	yes	Uses proves_term_ok, WELLTYPED_LEMMA, trans_equation
+2026-12-08T09:17:00Z	holSyntaxExtra.ConstDef_updates	proved	no	Uses EQUATION_HAS_TYPE_BOOL, term_ok_welltyped, term_ok_equation, theory_ok_sig, term_ok_type_ok, vfree_in_equation
+2026-12-08T09:22:25Z	holSyntaxExtra.StrongLinearOrder_term_lt	proved	no	Uses irreflexive_term_lt, transitive_term_lt, trichotomous_term_lt
+2026-12-08T09:22:25Z	holSyntaxExtra.VFREE_IN_ACONV	proved	no	Uses VFREE_IN_RACONV
+2026-12-08T09:22:25Z	holSyntaxExtra.INST_nil	proved	no	Uses INST_CORE_NIL
+2026-12-08T09:22:25Z	holSyntaxExtra.TotOrd_term_cmp	proved	no	Uses StrongLinearOrder_term_lt
+2026-12-08T09:22:25Z	holSyntaxExtra.ordav_sym	proved	no	Uses TotOrd_term_cmp
+2026-12-08T09:22:25Z	holSyntaxExtra.irreflexive_term_lt	proved	no	Uses term_lt_thm, irreflexive_mlstring_lt, irreflexive_type_lt
+2026-12-08T09:22:25Z	holSyntaxExtra.trichotomous_term_lt	proved	no	Uses term_lt_thm, trichotomous_type_lt
+2026-12-08T09:22:25Z	holSyntaxExtra.transitive_term_lt	proved	no	Uses term_lt_thm, transitive_type_lt
+2026-12-08T09:22:25Z	holSyntaxExtra.type_cmp_thm	proved	no	Uses type_lt_thm, irreflexive_type_lt, irreflexive_mlstring_lt
+2026-12-08T09:22:25Z	holSyntaxExtra.term_cmp_thm	proved	no	Uses term_lt_thm, irreflexive_mlstring_lt, irreflexive_term_lt
+2026-12-08T09:22:25Z	holSyntaxExtra.orda_sym	proved	yes	Uses ordav_sym, TotOrd_term_cmp, TotOrd_type_cmp
+2026-12-08T09:22:25Z	holSyntaxExtra.ordav_lx_trans	proved	no	Uses TotOrd_term_cmp, term_cmp_refl
+2026-12-08T09:22:25Z	holSyntaxExtra.VFREE_IN_RACONV	proved	no	Checked by Lean
+2026-12-08T09:22:25Z	holSyntaxExtra.hypset_ok_eq	proved	yes	Uses hypset_ok_cons, antisymmetric_alpha_lt, hypset_ok_ALL_DISTINCT
+2026-12-08T09:22:25Z	holSyntaxExtra.hypset_ok_term_union	proved	yes	Uses MEM_term_union_imp, transitive_alpha_lt, term_union_thm, hypset_ok_cons, alpha_lt_trans_ACONV, ACONV_eq_orda, orda_sym
+2026-12-08T09:22:25Z	holSyntaxExtra.MEM_term_union	proved	yes	Uses ACONV_eq_orda, ACONV_REFL, ACONV_SYM, hypset_ok_cons
+2026-12-08T09:22:25Z	holSyntaxExtra.MEM_term_image	proved	yes	Uses ACONV_REFL, hypset_ok_cons, MEM_term_union, hypset_ok_sing, hypset_ok_term_image, ACONV_TRANS
+2026-12-08T09:22:25Z	holSyntaxExtra.INST_CORE_NIL	proved	no	Uses TYPE_SUBST_NIL, WELLTYPED_CLAUSES
+2026-12-08T09:22:25Z	holSyntaxExtra.STRING_SORT_SET_TO_LIST_set_tvars	proved	yes	Uses tvars_ALL_DISTINCT
+2026-12-08T09:22:25Z	holSyntaxExtra.bind_dbVSUBST	proved	no	Uses bind_not_free
+2026-12-08T09:22:25Z	holSyntaxExtra.bind_dbVSUBST_cons	proved	no	Uses bind_not_free
+2026-12-08T09:22:25Z	holSyntaxExtra.VSUBST_simple_subst	proved	no	Uses WELLTYPED_CLAUSES
+2026-12-08T09:22:25Z	holSyntaxExtra.INST_CORE_Abs_thm	proved	yes	Uses WELLTYPED_CLAUSES, INST_WELLTYPED, variant_inst_thm
+2026-12-08T09:22:25Z	holSyntaxExtra.proves_term_ok	proved	yes	Uses term_ok_equation, EQUATION_HAS_TYPE_BOOL, term_ok_welltyped, hypset_ok_sing, hypset_ok_nil, WELLTYPED, proves_theory_ok, hypset_ok_term_union, hypset_ok_term_remove, WELLTYPED_LEMMA, trans, EVERY_term_union, EVERY_term_remove, ACONV_TYPE, WELLTYPED_CLAUSES, term_ok_VSUBST, VSUBST_HAS_TYPE, hypset_ok_term_image, MEM_term_image_imp, term_ok_INST, INST_HAS_TYPE, TYPE_SUBST_Bool
+2026-12-08T09:22:25Z	holSyntaxExtra.addAssum	proved	yes	Uses proves_theory_ok, proves_term_ok, ACONV_REFL, term_remove_nil, term_union_thm, term_union_idem
+2026-12-08T09:22:25Z	holSyntaxExtra.proveHyp	proved	yes	Uses ACONV_REFL, proves_term_ok, hypset_ok_term_remove, proves_ACONV_lemma, hypset_ok_term_union, EVERY_term_union, EVERY_term_remove, MEM_term_union_imp, MEM_term_remove_imp, MEM_term_union
+2026-12-08T09:22:25Z	holSyntaxExtra.init_theory_ok	proved	no	Checked by Lean
+2026-12-08T09:22:25Z	holSyntaxExtra.update_extension	proved	yes	Uses updates_theory_ok, term_ok_updates, type_ok_extend
+2026-12-08T09:22:25Z	holSyntaxExtra.subterm_typeof_types_in	proved	no	Uses subterm_welltyped, WELLTYPED_CLAUSES, subtype_Tyapp
+2026-12-08T09:22:25Z	holSyntaxExtra.type_ok_arities_match	proved	no	Checked by Lean
+2026-12-08T09:28:09Z	holSyntaxExtra.ACONV_db	proved	no	Uses dbterm_db, dbterm_ACONV
+2026-12-08T09:28:09Z	holSyntaxExtra.dbterm_ACONV	proved	no	Uses RACONV_dbterm, dbterm_RACONV
+2026-12-08T09:28:09Z	holSyntaxExtra.orda_lx_trans	proved	yes	Uses orda_thm, ordav_lx_trans, TotOrd_term_cmp, TotOrd_type_cmp, undo_zip_map_fst
+2026-12-08T09:28:09Z	holSyntaxExtra.VFREE_IN_VSUBST	proved	yes	Uses WELLTYPED_CLAUSES, trans
+2026-12-08T09:28:09Z	holSyntaxExtra.term_ok_INST_CORE	proved	yes	Uses type_ok_TYPE_SUBST, TYPE_SUBST_compose, WELLTYPED_CLAUSES, INST_CORE_HAS_TYPE, term_ok_welltyped, term_ok_VSUBST
+2026-12-08T09:28:09Z	holSyntaxExtra.dbterm_RACONV	proved	no	Uses WELLTYPED_CLAUSES, RACONV
+2026-12-08T09:28:09Z	holSyntaxExtra.RACONV_dbterm	proved	no	Uses WELLTYPED_CLAUSES
+2026-12-08T09:28:09Z	holSyntaxExtra.INST_CORE_simple_inst	proved	yes	Uses WELLTYPED_CLAUSES, trans
+2026-12-08T09:33:02Z	holSyntaxExtra.VSUBST_dbVSUBST	proved	yes	Uses REV_ASSOCD_MAP_db, WELLTYPED_CLAUSES, MAP_db_FILTER_neq, dbVSUBST_frees, dbVFREE_IN_bind, trans, bind_dbVSUBST_cons, dbVFREE_IN_dbVSUBST, VFREE_IN_VSUBST, dbVFREE_IN_VFREE_IN, bind_dbVSUBST
+2026-12-08T09:33:02Z	holSyntaxExtra.INST_CORE_dbINST	proved	yes	Uses WELLTYPED_CLAUSES, INST_CORE_HAS_TYPE, dbINST_bind, dbVFREE_IN_VFREE_IN, VSUBST_WELLTYPED, VSUBST_dbVSUBST, trans, dbVSUBST_nil, bind_dbVSUBST_cons, dbVFREE_IN_bind
+2026-12-08T09:33:02Z	holSyntaxExtra.rename_bvars_RACONV	proved	yes	Uses RACONV, WELLTYPED_CLAUSES, FST_rename_bvars
+2026-12-08T09:33:02Z	holSyntaxExtra.proves_ACONV_lemma	proved	yes	Uses proves_term_ok, ACONV_REFL, term_union_thm, ACONV_eq_orda, hypset_ok_cons, ACONV_SYM, addAssum, MEM_term_union_first, hypset_ok_sing, hypset_ok_ALL_DISTINCT, MEM_term_union_imp, hypset_ok_eq
+2026-12-08T09:33:02Z	holSyntaxExtra.tymatch_SOME	proved	yes	Uses arities_match_Tyvar, trans, arities_match_append, arities_match_length
+2026-12-08T09:37:17Z	holSyntaxExtra.INST_CORE_HAS_TYPE	proved	yes	Checked by Lean
+2026-12-08T09:37:17Z	holSyntaxExtra.updates_theory_ok	proved	yes	Uses is_std_sig_extend, type_ok_extend, term_ok_updates, is_instance_refl, WELLTYPED_LEMMA, trans, term_ok_equation, EQUATION_HAS_TYPE_BOOL, proves_term_ok, term_ok_type_ok, term_ok_VSUBST, VSUBST_HAS_TYPE, tvars_ALL_DISTINCT
+2026-12-08T09:43:02Z	holSyntaxExtra.RACONV_REFL	proved	no	Checked by Lean
+2026-12-08T09:43:02Z	holSyntaxExtra.ACONV_REFL	proved	no	Uses RACONV_REFL
+2026-12-08T09:43:02Z	holSyntaxExtra.RACONV_eq_orda	proved	no	Uses RACONV_orda, orda_RACONV
+2026-12-08T09:43:02Z	holSyntaxExtra.ACONV_eq_orda	proved	no	Uses RACONV_eq_orda
+2026-12-08T09:43:02Z	holSyntaxExtra.VSUBST_WELLTYPED	proved	no	Uses VSUBST_HAS_TYPE
+2026-12-08T09:43:02Z	holSyntaxExtra.INST_WELLTYPED	proved	no	Uses INST_HAS_TYPE
+2026-12-08T09:43:02Z	holSyntaxExtra.extends_theory_ok	proved	no	Uses extends_ind, updates_theory_ok
+2026-12-08T09:43:02Z	holSyntaxExtra.updates_proves	proved	no	Uses update_extension
+2026-12-08T09:43:02Z	holSyntaxExtra.extends_proves	proved	no	Uses extends_ind, updates_proves
+2026-12-08T09:43:02Z	holSyntaxExtra.antisymmetric_alpha_lt	proved	no	Uses orda_sym
+2026-12-08T09:43:02Z	holSyntaxExtra.transitive_alpha_lt	proved	no	Uses orda_lx_trans
+2026-12-08T09:43:02Z	holSyntaxExtra.INST_CORE_NIL_IS_RESULT	proved	no	Uses INST_CORE_HAS_TYPE
+2026-12-08T09:43:02Z	holSyntaxExtra.INST_HAS_TYPE	proved	no	Uses INST_CORE_HAS_TYPE, WELLTYPED_LEMMA
+2026-12-08T09:43:02Z	holSyntaxExtra.term_ok_INST	proved	no	Uses term_ok_INST_CORE, INST_CORE_NIL_IS_RESULT, term_ok_welltyped
+2026-12-08T09:43:02Z	holSyntaxExtra.INST_dbINST	proved	no	Uses INST_CORE_NIL_IS_RESULT, INST_CORE_dbINST
+2026-12-08T09:43:02Z	holSyntaxExtra.ACONV_VSUBST	proved	no	Uses ACONV_db, VSUBST_WELLTYPED, VSUBST_dbVSUBST
+2026-12-08T09:43:02Z	holSyntaxExtra.ACONV_INST	proved	no	Uses ACONV_db, INST_WELLTYPED, INST_dbINST
+2026-12-08T09:43:02Z	holSyntaxExtra.INST_simple_inst	proved	no	Uses INST_CORE_simple_inst
+2026-12-08T09:43:02Z	holSyntaxExtra.alpha_lt_trans_ACONV	proved	no	Uses orda_lx_trans, ACONV_eq_orda
+2026-12-08T09:43:02Z	holSyntaxExtra.hypset_ok_cons	proved	no	Uses transitive_alpha_lt
+2026-12-08T09:43:02Z	holSyntaxExtra.hypset_ok_ALL_DISTINCT	proved	no	Uses hypset_ok_cons, alpha_lt_not_refl
+2026-12-08T09:43:02Z	holSyntaxExtra.term_union_insert	proved	no	Uses term_union_sing_lt, orda_sym, term_union_thm
+2026-12-08T09:43:02Z	holSyntaxExtra.term_union_replace	proved	no	Uses term_union_thm, ACONV_eq_orda, orda_sym
+2026-12-08T09:43:02Z	holSyntaxExtra.EVERY_term_remove	proved	no	Uses MEM_term_remove_imp
+2026-12-08T09:43:02Z	holSyntaxExtra.MEM_term_remove	proved	no	Uses ACONV_eq_orda, hypset_ok_cons
+2026-12-08T09:43:02Z	holSyntaxExtra.term_remove_exists	proved	no	Uses ACONV_eq_orda
+2026-12-08T09:43:02Z	holSyntaxExtra.hypset_ok_term_image	proved	no	Uses hypset_ok_nil, hypset_ok_term_union, hypset_ok_sing, hypset_ok_cons
+2026-12-08T09:43:02Z	holSyntaxExtra.tyvars_ALL_DISTINCT	proved	no	Checked by Lean
+2026-12-08T09:43:02Z	holSyntaxExtra.tvars_ALL_DISTINCT	proved	no	Uses tyvars_ALL_DISTINCT
+2026-12-08T09:43:02Z	holSyntaxExtra.simple_subst_has_type	proved	no	Checked by Lean
+2026-12-08T09:43:02Z	holSyntaxExtra.proves_concl_ACONV	proved	no	Uses proves_term_ok, term_ok_aconv, proves_theory_ok, ACONV_SYM, term_union_thm
+2026-12-08T09:43:02Z	holSyntaxExtra.proves_ACONV	proved	no	Uses proves_concl_ACONV, proves_ACONV_lemma
+2026-12-08T09:43:02Z	holSyntaxExtra.match_type_SOME	proved	no	Uses tymatch_SOME
+2026-12-08T09:43:02Z	holSyntaxExtra.TYPE_SUBST_tyvars	proved	no	Checked by Lean
+2026-12-08T09:43:02Z	holSyntaxExtra.MEM_term_union_first	proved	no	Uses hypset_ok_cons
+2026-12-08T09:43:02Z	holSyntaxExtra.term_union_insert_mem	proved	no	Uses term_union_thm, ACONV_eq_orda, ACONV_REFL, hypset_ok_cons, orda_sym
+2026-12-08T09:43:02Z	holSyntaxExtra.hypset_ok_term_remove	proved	no	Uses hypset_ok_nil, hypset_ok_cons, MEM_term_remove_imp
+2026-12-08T09:43:02Z	holSyntaxExtra.tyvars_TYPE_SUBST	proved	no	Checked by Lean
+2026-12-08T09:43:02Z	holSyntaxExtra.type_ok_TYPE_SUBST	proved	no	Checked by Lean
+2026-12-08T09:43:02Z	holSyntaxExtra.type_ok_TYPE_SUBST_imp	proved	no	Checked by Lean
+2026-12-08T09:43:02Z	holSyntaxExtra.rename_bvars_ACONV	proved	no	Uses rename_bvars_RACONV
+2026-12-08T09:43:02Z	holSyntaxExtra.sym_equation	proved	no	Uses proves_term_ok, EQUATION_HAS_TYPE_BOOL, theory_ok_sig, proves_theory_ok, term_ok_equation, WELLTYPED, ACONV_REFL, term_union_thm
+2026-12-08T09:43:02Z	holSyntaxExtra.trans_equation	proved	no	Uses proves_term_ok, EQUATION_HAS_TYPE_BOOL, proves_theory_ok, ACONV_TYPE, WELLTYPED, trans, ACONV_REFL, ACONV_SYM, hypset_ok_term_union, proves_ACONV_lemma, term_union_thm, EVERY_term_union, MEM_term_union_imp, MEM_term_union
+2026-12-08T09:43:02Z	holSyntaxExtra.orda_RACONV	proved	no	Uses ACONV_REFL, ordav_ALPHAVARS, TotOrd_term_cmp, TotOrd_type_cmp
+2026-12-08T09:43:02Z	holSyntaxExtra.orda_thm	proved	no	Checked by Lean
+2026-12-08T09:43:02Z	holSyntaxExtra.hypset_ok_el_less	proved	no	Uses hypset_ok_nil, hypset_ok_cons
+2026-12-08T09:43:02Z	holSyntaxExtra.term_union_insert_remove	proved	no	Uses ACONV_eq_orda, term_union_sing_lt, hypset_ok_cons, alpha_lt_trans_ACONV, ACONV_SYM, orda_sym, term_union_thm
+2026-12-08T09:43:02Z	holSyntaxExtra.MEM_term_remove_imp	proved	no	Uses ACONV_eq_orda, hypset_ok_cons, ACONV_SYM, ACONV_TRANS, transitive_alpha_lt
+2026-12-08T09:43:02Z	holSyntaxExtra.VSUBST_HAS_TYPE	proved	no	Checked by Lean
+2026-12-08T09:43:02Z	holSyntaxExtra.tyvars_typeof_subset_tvars	proved	no	Checked by Lean
+2026-12-08T09:43:02Z	holSyntaxExtra.mlstring_sort_SET_TO_LIST_set_tvars	proved	no	Uses STRING_SORT_SET_TO_LIST_set_tvars
+2026-12-08T09:43:02Z	holSyntaxExtra.term_ok_VSUBST	proved	no	Uses VSUBST_WELLTYPED
+2026-12-08T09:43:02Z	holSyntaxExtra.variant_inst_thm	proved	no	Uses MEM_frees_EQ
+2026-12-08T09:43:02Z	holSyntaxExtra.sym	proved	no	Uses proves_term_ok, WELLTYPED_LEMMA, sym_equation
+2026-12-08T09:43:02Z	holSyntaxExtra.trans	proved	no	Uses proves_term_ok, WELLTYPED_LEMMA, trans_equation
+2026-12-08T09:43:02Z	holSyntaxExtra.orda_sym	proved	no	Uses ordav_sym, TotOrd_term_cmp, TotOrd_type_cmp
+2026-12-08T09:43:02Z	holSyntaxExtra.hypset_ok_eq	proved	no	Uses hypset_ok_cons, antisymmetric_alpha_lt, hypset_ok_ALL_DISTINCT
+2026-12-08T09:43:02Z	holSyntaxExtra.hypset_ok_term_union	proved	no	Uses MEM_term_union_imp, transitive_alpha_lt, term_union_thm, hypset_ok_cons, alpha_lt_trans_ACONV, ACONV_eq_orda, orda_sym
+2026-12-08T09:43:02Z	holSyntaxExtra.MEM_term_union	proved	no	Uses ACONV_eq_orda, ACONV_REFL, ACONV_SYM, hypset_ok_cons
+2026-12-08T09:43:02Z	holSyntaxExtra.MEM_term_image	proved	no	Uses ACONV_REFL, hypset_ok_cons, MEM_term_union, hypset_ok_sing, hypset_ok_term_image, ACONV_TRANS
+2026-12-08T09:43:02Z	holSyntaxExtra.STRING_SORT_SET_TO_LIST_set_tvars	proved	no	Uses tvars_ALL_DISTINCT
+2026-12-08T09:43:02Z	holSyntaxExtra.INST_CORE_Abs_thm	proved	no	Uses WELLTYPED_CLAUSES, INST_WELLTYPED, variant_inst_thm
+2026-12-08T09:43:02Z	holSyntaxExtra.proves_term_ok	proved	no	Uses term_ok_equation, EQUATION_HAS_TYPE_BOOL, term_ok_welltyped, hypset_ok_sing, hypset_ok_nil, WELLTYPED, proves_theory_ok, hypset_ok_term_union, hypset_ok_term_remove, WELLTYPED_LEMMA, trans, EVERY_term_union, EVERY_term_remove, ACONV_TYPE, WELLTYPED_CLAUSES, term_ok_VSUBST, VSUBST_HAS_TYPE, hypset_ok_term_image, MEM_term_image_imp, term_ok_INST, INST_HAS_TYPE, TYPE_SUBST_Bool
+2026-12-08T09:43:02Z	holSyntaxExtra.addAssum	proved	no	Uses proves_theory_ok, proves_term_ok, ACONV_REFL, term_remove_nil, term_union_thm, term_union_idem
+2026-12-08T09:43:02Z	holSyntaxExtra.proveHyp	proved	no	Uses ACONV_REFL, proves_term_ok, hypset_ok_term_remove, proves_ACONV_lemma, hypset_ok_term_union, EVERY_term_union, EVERY_term_remove, MEM_term_union_imp, MEM_term_remove_imp, MEM_term_union
+2026-12-08T09:43:02Z	holSyntaxExtra.update_extension	proved	no	Uses updates_theory_ok, term_ok_updates, type_ok_extend
+2026-12-08T09:43:02Z	holSyntaxExtra.orda_lx_trans	proved	no	Uses orda_thm, ordav_lx_trans, TotOrd_term_cmp, TotOrd_type_cmp, undo_zip_map_fst
+2026-12-08T09:43:02Z	holSyntaxExtra.VFREE_IN_VSUBST	proved	no	Uses WELLTYPED_CLAUSES, trans
+2026-12-08T09:43:02Z	holSyntaxExtra.term_ok_INST_CORE	proved	no	Uses type_ok_TYPE_SUBST, TYPE_SUBST_compose, WELLTYPED_CLAUSES, INST_CORE_HAS_TYPE, term_ok_welltyped, term_ok_VSUBST
+2026-12-08T09:43:02Z	holSyntaxExtra.INST_CORE_simple_inst	proved	no	Uses WELLTYPED_CLAUSES, trans
+2026-12-08T09:43:02Z	holSyntaxExtra.VSUBST_dbVSUBST	proved	no	Uses REV_ASSOCD_MAP_db, WELLTYPED_CLAUSES, MAP_db_FILTER_neq, dbVSUBST_frees, dbVFREE_IN_bind, trans, bind_dbVSUBST_cons, dbVFREE_IN_dbVSUBST, VFREE_IN_VSUBST, dbVFREE_IN_VFREE_IN, bind_dbVSUBST
+2026-12-08T09:43:02Z	holSyntaxExtra.INST_CORE_dbINST	proved	no	Uses WELLTYPED_CLAUSES, INST_CORE_HAS_TYPE, dbINST_bind, dbVFREE_IN_VFREE_IN, VSUBST_WELLTYPED, VSUBST_dbVSUBST, trans, dbVSUBST_nil, bind_dbVSUBST_cons, dbVFREE_IN_bind
+2026-12-08T09:43:02Z	holSyntaxExtra.rename_bvars_RACONV	proved	no	Uses RACONV, WELLTYPED_CLAUSES, FST_rename_bvars
+2026-12-08T09:43:02Z	holSyntaxExtra.proves_ACONV_lemma	proved	no	Uses proves_term_ok, ACONV_REFL, term_union_thm, ACONV_eq_orda, hypset_ok_cons, ACONV_SYM, addAssum, MEM_term_union_first, hypset_ok_sing, hypset_ok_ALL_DISTINCT, MEM_term_union_imp, hypset_ok_eq
+2026-12-08T09:43:02Z	holSyntaxExtra.tymatch_SOME	proved	no	Uses arities_match_Tyvar, trans, arities_match_append, arities_match_length
+2026-12-08T09:43:02Z	holSyntaxExtra.INST_CORE_HAS_TYPE	proved	no	Checked by Lean
+2026-12-08T09:43:02Z	holSyntaxExtra.updates_theory_ok	proved	no	Uses is_std_sig_extend, type_ok_extend, term_ok_updates, is_instance_refl, WELLTYPED_LEMMA, trans, term_ok_equation, EQUATION_HAS_TYPE_BOOL, proves_term_ok, term_ok_type_ok, term_ok_VSUBST, VSUBST_HAS_TYPE, tvars_ALL_DISTINCT

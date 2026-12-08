@@ -1,0 +1,42 @@
+[
+ {
+  "id": "F1",
+  "declaration": "semanticPrimitivesProps.Boolv_11",
+  "kind": "theorem",
+  "lean": "lean/CakeML/Semantics/Proofs/SemanticPrimitivesProps.lean",
+  "class": "V-P",
+  "explanation": "The prover refuted this statement: Lean checked a proof of its negation (counterexample below). HOL4 proves the statement, so the Lean statement does not have the HOL4 meaning. Compare with the HOL4 statement and source.",
+  "source": "prover refutation, checked by Lean",
+  "counterexample_file": "import CakeML.Aux.M1PartB.Boolv\nimport CakeML.Aux.M1PartB.Simple\n\nnamespace Refuted\n\ntheorem Boolv_11 : ¬ (type_of% @semanticPrimitivesProps.Boolv_11) := by\n  intro h\n  exact Aux.M1PartB.boolv11Counterexample (fun b => @h b)\n\ntheorem simple_val_rel_rewrites : ¬ (type_of% @semanticPrimitivesProps.simple_val_rel_rewrites) := by\n  intro h\n  exact Aux.M1PartB.simpleRewritesCounterexample (fun y => @h y)\n\nend Refuted\n"
+ },
+ {
+  "id": "F2",
+  "declaration": "semanticPrimitivesProps.simple_val_rel_rewrites",
+  "kind": "theorem",
+  "lean": "lean/CakeML/Semantics/Proofs/SemanticPrimitivesProps.lean",
+  "class": "V-P",
+  "explanation": "The prover refuted this statement: Lean checked a proof of its negation (counterexample below). HOL4 proves the statement, so the Lean statement does not have the HOL4 meaning. Compare with the HOL4 statement and source.",
+  "source": "prover refutation, checked by Lean",
+  "counterexample_file": "import CakeML.Aux.M1PartB.Boolv\nimport CakeML.Aux.M1PartB.Simple\n\nnamespace Refuted\n\ntheorem Boolv_11 : ¬ (type_of% @semanticPrimitivesProps.Boolv_11) := by\n  intro h\n  exact Aux.M1PartB.boolv11Counterexample (fun b => @h b)\n\ntheorem simple_val_rel_rewrites : ¬ (type_of% @semanticPrimitivesProps.simple_val_rel_rewrites) := by\n  intro h\n  exact Aux.M1PartB.simpleRewritesCounterexample (fun y => @h y)\n\nend Refuted\n"
+ },
+ {
+  "id": "F3",
+  "declaration": "cmlPtreeConversion.ptree_Expr_def'",
+  "kind": "theorem",
+  "lean": "lean/CakeML/Semantics/CmlPtreeConversion.lean",
+  "class": "V-P",
+  "explanation": "The prover refuted this statement: Lean checked a proof of its negation (counterexample below). HOL4 proves the statement, so the Lean statement does not have the HOL4 meaning. Compare with the HOL4 statement and source.",
+  "source": "prover refutation, checked by Lean",
+  "counterexample_file": "import CakeML.Semantics.CmlPtreeConversion\n\nnamespace Refuted\nopen gram gram.MMLnonT cmlPtreeConversion ast\n\ntheorem ptree_Expr_def' : ¬ (type_of% cmlPtreeConversion.ptree_Expr_def') := by\n  intro rules\n  let loc := location.unknown_loc\n  let lit : mlptree := .Nd (.inl nEliteral, loc) [.Lf (.TOK (.IntT 0), loc)]\n  let base : mlptree := .Nd (.inl nEbase, loc) [lit]\n  let app : mlptree := .Nd (.inl nEapp, loc) [base]\n  let value := exp.Lannot (.Lit (.IntLit 0)) (to_locs loc)\n  have hb : ptree_Expr nEbase base = some value := by\n    unfold base\n    rw [ptree_Expr.eq_def]\n    simp [guard, lit, ptree_Eliteral, value, bind_loc]\n  have ha : ptree_Expr nEapp app = some value := by\n    unfold app\n    rw [ptree_Expr.eq_def]\n    simp [guard, hb, value, bind_loc]\n  have h := rules.2.1 [app,base] (.inl nEapp) loc nEapp\n  rw [ptree_Expr.eq_def] at h\n  simp [guard, holOption.OPTION_IGNORE_BIND, holOption.OPTION_GUARD, mkNT,\n    ha, hb, value, mkAst_App, strip_loc_expr, bind_loc] at h\n\ntheorem ptree_Expr_pevaled : ¬ (type_of% cmlPtreeConversion.ptree_Expr_pevaled) := by\n  intro rules\n  let loc := location.unknown_loc\n  let leaf : grammar.symbol tokens.token MMLnonT × location.locs := (.TOK (.IntT 0), loc)\n  let lit : mlptree := .Nd (.inl nEliteral, loc) [.Lf leaf]\n  let base : mlptree := .Nd (.inl nEbase, loc) [lit]\n  let app : mlptree := .Nd (.inl nEapp, loc) [base]\n  let value := exp.Lannot (.Lit (.IntLit 0)) (to_locs loc)\n  have hb : ptree_Expr nEbase base = some value := by\n    unfold base\n    rw [ptree_Expr.eq_def]\n    simp [guard, lit, leaf, ptree_Eliteral, value, bind_loc]\n  have ha : ptree_Expr nEapp app = some value := by\n    unfold app\n    rw [ptree_Expr.eq_def]\n    simp [guard, hb, value, bind_loc]\n  have h := (rules leaf (.inl nEapp) loc [app, base]).2.2.2.2.1.2\n  rw [ptree_Expr.eq_def] at h\n  simp [guard, holOption.OPTION_IGNORE_BIND, holOption.OPTION_GUARD, mkNT,\n    ha, hb, value, mkAst_App, strip_loc_expr, bind_loc] at h\n\nend Refuted\n"
+ },
+ {
+  "id": "F4",
+  "declaration": "cmlPtreeConversion.ptree_Expr_pevaled",
+  "kind": "theorem",
+  "lean": "lean/CakeML/Semantics/CmlPtreeConversion.lean",
+  "class": "V-P",
+  "explanation": "The prover refuted this statement: Lean checked a proof of its negation (counterexample below). HOL4 proves the statement, so the Lean statement does not have the HOL4 meaning. Compare with the HOL4 statement and source.",
+  "source": "prover refutation, checked by Lean",
+  "counterexample_file": "import CakeML.Semantics.CmlPtreeConversion\n\nnamespace Refuted\nopen gram gram.MMLnonT cmlPtreeConversion ast\n\ntheorem ptree_Expr_def' : ¬ (type_of% cmlPtreeConversion.ptree_Expr_def') := by\n  intro rules\n  let loc := location.unknown_loc\n  let lit : mlptree := .Nd (.inl nEliteral, loc) [.Lf (.TOK (.IntT 0), loc)]\n  let base : mlptree := .Nd (.inl nEbase, loc) [lit]\n  let app : mlptree := .Nd (.inl nEapp, loc) [base]\n  let value := exp.Lannot (.Lit (.IntLit 0)) (to_locs loc)\n  have hb : ptree_Expr nEbase base = some value := by\n    unfold base\n    rw [ptree_Expr.eq_def]\n    simp [guard, lit, ptree_Eliteral, value, bind_loc]\n  have ha : ptree_Expr nEapp app = some value := by\n    unfold app\n    rw [ptree_Expr.eq_def]\n    simp [guard, hb, value, bind_loc]\n  have h := rules.2.1 [app,base] (.inl nEapp) loc nEapp\n  rw [ptree_Expr.eq_def] at h\n  simp [guard, holOption.OPTION_IGNORE_BIND, holOption.OPTION_GUARD, mkNT,\n    ha, hb, value, mkAst_App, strip_loc_expr, bind_loc] at h\n\ntheorem ptree_Expr_pevaled : ¬ (type_of% cmlPtreeConversion.ptree_Expr_pevaled) := by\n  intro rules\n  let loc := location.unknown_loc\n  let leaf : grammar.symbol tokens.token MMLnonT × location.locs := (.TOK (.IntT 0), loc)\n  let lit : mlptree := .Nd (.inl nEliteral, loc) [.Lf leaf]\n  let base : mlptree := .Nd (.inl nEbase, loc) [lit]\n  let app : mlptree := .Nd (.inl nEapp, loc) [base]\n  let value := exp.Lannot (.Lit (.IntLit 0)) (to_locs loc)\n  have hb : ptree_Expr nEbase base = some value := by\n    unfold base\n    rw [ptree_Expr.eq_def]\n    simp [guard, lit, leaf, ptree_Eliteral, value, bind_loc]\n  have ha : ptree_Expr nEapp app = some value := by\n    unfold app\n    rw [ptree_Expr.eq_def]\n    simp [guard, hb, value, bind_loc]\n  have h := (rules leaf (.inl nEapp) loc [app, base]).2.2.2.2.1.2\n  rw [ptree_Expr.eq_def] at h\n  simp [guard, holOption.OPTION_IGNORE_BIND, holOption.OPTION_GUARD, mkNT,\n    ha, hb, value, mkAst_App, strip_loc_expr, bind_loc] at h\n\nend Refuted\n"
+ }
+]

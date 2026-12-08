@@ -1,0 +1,8 @@
+The ledger records **275 proved and 2 refuted** across the five assigned files. This pass added no proofs. Lean checked both counterexamples, and `cd lean && lake build` succeeded (52 jobs).
+
+- `cmlPtreeConversion.ptree_Expr_def'` contains the only remaining literal `sorry` in scope. On an application of two integer literals, its equation requires an outer location annotation that the parser omits. [Counterexample](lean/CakeML/Proofs/Refuted.lean#L6)
+- `cmlPtreeConversion.ptree_Expr_pevaled` makes the same false claim in its `nEapp` clause. Its existing proof relies on `ptree_Expr_def'`, and Lean independently checked its negation. [Counterexample](lean/CakeML/Proofs/Refuted.lean#L26)
+
+No other assigned theorem is recorded as unproved or suspected false.
+
+RUN COMPLETE

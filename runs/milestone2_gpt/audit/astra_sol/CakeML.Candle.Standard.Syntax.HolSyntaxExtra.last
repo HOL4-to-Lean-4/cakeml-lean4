@@ -1,0 +1,45 @@
+{
+  "module": "CakeML.Candle.Standard.Syntax.HolSyntaxExtra",
+  "checked": 270,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "holSyntaxExtra.dbterm_CONS",
+      "kind": "definition",
+      "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntaxExtra.lean:35",
+      "hol4": "hol4/export/NAMES_TEMPLATE.tsv:454",
+      "class": "V-C",
+      "explanation": "Lean proves dbterm_CONS (.inr (.inl 0)) = dbBound 0 by reflexivity. HOL4 lists dbterm_CONS as a mapped constant, but none of its exported statements mentions it. The saved datatype facts constrain the five named constructors and leave this application of dbterm_CONS open.",
+      "repair": "axiom dbterm_CONS : Sum (mlstring × type) (Sum Nat (Sum (mlstring × type) (Sum (dbterm_t × dbterm_t) (type × dbterm_t)))) → dbterm_t",
+      "confidence": 1,
+      "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntaxExtra\nopen holSyntaxExtra\nexample : dbterm_CONS (.inr (.inl 0)) = dbBound 0 := rfl",
+      "hol4_check": null
+    },
+    {
+      "id": "F2",
+      "declaration": "holSyntaxExtra.fresh",
+      "kind": "definition",
+      "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntaxExtra.lean:143",
+      "hol4": "hol4/export/holSyntaxExtra.txt:826",
+      "class": "V-C",
+      "explanation": "Lean identifies fresh with the particular function that HOL.SELECT chooses from all witnesses to the freshness specification. This fixes fresh UNIV to that witness’s value at UNIV. HOL4 saves only the requirement on finite sets. Changing a witness at the infinite set of all strings preserves every saved freshness requirement.",
+      "repair": "axiom fresh : set string → string\naxiom fresh_def : ∀ s, FINITE s → fresh s ∉ s",
+      "confidence": 1,
+      "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntaxExtra\nopen HOL holSyntaxExtra\nexample : fresh UNIV = (SELECT (fun f : set string → string => ∀ s, FINITE s → f s ∉ s)) UNIV := rfl",
+      "hol4_check": "∃f. (∀s. FINITE s ⇒ f s ∉ s) ∧ f UNIV ≠ fresh UNIV"
+    },
+    {
+      "id": "F3",
+      "declaration": "holSyntaxExtra.fresh_term",
+      "kind": "definition",
+      "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntaxExtra.lean:146",
+      "hol4": "hol4/export/holSyntaxExtra.txt:816",
+      "class": "V-C",
+      "explanation": "At the infinite set UNIV of mlstrings, Lean proves that fresh_term UNIV tm equals the result of the particular HOL.SELECT witness for every tm. HOL4’s saved specification requires a finite avoidance set and a welltyped input. A witness can return a different term at UNIV while satisfying the entire specification.",
+      "repair": "axiom fresh_term : set mlstring → term → term\naxiom fresh_term_def : ∀ s tm, FINITE s → welltyped tm → welltyped (fresh_term s tm) ∧ ACONV tm (fresh_term s tm) ∧ ALL_DISTINCT (bv_names (fresh_term s tm)) ∧ DISJOINT (LIST_TO_SET (bv_names (fresh_term s tm))) s",
+      "confidence": 1,
+      "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntaxExtra\nopen HOL holSyntax holSyntaxExtra mlstring\nexample (tm : term) : fresh_term UNIV tm = (SELECT (fun f : set mlstring → term → term => ∀ s t, FINITE s → welltyped t → welltyped (f s t) ∧ ACONV t (f s t) ∧ ALL_DISTINCT (bv_names (f s t)) ∧ DISJOINT (LIST_TO_SET (bv_names (f s t))) s)) UNIV tm := rfl",
+      "hol4_check": "∀tm. ∃f. (∀s t. FINITE s ⇒ welltyped t ⇒ welltyped (f s t) ∧ ACONV t (f s t) ∧ ALL_DISTINCT (bv_names (f s t)) ∧ DISJOINT (set (bv_names (f s t))) s) ∧ f UNIV tm ≠ fresh_term UNIV tm"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+ "summary": {
+  "modules": [
+   "CakeML.Candle.SetTheory.SetSpec",
+   "CakeML.Candle.Standard.Semantics.HolSemantics",
+   "CakeML.Candle.Standard.Semantics.HolSemanticsExtra",
+   "CakeML.Candle.Standard.Semantics.HolSoundness",
+   "CakeML.Candle.Standard.Syntax.HolSyntax",
+   "CakeML.Candle.Standard.Syntax.HolSyntaxExtra",
+   "CakeML.Candle.SyntaxLib.HolSyntaxLib"
+  ],
+  "internal_listed": 7,
+  "counted": {
+   "neon": 3,
+   "opus": 0,
+   "astra": 3
+  },
+  "union": 3,
+  "neon&opus": {
+   "both": 0,
+   "only_neon": 3,
+   "only_opus": 0,
+   "chapman_estimate": 3.0
+  },
+  "neon&astra": {
+   "both": 3,
+   "only_neon": 0,
+   "only_astra": 0,
+   "chapman_estimate": 3.0
+  },
+  "opus&astra": {
+   "both": 0,
+   "only_opus": 0,
+   "only_astra": 3,
+   "chapman_estimate": 3.0
+  }
+ },
+ "rows": [
+  {
+   "module": "CakeML.Candle.Standard.Semantics.HolSemantics",
+   "declaration": "instance",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-C",
+    "astra": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Candle.Standard.Syntax.HolSyntax",
+   "declaration": "term_CONS",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C",
+    "astra": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Candle.Standard.Syntax.HolSyntax",
+   "declaration": "type_CONS",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C",
+    "astra": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Candle.Standard.Syntax.HolSyntax",
+   "declaration": "update_ABS",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C",
+    "astra": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Candle.Standard.Syntax.HolSyntax",
+   "declaration": "update_REP",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C",
+    "astra": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Candle.Standard.Syntax.HolSyntaxExtra",
+   "declaration": "dbterm_CONS",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C",
+    "astra": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Candle.Standard.Syntax.HolSyntaxExtra",
+   "declaration": "fresh",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-C",
+    "astra": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Candle.Standard.Syntax.HolSyntaxExtra",
+   "declaration": "fresh_term",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": false,
+   "class": {
+    "neon": "V-C",
+    "astra": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Candle.SyntaxLib.HolSyntaxLib",
+   "declaration": "result_ABS",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C",
+    "astra": "V-C"
+   }
+  },
+  {
+   "module": "CakeML.Candle.SyntaxLib.HolSyntaxLib",
+   "declaration": "result_REP",
+   "found_by": [
+    "astra",
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C",
+    "astra": "V-C"
+   }
+  }
+ ]
+}

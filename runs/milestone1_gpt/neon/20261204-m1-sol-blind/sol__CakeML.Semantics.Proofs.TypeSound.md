@@ -1,0 +1,93 @@
+{"module": "CakeML.Semantics.Proofs.TypeSound", "checked": 63, "findings": [
+  {
+    "id": "F1",
+    "declaration": "typeSound.type_env_conv_thm",
+    "kind": "theorem",
+    "lean": "lean/CakeML/Semantics/Proofs/TypeSound.lean:81",
+    "hol4": "hol4/cakeml/semantics/proofs/typeSoundScript.sml:316",
+    "class": "V-P",
+    "explanation": "Lost polymorphism: in HOL4, `type_ctor` has 5 type variables and `nsAll2` adds module/name type variables, so `type_env_conv_thm` is polymorphic over 8 type variables (`'m`, `'n`, `'k`, `'tv`, `'ty`, `'ti`, `'a`, `'b`) for namespaces `('m, 'n, num # 'k) namespace` and `('m, 'n, 'tv # 'ty list # 'ti) namespace` and finite maps `'k |-> 'tv # 'ty list # 'ti`. Lean fixes 6 of these to `modN`, `conN`, `stamp`, `List tvarN`, `t`, and `type_ident`, keeping only `α` and `β`. Thus Lean cannot instantiate it on non-`modN`/`conN`/`stamp` namespaces or maps (as `Weakening.type_tenv_ctor_weakening` preserves).",
+    "repair": "theorem type_env_conv_thm {μ ν κ γ δ ε : Type} [Nonempty β] (m : fmap κ (γ × List δ × ε)) (envC : «namespace».«namespace» μ ν (Nat × κ)) (tenvC : «namespace».«namespace» μ ν (γ × List δ × ε)) :\n    let ctor (_ : «namespace».id μ ν) (rs : Nat × κ) (entry : γ × List δ × ε) : Prop :=\n      FLOOKUP m rs.2 = some entry ∧ entry.2.1.length = rs.1\n    nsAll2 ctor envC tenvC →\n    ∀ (cn : «namespace».id μ ν) (tvs : γ) (ts : List δ) (_ : α) (ti : ε),\n      (nsLookup tenvC cn = some (tvs, ts, ti) →\n        ∃ (_ : β) (stmp : κ), nsLookup envC cn = some (ts.length, stmp) ∧ FLOOKUP m stmp = some (tvs, ts, ti)) ∧\n      (nsLookup tenvC cn = none → nsLookup envC cn = none) := by sorry",
+    "confidence": 0.95,
+    "lean_check": null,
+    "hol4_check": null
+  },
+  {
+    "id": "F2",
+    "declaration": "typeSound.type_ctor_nsAll2_before_open",
+    "kind": "theorem",
+    "lean": "lean/CakeML/Semantics/Proofs/TypeSound.lean:225",
+    "hol4": "hol4/cakeml/semantics/proofs/typeSoundScript.sml:1483",
+    "class": "V-P",
+    "explanation": "Lost polymorphism: in HOL4, `type_ctor_nsAll2_before_open` is polymorphic over 6 type variables (`'m`, `'n`, `'k`, `'tv`, `'ty`, `'ti`) for `path : 'm list`, `envC : ('m, 'n, num # 'k) namespace`, `tenvC : ('m, 'n, 'tv # 'ty list # 'ti) namespace`, and `ctMap : 'k |-> 'tv # 'ty list # 'ti`. Lean monomorphizes all 6 type variables by typing `m : ctMap`, `envC : env_ctor`, and `tenvC : tenv_ctor` (fixing `'m = modN`, `'n = conN`, `'k = stamp`, `'tv = List tvarN`, `'ty = t`, `'ti = type_ident`), so it cannot be instantiated at other module/identifier/map types.",
+    "repair": "theorem type_ctor_nsAll2_before_open {μ ν κ γ δ ε : Type} (m : fmap κ (γ × List δ × ε)) (envC : «namespace».«namespace» μ ν (Nat × κ)) (tenvC : «namespace».«namespace» μ ν (γ × List δ × ε)) (path : List μ) (openedT : «namespace».«namespace» μ ν (γ × List δ × ε)) :\n    let ctor (_ : «namespace».id μ ν) (rs : Nat × κ) (entry : γ × List δ × ε) : Prop :=\n      FLOOKUP m rs.2 = some entry ∧ entry.2.1.length = rs.1\n    nsAll2 ctor envC tenvC ∧ nsOpen path tenvC = some openedT →\n    ∃ openedE, nsOpen path envC = some openedE ∧ nsAll2 ctor openedE openedT := by sorry",
+    "confidence": 0.95,
+    "lean_check": null,
+    "hol4_check": null
+  },
+  {
+    "id": "F3",
+    "declaration": "typeSound.type_v_nsAll2_before_open",
+    "kind": "theorem",
+    "lean": "lean/CakeML/Semantics/Proofs/TypeSound.lean:229",
+    "hol4": "hol4/cakeml/semantics/proofs/typeSoundScript.sml:1508",
+    "class": "V-P",
+    "explanation": "Lost polymorphism: in HOL4, `type_v_nsAll2_before_open` leaves the module-name and value-name types of `envV`, `tenvV`, `openedT`, `openedE`, and `path` polymorphic (`'m` and `'n`: `envV : ('m, 'n, v) namespace`, `tenvV : ('m, 'n, num # t) namespace`, `path : 'm list`). Lean explicitly annotates `(envV : env_val) (tenvV : tenv_val)`, specializing `'m` to `modN` and `'n` to `varN`, even though `nsAll2` and `nsOpen` already support arbitrary `μ` and `ν`.",
+    "repair": "theorem type_v_nsAll2_before_open {μ ν : Type} (m : ctMap) (tenvS : tenv_store) (envV : «namespace».«namespace» μ ν v) (tenvV : «namespace».«namespace» μ ν (Nat × t)) (path : List μ) (openedT : «namespace».«namespace» μ ν (Nat × t)) :\n    nsAll2 (fun _ x (tvs, ty) => type_v m tenvS tvs x ty) envV tenvV ∧\n    nsOpen path tenvV = some openedT →\n    ∃ openedE, nsOpen path envV = some openedE ∧\n      nsAll2 (fun _ x (tvs, ty) => type_v m tenvS tvs x ty) openedE openedT := by sorry",
+    "confidence": 0.95,
+    "lean_check": null,
+    "hol4_check": null
+  },
+  {
+    "id": "F4",
+    "declaration": "typeSound.nsOpen_add_tenvE",
+    "kind": "theorem",
+    "lean": "lean/CakeML/Semantics/Proofs/TypeSound.lean:239",
+    "hol4": "hol4/cakeml/semantics/proofs/typeSoundScript.sml:1549",
+    "class": "V-P",
+    "explanation": "Lost polymorphism: in HOL4, `add_tenvE` is polymorphic in the module-name type `'a` (`('a, varN, num # t) namespace`), so `nsOpen_add_tenvE` holds for any type `'a`, `path : 'a list`, and `tenvV : ('a, varN, num # t) namespace`. Lean monomorphizes `'a` to `modN` (`path : List modN`, `tenvV : tenv_val`), making the statement a special case (compare `TypeSysProps.nsLookup_add_tenvE1`–`add_tenvE_bvl`, which preserve `{μ : Type}`).",
+    "repair": "theorem nsOpen_add_tenvE {μ : Type} (path : List μ) (tenvE : tenv_val_exp) (tenvV : «namespace».«namespace» μ varN (Nat × t)) :\n    nsOpen path («namespace».nsBindList («namespace».namespace_CASE (add_tenvE tenvE nsEmpty) (fun xs _ => xs)) tenvV) = nsOpen path tenvV := by sorry",
+    "confidence": 0.9,
+    "lean_check": null,
+    "hol4_check": null
+  },
+  {
+    "id": "F5",
+    "declaration": "typeSound.nsLookup_add_tenvE_mask_append",
+    "kind": "theorem",
+    "lean": "lean/CakeML/Semantics/Proofs/TypeSound.lean:249",
+    "hol4": "hol4/cakeml/semantics/proofs/typeSoundScript.sml:1573",
+    "class": "V-P",
+    "explanation": "Lost polymorphism: in HOL4, `add_tenvE` is polymorphic in the module-name type `'a`, so `nsLookup_add_tenvE_mask_append` holds for arbitrary `'a` with `base, opened : ('a, varN, num # t) namespace` and `id : ('a, varN) id`. Lean fixes `'a` to `modN` (`base opened : tenv_val`, `n : «namespace».id modN varN`), giving a monomorphic special case.",
+    "repair": "theorem nsLookup_add_tenvE_mask_append {μ : Type} (tenvE : tenv_val_exp) (base opened : «namespace».«namespace» μ varN (Nat × t)) (n : «namespace».id μ varN) :\n    nsLookup («namespace».nsBindList («namespace».namespace_CASE (add_tenvE (tveMask (fun n => (nsLookup opened (.Short n)).isSome) tenvE) nsEmpty) (fun xs _ => xs)) (nsAppend opened base)) n =\n    nsLookup (nsAppend opened («namespace».nsBindList («namespace».namespace_CASE (add_tenvE tenvE nsEmpty) (fun xs _ => xs)) base)) n := by sorry",
+    "confidence": 0.9,
+    "lean_check": null,
+    "hol4_check": null
+  },
+  {
+    "id": "F6",
+    "declaration": "typeSound.nsLookupMod_add_tenvE_none",
+    "kind": "theorem",
+    "lean": "lean/CakeML/Semantics/Proofs/TypeSound.lean:254",
+    "hol4": "hol4/cakeml/semantics/proofs/typeSoundScript.sml:1586",
+    "class": "V-P",
+    "explanation": "Lost polymorphism: in HOL4, `add_tenvE` is polymorphic in the module-name type `'a`, so `nsLookupMod_add_tenvE_none` holds for any type `'a`, `base : ('a, varN, num # t) namespace`, and `path : 'a list`. Lean monomorphizes `'a` to `modN` (`base : tenv_val`, `path : List modN`), making it a special case.",
+    "repair": "theorem nsLookupMod_add_tenvE_none {μ : Type} (tenvE : tenv_val_exp) (base : «namespace».«namespace» μ varN (Nat × t)) (path : List μ) :\n    nsLookupMod («namespace».nsBindList («namespace».namespace_CASE (add_tenvE tenvE nsEmpty) (fun xs _ => xs)) base) path = none ↔ nsLookupMod base path = none := by sorry",
+    "confidence": 0.9,
+    "lean_check": null,
+    "hol4_check": null
+  },
+  {
+    "id": "F7",
+    "declaration": "typeSound.nsAll2_add_tenvE_mask_append",
+    "kind": "theorem",
+    "lean": "lean/CakeML/Semantics/Proofs/TypeSound.lean:257",
+    "hol4": "hol4/cakeml/semantics/proofs/typeSoundScript.sml:1595",
+    "class": "V-P",
+    "explanation": "Lost polymorphism: in HOL4, `nsAll2_add_tenvE_mask_append` is polymorphic in both the module-name type `'m` and value type `'v` (`R : ('m, varN) id -> 'v -> num # t -> bool`, `env : ('m, varN, 'v) namespace`, `base, opened : ('m, varN, num # t) namespace`). Lean preserves `'v` as `α` but monomorphizes `'m` to `modN`, specializing the theorem.",
+    "repair": "theorem nsAll2_add_tenvE_mask_append {μ α : Type} (R : «namespace».id μ varN → α → (Nat × t) → Prop) (env : «namespace».«namespace» μ varN α) (tenvE : tenv_val_exp) (base opened : «namespace».«namespace» μ varN (Nat × t)) :\n    nsAll2 R env («namespace».nsBindList («namespace».namespace_CASE (add_tenvE (tveMask (fun n => (nsLookup opened (.Short n)).isSome) tenvE) nsEmpty) (fun xs _ => xs)) (nsAppend opened base)) ↔\n    nsAll2 R env (nsAppend opened («namespace».nsBindList («namespace».namespace_CASE (add_tenvE tenvE nsEmpty) (fun xs _ => xs)) base)) := by sorry",
+    "confidence": 0.9,
+    "lean_check": null,
+    "hol4_check": null
+  }
+]}

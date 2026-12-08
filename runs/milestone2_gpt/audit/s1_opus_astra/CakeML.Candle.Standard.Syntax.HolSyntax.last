@@ -1,0 +1,13 @@
+I compared every declaration in `lean/CakeML/Candle/Standard/Syntax/HolSyntax.lean` (84 in all) with `holSyntaxScript.sml` and `hol4/export/holSyntax.txt`, and found no fidelity violations. This is from reading only; nothing was compiled or run.
+
+The places most likely to hide a difference all check out as equivalent:
+- **`type_lt`:** HOL4 uses one `LEX`/`LLEX` rule, and Lean splits it into three constructors (`appName`, `appPrefix`, `appArg`). Together they unfold to exactly the same relation.
+- **`term_lt`:** the `LEX` conditions in HOL4 become the left/right constructors in Lean, which is the same thing.
+- **`term_remove` and `term_image`:** where HOL4 returns the original list `l` when nothing changed (its `ss' = ss` and `h' = h ∧ t' = t` branches), Lean rebuilds it as `s :: ss'` or `h :: t`. That is the same value.
+- **`VARIANT_PRIMES`:** HOL4 fixes it as the least `n` that works and proves such an `n` exists. Lean's `LEAST` therefore picks the same unique number.
+- **`dest_var`:** on anything that is not a `Var`, Lean returns an arbitrary but fixed value. This fills in HOL4's unspecified cases without proving anything new about them.
+- **`INST_CORE`:** Lean writes it with pattern matches where HOL4 uses `IS_CLASH`, `IS_RESULT` and `RESULT`, but every branch gives the same result. The `Var x' ty` / `Var x' ty'` environment entry also matches.
+- **`consts_of_upd` and `conexts_of_upd`:** they use `mlstring_sort`, which `HolSyntaxLib` defines as exactly HOL4's `MAP implode (STRING_SORT (MAP explode …))`.
+- **The rest:** `type_size` and `update_size` match the saved size equations. Every rule of `proves` and `updates` matches the saved rules.
+
+{"module": "CakeML.Candle.Standard.Syntax.HolSyntax", "checked": 84, "findings": []}

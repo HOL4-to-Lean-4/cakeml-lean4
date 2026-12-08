@@ -1,0 +1,12 @@
+Proved all **48 assigned theorems**. The full project build succeeded with `cd lean && lake build` (76 jobs).
+
+| Module | Proved | Depend on upstream `sorry` |
+|---|---:|---:|
+| `HolSyntaxLib.lean` | 37 | 0 |
+| `HolSoundness.lean` | 11 | 10 |
+
+Lean’s axiom report confirmed that `ASSUME_correct` is the soundness proof independent of upstream `sorry`. Per-theorem results and dependencies are recorded in `lean/PROGRESS.tsv`.
+
+No assigned theorems remain unproved. None were refuted or are suspected to be false.
+
+RUN COMPLETE

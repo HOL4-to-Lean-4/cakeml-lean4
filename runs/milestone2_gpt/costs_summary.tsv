@@ -1,0 +1,16 @@
+role	runs	input	cached	output	usd
+astra-translate-stage1	6	38571765	35353728	110558	44.31
+astra-translate-stage2	4	4688842	4310528	30526	5.97
+sol-translate-stage1	6	38349611	35045888	114080	11.25
+sol-translate-stage2	4	6718256	6314368	68566	2.12
+astra-audit-of-sol-stage1	2	1836969	1043968	23050	7.68
+astra-audit-of-sol	3	2324756	2053632	21150	3.84
+astra-repair1	1	434089	368256	2618	0.78
+astra-prove-raw	5	50718606	49968256	184419	33.37
+astra-prove-rep	4	56453810	55952768	172226	33.28
+opus-audit-astra-stage1	7	720669	535277	23758	2.07
+opus-audit-astra	7	2129930	1814701	45382	3.79
+opus-audit-sol-stage1	7	872805	720542	21021	1.78
+opus-audit-sol	7	2604978	2290511	32440	3.62
+opus-delta-audit-astra	1	99322	81322	1596	0.19
+ALL	64				154.06

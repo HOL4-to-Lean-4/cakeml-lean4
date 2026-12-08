@@ -1,0 +1,39 @@
+{
+ "summary": {
+  "modules": [
+   "CakeML.Semantics.CmlPtreeConversion",
+   "CakeML.Semantics.FpSem",
+   "CakeML.Semantics.PrimTypes",
+   "CakeML.Semantics.Proofs.NamespaceProps",
+   "CakeML.Semantics.Proofs.TypeSound",
+   "CakeML.Semantics.Proofs.TypeSoundInvariants",
+   "CakeML.Semantics.Tokens",
+   "CakeML.Semantics.TypeSystem"
+  ],
+  "internal_listed": 1,
+  "counted": {
+   "neon": 0,
+   "opus": 0
+  },
+  "union": 0,
+  "neon&opus": {
+   "both": 0,
+   "only_neon": 0,
+   "only_opus": 0,
+   "chapman_estimate": 0.0
+  }
+ },
+ "rows": [
+  {
+   "module": "CakeML.Semantics.Tokens",
+   "declaration": "path_CONS",
+   "found_by": [
+    "neon"
+   ],
+   "internal": true,
+   "class": {
+    "neon": "V-C"
+   }
+  }
+ ]
+}

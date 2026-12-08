@@ -1,0 +1,45 @@
+{
+ "module": "CakeML.Candle.Standard.Syntax.HolSyntaxExtra",
+ "checked": 33,
+ "findings": [
+  {
+   "id": "F3",
+   "declaration": "holSyntaxExtra.dbterm_CONS",
+   "kind": "definition",
+   "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntaxExtra.lean:35",
+   "hol4": "hol4/cakeml/candle/standard/syntax/holSyntaxExtraScript.sml:1829",
+   "class": "V-C",
+   "explanation": "Lean proves dbterm_CONS (INR (INL 0)) = dbBound 0. The HOL4 datatype package generates dbterm_CONS, but no statement in the export connects it to dbBound or any of the other four named constructors. Changing its value on that injection preserves the exported datatype, induction, case and size statements.",
+   "repair": "noncomputable opaque dbterm_CONS :\n    Sum (mlstring × type) (Sum Nat (Sum (mlstring × type)\n      (Sum (dbterm_t × dbterm_t) (type × dbterm_t)))) → dbterm_t",
+   "confidence": 0.99,
+   "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntaxExtra\nopen holSyntaxExtra\nexample : dbterm_CONS (.inr (.inl 0)) = dbBound 0 := rfl",
+   "hol4_check": null
+  },
+  {
+   "id": "F4",
+   "declaration": "holSyntaxExtra.fresh",
+   "kind": "definition",
+   "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntaxExtra.lean:143",
+   "hol4": "hol4/export/holSyntaxExtra.txt:826",
+   "class": "V-C",
+   "explanation": "At the empty set, Lean equates fresh EMPTY with the value at EMPTY of the Hilbert-selected function satisfying the freshness specification. HOL4 saves only that fresh returns a string outside each finite input. Holding Hilbert choice fixed, one can change fresh EMPTY to a different string and preserve that specification and fresh_union.",
+   "repair": "opaque fresh : set string → string\n\ntheorem fresh_def (s : set string) : FINITE s → fresh s ∉ s := by sorry",
+   "confidence": 1.0,
+   "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntaxExtra\nopen HOL holSyntaxExtra\nexample : fresh EMPTY = (SELECT (fun f : set string → string => ∀ s, FINITE s → f s ∉ s)) EMPTY := rfl",
+   "hol4_check": null
+  },
+  {
+   "id": "F5",
+   "declaration": "holSyntaxExtra.fresh_term",
+   "kind": "definition",
+   "lean": "lean/CakeML/Candle/Standard/Syntax/HolSyntaxExtra.lean:146",
+   "hol4": "hol4/export/holSyntaxExtra.txt:816",
+   "class": "V-C",
+   "explanation": "Lean identifies fresh_term with HOL.SELECT applied to its entire specification. In particular this determines fresh_term UNIV tm relative to that choice. The set of all mlstrings is infinite, so the FINITE premise of the saved HOL4 specification fails there. One can change the returned term at that input while keeping Hilbert choice and every saved requirement fixed.",
+   "repair": "opaque fresh_term : set mlstring → term → term\n\ntheorem fresh_term_def (s : set mlstring) (tm : term) :\n    FINITE s → welltyped tm →\n    welltyped (fresh_term s tm) ∧ ACONV tm (fresh_term s tm) ∧\n    ALL_DISTINCT (bv_names (fresh_term s tm)) ∧\n    DISJOINT (LIST_TO_SET (bv_names (fresh_term s tm))) s := by sorry",
+   "confidence": 1.0,
+   "lean_check": "import CakeML.Candle.Standard.Syntax.HolSyntaxExtra\nopen HOL holSyntax holSyntaxExtra mlstring\nexample (tm : term) : fresh_term UNIV tm =\n    (SELECT (fun f : set mlstring → term → term => ∀ s t, FINITE s → welltyped t →\n      welltyped (f s t) ∧ ACONV t (f s t) ∧ ALL_DISTINCT (bv_names (f s t)) ∧\n      DISJOINT (LIST_TO_SET (bv_names (f s t))) s)) UNIV tm := rfl",
+   "hol4_check": null
+  }
+ ]
+}

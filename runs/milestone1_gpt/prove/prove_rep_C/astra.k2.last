@@ -1,0 +1,8 @@
+Across the five assigned files, **275 theorems are recorded as proved and 2 are refuted**. This run added one refutation. The full project build passed.
+
+- `cmlPtreeConversion.ptree_Expr_def'` is the only remaining `sorry`. Its existing counterexample shows that applying two integer literals produces an AST without the outer location annotation required by the theorem. [Refutation](lean/CakeML/Proofs/Refuted.lean#L6)
+- `cmlPtreeConversion.ptree_Expr_pevaled` was previously counted as proved using `ptree_Expr_def'`. I proved its negation directly: its `nEapp` clause fails on the same input. [New refutation](lean/CakeML/Proofs/Refuted.lean#L26)
+
+Lean confirmed that both refutations are independent of `sorryAx`. No additional statement is suspected to be false.
+
+RUN COMPLETE

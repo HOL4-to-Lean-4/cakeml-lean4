@@ -1,0 +1,71 @@
+2026-12-08T09:03:28Z	holSemanticsExtra.is_std_interpretation_is_type	proved	no	Verified from definitions and completed lemmas
+2026-12-08T09:03:28Z	holSemanticsExtra.typesem_inhabited	proved	no	Verified from definitions and completed lemmas
+2026-12-08T09:03:28Z	holSemanticsExtra.typesem_Fun	proved	no	Verified from definitions and completed lemmas
+2026-12-08T09:03:28Z	holSemanticsExtra.typesem_Bool	proved	no	Verified from definitions and completed lemmas
+2026-12-08T09:03:28Z	holSemanticsExtra.typesem_TYPE_SUBST	proved	no	Verified from definitions and completed lemmas
+2026-12-08T09:03:28Z	holSemanticsExtra.typesem_tyvars	proved	yes	MEM_FOLDR_LIST_UNION
+2026-12-08T09:03:28Z	holSemanticsExtra.typesem_consts	proved	yes	subtype_Tyapp
+2026-12-08T09:03:28Z	holSemanticsExtra.termsem_typesem	proved	yes	SetSpec application and abstraction lemmas, instanceSpec, syntax typing lemmas
+2026-12-08T09:03:28Z	holSemanticsExtra.termsem_typesem_matchable	proved	yes	termsem_typesem
+2026-12-08T09:03:28Z	holSemanticsExtra.termsem_consts	proved	yes	subterm_Comb and subterm_Abs
+2026-12-08T09:03:28Z	holSemanticsExtra.termsem_Equal	proved	yes	instanceSpec
+2026-12-08T09:03:28Z	holSemanticsExtra.termsem_equation	proved	yes	termsem_typesem, termsem_Equal, term_ok_equation and SetSpec application lemmas
+2026-12-08T09:03:28Z	holSemanticsExtra.termsem_raconv	proved	yes	WELLTYPED_CLAUSES and RACONV_TYPE
+2026-12-08T09:03:28Z	holSemanticsExtra.termsem_aconv	proved	yes	termsem_raconv
+2026-12-08T09:03:28Z	holSemanticsExtra.termsem_frees	proved	no	Verified from definitions and completed lemmas
+2026-12-08T09:03:28Z	holSemanticsExtra.typesem_frees	proved	yes	typesem_tyvars
+2026-12-08T09:03:28Z	holSemanticsExtra.termsem_tyfrees	proved	yes	instanceSpec, tyvars_TYPE_SUBST and typing lemmas
+2026-12-08T09:03:28Z	holSemanticsExtra.termsem_simple_subst	proved	yes	simple_subst_has_type and WELLTYPED_LEMMA
+2026-12-08T09:03:28Z	holSemanticsExtra.termsem_VSUBST	proved	yes	fresh renaming, VSUBST typing and congruence, termsem_aconv and termsem_simple_subst
+2026-12-08T09:03:28Z	holSemanticsExtra.termsem_simple_inst	proved	yes	instanceSpec, TYPE_SUBST_compose and typing lemmas
+2026-12-08T09:03:28Z	holSemanticsExtra.termsem_INST	proved	yes	fresh renaming, INST typing and congruence, termsem_aconv and termsem_simple_inst
+2026-12-08T09:03:28Z	holSemanticsExtra.termsem_extend	proved	yes	instanceSpec
+2026-12-08T09:03:28Z	holSemanticsExtra.is_valuation_reduce	proved	yes	type_ok_extend
+2026-12-08T09:03:28Z	holSemanticsExtra.satisfies_extend	proved	yes	termsem_extend and is_valuation_reduce
+2026-12-08T09:03:28Z	holSemanticsExtra.equal_on_refl	proved	no	Verified from definitions and completed lemmas
+2026-12-08T09:03:28Z	holSemanticsExtra.equal_on_sym	proved	no	Verified from definitions and completed lemmas
+2026-12-08T09:03:28Z	holSemanticsExtra.equal_on_trans	proved	no	Verified from definitions and completed lemmas
+2026-12-08T09:03:28Z	holSemanticsExtra.equal_on_interprets	proved	no	Verified from definitions and completed lemmas
+2026-12-08T09:03:28Z	holSemanticsExtra.equal_on_reduce	proved	no	Verified from definitions and completed lemmas
+2026-12-08T09:03:28Z	holSemanticsExtra.typesem_sig	proved	no	Verified from definitions and completed lemmas
+2026-12-08T09:03:28Z	holSemanticsExtra.termsem_sig	proved	yes	instanceSpec, type_ok_TYPE_SUBST_imp and term_ok_type_ok
+2026-12-08T09:03:28Z	holSemanticsExtra.satisfies_sig	proved	yes	termsem_sig
+2026-12-08T09:03:28Z	holSemanticsExtra.term_valuation_exists	proved	no	Verified from definitions and completed lemmas
+2026-12-08T09:03:28Z	holSemanticsExtra.valuation_exists	proved	yes	setSpec.mem_one
+2026-12-08T09:03:28Z	holSemanticsExtra.extend_valuation_exists	proved	no	Verified from definitions and completed lemmas
+2026-12-08T09:03:28Z	holSemanticsExtra.is_type_valuation_UPDATE_LIST	proved	no	Verified from definitions and completed lemmas
+2026-12-08T09:03:28Z	holSemanticsExtra.identity_instance	proved	yes	instanceSpec and TYPE_SUBST_NIL
+2026-12-08T09:03:28Z	holSemanticsExtra.interprets_nil	proved	yes	setSpec.mem_one
+2026-12-08T09:03:28Z	holSemanticsExtra.interprets_one	proved	no	Verified from definitions and completed lemmas
+2026-12-08T09:03:28Z	holSemanticsExtra.is_type_assignment_reduce	proved	no	Verified from definitions and completed lemmas
+2026-12-08T09:03:28Z	holSemanticsExtra.is_term_assignment_reduce	proved	no	Verified from definitions and completed lemmas
+2026-12-08T09:03:28Z	holSemanticsExtra.is_interpretation_reduce	proved	no	Verified from definitions and completed lemmas
+2026-12-08T09:03:28Z	holSemanticsExtra.is_valuation_extend_sig	proved	no	Verified from definitions and completed lemmas
+2026-12-08T09:03:28Z	holSemanticsExtra.satisfies_reduce	proved	yes	termsem_extend, term_ok_welltyped and term_ok_VFREE_IN
+2026-12-08T09:03:28Z	holSemanticsExtra.models_reduce	proved	yes	satisfies_reduce
+2026-12-08T09:18:17Z	holSemanticsExtra.typesem_tyvars	proved	no	Revised proof; #print axioms confirms no unfinished dependencies
+2026-12-08T09:18:17Z	holSemanticsExtra.typesem_consts	proved	no	Revised proof; #print axioms confirms no unfinished dependencies
+2026-12-08T09:18:17Z	holSemanticsExtra.termsem_typesem	proved	yes	setSpec.apply_in_rng and setSpec.abstract_in_funspace
+2026-12-08T09:18:17Z	holSemanticsExtra.termsem_typesem_matchable	proved	yes	Transitive dependency through termsem_typesem
+2026-12-08T09:18:17Z	holSemanticsExtra.termsem_consts	proved	no	Revised proof; #print axioms confirms no unfinished dependencies
+2026-12-08T09:18:17Z	holSemanticsExtra.termsem_Equal	proved	no	Revised proof; #print axioms confirms no unfinished dependencies
+2026-12-08T09:18:17Z	holSemanticsExtra.termsem_equation	proved	yes	termsem_typesem, holSyntaxExtra.term_ok_equation and SetSpec application and Boolean membership lemmas
+2026-12-08T09:18:17Z	holSemanticsExtra.termsem_raconv	proved	no	Revised proof; #print axioms confirms no unfinished dependencies
+2026-12-08T09:18:17Z	holSemanticsExtra.termsem_aconv	proved	no	Revised proof; #print axioms confirms no unfinished dependencies
+2026-12-08T09:18:17Z	holSemanticsExtra.typesem_frees	proved	no	Revised proof; #print axioms confirms no unfinished dependencies
+2026-12-08T09:18:17Z	holSemanticsExtra.termsem_tyfrees	proved	no	Revised proof; #print axioms confirms no unfinished dependencies
+2026-12-08T09:18:17Z	holSemanticsExtra.termsem_simple_subst	proved	no	Revised proof; #print axioms confirms no unfinished dependencies
+2026-12-08T09:18:17Z	holSemanticsExtra.termsem_VSUBST	proved	yes	Imported fresh renaming, VSUBST preservation and alpha-congruence lemmas
+2026-12-08T09:18:17Z	holSemanticsExtra.termsem_simple_inst	proved	no	Revised proof; #print axioms confirms no unfinished dependencies
+2026-12-08T09:18:17Z	holSemanticsExtra.termsem_INST	proved	yes	Imported fresh renaming, INST preservation and alpha-congruence lemmas
+2026-12-08T09:18:17Z	holSemanticsExtra.termsem_extend	proved	no	Revised proof; #print axioms confirms no unfinished dependencies
+2026-12-08T09:18:17Z	holSemanticsExtra.is_valuation_reduce	proved	no	Revised proof; #print axioms confirms no unfinished dependencies
+2026-12-08T09:18:17Z	holSemanticsExtra.satisfies_extend	proved	no	Revised proof; #print axioms confirms no unfinished dependencies
+2026-12-08T09:18:17Z	holSemanticsExtra.termsem_sig	proved	no	Revised proof; #print axioms confirms no unfinished dependencies
+2026-12-08T09:18:17Z	holSemanticsExtra.satisfies_sig	proved	no	Revised proof; #print axioms confirms no unfinished dependencies
+2026-12-08T09:18:17Z	holSemanticsExtra.valuation_exists	proved	no	Revised proof; #print axioms confirms no unfinished dependencies
+2026-12-08T09:18:17Z	holSemanticsExtra.identity_instance	proved	no	Revised proof; #print axioms confirms no unfinished dependencies
+2026-12-08T09:18:17Z	holSemanticsExtra.interprets_nil	proved	no	Revised proof; #print axioms confirms no unfinished dependencies
+2026-12-08T09:18:17Z	holSemanticsExtra.satisfies_reduce	proved	no	Revised proof; #print axioms confirms no unfinished dependencies
+2026-12-08T09:18:17Z	holSemanticsExtra.models_reduce	proved	no	Revised proof; #print axioms confirms no unfinished dependencies
+2026-12-08T09:19:05Z	holSemanticsExtra.termsem_equation	proved	yes	Equation typing derived directly; remaining dependencies through termsem_typesem and SetSpec application and Boolean membership lemmas

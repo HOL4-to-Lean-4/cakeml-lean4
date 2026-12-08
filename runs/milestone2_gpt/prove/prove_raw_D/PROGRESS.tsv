@@ -1,0 +1,49 @@
+UTC	theorem	status	uses_sorry	note
+2026-12-08T08:55:14Z	holSyntaxLib.ALPHAVARS_REFL	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.ALPHAVARS_MEM	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.REV_ASSOCD_thm	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.REV_ASSOCD_ALOOKUP	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.PRIMED_INFINITE	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.REV_ASSOCD_FILTER	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.REV_ASSOCD_MEM	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.tyvar_inst_exists	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.NOT_IS_CLASH_IS_RESULT	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.RESULT_eq_suff	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.IS_CLASH_IMP	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.NOT_IS_CLASH_IMP	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.IS_RESULT_IMP	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.NOT_IS_RESULT_IMP_Clash	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.IS_RESULT_IMP_Result	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.NOT_IS_CLASH_IMP_Result	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.MEM_LIST_INSERT	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.MEM_LIST_UNION	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.MEM_FOLDR_LIST_UNION	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.LIST_UNION_NIL	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.set_LIST_UNION	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.LIST_UNION_NIL_2	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.LIST_UNION_same	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.LENGTH_INORDER_INSERT	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.ALL_DISTINCT_INORDER_INSERT	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.ALL_DISTINCT_FOLDR_INORDER_INSERT	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.MEM_FOLDR_INORDER_INSERT	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.PERM_STRING_SORT	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.LENGTH_STRING_SORT	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.MEM_STRING_SORT	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.ALL_DISTINCT_STRING_SORT	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.STRING_SORT_SORTED	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.STRING_SORT_EQ	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.ALL_DISTINCT_LIST_UNION	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.set_MAP_implode_STRING_SORT_MAP_explode	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.mlstring_sort_eq	proved	no	Built with Lake
+2026-12-08T08:55:14Z	holSyntaxLib.mlstring_sort_nil	proved	no	Built with Lake
+2026-12-08T09:03:28Z	holSoundness.binary_inference_rule	proved	yes	Uses imported unfinished lemmas (transitive dependency verified by Lean)
+2026-12-08T09:03:28Z	holSoundness.ABS_correct	proved	yes	Uses imported unfinished lemmas (transitive dependency verified by Lean)
+2026-12-08T09:03:28Z	holSoundness.ASSUME_correct	proved	no	Direct proof from entails and satisfies
+2026-12-08T09:03:28Z	holSoundness.BETA_correct	proved	yes	Uses imported unfinished lemmas (transitive dependency verified by Lean)
+2026-12-08T09:03:28Z	holSoundness.DEDUCT_ANTISYM_correct	proved	yes	Uses imported unfinished lemmas (transitive dependency verified by Lean)
+2026-12-08T09:03:28Z	holSoundness.EQ_MP_correct	proved	yes	Uses imported unfinished lemmas (transitive dependency verified by Lean)
+2026-12-08T09:03:28Z	holSoundness.INST_correct	proved	yes	Uses imported unfinished lemmas (transitive dependency verified by Lean)
+2026-12-08T09:03:28Z	holSoundness.INST_TYPE_correct	proved	yes	Uses imported unfinished lemmas (transitive dependency verified by Lean)
+2026-12-08T09:03:28Z	holSoundness.MK_COMB_correct	proved	yes	Uses imported unfinished lemmas (transitive dependency verified by Lean)
+2026-12-08T09:03:28Z	holSoundness.REFL_correct	proved	yes	Uses imported unfinished lemmas (transitive dependency verified by Lean)
+2026-12-08T09:03:28Z	holSoundness.proves_sound	proved	yes	Uses imported unfinished lemmas (transitive dependency verified by Lean)

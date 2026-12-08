@@ -1,0 +1,12 @@
+I found no fidelity violations in `CakeML.Semantics.FpSem`. I compared 30 declarations against `hol4/cakeml/semantics/fpSemScript.sml` and `hol4/export/fpSem.txt`:
+
+- **Datatypes:** the four datatypes have the same constructors in the same order.
+- **Rounding definitions:** `fix_NaN`, `fp_uop_comp`, `fp_bop_comp` and `fpfma` match HOL4. `fpfma` keeps HOL4's argument order (`v2 v3 v1`). All use round-ties-to-even, and `-1` in `BitVec 64` is the all-ones word, as in HOL4.
+- **Comparisons:** `fp_cmp` maps `Lt`/`Gt`/`Leq`/`Geq` correctly, and `fp_cmp_comp` matches HOL4.
+- **Polymorphism:** `fp_top_comp` keeps HOL4's type parameter `'a`.
+- **Number conversions:** the `num2…` functions give the values HOL4 saves for 0 to n−1. Above that they use opaque constants, so Lean cannot prove a value that HOL4 leaves open. `num2fp_top` returning `FP_Fma` everywhere is forced, because the type has only one value.
+- **Case and size functions:** the case functions and the size functions (always 0) also match.
+
+```json
+{"module": "CakeML.Semantics.FpSem", "checked": 30, "findings": []}
+```

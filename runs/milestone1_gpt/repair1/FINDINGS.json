@@ -1,0 +1,35 @@
+[
+ {
+  "id": "F1",
+  "declaration": "semanticPrimitives.sem_env.v_fupd",
+  "kind": "definition",
+  "lean": "lean/CakeML/Semantics/SemanticPrimitives.lean:942",
+  "hol4": "hol4/export/semanticPrimitives.txt:1631",
+  "class": "V-P",
+  "explanation": "HOL4 saves recordtype_sem_env_seldef_v_fupd_def with type_vars 'v 'w. Field v is the only field of sem_env that uses 'v, so in HOL4 the update can change the type: (('m,'n,'v) namespace -> ('m,'n,'w) namespace) -> 'v sem_env -> 'w sem_env. The Lean version takes f : namespace α → namespace α and returns sem_env α, so input and output must have the same type. This makes the Lean type more specific than HOL4's (lost polymorphism). For example, the HOL4 update of a bool sem_env with a num namespace has no Lean counterpart.",
+  "repair": "def sem_env.v_fupd {α β : Type} (f : («namespace».«namespace» modN varN α) → («namespace».«namespace» modN varN β)) (x : semanticPrimitives.sem_env α) : semanticPrimitives.sem_env β :=\n  ⟨f x.v, x.c⟩",
+  "source": "Opus audit, accepted by Neon"
+ },
+ {
+  "id": "F2",
+  "declaration": "semanticPrimitives.state.ffi_fupd",
+  "kind": "definition",
+  "lean": "lean/CakeML/Semantics/SemanticPrimitives.lean:897",
+  "hol4": "hol4/export/semanticPrimitives.txt:1570",
+  "class": "V-P",
+  "explanation": "HOL4 saves recordtype_state_seldef_ffi_fupd_def with type_vars 'ffi 'ffi0. Field ffi is the only field of state that mentions 'ffi, so in HOL4 the update can change the type: ('ffi ffi_state -> 'ffi0 ffi_state) -> 'ffi state -> 'ffi0 state. The Lean version requires f : ffi_state σ → ffi_state σ and returns state σ. This makes the Lean type more specific than HOL4's (lost polymorphism). For example, the HOL4 update of a unit state with a num ffi_state cannot be stated in Lean.",
+  "repair": "def state.ffi_fupd {σ τ : Type} (f : (ffi.ffi_state σ) → (ffi.ffi_state τ)) (x : semanticPrimitives.state σ) : semanticPrimitives.state τ :=\n  ⟨x.clock, x.refs, f x.ffi, x.next_type_stamp, x.next_exn_stamp, x.eval_state, x.ptr_eq_oracle, x.eval_oracle⟩",
+  "source": "Opus audit, accepted by Neon"
+ },
+ {
+  "id": "F3",
+  "declaration": "semantics.state.sem_st_fupd",
+  "kind": "definition",
+  "lean": "lean/CakeML/Semantics/Semantics.lean:133",
+  "hol4": "semantics$recordtype.state.seldef.sem_st_fupd (hol4/export)",
+  "class": "V-P",
+  "explanation": "Lost polymorphism (blocking structural scan TYVARS-LOST): HOL4's sem_st_fupd has 2 type variables; sem_st is the only field of semantics state that mentions 'ffi, so in HOL4 the update can change the type of the state, while the Lean definition takes f : state sigma -> state sigma (1 type binder).",
+  "repair": "Make the update type-changing, as HOL4's, like F1 and F2.",
+  "source": "deterministic scan (TYVARS-LOST), settled by script"
+ }
+]

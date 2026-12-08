@@ -1,0 +1,8 @@
+**0 newly proved.** The only two remaining `sorry` declarations in the five assigned files are both refuted. The full project build passed, and Lean separately checked both refutations.
+
+- `cmlPtreeConversion.ptree_Expr_def'` requires an outer `Lannot` for the application `0 0`, but the parser returns `App Opapp` without that annotation. [Refutation](<C:/Users/will/ws/lean/CakeML/Proofs/Refuted.lean:40>)
+- `cmlPtreeConversion.ptree_Expr_pevaled` makes the same claim in its `nEapp` clause, so `0 0` also refutes it. [Refutation](<C:/Users/will/ws/lean/CakeML/Proofs/Refuted.lean:48>)
+
+The brief requires refuted statements to retain their original `sorry`. No edits were needed, and no suspected false statements remain unresolved in this part.
+
+RUN COMPLETE

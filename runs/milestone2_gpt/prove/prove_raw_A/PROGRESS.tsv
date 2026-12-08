@@ -1,0 +1,321 @@
+2026-12-08T09:00:41Z	extends_ind	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	ALOOKUP_MAP_dest_var	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	TYPE_SUBST_NIL	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	TYPE_SUBST_Bool	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	is_instance_refl	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	swap_ff	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	ff_def	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	WELLTYPED_LEMMA	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	WELLTYPED	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	WELLTYPED_CLAUSES	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	RACONV	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	RACONV_REFL	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	ACONV_REFL	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	ACONV_TRANS	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	ACONV_SYM	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	ALPHAVARS_TYPE	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	ACONV_TYPE	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	subtype_Tyvar	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	subtype_Tyapp	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	subtype_type_ok	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	subterm_Var	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	subterm_Const	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	subterm_Comb	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	subterm_Abs	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	subterm_welltyped_helper	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	subterm_welltyped	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	type_cmp_refl	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	term_cmp_refl	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	StrongLinearOrder_type_lt	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	StrongLinearOrder_term_lt	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	StrongLinearOrder_irreflexive	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	irreflexive_mlstring_lt	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	LLEX_irreflexive	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	irreflexive_LLEX_type_lt	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	type_cmp_ind	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	term_cmp_ind	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	ALPHAVARS_ordav	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	ordav_ALPHAVARS	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	ALPHAVARS_eq_ordav	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	RACONV_eq_orda	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	ACONV_eq_orda	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	undo_zip_map_fst	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	transitive_alpha_lt	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	alpha_lt_not_refl	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	VFREE_IN_subterm	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	hypset_ok_nil	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	hypset_ok_sing	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	term_union_idem	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	term_union_thm	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	EVERY_term_union	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	term_union_sing_lt	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	term_remove_nil	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	EVERY_term_remove	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	term_image_nil	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	VSUBST_WELLTYPED	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	VSUBST_NIL	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	INST_CORE_NIL_IS_RESULT	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	INST_HAS_TYPE	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	INST_WELLTYPED	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	INST_nil	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	welltyped_equation	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	typeof_equation	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	vfree_in_equation	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	equation_intro	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	term_ok_welltyped	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	term_ok_INST	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	term_ok_aconv	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	term_ok_VFREE_IN	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	bind_not_free	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	dbVSUBST_frees	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	dbVSUBST_nil	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	INST_dbINST	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	bind_list_aux_clauses	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	dbterm_db	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	ACONV_VSUBST	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	ACONV_INST	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	INST_simple_inst	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	rename_bvars_ACONV	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	rename_bvars_has_type	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	rename_bvars_welltyped	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	vfree_in_thm	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	MEM_union	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	EXISTS_union	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	proves_theory_ok	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	theory_ok_sig	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	deductAntisym_equation	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	eqMp_equation	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	refl_equation	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	appThm_equation	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	proves_ACONV	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	extends_trans	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	extends_ALL_DISTINCT	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	init_ALL_DISTINCT	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	updates_upd_ALL_DISTINCT	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	type_ok_extend	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	term_ok_extend	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	is_std_sig_extend	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	extends_theory_ok	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	FLOOKUP_tysof_extends	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	FLOOKUP_tmsof_extends	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	updates_proves	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	extends_proves	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	type_ok_types_in	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	VFREE_IN_types_in	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	arities_match_length	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	arities_match_nil	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	arities_match_Tyvar	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	arities_match_append	proved	no	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:00:41Z	match_type_SOME	proved	yes	Lean checked; transitive axiom dependencies audited.
+2026-12-08T09:10:15Z	TYPE_SUBST_compose	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	RACONV_SYM	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	RACONV_TYPE	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	term_lt_thm	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	ordav_FILTER	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	antisymmetric_alpha_lt	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	alpha_lt_trans_ACONV	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	hypset_ok_cons	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	hypset_ok_ALL_DISTINCT	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	MEM_term_union_imp	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	term_union_insert	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	term_union_replace	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	MEM_term_union_first	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	hypset_ok_term_remove	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	MEM_term_remove	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	term_remove_exists	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	hypset_ok_term_image	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	MEM_term_image_imp	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	tvars_ALL_DISTINCT	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	tyvars_ALL_DISTINCT	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	mlstring_sort_SET_TO_LIST_set_tvars	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	EQUATION_HAS_TYPE_BOOL	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	simple_inst_has_type	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	dbVFREE_IN_bind	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	dbVFREE_IN_dbVSUBST	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	MAP_db_FILTER_neq	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	REV_ASSOCD_MAP_db	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	VSUBST_thm	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	MEM_frees_EQ	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	Var_subterm_types_in	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	Const_subterm_types_in	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:10:15Z	alpha_lt_not_refl	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	TotOrd_type_cmp	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	TotOrd_term_cmp	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	ordav_sym	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	RACONV_orda	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	orda_RACONV	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	type_ok_TYPE_SUBST	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	type_ok_TYPE_SUBST_imp	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	TYPE_SUBST_tyvars	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	tyvars_TYPE_SUBST	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	tyvars_typeof_subset_tvars	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	simple_subst_has_type	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	FINITE_MEM_Var	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	FINITE_VFREE_IN_2	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	FINITE_VFREE_IN	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	FINITE_VFREE_IN_list	proved	yes	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	fresh_union	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	fresh_names_exist	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	variant_vsubst_thm	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	updates_DISJOINT	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	updates_upd_DISJOINT	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	FLOOKUP_tysof_updates	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	FLOOKUP_tmsof_updates	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	is_std_sig_extends	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	term_ok_updates	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	extends_sub	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:23:51Z	updates_ALL_DISTINCT	proved	no	Verified compiled proof and audited dependencies.
+2026-12-08T09:27:49Z	RACONV_REFL	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	ACONV_REFL	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	RACONV_TRANS	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	ACONV_TRANS	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	ACONV_SYM	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	ACONV_TYPE	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	type_lt_thm	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	irreflexive_type_lt	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	trichotomous_type_lt	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	transitive_type_lt	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	StrongLinearOrder_type_lt	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	TotOrd_type_cmp	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	irreflexive_term_lt	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	trichotomous_term_lt	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	transitive_term_lt	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	StrongLinearOrder_term_lt	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	TotOrd_term_cmp	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	irreflexive_LLEX_type_lt	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	type_cmp_thm	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	term_cmp_thm	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	orda_RACONV	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	RACONV_eq_orda	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	ACONV_eq_orda	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	ordav_sym	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	orda_sym	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	antisymmetric_alpha_lt	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	orda_thm	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	VFREE_IN_RACONV	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	hypset_ok_append	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	hypset_ok_el_less	proved	yes	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	term_union_idem	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	hypset_ok_term_union	proved	yes	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	EVERY_term_union	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	MEM_term_union	proved	yes	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	term_union_insert	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	term_union_replace	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	term_union_insert_mem	proved	yes	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	term_union_insert_remove	proved	yes	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	MEM_term_remove_imp	proved	yes	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	term_remove_exists	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	MEM_term_image	proved	yes	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	VSUBST_HAS_TYPE	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	VSUBST_WELLTYPED	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	INST_CORE_NIL	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	INST_nil	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	tyvars_Tyapp_MAP_Tyvar	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	term_ok_type_ok	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	term_ok_clauses	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	term_ok_VSUBST	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	term_ok_raconv	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	term_ok_aconv	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	bind_dbVSUBST	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	bind_dbVSUBST_cons	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	dbINST_bind	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	dbterm_bind	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	dbterm_db	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	VSUBST_simple_subst	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	FST_rename_bvars	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	bv_names_rename_bvars	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	VSUBST_thm	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	variant_inst_thm	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	INST_CORE_Abs_thm	proved	yes	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	proves_concl_ACONV	proved	yes	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	sym_equation	proved	yes	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	sym	proved	yes	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	trans	proved	yes	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	proveHyp	proved	yes	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	extends_ALL_DISTINCT	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	init_theory_ok	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	ConstDef_updates	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	FLOOKUP_tysof_extends	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	FLOOKUP_tmsof_extends	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:27:49Z	type_ok_arities_match	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	TYPE_SUBST_tyvars	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	ordav_lx_trans	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	orda_lx_trans	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	transitive_alpha_lt	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	alpha_lt_trans_ACONV	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	hypset_ok_cons	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	hypset_ok_ALL_DISTINCT	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	hypset_ok_el_less	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	hypset_ok_term_union	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	MEM_term_union	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	MEM_term_union_first	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	term_union_insert_mem	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	term_union_insert_remove	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	MEM_term_remove_imp	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	hypset_ok_term_remove	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	EVERY_term_remove	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	MEM_term_remove	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	hypset_ok_term_image	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	MEM_term_image	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	tyvars_ALL_DISTINCT	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	tvars_ALL_DISTINCT	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	tyvars_TYPE_SUBST	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	tyvars_typeof_subset_tvars	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	STRING_SORT_SET_TO_LIST_set_tvars	proved	yes	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	type_ok_TYPE_SUBST_imp	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	dbterm_RACONV	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	RACONV_dbterm	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	FINITE_VFREE_IN	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	FINITE_VFREE_IN_2	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:33:44Z	FINITE_VFREE_IN_list	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:37:45Z	proves_term_ok	proved	yes	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:37:45Z	addAssum	proved	yes	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:37:45Z	trans_equation	proved	yes	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:37:45Z	update_extension	proved	yes	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:37:45Z	subterm_typeof_types_in	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:52:25Z	term_ok_INST_CORE	proved	yes	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:52:25Z	VSUBST_dbVSUBST	proved	yes	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:52:25Z	INST_CORE_simple_inst	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:52:25Z	INST_simple_inst	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:52:25Z	rename_bvars_RACONV	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:52:25Z	rename_bvars_ACONV	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:52:25Z	proves_ACONV_lemma	proved	yes	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:52:25Z	updates_theory_ok	proved	yes	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:52:25Z	tymatch_SOME	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:52:25Z	match_type_SOME	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:58:06Z	INST_CORE_HAS_TYPE	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:58:06Z	INST_CORE_NIL_IS_RESULT	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:58:06Z	INST_HAS_TYPE	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:58:06Z	INST_WELLTYPED	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:58:06Z	term_ok_INST_CORE	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:58:06Z	term_ok_INST	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:58:06Z	VSUBST_dbVSUBST	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:58:06Z	INST_CORE_dbINST	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:58:06Z	INST_dbINST	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:58:06Z	ACONV_VSUBST	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:58:06Z	ACONV_INST	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:58:06Z	proves_term_ok	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:58:06Z	addAssum	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:58:06Z	proves_concl_ACONV	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:58:06Z	proves_ACONV_lemma	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:58:06Z	proves_ACONV	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:58:06Z	sym_equation	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:58:06Z	sym	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:58:06Z	trans_equation	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:58:06Z	trans	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T09:58:06Z	proveHyp	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T10:01:05Z	STRING_SORT_SET_TO_LIST_set_tvars	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T10:01:05Z	mlstring_sort_SET_TO_LIST_set_tvars	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T10:01:05Z	INST_CORE_Abs_thm	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T10:01:05Z	updates_theory_ok	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T10:01:05Z	extends_theory_ok	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T10:01:05Z	update_extension	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T10:01:05Z	updates_proves	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T10:01:05Z	extends_proves	proved	no	Verified compiled proof and audited transitive dependencies.
+2026-12-08T10:01:33Z	VFREE_IN_ACONV	refuted	no	A variable and a constant fail ACONV, and the variable is absent from the constant.
+2026-12-08T10:01:33Z	hypset_ok_eq	refuted	no	The duplicate list [v,v] fails hypset_ok and has a different underlying set from [].
+2026-12-08T10:01:33Z	VFREE_IN_VSUBST	refuted	no	An ill-typed constant self-application has no free variable, even with empty substitution.
+2026-12-08T10:01:33Z	term_ok_equation	refuted	no	The empty signature fails is_std_sig and cannot type-check the chosen constant.
+2026-12-08T10:01:33Z	dbVFREE_IN_VFREE_IN	refuted	no	An ill-typed constant self-application has no free occurrence of the chosen variable.
+2026-12-08T10:01:33Z	dbterm_ACONV	refuted	no	An ill-typed application and a constant have different dbterm representations.
+2026-12-08T10:01:33Z	ACONV_db	refuted	no	An ill-typed application and a constant have different db representations.

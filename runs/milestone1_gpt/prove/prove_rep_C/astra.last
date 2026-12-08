@@ -1,0 +1,18 @@
+Proved **269 of 277** assigned theorems. The full project build succeeded with `cd lean && lake build`.
+
+The dependency audit found **197 proofs free of `sorryAx`** and **72 that depend on an existing `sorry`**, directly or transitively. The per-theorem results are recorded in [PROGRESS.tsv](/C:/Users/adam/ws/lean/PROGRESS.tsv).
+
+| Unproved theorem | Remaining proof obligation |
+|---|---|
+| `cmlPtreeConversion.ptree_Pattern_pevaled` | Derive the node equations for the nested recursive pattern parser. |
+| `cmlPtreeConversion.ptree_Expr_def'` | Establish the joint equations for the mutually recursive expression and declaration parsers. |
+| `evaluateProps.is_clock_io_mono_evaluate` | Compose the primitive clock and I/O laws across all evaluator branches. |
+| `evaluateProps.evaluate_set_next_stamps` | Show that equal initial and final stamps force equality at the intermediate recursive calls. |
+| `evaluateProps.evaluate_ffi_intro` | Propagate unchanged FFI state and the FFI-error exclusion through recursive calls. |
+| `evaluateProps.eval_no_eval_simulation` | Replay recursive calls with a replacement eval state when the original outcome excludes a type error. |
+| `evaluateProps.eval_no_eval_oracle` | Complete the thunk and dynamic-evaluation cases with a replacement eval oracle. |
+| `evaluateProps.evaluate_history_irrelevance` | Compose the event suffixes from successive recursive calls. History replacement for a single primitive FFI operation is proved. |
+
+No theorem was refuted, and I found no specific statement I suspect is false.
+
+RUN COMPLETE

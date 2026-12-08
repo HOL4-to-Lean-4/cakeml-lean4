@@ -1,0 +1,80 @@
+{"module": "CakeML.Semantics.TypeSystem", "checked": 96, "findings": [
+  {
+    "id": "F1",
+    "declaration": "typeSystem.build_ctor_tenv",
+    "kind": "definition",
+    "lean": "lean/CakeML/Semantics/TypeSystem.lean:319",
+    "hol4": "hol4/export/typeSystem.txt:1425",
+    "class": "V-P",
+    "explanation": "In HOL4 (`build_ctor_tenv_def`), `build_ctor_tenv` has five type variables (`'a`..`'e`): `tenv_abbrev -> ('b # 'c # ('d # ast_t list) list) list -> 'e list -> ('a, 'd, 'b # t list # 'e) namespace`. In Lean it is monomorphized to `tenv_abbrev → type_def → List Nat → tenv_ctor`, specializing all five type parameters to `modN`, `List tvarN`, `typeN`, `conN`, and `Nat` (lost polymorphism).",
+    "repair": "noncomputable def build_ctor_tenv {μ α β γ δ : Type} (env : tenv_abbrev) :\n    List (α × β × List (γ × List ast_t)) → List δ → «namespace».«namespace» μ γ (α × List t × δ)\n  | (tvs, _, cs) :: ds, i :: is =>\n    nsAppend (build_ctor_tenv env ds is)\n      (alist_to_ns ((cs.map fun (c, ts) => (c, tvs, ts.map (type_name_subst env), i)).reverse))\n  | _, _ => alist_to_ns []",
+    "confidence": 0.99,
+    "lean_check": "import CakeML.Semantics.TypeSystem\n\nnoncomputable def check_build_ctor_tenv_mono :\n    typeSystem.tenv_abbrev → ast.type_def → List Nat → typeSystem.tenv_ctor :=\n  @typeSystem.build_ctor_tenv\n",
+    "hol4_check": "build_ctor_tenv (nsEmpty : tenv_abbrev) [((1 : num), (T : bool), [((2 : num), ([] : ast_t list))])] [(F : bool)] = (alist_to_ns [((2 : num), ((1 : num), ([] : t list), (F : bool)))] : (unit, num, num # t list # bool) namespace)"
+  },
+  {
+    "id": "F2",
+    "declaration": "typeSystem.t_CONS",
+    "kind": "definition",
+    "lean": "lean/CakeML/Semantics/TypeSystem.lean:557",
+    "hol4": "hol4/cakeml/semantics/typeSystemScript.sml:13",
+    "class": "V-C",
+    "explanation": "`typeSystem$t_CONS` is in the mapped vocabulary (`NAMES.tsv`), but `hol4/export/typeSystem.txt` saves no theorem constraining `t_CONS` (its relation to `Tvar`/`Tvar_db`/`Tapp` is an unsaved kernel definition). Lean defines `t_CONS` transparently, proving specific equations such as `typeSystem.t_CONS (Sum.inr (Sum.inl 0)) = typeSystem.t.Tvar_db 0` that HOL4's saved theorems leave open.",
+    "repair": "noncomputable opaque t_CONS : tRep → typeSystem.t := fun _ => bool.ARB",
+    "confidence": 0.95,
+    "lean_check": "import CakeML.Semantics.TypeSystem\n\ntheorem check_t_CONS :\n    typeSystem.t_CONS (Sum.inr (Sum.inl 0)) = typeSystem.t.Tvar_db 0 := rfl\n",
+    "hol4_check": null
+  },
+  {
+    "id": "F3",
+    "declaration": "typeSystem.tenv_val_exp_CONS",
+    "kind": "definition",
+    "lean": "lean/CakeML/Semantics/TypeSystem.lean:549",
+    "hol4": "hol4/cakeml/semantics/typeSystemScript.sml:227",
+    "class": "V-C",
+    "explanation": "`typeSystem$tenv_val_exp_CONS` is in the mapped vocabulary (`NAMES.tsv`), but `hol4/export/typeSystem.txt` saves no theorem constraining `tenv_val_exp_CONS` (its relation to `Empty`/`Bind_tvar`/`Bind_name` is an unsaved kernel definition). Lean defines `tenv_val_exp_CONS` transparently, proving specific equations such as `typeSystem.tenv_val_exp_CONS (Sum.inl ()) = typeSystem.tenv_val_exp.Empty` that HOL4's saved theorems leave open.",
+    "repair": "noncomputable opaque tenv_val_exp_CONS : tenv_val_expRep → typeSystem.tenv_val_exp := fun _ => bool.ARB",
+    "confidence": 0.95,
+    "lean_check": "import CakeML.Semantics.TypeSystem\n\ntheorem check_tenv_val_exp_CONS :\n    typeSystem.tenv_val_exp_CONS (Sum.inl ()) = typeSystem.tenv_val_exp.Empty := rfl\n",
+    "hol4_check": null
+  },
+  {
+    "id": "F4",
+    "declaration": "typeSystem.type_env_CONS",
+    "kind": "definition",
+    "lean": "lean/CakeML/Semantics/TypeSystem.lean:538",
+    "hol4": "hol4/export/typeSystem.txt:456",
+    "class": "V-C",
+    "explanation": "In `hol4/export/typeSystem.txt`, `type_env_CONS` is constrained only by `type_env_CONS_def` (`type_env_CONS = type_env_ABS`) and `type_env_ABSREP` (bijection with `type_env_REP`); no saved theorem relates `type_env_CONS` to the constructor `recordtype.type_env`. Lean defines `type_env_CONS` transparently as `type_env.mk`, proving `type_env_CONS (nsEmpty, nsEmpty, nsEmpty) = type_env.mk nsEmpty nsEmpty nsEmpty`, which HOL4's saved theorems leave open.",
+    "repair": "private theorem type_env_bij_exists :\n    ∃ p : (type_envRep → typeSystem.type_env) × (typeSystem.type_env → type_envRep),\n      (∀ a, p.1 (p.2 a) = a) ∧ (∀ r, p.2 (p.1 r) = r) :=\n  ⟨(fun (x0, x1, x2) => .mk x0 x1 x2, fun (.mk x0 x1 x2) => (x0, x1, x2)),\n    fun ⟨_, _, _⟩ => rfl, fun ⟨_, _, _⟩ => rfl⟩\n\nnoncomputable def type_env_ABS : type_envRep → typeSystem.type_env :=\n  (Classical.choose type_env_bij_exists).1\n\nnoncomputable abbrev type_env_CONS : type_envRep → typeSystem.type_env := type_env_ABS",
+    "confidence": 0.95,
+    "lean_check": "import CakeML.Semantics.TypeSystem\n\ntheorem check_type_env_CONS :\n    typeSystem.type_env_CONS («namespace».nsEmpty, «namespace».nsEmpty, «namespace».nsEmpty) =\n      typeSystem.type_env.mk «namespace».nsEmpty «namespace».nsEmpty «namespace».nsEmpty := rfl\n",
+    "hol4_check": null
+  },
+  {
+    "id": "F5",
+    "declaration": "typeSystem.type_env_ABS",
+    "kind": "definition",
+    "lean": "lean/CakeML/Semantics/TypeSystem.lean:541",
+    "hol4": "hol4/export/typeSystem.txt:485",
+    "class": "V-C",
+    "explanation": "In `hol4/export/typeSystem.txt`, `type_env_ABS` is constrained only by `type_env_ABSREP` (inverse bijection with `type_env_REP`) and `type_env_CONS_def`; no saved theorem connects `type_env_ABS` to `recordtype.type_env`. Because Lean defines `type_env_ABS` as an `abbrev` for transparent `type_env_CONS`, Lean proves `type_env_ABS (nsEmpty, nsEmpty, nsEmpty) = type_env.mk nsEmpty nsEmpty nsEmpty`, which HOL4's saved theorems leave open.",
+    "repair": "noncomputable def type_env_ABS : type_envRep → typeSystem.type_env :=\n  (Classical.choose type_env_bij_exists).1",
+    "confidence": 0.95,
+    "lean_check": "import CakeML.Semantics.TypeSystem\n\ntheorem check_type_env_ABS :\n    typeSystem.type_env_ABS («namespace».nsEmpty, «namespace».nsEmpty, «namespace».nsEmpty) =\n      typeSystem.type_env.mk «namespace».nsEmpty «namespace».nsEmpty «namespace».nsEmpty := rfl\n",
+    "hol4_check": null
+  },
+  {
+    "id": "F6",
+    "declaration": "typeSystem.type_env_REP",
+    "kind": "definition",
+    "lean": "lean/CakeML/Semantics/TypeSystem.lean:543",
+    "hol4": "hol4/export/typeSystem.txt:485",
+    "class": "V-C",
+    "explanation": "In `hol4/export/typeSystem.txt`, `type_env_REP` is constrained only by `type_env_ABSREP` (inverse bijection with `type_env_ABS`); no saved theorem connects `type_env_REP` to `recordtype.type_env` or its field accessors. Lean defines `type_env_REP` transparently by matching `type_env.mk`, proving `type_env_REP (type_env.mk nsEmpty nsEmpty nsEmpty) = (nsEmpty, nsEmpty, nsEmpty)`, which HOL4's saved theorems leave open.",
+    "repair": "noncomputable def type_env_REP : typeSystem.type_env → type_envRep :=\n  (Classical.choose type_env_bij_exists).2",
+    "confidence": 0.95,
+    "lean_check": "import CakeML.Semantics.TypeSystem\n\ntheorem check_type_env_REP :\n    typeSystem.type_env_REP\n        (typeSystem.type_env.mk «namespace».nsEmpty «namespace».nsEmpty «namespace».nsEmpty) =\n      («namespace».nsEmpty, «namespace».nsEmpty, «namespace».nsEmpty) := rfl\n",
+    "hol4_check": null
+  }
+]}

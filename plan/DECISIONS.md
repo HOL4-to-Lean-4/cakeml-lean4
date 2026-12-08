@@ -369,3 +369,16 @@ P12. **Milestones run in dependency waves, not strictly one after another** (orc
     passes; the prover starts only after that.
     *Why:* the rule is that provers never see HOL4 proof text; when the check flags text, removing it keeps the rule without
     judging whether the match is real. It touches comments only, so no statement or definition changes.
+39. **Flagged proofs in the M1 fix-prover workspace are reset to `sorry` and re-proved.** The workspace for the 3 statements
+    changed by repair round 2 starts from the merged proofs of the repaired translation. The preflight flags 3 code lines
+    there, all in Astra's own earlier proofs: a `simp only [...]` list in `typeSound.nsAll2_add_tenvE_mask_append` and the
+    `rw [...]` line of `misc.DISTINCT_FUPDATE_LIST_UNION` (DECISIONS 37). `strip_flagged.py` does not touch code, so the two
+    proof bodies are replaced by `sorry`, their files are added to the part, and Astra proves them again with the 3 new
+    statements. The preflight then passes with 0 findings.
+    *Why:* skipping the preflight would weaken the check that provers never see HOL4 proof text; removing the two proofs
+    keeps the check blocking and costs only a re-proof. No statement or definition changes (`check_proved.py` verifies it).
+40. **P5 delta audits of the GPT-arm repairs.** Opus audits only the declarations each repair round changed
+    (`mk_audit_units.py --changed-since`): M1 round 1 (3 declarations in 2 modules), M1 round 2 (3 in 2), M2 round 1
+    (7 in 1). All three audits report 0 findings.
+    *Why:* P5 asks for a re-audit of every repair; auditing only the changed declarations keeps the scope to what the
+    repair could have broken.

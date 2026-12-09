@@ -62,6 +62,11 @@ def main():
     stm = [p for p in (a.statements or modules.statements_files()) if os.path.exists(p)]
     if stm:
         exempt = {os.path.join("hol4_statements", t + ".txt"): x for t, x in hol4proof.render_statements(stm).items()}
+        # 9 Dec 2026 (author, DECISIONS 47): the statements and definitions HOL4 saves are not proof text either, even where a
+        # proof repeats them (e.g. a datatype's generated size definition).
+        for x in exempt.values():
+            n = hol4proof.N(x)
+            ix.windows -= {n[i:i + hol4proof.WINDOW_LEN] for i in range(0, max(0, len(n) - hol4proof.WINDOW_LEN + 1))}
     bad = []
     nfiles = 0
     for root, dirs, files in os.walk(ws):

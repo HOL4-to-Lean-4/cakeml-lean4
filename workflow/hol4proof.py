@@ -28,6 +28,7 @@ class Index:
     def __init__(self):
         self.lines = set()      # normalised proof lines (>= MIN_LINE chars)
         self.windows = set()    # WINDOW_LEN-char windows of normalised proof regions (CakeML scripts only)
+        self.stmt_windows = set()  # windows of the same scripts' text outside proof regions (statements, definitions)
         self.nscripts = 0
         self.nregions = 0
 
@@ -40,6 +41,18 @@ class Index:
             if windows:
                 n = N(r)
                 self.windows |= {n[i:i + WINDOW_LEN] for i in range(0, max(0, len(n) - WINDOW_LEN + 1))}
+        if windows:
+            # Added 9 Dec 2026 (author, DECISIONS 47): text that a script also has outside its proofs (a theorem statement,
+            # a definition) is not proof text; a proof that repeats a statement must not make the statement a leak.
+            rest = t
+            for r in regions(t):
+                if r:
+                    rest = rest.replace(r, "\n")
+            n = N(rest)
+            self.stmt_windows |= {n[i:i + WINDOW_LEN] for i in range(0, max(0, len(n) - WINDOW_LEN + 1))}
+
+    def finish(self):
+        self.windows -= self.stmt_windows
 
 
 # Vocabulary that only HOL4 proofs use (Lean has no `fs[`, `_tac`, `Cases_on`, ...). `simp[`/`rw[` alone are
@@ -157,6 +170,33 @@ def check_text_lines(lines, index, use_voc=True):
     return sorted((ln, r, sn) for ln, (r, sn) in found.items())
 
 
+DECL_RE = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|partial|unsafe|nonrec|scoped)\s+)*"
+                     r"(theorem|lemma|example|def|abbrev|instance|inductive|structure|class|opaque|axiom|namespace|end|section|"
+                     r"open|variable|set_option|attribute|mutual|macro|syntax|notation|infix|infixl|infixr|prefix|postfix|"
+                     r"import|deriving)\b")
+
+
+def proof_lines(code):
+    """Line numbers (1-based) of Lean code that lies in a proof: from the first `:=` of a theorem/lemma/example (its
+    statement ends there) to the next top-level declaration, and from `termination_by`/`decreasing_by` of any
+    declaration to the next one, and every line with a string literal of 20 or more characters. Everything else is a statement, a definition or a command."""
+    res, inproof, kind, n = set(), False, None, 0
+    for ln, line in enumerate(code.split("\n"), 1):
+        m = DECL_RE.match(line) if not line.startswith((" ", "\t")) or kind is None else None
+        if m:
+            kind, inproof = m.group(1), False
+        if kind in ("theorem", "lemma", "example") and not inproof and ":=" in line:
+            inproof = True
+            if line.split(":=", 1)[1].strip():
+                res.add(ln)
+            continue
+        if re.search(r"\b(termination_by|decreasing_by)\b", line):
+            inproof = True
+        if inproof or re.search(r'"[^"]{20,}', line):   # a long string literal is never statement text: always checked
+            res.add(ln)
+    return res
+
+
 def check_file(path, index):
     """Findings for one text file: [(line, reason, snippet)]. Binary files return []."""
     try:
@@ -171,8 +211,12 @@ def check_file(path, index):
         out = check_text_lines(com, index)
         # code: only re-flowed/long HOL4 proof text (WINDOW) counts; Lean tactics look like HOL4 ones.
         code_lines = list(enumerate(code.split("\n"), 1))
+        proof = proof_lines(code)
         for ln, sn in _windows_hit(code_lines, index).items():
-            out.append((ln, "WINDOW-IN-CODE", sn))
+            # 9 Dec 2026 (author, DECISIONS 47): a theorem statement or a definition is what the prover must see;
+            # only text inside a proof (after `:=` of a theorem, or `termination_by`/`decreasing_by`) can be a leak.
+            if ln in proof:
+                out.append((ln, "WINDOW-IN-CODE", sn))
         return sorted(out)
     return check_text_lines(list(enumerate(t.split("\n"), 1)), index)
 
@@ -189,10 +233,12 @@ def build_index(cakeml_dir, theories_tsvs, hol_dir=None):
     if hol_dir:
         dirs = [os.path.join(hol_dir, "src"), os.path.join(hol_dir, "examples", "pl-semantics", "lprefix_lub"),
                 os.path.join(hol_dir, "examples", "formal-languages", "context-free"),
-                os.path.join(hol_dir, "examples", "machine-code", "hoare-triple")]
+                os.path.join(hol_dir, "examples", "machine-code", "hoare-triple"),
+                os.path.join(hol_dir, "examples", "algorithms", "unification", "triangular", "first-order")]
         for d in dirs:
             for p in glob.glob(d + "/**/*Script.sml", recursive=True):
                 ix.add_script(p, windows=False)
+    ix.finish()
     return ix
 
 

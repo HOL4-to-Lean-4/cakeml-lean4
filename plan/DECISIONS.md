@@ -404,3 +404,42 @@ that the workflow stays the same across milestones and the M4 four-way compariso
     503; SSS answered with the requested model.
     *Why:* the author's order of gateways (29 November; DECISIONS 34 used SSS only for the M1-M2 GPT arms); the model and
     the briefs are the same on both routes, and cost is priced at OpenAI's list prices whichever route ran (DECISIONS 35).
+44. **Stage-1 finding S1-F1 settled by HOL4's parse and repaired before Neon's review.** Opus's stage-1 audit (27 units)
+    reported one V-P finding: in the `Cforce` type-error rule of `bigSmallInvariants.evaluate_ctxt`, HOL4's premise
+    `BadRef ∨ IsThunk a b ∨ (NotThunk ∧ store_assign … = NONE)` became `(BadRef ∨ IsThunk a b ∨ NotThunk) → store_assign … =
+    none → …` in Lean. A fixed HOL4 check (`ground/s1_F1.sml`: the saved rule's antecedent has 3 disjuncts and the third is
+    a conjunction) confirms HOL4's grouping, and the Lean rule visibly has the store condition as a separate premise. Astra
+    repaired it in one round (the rule only); Opus's delta audit of the changed declaration reports 0 findings. Neon reviews
+    it (DECISIONS 14: every finding on an inductive) together with the M3 merged-translation batch.
+    *Why:* DECISIONS 10 lets a fixed check settle a finding; stage 2 builds on the stage-1 definitions, so waiting for
+    Neon's queue would hold stage 2 for no information the check does not give. If Neon disagrees, the author decides.
+45. **Raw translation for Astra's direct baseline (P1).** Stage 2 runs once, on the repaired stage-1 definitions. The raw
+    translation that Astra proves as the direct baseline is the merged translation with every audit-driven change undone,
+    here S1-F1 restored to Astra's stage-1 text (`translate_astra/ws1_prerepair_src`).
+    *Why:* P1 forks the raw translation before any audit-driven edit; the S1-F1 repair changes one rule's premises and no
+    statement's text or type, so restoring it gives Astra's own stage-1 definitions with the statements of the one stage 2,
+    without paying for a second stage 2. A stage 2 on the unrepaired rule could in principle have stated some theorems
+    differently; this is disclosed.
+46. **M3 findings settled by Neon's review; one repair round.** Opus's audit of the merged translation reported 2 V-P
+    findings on theorem statements (`cmlPEG.PEG_exprs` and `gramProps.cmlG_applied`: elements of nested `INSERT` chains
+    dropped from the Lean sets). The scan has 0 blocking reports. Neon reviewed all 3 Opus findings of M3 (S1-F1 and these
+    2) and accepted each; its blind audit of the 6 sampled modules (run first, P11) reported 1 finding, the same
+    `PEG_exprs` error. Astra repaired the 2 findings in one round; Opus's delta audit of the 2 changed theorems reports 0
+    findings; build, scan (0 blocking) and frozen-base check pass.
+    *Why:* DECISIONS 14 has Neon review every finding on a definition or inductive plus 20% of the others; with 3
+    findings in all, reviewing every one costs little (0.23 M Neon tokens) and leaves no finding to witness checks or the
+    author. Accepted findings are repaired (DECISIONS 10, 12).
+47. **Statement and definition text is not proof text in the prover preflight** (author, 9 December: "if it's part of the
+    statement, it's not fair to consider them as leaks, because without statement you cannot even proceed").
+    The M3 prover workspaces failed the blocking preflight on 3 code lines: the statement of `infer_eComplete`'s `infer_pes`
+    lemma (a HOL4 proof repeats it word for word) and two lines of `v_size` in the frozen M1 base (a HOL4 proof writes the
+    same size term with the same variable name). Changes (`workflow/hol4proof.py`, `preflight_prover.py`): (a) 60-character
+    windows that the scripts also contain outside their proofs, or that HOL4's saved statements and definitions contain,
+    are not proof windows; (b) in Lean code, a window hit counts only inside a proof (after the `:=` of a theorem, lemma or
+    example, or from `termination_by`/`decreasing_by`) or on a line with a string literal of 20 or more characters;
+    statements and definitions are what the prover must see. Comment checks are unchanged, and `strip_flagged.py`/
+    `mk_prove_ws.py` still remove HOL4 text from comments (the M3 parts are built with the manifests of M1-M3, so the 3
+    flagged base comment lines are stripped too). `tests/test_preflight.sh` passes, including the planted string-literal
+    case. The triangular-unification example (M3) joins the HOL4 example directories indexed for REGION lines.
+    *Why:* the rule protects HOL4 proofs, not the statements every prover is given; the old check could not tell a proof
+    that repeats a statement from the statement itself.

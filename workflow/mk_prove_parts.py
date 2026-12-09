@@ -11,8 +11,9 @@ import argparse, json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser()
-for a in ("--translation", "--prefix", "--root", "--manifest"):
+for a in ("--translation", "--prefix", "--root"):
     ap.add_argument(a, required=True)
+ap.add_argument("--manifest", action="append", required=True, help="theories.tsv; repeat it for several milestones")
 ap.add_argument("--statements", nargs="+", default=None, help="statements.jsonl file(s) (default: every manifest/*/statements.jsonl)")
 ap.add_argument("--part", action="append", required=True)
 ap.add_argument("--model", default="claude-opus-5-5")
@@ -28,7 +29,7 @@ root = os.path.realpath(a.root)
 for x in parts:
     out = os.path.join(root, f"{a.prefix}_{x}")
     subprocess.run([sys.executable, os.path.join(HERE, "mk_prove_ws.py"), "--translation", a.translation, "--name", f"{a.prefix}_{x}",
-                    "--manifest", a.manifest, "--out", out] + (["--statements"] + a.statements if a.statements else []), check=True)
+                    "--out", out] + [x for m in a.manifest for x in ("--manifest", m)] + (["--statements"] + a.statements if a.statements else []), check=True)
     sp = os.path.join(out, "settings.json")
     s = json.load(open(sp))
     others = [os.path.join(root, f"{a.prefix}_{y}") for y in parts if y != x] + [os.path.join(root, a.prefix)]

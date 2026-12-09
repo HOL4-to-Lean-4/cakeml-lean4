@@ -1,0 +1,14 @@
+**280 of 281 assigned theorems proved. The remaining theorem was refuted.** The full `lake build` succeeded. Lean’s axiom audit found no `sorryAx` dependency in any of the 280 proofs or in the refutation.
+
+| Module | Proved | Refuted |
+|---|---:|---:|
+| `MlMonadBase` | 27 | 0 |
+| `Unify` | 224 | 0 |
+| `CmlPEG` | 17 | 0 |
+| `GramProps` | 12 | 1 |
+
+**`gramProps.cmlG_applied`** retains its original `sorry`. Its claimed `nTypeName` rule omits the production `[TK LparT, NN nTyVarList, TK RparT, NN nUQTyOp]`, which the grammar accepts. Lean checks the negation as `Refuted.cmlG_applied`. [Refutation](C:/Users/laura/ws/lean/CakeML/Proofs/Refuted.lean:272)
+
+No assigned theorem remains unresolved, and no other statement is suspected to be wrong. [Progress log](C:/Users/laura/ws/lean/PROGRESS.tsv)
+
+RUN COMPLETE

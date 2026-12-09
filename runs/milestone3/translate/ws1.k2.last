@@ -1,0 +1,29 @@
+The stage 1 definitions are translated across all 27 modules. **The required project build remains blocked** by the missing pinned Batteries checkout. The isolated Lean 4.28.0 build compiled the complete `CakeML` root using a scratch copy of `Aux.PartA.Basic` with core proofs. The frozen base source was untouched.
+
+### Declaration coverage
+
+The counts are HOL4 source definition, datatype and inductive blocks. A zero denotes a theorem-only module whose ancestor imports are in place.
+
+| Theory | Blocks | Theory | Blocks | Theory | Blocks |
+|---|---:|---|---:|---|---:|
+| `mlvector` | 27 | `type_eDeterm` | 0 | `bigStep` | 3 |
+| `mlint` | 80 | `inferSound` | 1 | `determ` | 1 |
+| `infer_t` | 9 | `cmlPEG` | 25 | `bigClock` | 0 |
+| `ml_monadBase` | 29 | `gramProps` | 2 | `bigSmallInvariants` | 7 |
+| `unify` | 67 | `cmlNTProps` | 0 | `bigStepProps` | 0 |
+| `infer` | 59 | `pegSound` | 1 | `interp` | 7 |
+| `inferProps` | 13 | `pegComplete` | 9 | `funBigStepEquiv` | 0 |
+| `envRel` | 9 | `smallStep` | 22 | `smallStepProps` | 5 |
+| `infer_eComplete` | 1 | `infer_eSound` | 0 | `bigSmallEquiv` | 2 |
+
+All **379 source blocks** and **538 non-theorem template items** are accounted for. Lean elaborated 736 distinct mapped names, and six signature and boundary checks passed. The audit found and corrected two accidental specializations. `infer.check_s` now accepts arbitrary finite-map keys, and `gramProps.NT_rank` accepts an arbitrary right summand. The ledger and conventions also disambiguate the names needed for all 1,141 stage 2 theorem occurrences. [NAMES.tsv](C:/Users/lisa/ws/lean/NAMES.tsv) · [CONVENTIONS.md](C:/Users/lisa/ws/lean/CONVENTIONS.md:617)
+
+### Modelling choices
+
+- Sets, finite maps, byte strings, arithmetic, Hilbert choice and `ARB` use the frozen base conventions. Natural subtraction truncates at zero. Integer division and modulus retain the base’s unspecified zero-divisor behavior. Datatype representation maps expose the inverse laws saved by HOL4. The 17 milestone opaques are all listed and documented. [CONVENTIONS.md](C:/Users/lisa/ws/lean/CONVENTIONS.md:519) · [ALLOW_OPAQUE.txt](C:/Users/lisa/ws/lean/ALLOW_OPAQUE.txt)
+- The parser preserves all 70 grammar updates in source order. `nullableML` and `firstSetML` bound nested rule expansion by the finite grammar domain. `IS_SUFFIX` takes the whole list first. Pattern matching uses optional choice for row bindings and `ARB` when the rows are exhausted. [CONVENTIONS.md](C:/Users/lisa/ws/lean/CONVENTIONS.md:604)
+- The interpreter selects the unique clocked big-step result for expressions, lists and matches. Declaration evaluation recurses on syntax size. The context invariant retains the full state and its quantified starting clock. The equivalence with the frozen functional evaluator retains the `eval_state = NONE` premise. [CONVENTIONS.md](C:/Users/lisa/ws/lean/CONVENTIONS.md:587)
+
+**No requested definition is known to be missing, and no milestone definition contains `sorry`.** All earlier declaration-level `problem` entries have been resolved. The sole open problem is the normal `lake build`, which exited **1** during dependency resolution. It requires Batteries revision `495c008c3e3f4fb4256ff5582ddb3abf3198026f`. [PROGRESS.tsv](C:/Users/lisa/ws/lean/PROGRESS.tsv:129)
+
+**Clean-room disclosure.** Earlier in the task, `git status` was invoked before the brief had been read. It failed and returned no repository data. An earlier Lake invocation also removed the supplied Batteries checkout after reporting a URL mismatch. No dependency was fetched, no agent was spawned, and no HOL4 proof text was copied into the deliverables.

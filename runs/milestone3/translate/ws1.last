@@ -1,0 +1,21 @@
+**Stage 1 is incomplete.** I translated 170 of the 379 source declaration blocks. The remaining 209 blocks and the failed full build prevent a stage-2 handoff.
+
+| Theory module | Source blocks translated | Mapped Lean declarations |
+|---|---:|---:|
+| `Mlvector` | 27 / 27 | 27 |
+| `Mlint` | 80 / 80 | 80 |
+| `InferT` | 9 / 9 | 15 |
+| `MlMonadBase` | 29 / 29 | 44 |
+| `Unify` | 25 / 67 | 41 |
+
+The declaration counts include mapped constructors, type abbreviations, and datatype-generated operations. Six new Prelude modules provide 31 library mappings: `RegexpCompiler` (5), `Gcd` (1), `BagOrder` (5), `FirstOrder` (14), `Fmsp` (3), and `Rmfmap` (3).
+
+**Build and verification.** The first `lake build CakeML.Basis.Pure.Mlvector` reported a Batteries URL mismatch, deleted the supplied checkout, and failed during its automatic clone. The final full-build attempt, restricted to the local package directory, exited with code 1 because that directory was missing. Restoring Batteries at revision `495c008c3e3f4fb4256ff5582ddb3abf3198026f` is the prerequisite for project verification.
+
+All six Prelude modules passed standalone Lean checks. The vector and monad declaration bodies passed with their direct Prelude dependencies. The integer, type-printer, and partial unification bodies passed isolated checks using substitute ancestor interfaces. These checks caught and resolved a termination error and an overly restrictive finite-map key type. They do not certify the frozen import graph.
+
+**Modelling choices.** Vector indexing preserves the base `HOL.EL` behavior out of bounds. Natural and integer division and modulus retain the base conventions, including unspecified integer results at zero divisors. Decimal printing uses the unconditional saved `num_to_chars_thm` equation. The type printer uses structural term/list recursion and a namespace-size measure for name lookup. Monadic fallback receives the state left by failure. Bags retain multiplicities, and `fm2sp` uses choice of the unique well-formed tree with the required lookup function. Malformed unification terms decode to `Infer_Tuvar 5`, and malformed lists decode to `[]`. I added no `sorry`, axiom, or opaque constant. [CONVENTIONS.md](C:/Users/taylor92/ws/lean/CONVENTIONS.md:519)
+
+**Outstanding work.** Four representation constants remain unmapped in the first four theories: `infer_t_CONS`, `store_ref_ABS`, `store_ref_REP`, and `store_ref_CONS`. `Unify` lacks 42 source blocks, including walking, occurs checking, recursive unification, and continuation operations. The subsequent 22 theory modules remain stubs, accounting for 167 further source blocks and the unfinished ancestor imports and library closure. The progress log lists every problem group and its names. The appended name inventory covers all 1,532 template rows, with 334 constant or type rows marked `-`. [PROGRESS.tsv](C:/Users/taylor92/ws/lean/PROGRESS.tsv:45) · [NAMES.tsv](C:/Users/taylor92/ws/lean/NAMES.tsv:3915)
+
+I followed rule 8 and wrote no HOL4 proof text. I used only the supplied workspace and permitted toolchain sources, with no delegation or external source retrieval. Lake itself invoked Git during the failed build and removed cached dependency files. My source edits used `apply_patch`.

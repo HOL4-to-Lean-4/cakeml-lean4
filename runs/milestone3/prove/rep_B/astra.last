@@ -1,0 +1,7 @@
+Proved **1 theorem**, `pegSound.peg_sound`, the last `sorry` in the five assigned files. The proof covers all 70 PEG rules and has no `sorry` dependencies.
+
+The full project built successfully. The result is recorded in `lean/PROGRESS.tsv`.
+
+No assigned theorems remain unproved. None were refuted or are suspected to be wrong.
+
+RUN COMPLETE

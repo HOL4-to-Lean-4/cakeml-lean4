@@ -1,0 +1,7 @@
+MATCHES 1
+val ant =
+--
+DISJUNCTS 3
+THIRD_IS_CONJ true
+THIRD dest_thunk [v] s1.refs = NotThunk ∧
+store_assign loc (Thunk Evaluated v) s1.refs = NONE

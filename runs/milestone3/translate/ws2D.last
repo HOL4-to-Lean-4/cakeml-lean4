@@ -1,0 +1,5 @@
+Translated **286 of 286** assigned theorem statements in HOL4 source order, each with proof `:= by sorry`. All 286 name mappings were already correct, and each theorem has a `done` entry in `PROGRESS.tsv`.
+
+No theorem was omitted. I added no definitions, identified no stage 1 definition errors, and found no known semantic differences. The translation preserves unused and shadowed binders, including the independently typed state occurrences in `interp.run_eval_def`.
+
+The final `lake build` succeeded across all 120 jobs. I followed the clean-room rules and rule 7. No HOL4 proof text was copied.

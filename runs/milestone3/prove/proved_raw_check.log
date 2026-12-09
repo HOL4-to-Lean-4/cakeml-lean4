@@ -1,0 +1,7 @@
+theorems compared: 3781
+statement: 0
+definition: 0
+missing: 0
+forbidden: 0
+other_file: 0
+sorry left: 7 {'CakeML/Compiler/Parsing/CmlPEG.lean': 1, 'CakeML/Semantics/AltSemantics/Proofs/BigSmallEquiv.lean': 5, 'CakeML/Semantics/Proofs/GramProps.lean': 1}

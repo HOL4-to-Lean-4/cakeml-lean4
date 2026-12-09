@@ -1,0 +1,19 @@
+Proved **275 of 286** assigned theorems. The full project build succeeded with `cd lean && lake build` (120 jobs). Lean’s axiom audit confirmed that **189** proofs are free of `sorryAx` and **86** depend transitively on a remaining `sorry`. Per-theorem results are in [PROGRESS.tsv](C:/Users/laura/ws/lean/PROGRESS.tsv).
+
+| Unproved theorem | Remaining proof obligation |
+|---|---|
+| `infer_eComplete.constrain_op_complete` | Construct fresh-variable and substitution witnesses for polymorphic operators. |
+| `infer_eComplete.infer_p_complete` | Carry binding environments through the mutual induction on patterns and pattern lists. |
+| `infer_eComplete.infer_shape_complete` | Construct compatible substitutions for shapes and shape lists. |
+| `infer_eComplete.infer_pes_complete` | Find a shared substitution extension across pattern-expression branches. |
+| `infer_eComplete.infer_e_complete` | Complete the mutual induction over expressions, branches, and function groups. |
+| `infer_eSound.infer_p_sound` | Derive constructor-pattern typing and its binding environment. |
+| `infer_eSound.constrain_op_sound` | Derive each operator’s typing rule from successful constraint generation. |
+| `infer_eSound.infer_e_sound` | Construct typing derivations for recursive expression calls and bindings. |
+| `pegComplete.Type_input_monotone` | Show that suffix extension preserves the exact parse result and error metadata across six type parsers. |
+| `pegComplete.Pattern_input_monotone0` | Carry stopper-token conditions through the joint induction on pattern parsing and repetition. |
+| `pegComplete.completeness` | Combine the nonterminal-specific parsing proofs in a grammar-wide induction. |
+
+**Refutations:** None. One statement outside the assigned files appears incorrect. The `nMultOps` clause of `gramProps.cmlG_applied` omits the `mod` and `StarT` productions present in the grammar definition. I did not formally refute it. [Theorem clause](C:/Users/laura/ws/lean/CakeML/Semantics/Proofs/GramProps.lean:386) · [Grammar definition](C:/Users/laura/ws/lean/CakeML/Semantics/Gram.lean:350)
+
+RUN COMPLETE

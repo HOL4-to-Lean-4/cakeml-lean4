@@ -1,0 +1,5 @@
+Translated **285 of 285** assigned theorem statements in source order, each with proof `:= by sorry`. Verified all 285 name mappings and progress entries. The final `lake build` succeeded with 120 jobs.
+
+No definitions were added, and I found no stage 1 definition errors. I found no known differences in meaning. Three local results had no saved statement in the export, so I reconstructed them from their source declarations: `bigClock.ind`, `bigClock.dec_ind`, and `pegSound.bindNT0_lemma`. In `inferProps.success_eqns`, distinct Lean names preserve the differently typed state variables that HOL4 prints identically.
+
+I followed the clean-room rules and rule 7. No HOL4 proof text was written.

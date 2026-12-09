@@ -1,0 +1,7 @@
+I compared every declaration in `PegComplete.lean` (13 definitions and 81 theorem statements) with `pegCompleteScript.sml` and the saved statements in `hol4/export/pegComplete.txt`, and found no violation.
+
+- **Definitions:** `left_insert1`, `left_insert2`, `left_insert`, `leftmost`, `leftLoc`, `rightLoc` and `sym2peg` give the same result as HOL4 on every case. In `stoppers` (every constructor) and `nestoppers`, every token set has exactly the same members as in HOL4.
+- **`fFAIL1` / `fFAIL2`:** these use a hidden (`opaque`) choice that matches HOL4's `new_specification`. Lean can't prove what they equal outside the specified case, so there is no conservativity problem.
+- **Theorems:** all statements match HOL4 up to equivalent wording (for example `MEM` written as membership in `LIST_TO_SET`). This includes the theorems HOL4 marks `[local]`, which I checked against the script.
+
+{"module": "CakeML.Compiler.Parsing.Proofs.PegComplete", "checked": 94, "findings": []}

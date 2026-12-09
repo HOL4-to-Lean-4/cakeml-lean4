@@ -1,0 +1,17 @@
+role	runs	input	cached	output	usd	minutes
+astra-translate-stage1	5	61393501	60425088	199421	39.89	103
+astra-translate-stage2	4	26245092	25636352	100364	19.14	53
+astra-repair-stage1	1	155584	120576	849	0.36	1
+astra-repair1	1	375700	329728	2526	0.60	2
+astra-prove-rep	5	205714445	203702528	487978	117.10	312
+astra-prove-raw	8	324770409	321338368	799619	187.98	482
+opus-audit-stage1	27	4045622	3240297	71586	8.52	11
+opus-delta-audit-stage1	1	114091	93706	1936	0.22	0
+opus-audit-merged	27	14077783	12462232	179544	19.01	26
+opus-delta-audit-repair1	2	3574067	3323241	12896	2.93	2
+GPT					365.07
+CLAUDE					30.68
+CUT (no usage record)	prove_raw_A/astra.k1.cut1.raw	last write 1796787073
+CUT (no usage record)	prove_raw_C/astra.cut1.raw	last write 1796787073
+CUT (no usage record)	prove_rep_B/astra.cut1.raw	last write 1796787073
+CUT (no usage record)	prove_rep_D/astra.k1.cut1.raw	last write 1796787073

@@ -443,3 +443,10 @@ that the workflow stays the same across milestones and the M4 four-way compariso
     case. The triangular-unification example (M3) joins the HOL4 example directories indexed for REGION lines.
     *Why:* the rule protects HOL4 proofs, not the statements every prover is given; the old check could not tell a proof
     that repeats a statement from the statement itself.
+48. **M3 type-inference target and restart reruns.** `inferSound.infer_prog_sound` and `infer_top_sound`, named by P10 and
+    the CakeML README, are inside a comment block of `inferSoundScript.sml` at the pin, so they are not HOL4 theorems and
+    are not translated; M3 reports `infer_d_sound` and `infertype_prog_inc_sound`, the last type-inference results the
+    script proves. A container restart on 9 December (about 03:25 UTC) stopped four Astra prover sessions; they were rerun
+    from the workspace state after the preflight passed again, and like DECISIONS 37 they do not count towards P7's 4
+    rounds. Their token usage was not recorded (Codex writes it only at the end of a run); RESULTS.md gives an estimate.
+    *Why:* the pin fixes what HOL4 proves; the restart is a fault of the environment, not of the model.

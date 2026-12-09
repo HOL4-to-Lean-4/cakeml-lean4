@@ -1,0 +1,6 @@
+{"requested_model": "gpt-6.2-astra", "reported_model": "gpt-6.2-astra", "usage": {"input_tokens": 45320736, "cached_input_tokens": 44760192, "cache_write_input_tokens": 0, "output_tokens": 135202, "reasoning_output_tokens": 22305}, "seconds": 4964, "rc": 0}
+2026-12-09T03:17:52Z prove_raw_A: 2 sorry left before round k1
+2026-12-09T03:32:55Z prove_raw_A: 2 sorry left before round k1
+{"requested_model": "gpt-6.2-astra", "reported_model": "gpt-6.2-astra", "usage": {"input_tokens": 368064, "cached_input_tokens": 334080, "cache_write_input_tokens": 0, "output_tokens": 1721, "reasoning_output_tokens": 30}, "seconds": 100, "rc": 0}
+2026-12-09T03:34:44Z round k1 changed 0 files
+2026-12-09T03:34:44Z prove_raw_A final: 2 sorry left

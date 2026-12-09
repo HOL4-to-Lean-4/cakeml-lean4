@@ -1,0 +1,16 @@
+**Stage 1 accounts for all 379 source blocks across 27 theories. The full project build remains blocked.** The isolated build passed all 110 jobs using the existing core-proof copy of `Aux.PartA.Basic`. The project’s own `lake build` exited 1 before compilation because `lean/.lake/packages/batteries` is missing. Completing verification requires restoring Batteries revision `495c008c3e3f4fb4256ff5582ddb3abf3198026f` at that path. This is the only open `problem` entry. [Progress ledger](./lean/PROGRESS.tsv)
+
+I added one Lean declaration, `pegexec.OME`, and used it in all six PEG evaluator branches that combine optional errors. I also corrected the stage-2 guidance for two operators. HOL4 `s ◁ t` recursively walks a term, while `s ❜ t` applies the substitution once. The existing Lean definitions had the correct meanings. Lean checked all 48 added name mappings, both substitution equations, and the absent-error and equal-location PEG cases. [PEG declaration](./lean/CakeML/Prelude/PegExec.lean#L84) · [Name mappings](./lean/NAMES.tsv#L5854) · [Notation correction](./lean/CONVENTIONS.md#L633)
+
+All 538 non-theorem template items have mappings, and all 1,141 theorem targets have reserved names. No target declaration remains untranslated or contains `sorry` in a definition. The pinned `inferSound` source exports `infertype_prog_inc_sound`. The `infer_prog_sound` named in the brief occurs inside a source comment. [HOL4 export](./hol4/export/inferSound.txt#L15)
+
+| Area | Source blocks per theory |
+|---|---|
+| Basis and monad | `mlvector` 27, `mlint` 80, `ml_monadBase` 29 |
+| Inference | `infer_t` 9, `unify` 67, `infer` 59, `inferProps` 13, `envRel` 9, `infer_eComplete` 1, `infer_eSound` 0, `type_eDeterm` 0, `inferSound` 1 |
+| Parsing | `cmlPEG` 25, `gramProps` 2, `cmlNTProps` 0, `pegSound` 1, `pegComplete` 9 |
+| Alternative semantics | `smallStep` 22, `bigStep` 3, `determ` 1, `bigClock` 0, `bigSmallInvariants` 7, `bigStepProps` 0, `interp` 7, `funBigStepEquiv` 0, `smallStepProps` 5, `bigSmallEquiv` 2 |
+
+The new PEG abbreviation expands directly to `peg.optmax peg.MAXerr`, preserving HOL4’s choice of the second error on a location tie. Earlier modelling choices for sets, finite maps, byte strings, division, choice, `ARB`, and recursion are recorded in the conventions. [Modelling conventions](./lean/CONVENTIONS.md) · [Opaque declarations](./lean/ALLOW_OPAQUE.txt)
+
+I followed rule 8 and copied no HOL4 proof text. Before reading the brief, I invoked `Get-ChildItem` and `git status`. Both failed. The Git invocation breached the clean-room command rule. I used no network or subagents.

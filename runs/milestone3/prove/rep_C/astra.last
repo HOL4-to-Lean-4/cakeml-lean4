@@ -1,0 +1,7 @@
+Proved all **288 assigned theorems** across the seven files. The full `lake build` succeeded with 130 jobs.
+
+Lean’s axiom audit found that 234 proofs are independent of `sorry`. The other 54 depend transitively on unproved theorems elsewhere in the project. Each theorem’s status is recorded in `lean/PROGRESS.tsv`.
+
+No assigned theorem remains unproved. None was refuted or is suspected to be false.
+
+RUN COMPLETE

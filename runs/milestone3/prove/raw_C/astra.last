@@ -1,0 +1,15 @@
+**283 assigned theorems proved.** Of those, 235 have no `sorry` dependencies and 48 use admitted project theorems. The full `lake build` succeeded.
+
+**Five statements were refuted**, accounting for every remaining `sorry` in the seven assigned files. Each counterexample was checked without admitted dependencies.
+
+| Refuted theorem | Why it fails |
+|---|---|
+| `bigSmallEquiv.evaluate_ctxt_T_total` | With a thunk at location `0`, the frame `Cforce 0` has no evaluation rule for the out-of-bounds value `Loc False 1`. |
+| `bigSmallEquiv.one_step_backward_type_error` | The same configuration takes a small step to `Eabort Rtype_error`, but no big-step frame evaluation produces that error. |
+| `bigSmallEquiv.evaluate_ctxts_T_total` | A singleton stack containing that frame has no result. |
+| `bigSmallEquiv.evaluate_state_T_total` | The value state with that stack has no result for any choice of clock. |
+| `bigSmallEquiv.evaluate_dec_state_T_total` | An `ExpVal` declaration state embedding that value state also has no result. |
+
+The counterexamples are in `lean/CakeML/Aux/M3PartC/Refuted.lean`. The final dependency audit is recorded in `lean/PROGRESS.tsv`. No other assigned statement is suspected false.
+
+RUN COMPLETE

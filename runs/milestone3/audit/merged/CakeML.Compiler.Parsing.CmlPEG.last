@@ -1,0 +1,11 @@
+```json
+{"module": "CakeML.Compiler.Parsing.CmlPEG", "checked": 43, "findings": [
+ {"id": "F1", "declaration": "cmlPEG.PEG_exprs", "kind": "theorem", "lean": "lean/CakeML/Compiler/Parsing/CmlPEG.lean:1252", "hol4": "hol4/export/cmlPEG.txt:1627",
+  "class": "V-P",
+  "explanation": "In HOL, the nMultOps part of the set reads `seq (choice (tokSymP Mult) C sumID) (empty []) f INSERT choice (tokSymP (validMultSym ∘ explode)) C sumID INSERT subexprs (tokSymP …) ∪ {…}`, where C = choice (tok ($= StarT)) (… mod … div …). The Lean statement goes straight from the `seq …` element to `UNION (subexprs (tokSymP Mult)) …`. It drops the element `choice (tokSymP Mult) C sumID`, and that element appears nowhere else in the Lean right-hand side. That choice is a subexpression of the nMultOps rule, so it belongs to `Gexprs cmlPEG`. The Lean equation is therefore false, while the HOL theorem is true.",
+  "repair": "(INSERT (peg.pegsym.seq (peg.pegsym.choice (tokSymP (gram.validMultSym ∘ mlstring.explode)) C sumID) (peg.pegsym.empty []) (fun l1 l2 => bindNT gram.nMultOps l1)) (INSERT (peg.pegsym.choice (tokSymP (gram.validMultSym ∘ mlstring.explode)) C sumID) (UNION (UNION (UNION (peg.subexprs (tokSymP (gram.validMultSym ∘ mlstring.explode))) (LIST_TO_SET [...])) (LIST_TO_SET [peg.pegsym.empty []])) (...)))) -- where C is the existing `peg.pegsym.choice (peg.tok (Eq tokens.StarT) mktokLf) (... mod ... div ...) sumID` term",
+  "confidence": 0.8,
+  "lean_check": null,
+  "hol4_check": "choice (tokSymP (validMultSym ∘ explode)) (choice (tok ($= StarT) mktokLf) (choice (tok ($= (AlphaT «mod»)) mktokLf) (choice (tok ($= (AlphaT «div»)) mktokLf) (not (empty []) []) sumID) sumID) sumID) sumID ∈ Gexprs cmlPEG"}
+]}
+```

@@ -1,0 +1,5 @@
+Translated **288 of 288** assigned theorem statements across seven Lean modules, each with proof `by sorry`. Verified source order, HOL4 statement comments, name mappings, and all 288 progress entries. The final `lake build` succeeded with **120 jobs**.
+
+I added no definitions and identified no stage 1 definition errors or statement-level meaning differences. The local `mlint.fromChars_range_lemma` had no saved export, so I reconstructed its conjunction from the two source specializations. In three statements, explicit `Nonempty` instances preserve HOL4’s inhabited types for unused existential witnesses.
+
+I followed the clean-room rules and rule 7. No HOL4 proof text was written.

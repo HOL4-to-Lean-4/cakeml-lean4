@@ -1,0 +1,8 @@
+Of the 282 assigned theorems, **280 are proved and 2 are refuted**. The two refuted statements retain their `sorry` as required by `BRIEF.md`.
+
+- `gramProps.cmlG_applied` omits the four-symbol `nTypeName` production `LparT nTyVarList RparT nUQTyOp`.
+- `cmlPEG.PEG_exprs` omits a four-way token choice that occurs in the `nMultOps` rule.
+
+Lean rechecked both refutations, and the full `lake build` succeeded (124 jobs). No source edits were needed. No other assigned statements remain unresolved.
+
+RUN COMPLETE

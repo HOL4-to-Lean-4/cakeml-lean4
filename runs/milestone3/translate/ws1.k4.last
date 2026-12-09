@@ -1,0 +1,19 @@
+I corrected one definition in each of two modules. `walkstarR` and `allvars` now allow the substitution and the terms to carry different constant types, as HOL4 does. This restores the full generality of `unify.walkstarR_trans` and `unify.subterm_walkstarR`. I also recorded three library overload mappings for decimal printing and list prefixes. [FirstOrder.lean](lean/CakeML/Prelude/FirstOrder.lean#L79) · [Unification.lean](lean/CakeML/Prelude/Unification.lean#L65) · [CONVENTIONS.md](lean/CONVENTIONS.md#L648)
+
+**Verification.** The isolated root build passed all 110 jobs using the existing scratch copy of `Aux.PartA.Basic`. Lean checked the mixed-type cases, all 1,141 stage 2 theorem-name reservations, and 780 mapped names. Their kernel dependencies contained only `Classical.choice`, `propext`, and `Quot.sound`. No mapped definition depended on `sorryAx`.
+
+**The normal `lake build` remains blocked.** It exited 1 before elaboration because `lean/.lake/packages/batteries` lacks revision `495c008c3e3f4fb4256ff5582ddb3abf3198026f`. Restoring that checkout is the remaining verification step. The ledger accounts for all 379 source declaration blocks and 538 non-theorem template items across the 27 theories. All earlier declaration-level `problem` entries have subsequent resolutions. [PROGRESS.tsv](lean/PROGRESS.tsv)
+
+| Theory | Source blocks | Theory | Source blocks | Theory | Source blocks |
+|---|---:|---|---:|---|---:|
+| mlvector | 27 | mlint | 80 | infer_t | 9 |
+| ml_monadBase | 29 | unify | 67 | infer | 59 |
+| inferProps | 13 | envRel | 9 | infer_eComplete | 1 |
+| infer_eSound | 0 | type_eDeterm | 0 | inferSound | 1 |
+| cmlPEG | 25 | gramProps | 2 | cmlNTProps | 0 |
+| pegSound | 1 | pegComplete | 9 | smallStep | 22 |
+| bigStep | 3 | determ | 1 | bigClock | 0 |
+| bigSmallInvariants | 7 | bigStepProps | 0 | interp | 7 |
+| funBigStepEquiv | 0 | smallStepProps | 5 | bigSmallEquiv | 2 |
+
+**Clean-room disclosure.** During initial inspection I ran `git status`, which failed without returning repository data, and listed `~/.elan/bin`, outside the permitted toolchain directory. I used no external sources or subagents. I followed rule 8 and wrote no HOL4 proof text.

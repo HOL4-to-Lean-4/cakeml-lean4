@@ -1,0 +1,9 @@
+I found no fidelity violations in `CakeML.Compiler.Inference.InferT`. I compared all 14 declarations against `infer_tScript.sml` and the saved statements in `hol4/export/infer_t.txt`. Two places differ in form only:
+- **`commas`:** Lean's `List.intersperse` gives the same result as HOL4's three-case `commas` definition.
+- **`inf_type_to_string_rec`:** Lean converts the argument list to strings first and then matches on that list. That list is the same length as `ts`, so it takes the same branches.
+
+`infer_t_size` matches HOL4's `list_size` expansion. `infer_t_CONS` is an opaque helper that corresponds to no saved HOL4 constant, so I didn't count it as a violation.
+
+```json
+{"module": "CakeML.Compiler.Inference.InferT", "checked": 14, "findings": []}
+```

@@ -1,0 +1,9 @@
+I found one fidelity violation in this module: in rule `forceStoreBad`, Lean regroups HOL4's disjunction, so the Lean relation differs from HOL4's. I compared all 7 declarations against the HOL4 script and the saved statements; the other 6 match.
+
+```json
+{"module": "CakeML.Semantics.AltSemantics.Proofs.BigSmallInvariants", "checked": 7, "findings": [
+ {"id": "F1", "declaration": "bigSmallInvariants.evaluate_ctxt", "kind": "inductive", "lean": "lean/CakeML/Semantics/AltSemantics/Proofs/BigSmallInvariants.lean:81", "hol4": "hol4/cakeml/semantics/alt_semantics/proofs/bigSmallInvariantsScript.sml:96", "class": "V-P",
+  "explanation": "HOL4's premise for the Cforce type-error rule is `BadRef ∨ IsThunk a b ∨ (NotThunk ∧ store_assign ... = NONE)`. In Lean, store_assign = none is a separate premise, so the condition becomes `(BadRef ∨ IsThunk a b ∨ NotThunk) ∧ store_assign ... = none`. Lean therefore rejects the BadRef and IsThunk cases whenever store_assign loc (Thunk Evaluated v) s1.refs succeeds. HOL4 still derives (s1, Rerr (Rabort Rtype_error)) in those cases. As a result, the Lean relation is strictly smaller than HOL4's.",
+  "repair": "  | forceStoreBad {a} {b} {ck : Prop} {env : sem_env semanticPrimitives.v} {loc} {s1 : state φ} {v} :\n      (dest_thunk [v] s1.refs = BadRef ∨ dest_thunk [v] s1.refs = IsThunk a b ∨ (dest_thunk [v] s1.refs = NotThunk ∧ store_assign loc (Thunk Evaluated v) s1.refs = none)) →\n      evaluate_ctxt ck env s1 (Cforce loc) v (s1, Rerr (Rabort Rtype_error))",
+  "confidence": 0.93, "lean_check": null, "hol4_check": null}]}
+```

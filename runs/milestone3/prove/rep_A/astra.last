@@ -1,0 +1,14 @@
+Proved all **282 assigned theorems**. `cd lean && lake build` succeeded, and Lean’s axiom audit confirmed that none of the proofs depends on `sorry`.
+
+| Module | Proved |
+|---|---:|
+| `Unify` | 224 |
+| `CmlPEG` | 18 |
+| `GramProps` | 13 |
+| `MlMonadBase` | 27 |
+
+The audit corrected the earlier count of 280. The progress log had included two auxiliary lemmas and omitted four assigned theorems. `lean/PROGRESS.tsv` now records all 282.
+
+No assigned theorem remains unproved. None was refuted or is suspected to be false.
+
+RUN COMPLETE

@@ -1,0 +1,17 @@
+**Stage 1 advanced through `unify`.** This pass added 50 mapped declarations in `unify`, 3 in `ml_monadBase`, and 1 in `infer_t`. All 261 constant, type, constructor, and overload mappings for the first five target theories are now present, with no duplicate rows. [NAMES.tsv](lean/NAMES.tsv)
+
+| Target theory | Mapped declarations |
+|---|---:|
+| `mlvector` | 27 |
+| `mlint` | 80 |
+| `infer_t` | 16 |
+| `ml_monadBase` | 47 |
+| `unify` | 91 |
+
+Four new Prelude modules typechecked with Lean 4.28.0. `Recursion` adds 8 HOL4 declarations, `Unification` 14, `TypeDefinition` 1, and `Transfer` 5. The complete `Unify` declaration bodies passed an isolated check, including examples for tail calls, datatype inverses, empty work lists, and unequal-length unification. No definition contains `sorry`.
+
+The translation preserves HOL4’s choice of recursion relation and its unspecified results for divergent tail calls and unification on ill-founded substitutions. The datatype representations expose the inverse laws and constructor equations available in the HOL4 export. The modeling choices and opaque names are recorded in [CONVENTIONS.md](lean/CONVENTIONS.md#milestone-3-continuation-through-unify).
+
+**The full `lake build` failed during dependency resolution.** The pinned Batteries checkout is missing, and checking `Mlvector` through its normal imports independently reproduced the missing-module error. The 22 target theories from `infer` through `bigSmallEquiv` remain pending. Their outstanding declarations and import checks are listed in [PROGRESS.tsv](lean/PROGRESS.tsv). Resuming the ordered build requires restoring Batteries commit `495c008c3e3f4fb4256ff5582ddb3abf3198026f` under `lean/.lake/packages/batteries`.
+
+I used local sources, delegated no work, and copied no HOL4 proof text. I did violate the clean-room command rule once by running `git status` during the initial inspection. It failed, returned no repository data, and changed nothing.

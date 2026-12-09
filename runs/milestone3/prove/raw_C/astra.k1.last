@@ -1,0 +1,13 @@
+**0 new proofs.** The seven assigned files contain five remaining `sorry`s, all in `BigSmallEquiv.lean`. Lean verified counterexamples to all five, so the brief requires leaving the original statements as `sorry`. No files changed. The full `lake build` succeeded (123 jobs). [Refutation proofs](./lean/CakeML/Aux/M3PartC/Refuted.lean)
+
+| Refuted theorem | Why it fails |
+|---|---|
+| `one_step_backward_type_error` | The small step aborts with `Rtype_error`, but the corresponding big-step state has no result. |
+| `evaluate_ctxt_T_total` | With a single unevaluated thunk at location 0, neither `Cforce 0` rule applies to the value `Loc False 1`. |
+| `evaluate_ctxts_T_total` | A stack containing only that force frame cannot evaluate the value. |
+| `evaluate_state_T_total` | An expression state holding that value and stack has no result at any initial clock. |
+| `evaluate_dec_state_T_total` | An `ExpVal` declaration embeds the same expression state and requires it to produce a result. |
+
+No assigned statement remains unresolved or merely suspected false.
+
+RUN COMPLETE

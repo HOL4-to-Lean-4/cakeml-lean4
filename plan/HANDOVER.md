@@ -55,6 +55,27 @@ reset time; `drive_translate.sh` reads the reset time itself. A model is not nee
   after idle periods and kill drivers (relaunch `drive_translate.sh ... FIRST_N` with the next resume number).
 - Weekly Claude limits stop runs for hours; the drivers sleep until the reset, but a container restart kills them.
 
+## State at the end of milestone 3 (9 Dec), Astra-led (plan v3.5 P5)
+Milestone 3 is done (`runs/milestone3/RESULTS.md`); `lean/` now holds M1-M3 (the repaired Astra translation of M3, all
+1,141 theorems proved). Next by P12: level 1 also has M4 (4-way `flat_ticksProof`) and M14; the author plans to move later
+milestones to GPT. Practice from M3, to reuse:
+- Drivers (copy and adapt): raw repository `cakeml-lean4/milestone3-work/` (`m3_stage1.sh`, `m3_s1_audit.sh`,
+  `m3_repair_s1.sh`, `m3_stage2.sh`, `m3_audits.sh`, `m3_repair1.sh`, `m3_prove.sh`, `m3_merge_check.sh`, `setup_m3.sh`).
+  Setup in a fresh container took 1 h (HOL4 18 min, CakeML M1 + M3 theories 38 min). Every GPT job sets
+  `GATEWAY="GPT_HH SSS"` (DECISIONS 43).
+- New milestone: `manifest/milestone<N>/theories.tsv` from `plan/v3.5/milestones/scripts.tsv` (closure of the end
+  theories minus done scripts, dependency order), `milestone.json`, then the Neon module sample
+  (`audit/neon_module_sample.py`, 20% rounded up) committed before any audit.
+- Stage-1 findings are repaired before stage 2; the raw translation for the direct baseline is the merged translation
+  with those repairs undone (DECISIONS 45). Neon runs in thread "Log in a second Gemini subscription": blind batch first,
+  then the review folder (`audit/mk_neon_folders.py`).
+- Prover parts: `mk_prove_parts.py` with `--manifest` for every milestone (base comments stripped too) and the stage-2
+  split; the translation dirs need `.lake/packages` copied in before `merge_parts.py`. The preflight no longer flags
+  statement or definition text (DECISIONS 47). Run at most 4 provers at once (4 cores, 15 GB).
+- Container restarts kill drivers: rerun cut prover sessions with `FIRST_K` after renaming their outputs (`*.cut1.*`);
+  their usage is lost (DECISIONS 48).
+- Costs: `workflow/sol/costs_m3.py WORK_ROOT OUT` (adapt role paths per milestone).
+
 ## State at the end of milestone 2 (30 Nov)
 Milestone 2 is done (`runs/milestone2/RESULTS.md`). Next: milestone 3 (`small_big_decs_equiv`, parser `completeness`,
 `infer_prog_sound`, in order of new scripts) in a fresh thread. The three fixes listed after milestone 2 are done (1 December): the scan keeps theorems and

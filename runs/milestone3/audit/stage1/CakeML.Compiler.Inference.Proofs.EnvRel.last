@@ -1,0 +1,8 @@
+I compared all 10 declarations in the module against `envRel.txt` and `envRelScript.sml` and found no fidelity violations. The module contains only definitions (no theorem statements), so I made no Lean or HOL4 checks.
+
+- **`convert_t`:** HOL4 leaves the `Infer_Tuvar` case undefined. The Lean version sends it to the opaque constant `convert_t_unspec`, so it proves nothing about that case.
+- **`convert_env`:** it is still polymorphic, matching HOL4's type variable `'a`.
+- **`ienv_to_tenv` and `tenv_to_ienv`:** the anonymous-constructor field orders match the structures: `type_env` is v, c, t and `inf_env` is inf_v, inf_c, inf_t.
+- **`tscheme_approx`, `env_rel_mods`, `env_rel_sound`, `env_rel_complete` and `env_rel`:** each matches the saved HOL4 statement clause for clause.
+
+{"module": "CakeML.Compiler.Inference.Proofs.EnvRel", "checked": 10, "findings": []}

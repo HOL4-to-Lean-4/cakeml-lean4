@@ -1,0 +1,11 @@
+load "bigSmallInvariantsTheory";
+val th = bigSmallInvariantsTheory.evaluate_ctxt_rules;
+val cs = map (snd o strip_forall) (strip_conj (concl th));
+fun isForceErr t = let val (_, c) = dest_imp t in String.isSubstring "Cforce" (term_to_string c) andalso String.isSubstring "Rtype_error" (term_to_string c) end handle _ => false;
+val r = hd (List.filter isForceErr cs);
+val _ = print ("MATCHES " ^ Int.toString (length (List.filter isForceErr cs)) ^ "\n");
+val (ant, _) = dest_imp r;
+val ds = strip_disj ant;
+val _ = print ("DISJUNCTS " ^ Int.toString (length ds) ^ "\n");
+val _ = print ("THIRD_IS_CONJ " ^ Bool.toString (is_conj (List.last ds)) ^ "\n");
+val _ = print ("THIRD " ^ term_to_string (List.last ds) ^ "\n");

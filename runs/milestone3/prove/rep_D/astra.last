@@ -1,0 +1,20 @@
+Proved **276 of 286** assigned theorems. The full `lake build` succeeded with 126 jobs. Lean’s dependency audit found 98 proofs free of `sorryAx` and 178 that depend on an existing `sorry`. The frozen declarations matched their originals. Per-theorem results are in [PROGRESS.tsv](C:/Users/chloe/ws/lean/PROGRESS.tsv).
+
+**10 theorems remain unproved**
+
+| Theorem | Remaining obligation |
+|---|---|
+| `infer_eComplete.constrain_op_complete` | Construct fresh-variable extensions and constraint witnesses for polymorphic operators. |
+| `infer_eComplete.infer_p_complete` | Carry pattern bindings and compatible substitutions through the mutual pattern and pattern-list induction. |
+| `infer_eComplete.infer_shape_complete` | Combine pattern inference with shape-list completion in the constructor and tuple cases. |
+| `infer_eComplete.infer_pes_complete` | Combine pattern bindings, environment extension, and expression completion across match branches. |
+| `infer_eComplete.infer_e_complete` | Complete the mutual induction for expressions, expression lists, and recursive functions. |
+| `infer_eSound.infer_p_sound` | Relate inferred bindings to the typing environment throughout the pattern and pattern-list induction. |
+| `infer_eSound.infer_e_sound` | Construct typing derivations for inferred expressions, match branches, and recursive functions. |
+| `pegComplete.Type_input_monotone` | Prove that appending a permitted suffix preserves parses across the mutually recursive type grammar. |
+| `pegComplete.Pattern_input_monotone0` | Prove suffix preservation simultaneously for patterns and repeated pattern bases. |
+| `pegComplete.completeness` | Combine the individual grammar rules and their stopper conditions in the full parse-tree induction. |
+
+No theorem was refuted. I found no specific reason to suspect a remaining statement is false.
+
+RUN COMPLETE

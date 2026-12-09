@@ -1,0 +1,7 @@
+folder
+astra__CakeML.Semantics.AltSemantics.SmallStep
+astra__CakeML.Semantics.AltSemantics.Proofs.BigStepProps
+astra__CakeML.Compiler.Parsing.CmlPEG
+astra__CakeML.Compiler.Inference.Infer
+astra__CakeML.Compiler.Inference.Proofs.InferEComplete
+astra__CakeML.Compiler.Parsing.Proofs.CmlNTProps

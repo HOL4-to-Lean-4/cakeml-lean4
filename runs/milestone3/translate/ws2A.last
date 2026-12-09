@@ -1,0 +1,5 @@
+Translated **282 of 282 assigned theorem statements** with `sorry` proofs: 27 in `ml_monadBase`, 224 in `unify`, 18 in `cmlPEG`, and 13 in `gramProps`. All 282 have naming and progress entries.
+
+No definitions were added. I found no stage 1 definition errors or known differences in statement meaning. The four local `walkstar` statements, the hypotheses hidden in the unification export, and the type-variable sharing in `monad_eqs` were reconstructed from the HOL4 sources.
+
+The final `lake build` succeeded across all 120 jobs. I verified that the existing Lean declarations were preserved and followed the clean-room rules and rule 7. No HOL4 proof text was written.

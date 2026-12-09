@@ -1,0 +1,7 @@
+All **285 assigned theorems** now have proofs. **0 remain unproved and 0 were refuted.** The full project build passed all 124 jobs.
+
+This continuation closed `inferProps.constrain_op_success` and `pegSound.peg_sound`. Lean’s `#print axioms` confirmed that both proofs are free of `sorryAx`. Earlier proofs that depend on unfinished project lemmas are recorded in [PROGRESS.tsv](C:/Users/laura/ws/lean/PROGRESS.tsv).
+
+One unassigned statement appears incorrect. The `nMultOps` clause of `gramProps.cmlG_applied` omits `StarT` and `AlphaT "mod"`, both present in `cmlG.rules`. The new `peg_sound` proof checks the grammar definition directly. [Theorem statement](C:/Users/laura/ws/lean/CakeML/Semantics/Proofs/GramProps.lean:386) · [Grammar definition](C:/Users/laura/ws/lean/CakeML/Semantics/Gram.lean:350)
+
+RUN COMPLETE

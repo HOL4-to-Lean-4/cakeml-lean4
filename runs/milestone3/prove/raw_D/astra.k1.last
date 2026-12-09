@@ -1,0 +1,7 @@
+Proved `pegComplete.completeness`, the last unfinished theorem in the seven assigned files. **1 theorem proved this run, 286 total.** The full `lake build` passed all 120 jobs.
+
+The proof depends on existing unfinished lemmas in `pegSound` and `cmlPEG`. Lean’s axiom check confirmed that dependency, and I recorded `uses_sorry = yes` in `lean/PROGRESS.tsv`.
+
+Unproved assigned theorems: none. Refuted theorems: none. Suspected incorrect statements: none.
+
+RUN COMPLETE

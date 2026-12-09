@@ -13,12 +13,13 @@ mistake, and the kinds differ between models.
 | Sonnet 5.5 | Lost polymorphism (a HOL4 type variable fixed to one type) | M1 scan before repair: 121 blocking cases. M2: 1. |
 | Opus 5.5 | Lost polymorphism, fewer cases | M1 scan before repair: 29. M2: 0. |
 | Sol (GPT-6.2) | Lost polymorphism; concrete choice terms where HOL4 leaves a value open | M1 scan: 97. M2: its 3 counted findings are the V-C tier-2 choice errors on `holSemantics.instance`, `holSyntaxExtra.fresh` and `fresh_term`, the same 3 that Sonnet made. Opus avoided them by making these constants opaque. |
-| Astra (GPT-6.2) | `↔` precedence: HOL4 `A ⇒ (B ⇔ C)` or `A = (B ⇔ C)` written without brackets, which Lean parses as `(A → B) ↔ C` or `(A = B) ↔ C` | M1: 2 of the 4 errors in the raw translation (`Boolv_11`, `simple_val_rel_rewrites`). M2: all 7 errors (`holSyntaxExtra`). Neither Claude translation showed this error. Lost polymorphism: 3 in M1 (record updates), 0 in M2. |
+| Astra (GPT-6.2) | The shape of long nested formulas and sets. M1-M2: `↔` precedence (HOL4 `A ⇒ (B ⇔ C)` or `A = (B ⇔ C)` written without brackets, which Lean parses as `(A → B) ↔ C` or `(A = B) ↔ C`). M3: a premise `A ∨ B ∨ (C ∧ D)` written as `(A ∨ B ∨ C) → D`, and elements dropped from long nested `INSERT` chains | M1: 2 of the 4 errors in the raw translation (`Boolv_11`, `simple_val_rel_rewrites`). M2: all 7 errors (`holSyntaxExtra`). M3: all 3 errors (`bigSmallInvariants.evaluate_ctxt`, `cmlPEG.PEG_exprs`, `gramProps.cmlG_applied`). Neither Claude translation showed this kind of error in M1-M2. Lost polymorphism: 3 in M1 (record updates), 0 in M2, 0 in M3. |
 
 Lost polymorphism is therefore not a Claude-only error: Sol, a GPT model, shows it at a rate between Opus and Sonnet.
 It looks like a property of the task (HOL4 leaves type variables implicit, and the translator must make them
 explicit), which some models handle well (Astra) and others do not. The `↔` precedence trap, by contrast, has so far
-appeared only in Astra's translations.
+appeared only in Astra's translations. M3 widens Astra's pattern beyond `↔`: every one of its errors so far is a
+grouping or nesting error in a long formula or set literal, never a wrong meaning of a constant.
 
 **Insight for teams adopting the workflow.** A team that knows the systematic error of its own translator could add a
 cheap check for it, for example a syntactic scan for unbracketed `↔` under `→` or `=` when the translator is Astra. The
@@ -27,7 +28,8 @@ milestone-4 comparison of the four translators is not biased towards one model's
 8 December 2026). The generic type-variable scan stays, because it was in the frozen workflow from the start.
 
 Sources: `runs/milestone1/RESULTS.md`, `runs/milestone1_sol/RESULTS.md`, `runs/milestone1_gpt/RESULTS.md` (result 2 and
-the counts table), `runs/milestone2/RESULTS.md`, `runs/milestone2_gpt/RESULTS.md` (results 1 and 2).
+the counts table), `runs/milestone2/RESULTS.md`, `runs/milestone2_gpt/RESULTS.md` (results 1 and 2),
+`runs/milestone3/RESULTS.md` (result 1).
 
 ## F2. Proving every raw statement catches errors that all audits miss
 
@@ -43,7 +45,10 @@ reading did not:
   an empty type). The Astra audit had already reported it, and the repair had fixed it.
 
 In milestone 2 the prover and both auditors found exactly the same 7 Astra errors, so there proving confirmed the audit
-count instead of adding to it.
+count instead of adding to it. Milestone 3 is the same: Opus found 3 errors, Neon accepted all 3 (its blind sample found
+the one in its sample), and the raw-translation prover refuted exactly the 7 statements these 3 errors make false and
+proved the other 1,134. So proving added errors in 1 of 3 milestones, but in each it either confirmed the audit set or
+found what the audits missed; it is the only check that can tell the two cases apart.
 
 **Consequence for the error estimate.** The two-auditor capture-recapture (Chapman) estimate assumes that auditors miss
 errors independently. In the M1 Astra sample both auditors reported 0 and the estimate was 0, while the sample held 2
@@ -52,7 +57,7 @@ errors. A prover that attempts every statement is a check of a different kind an
 audit-based estimate, not replaced by it.
 
 Sources: `runs/milestone1_gpt/RESULTS.md` (result 2, `neon/overlap_astra.json`), `runs/milestone1/RESULTS.md`,
-`runs/milestone2_gpt/RESULTS.md` (result 1).
+`runs/milestone2_gpt/RESULTS.md` (result 1), `runs/milestone3/RESULTS.md` (result 2).
 
 ## F3. Auditors miss errors they avoid as translators
 

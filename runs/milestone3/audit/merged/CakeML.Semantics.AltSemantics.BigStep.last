@@ -1,0 +1,11 @@
+I compared all 7 declarations in `BigStep.lean` (`evaluate`, `evaluate_list`, `evaluate_match`, `evaluate_dec`, `evaluate_decs`, `dec_diverges`, `decs_diverges`) rule by rule against `bigStepScript.sml` and the saved rules in `hol4/export/bigStep.txt`, and found no fidelity violations.
+
+- **Rules:** every rule has the same premises, conclusions and order in both versions.
+- **Raise/Handle argument order:** the Raise and Handle rules swap the environment and state arguments. HOL4 does the same, so the Lean copy is faithful.
+- **Specific checks that passed:** the `op ≠ Eval` side condition, the pointer-equality oracle update, and the clock checks in the function-call and thunk-forcing rules all match HOL4.
+- **Representation:** the clock flag is a `Prop` instead of HOL4's `bool`, and the FFI state type is still a type parameter, so no polymorphism is lost.
+- **Theorems:** the module states none, so there is nothing to check for V-C.
+
+```json
+{"module": "CakeML.Semantics.AltSemantics.BigStep", "checked": 7, "findings": []}
+```

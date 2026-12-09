@@ -448,5 +448,28 @@ that the workflow stays the same across milestones and the M4 four-way compariso
     are not translated; M3 reports `infer_d_sound` and `infertype_prog_inc_sound`, the last type-inference results the
     script proves. A container restart on 9 December (about 03:25 UTC) stopped four Astra prover sessions; they were rerun
     from the workspace state after the preflight passed again, and like DECISIONS 37 they do not count towards P7's 4
-    rounds. Their token usage was not recorded (Codex writes it only at the end of a run); RESULTS.md gives an estimate.
+    rounds. Their token usage was not recorded (Codex writes it only at the end of a run); RESULTS.md gave an estimate,
+    withdrawn by DECISIONS 49 (the four sessions are listed as unmeasured).
     *Why:* the pin fixes what HOL4 proves; the restart is a fault of the environment, not of the model.
+
+## 9 December 2026: cost from reported usage only (author, via the coordinator: "based on the token usage reported to log the cost")
+49. **Every cost from API-reported usage, recorded per call.** No cost is estimated. M3's ~US$105 estimate for the four
+    prover sessions cut by the container restart is withdrawn: `runs/milestone3/RESULTS.md` reports the measured total
+    (GPT US$365.07, Claude US$30.68) and names the four sessions as unmeasured with the reason. Recovery was tried first:
+    the cut event logs hold no token counts, Codex kept no session file (`--ephemeral`), and the SSS gateway's
+    per-request logs are not readable with the API key. From M4 on, the tooling records usage after every model call:
+    - `codex_astra.sh` (study repo `tools/astra_gateway`) no longer passes `--ephemeral`, so Codex appends a
+      `token_count` event (cumulative, API-reported) to its session file after each call; each run has its own Codex home
+      `OUTPREFIX.codex`, and `codex_usage.py OUTPREFIX` reads the usage of a cut run from it. `meta.json` records
+      `usage_source` (`turn.completed` or `rollout`), the call count, and `open_call` (one response whose usage Codex had
+      not yet written when the run stopped; it is the only call a kill can lose).
+    - Claude runs already write each response's final usage (`message_delta` stream events) as it arrives;
+      `workflow/usage_cost.py` prices a run without a `result` line from those events (checked: it reproduces Claude
+      Code's `total_cost_usd` to the cent on an M3 audit).
+    - Cost scripts price every run through `workflow/usage_cost.py`.
+    *Why:* the author wants every reported figure measured. Codex reports usage only at the end of a run, so a restart
+    loses the whole run; a per-call record bounds the loss to the call in flight. *Why a per-run Codex home:* the session
+    file holds the run's full transcript, and a shared home would let a later run (a prover) read an earlier run's
+    transcript (a translator that saw HOL4 proofs), which the prover rule forbids. Memories and other cross-run Codex
+    features stay disabled. Tested 9 December: a normal run (usage from `turn.completed` equals the session record) and a
+    run killed with SIGKILL after its first call (usage recovered from the session record, `open_call` true).

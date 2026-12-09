@@ -82,16 +82,33 @@ the HOL4 sources, the other workspaces or the shared folder; every brief states 
 | **GPT total (Astra), priced runs** | | | | **365.07** |
 | **Claude total (Opus audits)** | | | | **30.68** |
 
-The four cut prover sessions (about 4.6 hours) left no usage record, so the GPT total is a lower bound. At the mean rate of
-the priced prover runs (US$0.38 per minute) they cost about US$105 more, which gives about US$470 for Astra. Requests in
-the long-context tier cost more and the logs give totals per run, so the GPT figures are lower bounds in any case. Neon
-used 1.80 M input and output tokens (11.7 M cache reads) for the blind audits and 0.23 M for the reviews, on the
-author's subscription. The orchestrating Claude session is not included.
+Every figure comes from the token usage the API reported for that run (DECISIONS 49). Four prover sessions have no such
+record and are not priced:
 
-Per theorem, the M3 GPT-led loop cost about US$0.44 with the estimate for the cut runs (US$0.26 without the raw-translation
-proof), against P9's estimate of US$0.23-0.33. The difference is proving: one proof run of the repaired translation cost
-about US$0.18 per theorem here, against P9's US$0.098, because inference and parser proofs are longer than the M1-M2 logic
-proofs. Claude's share is about 6% of the total (P9 expected about a seventh).
+| Cut session | Started (UTC, 9 Dec) | Ran for |
+|---|---|---|
+| `prove_rep_B/astra.cut1` (repaired, part B) | 00:41 | about 164 min |
+| `prove_rep_D/astra.k1.cut1` (repaired, part D, round 2) | 02:06 | about 79 min |
+| `prove_raw_C/astra.cut1` (raw, part C) | 02:59 | about 26 min |
+| `prove_raw_A/astra.k1.cut1` (raw, part A, round 2) | 03:18 | about 7 min |
+
+*Why they have no record:* Codex reports a run's usage once, in its final `turn.completed` event, and these runs used
+`--ephemeral`, so Codex kept no session file with per-call usage. The container restart at about 03:25 UTC killed them
+before that event, so neither their event logs (`*.cut1.raw`, which hold the commands and messages but no token counts)
+nor any local file holds their usage. The SSS gateway keeps per-request logs only in its web dashboard, which the API key
+cannot read. The GPT total is therefore the measured cost of the completed runs, and the true M3 cost is higher by the
+cost of these four sessions: they ran about 276 of the 1,070 prover minutes (26%). For M4 and later, every call is
+recorded as it happens (DECISIONS 49), so a restart can no longer lose usage.
+
+Requests in the long-context tier cost more and the logs give totals per run, so the GPT figures are lower bounds in any
+case. Neon used 1.80 M input and output tokens (11.7 M cache reads) for the blind audits and 0.23 M for the reviews, on
+the author's subscription. The orchestrating Claude session is not included.
+
+Per theorem, the measured M3 cost is US$0.35 (US$395.75 for 1,141 theorems; US$0.18 without the raw-translation proof),
+against P9's estimate of US$0.23-0.33. One measured proof run of the repaired translation cost US$0.10 per theorem
+(P9: US$0.098), but this excludes the two cut repaired sessions (243 of the 555 repaired-proof minutes), so the real figure
+is higher: inference and parser proofs are longer than the M1-M2 logic proofs. Claude's measured share is 8% of the total
+(P9 expected about a seventh).
 
 ## Files
 `audit/` (Opus answers per unit: stage 1, stage-1 delta, merged, repair delta), `neon/` (blind audit and review prompts

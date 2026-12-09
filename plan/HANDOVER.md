@@ -72,9 +72,10 @@ milestones to GPT. Practice from M3, to reuse:
 - Prover parts: `mk_prove_parts.py` with `--manifest` for every milestone (base comments stripped too) and the stage-2
   split; the translation dirs need `.lake/packages` copied in before `merge_parts.py`. The preflight no longer flags
   statement or definition text (DECISIONS 47). Run at most 4 provers at once (4 cores, 15 GB).
-- Container restarts kill drivers: rerun cut prover sessions with `FIRST_K` after renaming their outputs (`*.cut1.*`);
-  their usage is lost (DECISIONS 48).
-- Costs: `workflow/sol/costs_m3.py WORK_ROOT OUT` (adapt role paths per milestone).
+- Container restarts kill drivers: rerun cut prover sessions with `FIRST_K` after renaming their outputs (`*.cut1.*`,
+  also `*.codex` -> `*.cut1.codex`). From M4 their usage is kept per call (DECISIONS 49): no estimates, ever.
+- Costs: `workflow/sol/costs_m3.py WORK_ROOT OUT` (adapt role paths per milestone); every run is priced by
+  `workflow/usage_cost.py` (GPT from meta.json or the per-call Codex record, Claude from `result` or per-response events).
 
 ## State at the end of milestone 2 (30 Nov)
 Milestone 2 is done (`runs/milestone2/RESULTS.md`). Next: milestone 3 (`small_big_decs_equiv`, parser `completeness`,

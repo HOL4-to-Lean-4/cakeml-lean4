@@ -10,7 +10,7 @@ R=$(realpath "$1"); W=$2; P=$(realpath "$3"); OUT=$(realpath -m "$4"); MODEL=${S
 HERE=$(cd "$(dirname "$0")" && pwd)
 GWSRC=${ASTRA_GW_DIR:-$(dirname "$(dirname "$HERE")")/../candle-hol4-lean4-study/tools/astra_gateway}
 GWSRC=$(realpath "$GWSRC")
-STAGE=$(mktemp -d /run/sol_stage.XXXX); cp "$GWSRC"/astra.py "$GWSRC"/codex_astra.sh "$STAGE"/; cp "$P" "$STAGE/PROMPT.md"
+STAGE=$(mktemp -d /run/sol_stage.XXXX); cp "$GWSRC"/astra.py "$GWSRC"/codex_astra.sh "$GWSRC"/codex_usage.py "$STAGE"/; cp "$P" "$STAGE/PROMPT.md"
 OUTD=$(dirname "$OUT"); mkdir -p "$OUTD"
 HIDE="/home /root/work /root/upstream /root/astra_ws /root/m1tools /root/m1raw /mnt /root/.claude /root/.codex /tmp ${SOL_HIDE_EXTRA:-}"
 export R W STAGE HIDE MODEL OUT OUTD GATEWAY

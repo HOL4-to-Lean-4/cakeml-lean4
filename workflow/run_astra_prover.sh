@@ -9,7 +9,7 @@ set -euo pipefail
 R=$(realpath "$1"); MODEL=${2:-gpt-6.2-astra}; PIN=${3:-ws/BRIEF.md}; ON=${4:-astra}
 HERE=$(cd "$(dirname "$0")" && pwd)
 GWSRC=${ASTRA_GW_DIR:-$(dirname "$(dirname "$HERE")")/candle-hol4-lean4-study/tools/astra_gateway}
-STAGE=$(mktemp -d /run/astra_stage.XXXX); cp "$GWSRC"/astra.py "$GWSRC"/codex_astra.sh "$STAGE"/
+STAGE=$(mktemp -d /run/astra_stage.XXXX); cp "$GWSRC"/astra.py "$GWSRC"/codex_astra.sh "$GWSRC"/codex_usage.py "$STAGE"/
 HIDE="/home /root/work /root/upstream /root/astra_ws /mnt /root/.claude /root/.codex /tmp ${ASTRA_HIDE_EXTRA:-}"
 export R STAGE HIDE MODEL PIN ON
 unshare -m --propagation private bash -c '

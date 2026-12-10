@@ -494,7 +494,7 @@ The author gave the go on 10 December (03:57 UTC: "use SSS GPT KEY BACK and BACK
     after 4 minutes: `mk_translate_ws.py` copied the base project without any `.git` folder, also those of
     `.lake/packages/*`, and Lake 4.28 treats a dependency folder without git metadata as "URL has changed", deletes it and
     re-clones, which fails in the network-less sandbox, so both workspaces lost Batteries. Now only the base's own `.git` is
-    left out (same change in `mk_prove_ws.py`); a build of a fresh workspace no longer re-clones. The second start (04:35)
+    left out (`mk_prove_ws.py` already copies Batteries' git metadata for the provers, for the same reason); a build of a fresh workspace no longer re-clones. The second start (04:35)
     was stopped after 5 minutes because the stage-1 `BRIEF.md` had not been adapted to Codex's tools (`codex_brief.py`, as
     in M2-M3): it named Claude Code's Read/Glob/Grep, and Astra ended its run asking for tool permission without writing
     a file. Both arms restarted on new, adapted workspaces at 04:41 UTC; the stage-2 driver adapts every part's brief. The stopped runs' usage is kept (per-call records, DECISIONS 49: Astra 0.80 M input, Sol
@@ -509,3 +509,35 @@ The author gave the go on 10 December (03:57 UTC: "use SSS GPT KEY BACK and BACK
     costs are lower bounds, which the results state once.
     *Why:* the author's subscriptions cover these calls, the model is the same Opus 5.5 at high effort, and the audit task
     depends on the model, so the change of harness is recorded and not treated as a change of method.
+54. **One audit unit per module for both auditors in M4, and Sol's stage 2 does not wait for the stage-1 audits.** Astra and
+    Opus audit the same units (`mk_audit_units.py` without `--batch-small`) with the same `PROMPT.md`; Opus's copy adds only the
+    read-only sentence the Neon folders carry, and gets the units through `agy` packages (tarballs in the shared folder;
+    `hol4/HOL4-src` shipped once and copied into each unit on unpacking). Sol, measured only and never repaired (P4,
+    DECISIONS 32), started stage 2 as soon as its stage 1 ended.
+    *Why:* P4 asks for the same prompt for both auditors on every arm; with 8 modules, batching saves little and one unit per
+    module makes the two auditors' answers comparable unit by unit. Copying many small files to the shared folder took minutes
+    per unit; a tarball takes seconds. Sol's stage 2 cannot depend on a repair that never happens.
+55. **Stage-1 audits: 0 findings, no stage-1 repair.** Astra and Opus each audited the 16 stage-1 units (8 modules x 2 arms) and
+    reported 0 findings on either arm; the scans had 0 blocking reports. Stage 2 ran on the unchanged stage-1 definitions, so
+    the raw translation of Astra (P1) is its merged translation as written.
+    *Why:* DECISIONS 18 repairs accepted stage-1 findings; there were none.
+56. **Merged-translation findings settled; Astra repair round 1.** Astra arm: Opus (FlatSem-F1) and Neon's blind audit
+    independently reported that the `evaluate_dec` clause of the theorem `flatSem.evaluate_def` matches `Rval [Unitv]`, where
+    `Unitv` is a `def`, not a constructor, so Lean reads it as a pattern variable and the clause accepts any one value; HOL4
+    accepts only `Conv NONE []`. Lean's pattern semantics settles it. The scan's one blocking report (SCAN-1, TYVARS-LOST):
+    `pmatch_rows_Match_exp_alt_size` dropped HOL4's unused bound variable `env : 'c`. Astra audited its own translation and
+    reported 0. Astra repaired both in one round (two lines changed); build, scan (0 blocking) and frozen-base check pass, and
+    Opus's delta audit of the changed unit reports 0. Sol arm: Astra and Neon's blind audit independently reported lost
+    polymorphism in the local lemma `flatProps.build_rec_env_help_lem` (HOL4 leaves two triple components free; Sol fixes
+    them to the function-definition type); Opus reported 0. Not repaired (Sol is measured only).
+    *Why:* two independent auditors of different families agreeing, plus a fixed language rule (FlatSem-F1) or the blocking
+    scan (SCAN-1), settle a finding without a witness check (DECISIONS 10, 12). The scan did not catch Sol's case because the
+    lemma is local (`Triviality`-like, not saved by HOL4), so no exported type variables exist to compare.
+57. **Restart reruns in M4.** A container restart at about 08:39 UTC killed the four repaired-translation provers (about 6
+    minutes in) and part E of the 8-part stage 2. Their outputs were renamed `*.cut1.*`; usage is kept from the per-call
+    records (DECISIONS 49), so nothing is unmeasured. The prover preflight then blocked two reruns because the killed Codex
+    sandboxes had left empty mount-point folders (`.agents .aws .codex .git`) in `ws/`; these empty folders were removed and the
+    preflight passed. One HOL4 comment line of the frozen M1 base (`EvaluateProps.lean:1208`, a statement that also occurs in a
+    `flatProps` proof) was stripped from every M4 prover workspace by `strip_flagged.py`, as in DECISIONS 38.
+    *Why:* the faults are in the environment (as DECISIONS 37, 48); reruns start from the workspace state and do not count as
+    continuation rounds.

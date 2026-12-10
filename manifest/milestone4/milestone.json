@@ -1,7 +1,7 @@
 {
  "milestone": "milestone4",
  "target_script": "compiler/backend/proofs/flat_ticksProofScript.sml",
- "target_theorem": "compile_decs_correct",
+ "target_theorem": "remove_ticks_decs_semantics",
  "description": "the four-way milestone (plan v3.5 P4): the flatLang intermediate language, its semantics and properties, backendProps, and the tick-removal pass flat_ticks with its correctness proof flat_ticksProof",
  "base": [
   "milestone1"

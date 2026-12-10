@@ -1,0 +1,75 @@
+{
+ "milestone": "milestone4",
+ "seed": 20261204,
+ "n": 8,
+ "of": 8,
+ "rule": "plan v3.5 P11: strata of near-equal size by theorem count, one module per stratum",
+ "strata": [
+  [
+   "compiler/backend/flat_ticksScript.sml:1"
+  ],
+  [
+   "compiler/encoders/asm/asmScript.sml:1"
+  ],
+  [
+   "compiler/backend/flatLangScript.sml:4"
+  ],
+  [
+   "compiler/backend/backend_commonScript.sml:10"
+  ],
+  [
+   "compiler/backend/semantics/flatSemScript.sml:10"
+  ],
+  [
+   "compiler/backend/proofs/flat_ticksProofScript.sml:43"
+  ],
+  [
+   "compiler/backend/semantics/backendPropsScript.sml:53"
+  ],
+  [
+   "compiler/backend/semantics/flatPropsScript.sml:84"
+  ]
+ ],
+ "modules": [
+  {
+   "script": "compiler/backend/flat_ticksScript.sml",
+   "module": "CakeML.Compiler.Backend.FlatTicks",
+   "theorems": 1
+  },
+  {
+   "script": "compiler/encoders/asm/asmScript.sml",
+   "module": "CakeML.Compiler.Encoders.Asm.Asm",
+   "theorems": 1
+  },
+  {
+   "script": "compiler/backend/flatLangScript.sml",
+   "module": "CakeML.Compiler.Backend.FlatLang",
+   "theorems": 4
+  },
+  {
+   "script": "compiler/backend/backend_commonScript.sml",
+   "module": "CakeML.Compiler.Backend.BackendCommon",
+   "theorems": 10
+  },
+  {
+   "script": "compiler/backend/semantics/flatSemScript.sml",
+   "module": "CakeML.Compiler.Backend.Semantics.FlatSem",
+   "theorems": 10
+  },
+  {
+   "script": "compiler/backend/proofs/flat_ticksProofScript.sml",
+   "module": "CakeML.Compiler.Backend.Proofs.FlatTicksProof",
+   "theorems": 43
+  },
+  {
+   "script": "compiler/backend/semantics/backendPropsScript.sml",
+   "module": "CakeML.Compiler.Backend.Semantics.BackendProps",
+   "theorems": 53
+  },
+  {
+   "script": "compiler/backend/semantics/flatPropsScript.sml",
+   "module": "CakeML.Compiler.Backend.Semantics.FlatProps",
+   "theorems": 84
+  }
+ ]
+}

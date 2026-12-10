@@ -494,9 +494,11 @@ The author gave the go on 10 December (03:57 UTC: "use SSS GPT KEY BACK and BACK
     after 4 minutes: `mk_translate_ws.py` copied the base project without any `.git` folder, also those of
     `.lake/packages/*`, and Lake 4.28 treats a dependency folder without git metadata as "URL has changed", deletes it and
     re-clones, which fails in the network-less sandbox, so both workspaces lost Batteries. Now only the base's own `.git` is
-    left out (same change in `mk_prove_ws.py`); a build of a fresh workspace no longer re-clones. Both arms restarted on new
-    workspaces at 04:41 UTC. The stopped runs' usage is kept (per-call records, DECISIONS 49: Astra 0.80 M input, Sol
-    0.97 M) and priced as a setup fault, not as a run or a continuation round (as DECISIONS 37).
+    left out (same change in `mk_prove_ws.py`); a build of a fresh workspace no longer re-clones. The second start (04:35)
+    was stopped after 5 minutes because the stage-1 `BRIEF.md` had not been adapted to Codex's tools (`codex_brief.py`, as
+    in M2-M3): it named Claude Code's Read/Glob/Grep, and Astra ended its run asking for tool permission without writing
+    a file. Both arms restarted on new, adapted workspaces at 04:41 UTC; the stage-2 driver adapts every part's brief. The stopped runs' usage is kept (per-call records, DECISIONS 49: Astra 0.80 M input, Sol
+    0.97 M, and the second start's) and priced as setup faults, not as runs or continuation rounds (as DECISIONS 37).
     *Why:* the fault was in the environment, not in the models; restarting from a fresh workspace gives both arms the same
     start as every other arm.
 53. **Claude models through the author's `agy` subscriptions first** (author, 10 December 04:12 UTC: "use them for claude

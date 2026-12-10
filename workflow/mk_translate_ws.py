@@ -209,7 +209,9 @@ def stage1(a):
                 f.write("script\tmodule\tfile\n")
                 for b, p in base_scripts:
                     f.write(f"{p}\t{modules.module_of(p)}\tlean/{modules.file_of(p)}\n")
-            shutil.copytree(base, os.path.join(ws, "lean"), ignore=shutil.ignore_patterns(".git"), symlinks=True)
+            # keep the git metadata of .lake/packages/*: Lake 4.28 treats a dependency folder without it as "URL has changed", deletes it
+            # and re-clones, which fails without network (M4, 10 Dec 2026); only the base's own .git is left out
+            shutil.copytree(base, os.path.join(ws, "lean"), ignore=lambda d, names: [".git"] if os.path.abspath(d) == base else [], symlinks=True)
             subprocess.check_call([sys.executable, os.path.join(HERE, "mk_lean_skeleton.py"), os.path.join(ws, "lean"), "--add", ms], stdout=subprocess.DEVNULL)
             with io.open(os.path.join(root, "BASE.sha256"), "w", encoding="utf-8", newline="\n") as f:
                 for k in sorted(base_sha):
@@ -223,7 +225,7 @@ def stage1(a):
         else:
             subprocess.check_call([sys.executable, os.path.join(HERE, "mk_lean_skeleton.py"), os.path.join(ws, "lean")], stdout=subprocess.DEVNULL)
             os.makedirs(os.path.join(ws, "lean", ".lake"))
-            shutil.copytree(pk, os.path.join(ws, "lean", ".lake", "packages"), ignore=shutil.ignore_patterns(".git", "docs"), symlinks=False)
+            shutil.copytree(pk, os.path.join(ws, "lean", ".lake", "packages"), ignore=shutil.ignore_patterns("docs"), symlinks=False)
         ph = dict(MILESTONE=ms.replace("milestone", ""), NSCRIPTS=len(scripts), NTHEOREMS=nthm, NLOCAL=nloc, NDEFS=ndef,
                   TARGET_SCRIPT=info.get("target_script", "-"), TARGET_THEOREM=info.get("target_theorem", "-"),
                   DESCRIPTION=info.get("description", "-"), NBASE=len(base_scripts))

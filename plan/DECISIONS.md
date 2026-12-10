@@ -473,3 +473,37 @@ that the workflow stays the same across milestones and the M4 four-way compariso
     transcript (a translator that saw HOL4 proofs), which the prover rule forbids. Memories and other cross-run Codex
     features stay disabled. Tested 9 December: a normal run (usage from `turn.completed` equals the session record) and a
     run killed with SIGKILL after its first call (usage recovered from the session record, `open_call` true).
+
+## 10 December 2026: milestone 4, the four-way milestone (plan v3.5 P4; GPT arms first, author)
+The author gave the go on 10 December (03:57 UTC: "use SSS GPT KEY BACK and BACK2 for M4, go start the GPT Arms first").
+50. **M4 scope and base.** `manifest/milestone4/` lists the 8 scripts of P10's M4, the closure of `flat_ticksProof` minus
+    the scripts of M1-M3 (`asm`, `backend_common`, `backendProps`, `flatLang`, `flatSem`, `flatProps`, `flat_ticks`,
+    `flat_ticksProof`; 206 theorems, 163 definition blocks; export: 1,334 records, 0 errors). Every ancestor outside the 8
+    scripts is an M1 script, so the base milestone is M1. All four arms start from the released `lean/` at 8911266 (M1-M2),
+    not from today's `lean/`, which also holds the Astra-made M3.
+    *Why:* P4 fixes one Claude-made M1-M2 base for all four arms; M4 imports nothing from M3, so leaving M3 out changes no
+    input and keeps the arms identical to what P4 froze.
+51. **Gateway for the M4 GPT arms: SSS with the author's keys BACK and BACK2.** `codex_astra.sh` and `astra.py` (study repo)
+    know two more gateways, `SSS_BACK` and `SSS_BACK2` (SSS base URL with `SSS_GPT_KEY_BACK` / `SSS_GPT_KEY_BACK2`). Astra
+    runs with `GATEWAY="SSS_BACK SSS_BACK2"`, Sol with `GATEWAY="SSS_BACK2 SSS_BACK"`; each run's `meta.json` records the
+    gateway used and the model the gateway reported. Probes on 10 December: both keys answered both models with the
+    requested model.
+    *Why:* the author named the keys. One key per arm spreads the load and keeps each arm's calls on one key; the other key
+    is the fallback, so a refusing key pauses nothing. The model, briefs and prices (DECISIONS 35) do not depend on the key.
+52. **Workspace fault on the first stage-1 start; package git metadata now kept.** The first start (04:30 UTC) was stopped
+    after 4 minutes: `mk_translate_ws.py` copied the base project without any `.git` folder, also those of
+    `.lake/packages/*`, and Lake 4.28 treats a dependency folder without git metadata as "URL has changed", deletes it and
+    re-clones, which fails in the network-less sandbox, so both workspaces lost Batteries. Now only the base's own `.git` is
+    left out (same change in `mk_prove_ws.py`); a build of a fresh workspace no longer re-clones. Both arms restarted on new
+    workspaces at 04:41 UTC. The stopped runs' usage is kept (per-call records, DECISIONS 49: Astra 0.80 M input, Sol
+    0.97 M) and priced as a setup fault, not as a run or a continuation round (as DECISIONS 37).
+    *Why:* the fault was in the environment, not in the models; restarting from a fresh workspace gives both arms the same
+    start as every other arm.
+53. **Claude models through the author's `agy` subscriptions first** (author, 10 December 04:12 UTC: "use them for claude
+    models first"; 04:26: the agent harness does not matter much, the task relies on the model). Opus runs of M4 go through
+    `agy` with `claude-opus-5-5-high` on the three signed-in accounts (thread "Log in a second Gemini subscription";
+    `claude -p` is the fallback). Claude's quota there is separate from Gemini's. Usage comes from `agy`'s JSON (input,
+    output, cache-read tokens) and is priced at Anthropic's list prices; `agy` reports 0 thinking tokens, so these Claude
+    costs are lower bounds, which the results state once.
+    *Why:* the author's subscriptions cover these calls, the model is the same Opus 5.5 at high effort, and the audit task
+    depends on the model, so the change of harness is recorded and not treated as a change of method.

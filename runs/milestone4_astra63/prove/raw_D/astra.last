@@ -1,0 +1,19 @@
+**All 26 assigned theorems proved.** The full project build completed successfully with 88 jobs.
+
+| Module | Proved |
+|---|---:|
+| Asm | 1 |
+| BackendCommon | 10 |
+| FlatLang | 4 |
+| FlatSem | 10 |
+| FlatTicks | 1 |
+| **Total** | **26** |
+
+- Unproved theorems — none
+- Refuted theorems — none
+- Suspected incorrect statements — none
+- Proofs depending on `sorry` — none, verified with Lean
+
+All results are recorded in `lean/PROGRESS.tsv`. Frozen definitions and theorem statements remain unchanged.
+
+RUN COMPLETE

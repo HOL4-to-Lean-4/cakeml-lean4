@@ -1,0 +1,6 @@
+- **84 of 84 theorems translated** in `FlatProps.lean`, in source order, with `sorry` proofs.
+- All 84 name mappings verified and progress entries recorded.
+- No missing theorems, added definitions, or suspected stage 1 errors.
+- No known semantic discrepancies. Seven indirectly declared theorems use their exported HOL4 statements for comments.
+- **`lake build` succeeded** with all 88 jobs completed.
+- Clean-room rules and rule 7 followed. No HOL4 proof text was written.

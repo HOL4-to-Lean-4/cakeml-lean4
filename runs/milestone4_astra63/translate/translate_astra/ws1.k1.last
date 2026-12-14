@@ -1,0 +1,27 @@
+**Stage 1 is complete.** I verified the existing translation, added the missing `flip` mapping, and updated `CONVENTIONS.md` and `PROGRESS.tsv`.
+
+| Module | HOL4 declaration blocks |
+|---|---:|
+| Asm | 28 |
+| BackendCommon | 40 |
+| BackendProps | 18 |
+| FlatLang | 8 |
+| FlatSem | 46 |
+| FlatProps | 16 |
+| FlatTicks | 2 |
+| FlatTicksProof | 5 |
+| **Total** | **163** |
+
+Six additional Prelude modules provide 29 declarations.
+
+**Verification**
+- All 689 export-template rows accounted for.
+- All 206 stage-2 theorem names reserved.
+- No `sorry` in definitions, no new opaque constants, and no `problem` entries.
+- **Final `lake build` passed all 88 jobs**, with warnings only.
+
+**Modelling choices** retain predicate sets, extensional finite maps, byte-valued characters, list-based strings, bit-vector words, HOL4 floor division and modulus, classical choice, and `ARB` for explicitly unspecified results. Evaluation terminates through lexicographic clock and expression-size measures. Recursive list relations use equal lengths and pointwise correspondence.
+
+**Remaining uncertainty** concerns `build_lprefix_lub`. Its example source is absent. The translation selects a least prefix upper bound, with behavior outside prefix chains unverified. Unused generated datatype machinery and redundant saved equations remain documented omissions.
+
+**Clean-room disclosure:** I initially attempted `git status` before reading the brief. It failed because the workspace is not a Git repository. No Git information was obtained. I used no external sources or subagents, and followed rule 8 throughout.

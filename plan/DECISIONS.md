@@ -575,3 +575,9 @@ The author gave the go on 10 December (03:57 UTC: "use SSS GPT KEY BACK and BACK
     keeps stage 1's rows as they are and appends changed rows (readers take the last row of a key). The 6.3 merge was redone;
     the Lean files are identical and the frozen check passes. The 6.2 and Sol merges were not affected (their checks passed).
     *Why:* the fault is in the merge tool, not in the model; the frozen-base rule (append-only) is what caught it.
+63. **Opus audits of the 6.3 translation wait for agy.** All three agy sign-ins answered "Third-party quota reached" for
+    Claude (reset about 17 Dec 04:22 UTC; a longer limit than the 5-hour one of 10 Dec). The author's fallback, Claude Code,
+    is not signed in in the cloud container (authentication error, no tokens used). The 16 units (stage 1 and merged) are
+    queued in the agy thread for the reset; the author was asked whether to add an API key instead.
+    *Why:* the same route as every other M4 Opus audit keeps the audits and their usage records comparable; all other 6.3
+    results are in, so the wait delays only the Opus row. If Opus reports 0, the raw translation is the released one (P1).

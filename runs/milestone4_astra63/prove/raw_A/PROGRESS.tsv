@@ -1,0 +1,88 @@
+2026-12-14T16:41:07Z	flatProps.ctor_same_type_OPTREL	proved	no	Checked by Lean
+2026-12-14T16:41:07Z	flatProps.pats_bindings_FLAT_MAP	proved	no	Checked by Lean
+2026-12-14T16:41:07Z	flatProps.pmatch_state	proved	no	Checked by Lean
+2026-12-14T16:41:07Z	flatProps.pmatch_extend	proved	no	Checked by Lean
+2026-12-14T16:41:07Z	flatProps.pmatch_bindings	proved	no	Checked by Lean
+2026-12-14T16:41:07Z	flatProps.pmatch_length	proved	no	Checked by Lean
+2026-12-14T16:41:07Z	flatProps.pmatch_any_match	proved	no	Checked by Lean
+2026-12-14T16:41:07Z	flatProps.pmatch_any_no_match	proved	no	Checked by Lean
+2026-12-14T16:41:07Z	flatProps.pmatch_any_match_error	proved	no	Checked by Lean
+2026-12-14T16:41:07Z	flatProps.pmatch_list_pairwise	proved	no	Checked by Lean
+2026-12-14T16:41:07Z	flatProps.pmatch_list_snoc_nil	proved	no	Checked by Lean
+2026-12-14T16:41:07Z	flatProps.pmatch_list_append	proved	no	Checked by Lean
+2026-12-14T16:41:07Z	flatProps.pmatch_list_snoc	proved	no	Checked by Lean
+2026-12-14T16:41:07Z	flatProps.map_match_eq_case	proved	no	Checked by Lean
+2026-12-14T16:41:07Z	flatProps.pmatch_append	proved	no	Checked by Lean
+2026-12-14T16:41:07Z	flatProps.pmatch_nil	proved	no	Checked by Lean
+2026-12-14T16:41:07Z	flatProps.pmatch_ignore_clock	proved	no	Checked by Lean
+2026-12-14T16:41:07Z	flatProps.pmatch_rows_ignore_clock	proved	no	Checked by Lean
+2026-12-14T16:41:07Z	flatProps.pmatch_rows_IMP_pmatch	proved	no	Checked by Lean
+2026-12-14T16:41:07Z	flatProps.build_rec_env_help_lem	proved	no	Checked by Lean
+2026-12-14T16:41:07Z	flatProps.build_rec_env_merge	proved	no	Checked by Lean
+2026-12-14T16:42:50Z	flatProps.evaluate_length	proved	yes	flatSem.evaluate_ind and flatSem.evaluate_def
+2026-12-14T16:42:50Z	flatProps.evaluate_cons	proved	yes	flatSem.evaluate_ind and flatSem.evaluate_def
+2026-12-14T16:42:50Z	flatProps.evaluate_sing	proved	yes	flatSem.evaluate_ind and flatSem.evaluate_def
+2026-12-14T16:42:50Z	flatProps.evaluate_append	proved	yes	flatSem.evaluate_ind and flatSem.evaluate_def
+2026-12-14T16:42:50Z	flatProps.evaluate_decs_append	proved	yes	flatSem.evaluate_def
+2026-12-14T16:42:50Z	flatProps.evaluate_decs_add_to_clock	proved	yes	evaluate_add_to_clock
+2026-12-14T16:42:50Z	flatProps.evaluate_io_events_mono_IMP	proved	yes	evaluate_io_events_mono
+2026-12-14T16:42:50Z	flatProps.with_clock_ffi	proved	no	Checked by Lean
+2026-12-14T16:42:50Z	flatProps.evaluate_dec_io_events_mono	proved	yes	evaluate_io_events_mono
+2026-12-14T16:42:50Z	flatProps.evaluate_dec_add_to_clock_io_events_mono	proved	yes	evaluate_add_to_clock_io_events_mono
+2026-12-14T16:42:50Z	flatProps.evaluate_decs_io_events_mono	proved	yes	evaluate_io_events_mono
+2026-12-14T16:42:50Z	flatProps.evaluate_decs_add_to_clock_io_events_mono	proved	yes	evaluate_add_to_clock_io_events_mono
+2026-12-14T16:42:50Z	flatProps.evaluate_MAP_Var_local	proved	yes	flatSem.evaluate_ind and flatSem.evaluate_def
+2026-12-14T16:42:50Z	flatProps.pmatch_list_MAP_Pvar	proved	no	Checked by Lean
+2026-12-14T16:42:50Z	flatProps.evaluate_decs_add_to_clock_initial_state	proved	yes	evaluate_add_to_clock
+2026-12-14T16:42:50Z	flatProps.evaluate_decs_add_to_clock_initial_state_io_events_mono	proved	yes	evaluate_add_to_clock_io_events_mono
+2026-12-14T16:42:50Z	flatProps.initial_state_with_clock	proved	no	Checked by Lean
+2026-12-14T16:42:50Z	flatProps.SND_SND_lemma	proved	no	Checked by Lean
+2026-12-14T16:42:50Z	flatProps.semantics_Fail	proved	no	Checked by Lean
+2026-12-14T16:42:50Z	flatProps.esgc_free_def	proved	no	Checked by Lean
+2026-12-14T16:42:50Z	flatProps.elist_globals_eq_empty	proved	no	Checked by Lean
+2026-12-14T16:42:50Z	flatProps.elist_globals_append	proved	no	Checked by Lean
+2026-12-14T16:42:50Z	flatProps.elist_globals_FOLDR	proved	no	Checked by Lean
+2026-12-14T16:42:50Z	flatProps.elist_globals_REVERSE	proved	no	Checked by Lean
+2026-12-14T16:42:50Z	flatProps.initial_state_clock	proved	no	Checked by Lean
+2026-12-14T16:42:50Z	flatProps.build_rec_env_eq_MAP	proved	no	Checked by Lean
+2026-12-14T16:42:50Z	flatProps.evaluate_decs_add_to_clock_io_events_mono_alt	proved	yes	evaluate_add_to_clock_io_events_mono
+2026-12-14T16:42:50Z	flatProps.isClosure_simps	proved	no	Checked by Lean
+2026-12-14T16:42:50Z	flatProps.simple_val_rel_rew	proved	no	Checked by Lean
+2026-12-14T16:42:50Z	flatProps.simple_val_rel_simps	proved	no	Checked by Lean
+2026-12-14T16:42:50Z	flatProps.simple_val_rel_isClosure	proved	no	Checked by Lean
+2026-12-14T16:42:50Z	flatProps.LIST_REL_NULL	proved	no	Checked by Lean
+2026-12-14T16:42:50Z	flatProps.simple_do_cmp_thm	proved	no	simple_do_cmp_thm_ind subsequently proved and dependency checked
+2026-12-14T16:42:50Z	flatProps.simple_state_rel_store_assign	proved	no	Checked by Lean
+2026-12-14T16:42:50Z	flatProps.simple_state_rel_store_alloc	proved	no	Checked by Lean
+2026-12-14T16:42:50Z	flatProps.simple_state_rel_store_lookup	proved	no	Checked by Lean
+2026-12-14T16:42:50Z	flatProps.simple_v_rel_list_to_v	proved	no	Checked by Lean
+2026-12-14T16:42:50Z	flatProps.simple_val_rel_v_to_mlstring	proved	no	Checked by Lean
+2026-12-14T16:42:50Z	flatProps.evaluate_Mat	proved	yes	flatSem.evaluate_def
+2026-12-14T16:42:50Z	flatProps.evaluate_Handle	proved	yes	flatSem.evaluate_def
+2026-12-14T16:42:50Z	flatProps.evaluate_match_NIL	proved	no	Checked by Lean
+2026-12-14T16:42:50Z	flatProps.evaluate_match_CONS	proved	no	Checked by Lean
+2026-12-14T16:42:50Z	flatProps.flat_evaluate_def	proved	yes	flatSem.evaluate_def
+2026-12-14T16:48:12Z	flatProps.evaluate_vars	proved	yes	flatSem.evaluate_ind and flatSem.evaluate_def
+2026-12-14T16:48:12Z	flatProps.simple_v_to_char_list_v_rel	proved	no	Checked by Lean
+2026-12-14T16:48:12Z	flatProps.simple_v_to_list_v_rel	proved	no	Checked by Lean
+2026-12-14T16:48:12Z	flatProps.simple_vs_to_string_v_rel	proved	no	Checked by Lean
+2026-12-14T16:48:12Z	flatProps.simple_val_rel_v_to_words	proved	no	Checked by Lean
+2026-12-14T16:48:12Z	flatProps.check_type_LIST_REL_same	proved	no	Checked by Lean
+2026-12-14T16:48:12Z	flatProps.simple_index_witness_length	proved	no	Checked by Lean
+2026-12-14T16:48:12Z	flatProps.simple_unsafe_index_bound	proved	no	Checked by Lean
+2026-12-14T16:51:28Z	flatProps.do_app_state_unchanged	proved	no	Checked by Lean
+2026-12-14T16:51:28Z	flatProps.do_app_ptr_eq_oracle	proved	no	Checked by Lean
+2026-12-14T16:51:28Z	flatProps.do_app_add_to_clock	proved	no	Checked by Lean
+2026-12-14T16:51:28Z	flatProps.do_app_add_to_clock_NONE	proved	no	Checked by Lean
+2026-12-14T16:51:28Z	flatProps.do_app_io_events_mono	proved	no	Checked by Lean
+2026-12-14T16:51:28Z	flatProps.simple_do_cmp_thm_ind	proved	no	Checked by Lean
+2026-12-14T16:58:49Z	flatProps.evaluate_io_events_mono	proved	yes	flatSem.evaluate_ind and flatSem.evaluate_def
+2026-12-14T16:59:07Z	flatProps.IMP_semantics_eq_no_fail	proved	yes	IMP_semantics_eq
+2026-12-14T17:00:55Z	flatProps.evaluate_add_to_clock	unproved	no	Clock replay across mutually recursive evaluation exceeded the proof-checking budget
+2026-12-14T17:00:55Z	flatProps.evaluate_add_to_clock_io_events_mono	unproved	no	Prefix comparison across timeout branches remains open
+2026-12-14T17:00:55Z	flatProps.IMP_semantics_eq	unproved	no	Divergence requires equality of the two lazy trace limits
+2026-12-14T17:00:55Z	flatProps.simple_do_app_thm	unproved	no	Primitive operations still require case-by-case value and state simulation
+2026-12-14T17:27:01Z	flatProps.evaluate_add_to_clock	proved	yes	flatSem.evaluate_ind and flatSem.evaluate_def via clock replay
+2026-12-14T17:27:01Z	flatProps.evaluate_add_to_clock_io_events_mono	proved	yes	flatSem.evaluate_ind and flatSem.evaluate_def via clock replay
+2026-12-14T17:27:01Z	flatProps.IMP_semantics_eq	proved	yes	flatSem.evaluate_ind and flatSem.evaluate_def via clock replay
+2026-12-14T17:36:25Z	flatProps.simple_do_app_thm	proved	no	All primitive operations checked. Lean reports only propext, Classical.choice and Quot.sound.

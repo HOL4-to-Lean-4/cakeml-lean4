@@ -1,0 +1,19 @@
+{
+  "module": "CakeML.Compiler.Backend.Semantics.FlatSem",
+  "checked": 94,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "flatSem.evaluate_def",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/FlatSem.lean:1034",
+      "hol4": "hol4/cakeml/compiler/backend/semantics/flatSemScript.sml:1085",
+      "class": "V-P",
+      "explanation": "In the Lean pattern `Rval [Unitv]`, `Unitv` is a fresh pattern variable because it is an ordinary definition without the `match_pattern` attribute. Consequently, the theorem claims that every singleton result constitutes a successful declaration. HOL4 explicitly tests equality with `[Unitv]`. For example, evaluating the declaration `Lit None (IntLit 0)` must produce a type error, whereas this theorem claims success. The Lean definition of `evaluate_dec` itself correctly performs the equality test, so the theorem contradicts it.",
+      "repair": "| (s',Rval x) => if x = [Unitv] then (s',none) else (s',some (Rabort Rtype_error))\n    | (s',Rerr e) => (s',some e)) ∧",
+      "confidence": 0.99,
+      "lean_check": "import CakeML.Compiler.Backend.Semantics.FlatSem\n\nexample (s : flatSem.state Unit Unit) :\n    flatSem.evaluate_dec s (.Lit .None (.IntLit 0)) = (s, none) := by\n  have h := @flatSem.evaluate_def Unit Unit\n  have hl := h.2.2.1 .None s (.IntLit 0) ⟨[]⟩\n  have h5 := h.2.2.2.2.2\n  have h10 := h5.2.2.2.2.2\n  have hd := h10.2.2.2.2.2.1 s (.Lit .None (.IntLit 0))\n  rw [hl] at hd\n  exact hd",
+      "hol4_check": "∀s. flatSem$evaluate_dec s (flatLang$Lit backend_common$None (ast$IntLit 0)) = (s, SOME (semanticPrimitives$Rabort semanticPrimitives$Rtype_error))"
+    }
+  ]
+}

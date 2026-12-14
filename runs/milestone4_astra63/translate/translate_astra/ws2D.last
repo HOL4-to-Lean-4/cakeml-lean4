@@ -1,0 +1,8 @@
+**Completed 26 of 26 assigned theorems**, each with `:= by sorry` and a HOL4 statement comment.
+
+- Verified all 26 `NAMES.tsv` mappings and appended 26 `done` entries to `PROGRESS.tsv`.
+- No missing theorems, added definitions, or suspected stage 1 definition errors.
+- No known semantic discrepancies. Preserved the unused polymorphic binder and used the prescribed `exp6_alt_size_thm` name.
+- **Final `lake build` succeeded** across all 88 jobs.
+
+I followed the clean-room rules and rule 7. No HOL4 proof text was included in the deliverables.

@@ -1,0 +1,35 @@
+**Stage 1 complete.** All 163 source definition blocks have been translated. The final `lake build` succeeded with 88 jobs and warnings only.
+
+| Theory module | Source blocks |
+|---|---:|
+| `asm` | 28 |
+| `backend_common` | 40 |
+| `backendProps` | 18 |
+| `flatLang` | 8 |
+| `flatSem` | 46 |
+| `flatProps` | 16 |
+| `flat_ticks` | 2 |
+| `flat_ticksProof` | 5 |
+| **Total** | **163** |
+
+Added six Prelude modules covering 29 supporting declarations. Updated the root imports, `NAMES.tsv`, `CONVENTIONS.md`, and `PROGRESS.tsv`. Reserved all 206 theorem names for stage 2.
+
+**Modelling choices**
+
+- Reused the frozen base representations for sets, finite maps, characters, strings, words, options and integer arithmetic.
+- Preserved floor division and modulus, zero-divisor rejection, list ordering, duplicates and HOL4 choice.
+- Used `HOL.ARB` for the mismatched `the_Litv_Float64` cases specified by the saved primitive equation.
+- Implemented HOL4’s generated numeric sizes. Proved evaluator termination lexicographically using the clock and expression sizes.
+- Expressed recursive `LIST_REL` premises through equal lengths and pointwise relations at valid indices.
+- Reserved `flatSem.exp6_alt_size_thm` for the theorem whose name collides with the translated function.
+
+**Outstanding uncertainty.** The HOL4 example source for `build_lprefix_lub` was absent. Its translation chooses a least upper bound using the existing `HOL.lprefix_lub` predicate. Behavior outside prefix chains remains unverified against the original source.
+
+**Validation**
+
+- No `sorry` in definitions, new axioms, opaque declarations or `problem` rows.
+- No untranslated source definition blocks. Unneeded generated datatype machinery and separately saved equation bundles are marked `-` with explanations.
+- All mapped Lean declaration names resolved. Scratch checks passed for tick removal, clock exhaustion, binding order, list conversion, tags and signed division.
+- Preserved the pre-existing malformed final base row in `NAMES.tsv` under the append-only restriction.
+
+I followed the clean-room restrictions and rule 8. I used no external sources, network access, Git or subagents, and included no HOL4 proof text in the deliverables.

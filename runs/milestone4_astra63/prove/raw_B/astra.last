@@ -1,0 +1,12 @@
+**All 53 assigned theorems proved** in `BackendProps.lean`.
+
+- Unproved theorems — none
+- Refuted theorems — none
+- Suspected incorrect statements — none
+- Dependencies on `sorry` — none, verified with `#print axioms`
+
+All frozen statements and definitions remain unchanged. Recorded all 53 proofs in `lean/PROGRESS.tsv`.
+
+The full project build succeeded with all 88 jobs completed.
+
+RUN COMPLETE

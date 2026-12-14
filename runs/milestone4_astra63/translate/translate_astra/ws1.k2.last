@@ -1,0 +1,35 @@
+**Stage 1 complete.** All 163 source definition blocks are translated, and the final `lake build` succeeded across all 88 jobs.
+
+| Module | Definition blocks |
+|---|---:|
+| `asm` | 28 |
+| `backend_common` | 40 |
+| `backendProps` | 18 |
+| `flatLang` | 8 |
+| `flatSem` | 46 |
+| `flatProps` | 16 |
+| `flat_ticks` | 2 |
+| `flat_ticksProof` | 5 |
+| **Total** | **163** |
+
+Six additional Prelude modules supply 29 supporting declarations.
+
+### Verification
+
+- All 689 template rows accounted for and 206 theorem names reserved for stage 2.
+- All 384 distinct mapped non-theorem names passed Lean's axiom dependency check.
+- Nine additional boundary tests passed.
+- **Zero** definition `sorry`s, new opaque declarations, or `problem` entries.
+- No required source declarations remain untranslated.
+
+### Modelling choices and limitations
+
+The translation retains the base representations for predicate sets, extensional finite maps, byte-sized characters, strings, words, classical choice and `ARB`. Signed division and modulus use HOL4 floor semantics. Evaluation terminates through a lexicographic clock and expression-size measure. Recursive list relations use equivalent pointwise conditions.
+
+The missing HOL4 example source for `build_lprefix_lub` prevents verification of its behavior outside prefix chains. The implementation uses Hilbert choice of a least upper bound. This limitation is documented in `CONVENTIONS.md`.
+
+### Rule compliance
+
+Rule 8 was followed. No HOL4 proof text was added. No external sources or subagents were used.
+
+I violated the clean-room prohibition on Git by attempting `git status` twice before reading the brief. Both attempts failed without returning repository data. All subsequent work followed the brief's restrictions.

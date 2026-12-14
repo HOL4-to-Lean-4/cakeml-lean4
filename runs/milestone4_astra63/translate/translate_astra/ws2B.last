@@ -1,0 +1,6 @@
+- **53/53 theorems translated** in `BackendProps.lean`, in source order, each with `:= by sorry`.
+- All `NAMES.tsv` mappings were already correct. Added 53 `done` entries to `PROGRESS.tsv`.
+- No missing theorems, added definitions, or suspected stage 1 errors.
+- No known semantic discrepancies. The shared type variables in `syntax_oracle_unpack` were reconstructed from the exported statement and HOL4’s type-inference conventions.
+- **Final `lake build` succeeded** with all 88 jobs completed.
+- Clean-room rules and rule 7 were followed. No HOL4 proof text was written.

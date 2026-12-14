@@ -1,0 +1,14 @@
+**All 84 assigned theorems are proved.** The four remaining proofs were completed this run.
+
+- `evaluate_add_to_clock`
+- `evaluate_add_to_clock_io_events_mono`
+- `IMP_semantics_eq`
+- `simple_do_app_thm`
+
+The full build passed all 93 jobs. `FlatProps.lean` contains zero remaining `sorry` proofs. Dependencies on unfinished external theorems are recorded in `PROGRESS.tsv`.
+
+- **Unproved:** None.
+- **Refuted:** None.
+- **Suspected incorrect statements:** None.
+
+RUN COMPLETE

@@ -1,0 +1,11 @@
+Proved **all 43 theorems** in `FlatTicksProof.lean`.
+
+- 35 proofs are independent of `sorry`.
+- 8 depend on unfinished imported theorems, recorded in `lean/PROGRESS.tsv`.
+- Unproved theorems — none.
+- Refuted theorems — none.
+- Suspected incorrect statements — none.
+
+All original theorem statements remain unchanged. The full project build succeeded, completing all 88 jobs.
+
+RUN COMPLETE

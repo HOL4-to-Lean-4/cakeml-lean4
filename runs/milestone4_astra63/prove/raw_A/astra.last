@@ -1,0 +1,18 @@
+**Proved 80 of 84 theorems** in `FlatProps.lean`. The full project build passed all 91 jobs.
+
+- 59 proofs are independent of `sorry`.
+- 21 proofs rely on unfinished theorems, recorded in `lean/PROGRESS.tsv`.
+- All frozen statements and definitions remain unchanged.
+
+### Unproved
+
+- `evaluate_add_to_clock` — The mutual induction proof exceeded the proof-checking budget.
+- `evaluate_add_to_clock_io_events_mono` — The timeout branches still require a trace-prefix argument.
+- `IMP_semantics_eq` — The divergence case requires equality of lazy trace limits.
+- `simple_do_app_thm` — The primitive operations require further case-by-case proofs of value and state preservation.
+
+**Refuted:** None.
+
+**Suspected incorrect statements:** None.
+
+RUN COMPLETE

@@ -1,0 +1,8 @@
+- **Theorems translated:** 43/43, in HOL4 source order, each with `:= by sorry`.
+- **Untranslated theorems:** None.
+- **Definitions added or modified:** None.
+- **Stage 1 errors identified:** None.
+- **Semantic differences:** None identified. The local `flip_v_rel_simps` was reconstructed from its five source instances because it has no saved export.
+- **Tracking:** All 43 `NAMES.tsv` mappings verified and `PROGRESS.tsv` entries recorded.
+- **Final build:** `lake build` succeeded with all 88 jobs.
+- **Compliance:** Followed the clean-room rules and rule 7. No HOL4 proof text was written.

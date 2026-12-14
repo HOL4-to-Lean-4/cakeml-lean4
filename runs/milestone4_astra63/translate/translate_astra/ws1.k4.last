@@ -1,0 +1,33 @@
+**Stage 1 is complete.** All 163 source definition blocks are translated.
+
+| Module | Definition blocks |
+|---|---:|
+| Asm | 28 |
+| BackendCommon | 40 |
+| BackendProps | 18 |
+| FlatLang | 8 |
+| FlatSem | 46 |
+| FlatProps | 16 |
+| FlatTicks | 2 |
+| FlatTicksProof | 5 |
+| **Total** | **163** |
+
+Six additional Prelude modules supply 29 library declarations. This continuation registered three missing aliases and verified all 689 template entries and 206 theorem reservations.
+
+**Modelling choices**
+
+- Sets use predicates, finite maps use the frozen base encoding, and bags count multiplicities.
+- Characters have 256 values. Strings are character lists, and ML strings wrap those lists.
+- Natural subtraction truncates. Integer division and modulus use HOL4 floor semantics.
+- Hilbert choice and `ARB` follow the base conventions. Unspecified selectors retain their existing encodings.
+- Evaluator termination uses the clock and expression sizes lexicographically. Other recursive definitions use structural recursion or proved size bounds.
+- The exact behavior of `build_lprefix_lub` outside prefix chains remains unverified because its HOL4 example source is absent. This is documented in `CONVENTIONS.md`.
+
+**Verification**
+
+- `lake build` succeeded with 88 jobs and warnings only.
+- All 18 additional Lean checks passed.
+- No `sorry` in definitions, new opaque declarations, or `problem` rows.
+- No required source declarations remain untranslated. Unused generated machinery and redundant saved equations are recorded separately.
+
+**Compliance:** Rule 8 was followed. I used no web access or subagents. I did run two prohibited `git status` commands before reading the brief. Both failed without changing anything. The frozen base files remain unchanged.

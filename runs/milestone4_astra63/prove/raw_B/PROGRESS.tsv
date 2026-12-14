@@ -1,0 +1,53 @@
+2026-12-14T16:36:01Z	backendProps.index_in_bounds_NONE_is_smallnum	proved	no	Checked both architecture bounds
+2026-12-14T16:36:01Z	backendProps.bounded_smallnum_app_arch	proved	no	Transferred input and result bounds
+2026-12-14T16:36:01Z	backendProps.index_in_bounds_mono	proved	no	Integer inequalities
+2026-12-14T16:36:01Z	backendProps.bounded_smallnum_app_mono	proved	no	Transferred input and result bounds
+2026-12-14T16:36:01Z	backendProps.FST_state_co	proved	no	First projection
+2026-12-14T16:36:01Z	backendProps.SND_state_co	proved	no	Second projection
+2026-12-14T16:36:01Z	backendProps.the_eqn	proved	no	Option cases
+2026-12-14T16:36:01Z	backendProps.the_F_eq	proved	no	Option cases
+2026-12-14T16:36:01Z	backendProps.SND_pure_co	proved	no	Second projection
+2026-12-14T16:36:01Z	backendProps.FST_pure_co	proved	no	First projection
+2026-12-14T16:36:01Z	backendProps.pure_co_comb_pure_co	proved	no	Function composition
+2026-12-14T16:36:01Z	backendProps.pure_co_I	proved	no	Product identity
+2026-12-14T16:36:01Z	backendProps.pure_cc_I	proved	no	Function identity
+2026-12-14T16:36:08Z	backendProps.oracle_monotonic_step	proved	no	First monotonicity clause
+2026-12-14T16:36:08Z	backendProps.oracle_monotonic_init	proved	no	Initial monotonicity clause
+2026-12-14T16:36:08Z	backendProps.oracle_monotonic_step2	proved	no	Reordered hypotheses
+2026-12-14T16:36:08Z	backendProps.oracle_monotonic_subset	proved	no	Restricted both sets
+2026-12-14T16:36:08Z	backendProps.oracle_monotonic_shift_subset	proved	no	Translated image witnesses
+2026-12-14T16:36:08Z	backendProps.oracle_monotonic_shift_seq	proved	no	Compared shifted indices
+2026-12-14T16:36:08Z	backendProps.oracle_monotonic_DISJOINT_init	proved	no	Used irreflexivity
+2026-12-14T16:36:08Z	backendProps.is_state_oracle_shift	proved	no	Split zero and successor
+2026-12-14T16:36:08Z	backendProps.is_state_oracle_shift_imp	proved	no	Reordered index addition
+2026-12-14T16:36:08Z	backendProps.is_state_oracle_k	proved	no	Projected the state and program
+2026-12-14T16:36:08Z	backendProps.state_co_add_state_co	proved	no	Definitional equality
+2026-12-14T16:36:08Z	backendProps.pure_co_syntax_to_full_oracle	proved	no	Definitional equality
+2026-12-14T16:36:08Z	backendProps.syntax_to_full_oracle_o_assoc	proved	no	Composition associativity
+2026-12-14T16:36:08Z	backendProps.oracle_monotonic_SND_syntax_to_full	proved	no	Projection and composition
+2026-12-14T16:36:08Z	backendProps.is_state_oracle_add_state_co	proved	no	State recursion
+2026-12-14T16:36:08Z	backendProps.syntax_oracle_unpack	proved	no	Combined oracle identities
+2026-12-14T16:36:08Z	backendProps.FST_add_state_co_0	proved	no	Initial state equation
+2026-12-14T16:36:08Z	backendProps.state_orac_states_inv	proved	no	Induction on the state sequence
+2026-12-14T16:36:39Z	backendProps.oracle_monotonic_state_with_inv	proved	no	State induction and monotone bounds
+2026-12-14T16:36:39Z	backendProps.oracle_monotonic_state_with_inv_init	proved	no	Applied initial transition then invariant
+2026-12-14T16:36:39Z	backendProps.oracle_monotonic_state	proved	no	Instantiated invariant with True
+2026-12-14T16:36:39Z	backendProps.oracle_monotonic_state_init	proved	no	Instantiated initial invariant with True
+2026-12-14T16:36:51Z	backendProps.restrict_nonzero_SUBSET	proved	no	Projection of membership
+2026-12-14T16:36:51Z	backendProps.restrict_nonzero_SUBSET_left	proved	no	Composed subset inclusions
+2026-12-14T16:36:51Z	backendProps.restrict_nonzero_left_union	proved	no	Preserved nonzero left witness
+2026-12-14T16:36:51Z	backendProps.restrict_nonzero_right_union	proved	no	Preserved nonzero right witness
+2026-12-14T16:36:51Z	backendProps.restrict_nonzero_mono	proved	no	Mapped set membership
+2026-12-14T16:36:51Z	backendProps.restrict_nonzero_BIGUNION	proved	no	Transported union witnesses
+2026-12-14T16:37:02Z	backendProps.option_le_refl	proved	no	Option cases and reflexivity
+2026-12-14T16:37:02Z	backendProps.option_le_SOME_0	proved	no	Natural zero bound
+2026-12-14T16:37:02Z	backendProps.option_le_trans	proved	no	Option cases and transitivity
+2026-12-14T16:37:02Z	backendProps.option_le_max	proved	no	Compared the maximum to the upper bound
+2026-12-14T16:37:02Z	backendProps.option_le_max_right	proved	no	Compared the lower bound to the maximum
+2026-12-14T16:37:02Z	backendProps.option_add_comm	proved	no	Natural addition commutativity
+2026-12-14T16:37:02Z	backendProps.option_add_assoc	proved	no	Natural addition associativity
+2026-12-14T16:37:02Z	backendProps.option_le_eq_eqns	proved	no	Cancelled common summands
+2026-12-14T16:37:02Z	backendProps.option_map2_max_add	proved	no	Distributed addition over maximum
+2026-12-14T16:37:02Z	backendProps.option_le_add	proved	no	Natural addition lower bound
+2026-12-14T16:37:02Z	backendProps.OPTION_MAP2_MAX_COMM	proved	no	Maximum commutativity
+2026-12-14T16:37:02Z	backendProps.OPTION_MAP2_MAX_ASSOC	proved	no	Maximum associativity

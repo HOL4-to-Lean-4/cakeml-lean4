@@ -1,0 +1,95 @@
+2026-12-10T10:47:59Z	esgc_free_def	proved	no	Structural unfolding with auxiliary list inductions
+2026-12-10T10:47:59Z	elist_globals_eq_empty	proved	no	Structural induction and pointwise bag arithmetic
+2026-12-10T10:47:59Z	elist_globals_append	proved	no	Structural induction and pointwise bag arithmetic
+2026-12-10T10:47:59Z	elist_globals_FOLDR	proved	no	Structural induction
+2026-12-10T10:47:59Z	elist_globals_REVERSE	proved	no	Reverse induction via append lemma
+2026-12-10T10:47:59Z	with_clock_ffi	proved	no	Record update reduction
+2026-12-10T10:47:59Z	simple_val_rel_rew	proved	no	Direct projection from definition
+2026-12-10T10:47:59Z	simple_val_rel_simps	proved	no	Instantiate simple_val_rel_rew for constructors
+2026-12-10T10:47:59Z	simple_val_rel_isClosure	proved	no	Direct projection from definition
+2026-12-10T10:47:59Z	LIST_REL_NULL	proved	no	List induction
+2026-12-10T10:47:59Z	SND_SND_lemma	proved	no	Pair cases
+2026-12-10T10:47:59Z	evaluate_match_NIL	proved	no	Definition reduction
+2026-12-10T10:49:36Z	pmatch_list_snoc_nil	proved	no	Case analysis on list arguments and definition reduction
+2026-12-10T10:49:36Z	initial_state_with_clock	proved	no	Initial-state record reduction
+2026-12-10T10:57:41Z	pmatch_state	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T10:57:41Z	pmatch_bindings	proved	yes	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T10:57:41Z	pmatch_length	proved	yes	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T10:57:41Z	pmatch_append	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T10:57:41Z	pmatch_nil	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T10:57:41Z	pmatch_ignore_clock	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T10:57:41Z	pmatch_rows_ignore_clock	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T10:57:41Z	pmatch_rows_IMP_pmatch	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T10:57:41Z	pmatch_list_pairwise	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T10:57:41Z	pmatch_list_snoc	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T10:57:41Z	evaluate_sing	proved	yes	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T10:57:41Z	evaluate_decs_add_to_clock	proved	yes	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T10:57:41Z	evaluate_io_events_mono_IMP	proved	yes	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T10:57:41Z	evaluate_dec_io_events_mono	proved	yes	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T10:57:41Z	evaluate_dec_add_to_clock_io_events_mono	proved	yes	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T10:57:41Z	evaluate_decs_io_events_mono	proved	yes	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T10:57:41Z	evaluate_decs_add_to_clock_io_events_mono	proved	yes	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T10:57:41Z	evaluate_decs_add_to_clock_initial_state	proved	yes	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T10:57:41Z	evaluate_decs_add_to_clock_initial_state_io_events_mono	proved	yes	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T10:57:41Z	evaluate_decs_add_to_clock_io_events_mono_alt	proved	yes	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T10:57:41Z	simple_do_cmp_thm	proved	yes	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T10:57:41Z	evaluate_match_CONS	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T10:57:41Z	pmatch_any_match	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T10:57:41Z	pmatch_any_no_match	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T10:57:41Z	pmatch_any_match_error	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T10:57:41Z	pmatch_list_append	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:01:38Z	pmatch_extend	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:01:38Z	evaluate_cons	proved	yes	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:01:38Z	evaluate_append	proved	yes	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:01:38Z	evaluate_decs_append	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:01:38Z	pmatch_list_MAP_Pvar	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:01:38Z	evaluate_MAP_Var_local	proved	yes	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:01:38Z	simple_state_rel_store_assign	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:01:38Z	simple_state_rel_store_lookup	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:01:38Z	simple_state_rel_store_alloc	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:01:38Z	simple_v_rel_list_to_v	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:01:38Z	simple_val_rel_v_to_mlstring	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:01:38Z	simple_unsafe_index_bound	proved	yes	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:01:38Z	evaluate_Mat	proved	yes	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:01:38Z	evaluate_Handle	proved	yes	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:01:38Z	flat_evaluate_def	proved	yes	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:01:38Z	pmatch_bindings	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:01:38Z	pmatch_length	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:17:06Z	semantics_Fail	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:17:06Z	IMP_semantics_eq_no_fail	proved	yes	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:17:06Z	simple_vs_to_string_v_rel	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:17:06Z	simple_v_to_list_v_rel	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:17:06Z	simple_v_to_char_list_v_rel	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:17:06Z	simple_index_witness_length	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:17:06Z	evaluate_length	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:17:06Z	simple_val_rel_v_to_words	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:17:06Z	evaluate_vars	proved	yes	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:17:06Z	check_type_LIST_REL_same	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:17:06Z	evaluate_sing	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-10T11:17:06Z	simple_unsafe_index_bound	proved	no	Checked by Lean; dependencies audited with #print axioms
+2026-12-14T15:07:26Z	do_app_state_unchanged	proved	no	Verified by full build and #print axioms
+2026-12-14T15:07:26Z	do_app_ptr_eq_oracle	proved	no	Verified by full build and #print axioms
+2026-12-14T15:07:26Z	do_app_add_to_clock	proved	no	Verified by full build and #print axioms
+2026-12-14T15:07:26Z	do_app_add_to_clock_NONE	proved	no	Verified by full build and #print axioms
+2026-12-14T15:07:26Z	do_app_io_events_mono	proved	no	Verified by full build and #print axioms
+2026-12-14T15:07:26Z	evaluate_io_events_mono	proved	no	Verified by full build and #print axioms
+2026-12-14T15:17:29Z	evaluate_add_to_clock	proved	yes	Mutual evaluator induction using flatSem.evaluate_def and fix_clock_evaluate
+2026-12-14T15:27:34Z	evaluate_add_to_clock_io_events_mono	proved	yes	Mutual induction with non-timeout stability and FFI prefix transitivity
+2026-12-14T15:29:37Z	IMP_semantics_eq	proved	yes	Simulation, stable outcomes and cofinal finite event prefixes
+2026-12-14T15:44:16Z	ctor_same_type_OPTREL	proved	no	Final #print axioms audit of the assigned file
+2026-12-14T15:44:16Z	pats_bindings_FLAT_MAP	proved	no	Final #print axioms audit of the assigned file
+2026-12-14T15:44:16Z	map_match_eq_case	proved	no	Final #print axioms audit of the assigned file
+2026-12-14T15:44:16Z	build_rec_env_help_lem	proved	no	Final #print axioms audit of the assigned file
+2026-12-14T15:44:16Z	build_rec_env_merge	proved	no	Final #print axioms audit of the assigned file
+2026-12-14T15:44:16Z	evaluate_io_events_mono_IMP	proved	no	Final #print axioms audit of the assigned file
+2026-12-14T15:44:16Z	evaluate_dec_io_events_mono	proved	no	Final #print axioms audit of the assigned file
+2026-12-14T15:44:16Z	evaluate_decs_io_events_mono	proved	no	Final #print axioms audit of the assigned file
+2026-12-14T15:44:16Z	evaluate_decs_add_to_clock_io_events_mono	proved	no	Final #print axioms audit of the assigned file
+2026-12-14T15:44:16Z	evaluate_decs_add_to_clock_initial_state_io_events_mono	proved	no	Final #print axioms audit of the assigned file
+2026-12-14T15:44:16Z	initial_state_clock	proved	no	Final #print axioms audit of the assigned file
+2026-12-14T15:44:16Z	build_rec_env_eq_MAP	proved	no	Final #print axioms audit of the assigned file
+2026-12-14T15:44:16Z	evaluate_decs_add_to_clock_io_events_mono_alt	proved	no	Final #print axioms audit of the assigned file
+2026-12-14T15:44:16Z	isClosure_simps	proved	no	Final #print axioms audit of the assigned file
+2026-12-14T15:44:16Z	simple_do_cmp_thm_ind	proved	no	Final #print axioms audit of the assigned file
+2026-12-14T15:44:16Z	simple_do_cmp_thm	proved	no	Final #print axioms audit of the assigned file
+2026-12-14T15:44:16Z	simple_do_app_thm	proved	no	All primitive branches checked; #print axioms confirms no admitted dependencies

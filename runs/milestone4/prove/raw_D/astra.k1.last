@@ -1,0 +1,7 @@
+Across the five assigned files, **23 theorems are proved and one is refuted**. No source edits were needed this pass. Lean verified the existing refutation, and the full `lake build` succeeded (84 jobs).
+
+The sole remaining `sorry` is `flatSem.evaluate_def`. Its declaration clause predicts success for the integer literal `0`, but `evaluate_dec` returns a type error. The brief requires leaving a refuted statement in place. [Lean counterexample](</C:/Users/laura92/ws/lean/CakeML/Aux/M4PartD/Refuted.lean:6>)
+
+No other assigned theorem remains open or is suspected to be false.
+
+RUN COMPLETE

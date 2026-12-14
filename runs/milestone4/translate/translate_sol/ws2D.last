@@ -1,0 +1,7 @@
+- Wrote 26/26 assigned theorems with `sorry` and HOL4 statement comments.
+- Verified all naming rows and appended 26 progress entries.
+- Unstated theorems, added definitions, suspected stage-1 errors, and known semantic discrepancies total zero.
+- Used `flatSem.exp6_alt_size_eq` as prescribed.
+- Final `lake build` succeeded.
+- Followed clean-room source restrictions and rule 7.
+- Execution-rule deviations included `wc`, an empty Python invocation, and Lake’s default parallel scheduling.

@@ -1,0 +1,96 @@
+2026-12-10T09:48:29Z	flatProps.ctor_same_type_OPTREL	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.pats_bindings_FLAT_MAP	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.pmatch_state	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.pmatch_extend	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.pmatch_bindings	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.pmatch_length	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.pmatch_any_match	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.pmatch_any_no_match	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.pmatch_any_match_error	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.pmatch_list_pairwise	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.pmatch_list_snoc_nil	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.pmatch_list_append	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.pmatch_list_snoc	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.map_match_eq_case	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.pmatch_append	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.pmatch_nil	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.pmatch_ignore_clock	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.pmatch_rows_ignore_clock	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.pmatch_rows_IMP_pmatch	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.build_rec_env_help_lem	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.build_rec_env_merge	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.evaluate_cons	proved	yes	Verified by Lean; transitive sorry dependency.
+2026-12-10T09:48:29Z	flatProps.evaluate_sing	proved	yes	Verified by Lean; transitive sorry dependency.
+2026-12-10T09:48:29Z	flatProps.evaluate_append	proved	yes	Verified by Lean; transitive sorry dependency.
+2026-12-10T09:48:29Z	flatProps.evaluate_decs_append	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.evaluate_decs_add_to_clock	proved	yes	Verified by Lean; transitive sorry dependency.
+2026-12-10T09:48:29Z	flatProps.evaluate_io_events_mono_IMP	proved	yes	Verified by Lean; transitive sorry dependency.
+2026-12-10T09:48:29Z	flatProps.with_clock_ffi	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.evaluate_dec_io_events_mono	proved	yes	Verified by Lean; transitive sorry dependency.
+2026-12-10T09:48:29Z	flatProps.evaluate_dec_add_to_clock_io_events_mono	proved	yes	Verified by Lean; transitive sorry dependency.
+2026-12-10T09:48:29Z	flatProps.evaluate_decs_io_events_mono	proved	yes	Verified by Lean; transitive sorry dependency.
+2026-12-10T09:48:29Z	flatProps.evaluate_decs_add_to_clock_io_events_mono	proved	yes	Verified by Lean; transitive sorry dependency.
+2026-12-10T09:48:29Z	flatProps.evaluate_MAP_Var_local	proved	yes	Verified by Lean; transitive sorry dependency.
+2026-12-10T09:48:29Z	flatProps.evaluate_vars	proved	yes	Verified by Lean; transitive sorry dependency.
+2026-12-10T09:48:29Z	flatProps.pmatch_list_MAP_Pvar	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.evaluate_decs_add_to_clock_initial_state	proved	yes	Verified by Lean; transitive sorry dependency.
+2026-12-10T09:48:29Z	flatProps.evaluate_decs_add_to_clock_initial_state_io_events_mono	proved	yes	Verified by Lean; transitive sorry dependency.
+2026-12-10T09:48:29Z	flatProps.initial_state_with_clock	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.SND_SND_lemma	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.semantics_Fail	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.IMP_semantics_eq_no_fail	proved	yes	Verified by Lean; transitive sorry dependency.
+2026-12-10T09:48:29Z	flatProps.esgc_free_def	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.elist_globals_eq_empty	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.elist_globals_append	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.elist_globals_FOLDR	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.elist_globals_REVERSE	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.initial_state_clock	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.build_rec_env_eq_MAP	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.evaluate_decs_add_to_clock_io_events_mono_alt	proved	yes	Verified by Lean; transitive sorry dependency.
+2026-12-10T09:48:29Z	flatProps.isClosure_simps	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.simple_val_rel_rew	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.simple_val_rel_simps	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.simple_val_rel_isClosure	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.LIST_REL_NULL	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.simple_do_cmp_thm_ind	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.simple_do_cmp_thm	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.simple_state_rel_store_assign	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.simple_state_rel_store_alloc	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.simple_state_rel_store_lookup	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.simple_v_to_char_list_v_rel	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.simple_v_to_list_v_rel	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.simple_v_rel_list_to_v	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.simple_vs_to_string_v_rel	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.simple_val_rel_v_to_words	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.simple_val_rel_v_to_mlstring	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.check_type_LIST_REL_same	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.simple_index_witness_length	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.simple_unsafe_index_bound	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.evaluate_Mat	proved	yes	Verified by Lean; transitive sorry dependency.
+2026-12-10T09:48:29Z	flatProps.evaluate_Handle	proved	yes	Verified by Lean; transitive sorry dependency.
+2026-12-10T09:48:29Z	flatProps.evaluate_match_NIL	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.evaluate_match_CONS	proved	no	Verified by Lean and audited with #print axioms.
+2026-12-10T09:48:29Z	flatProps.flat_evaluate_def	proved	yes	Verified by Lean; transitive sorry dependency.
+2026-12-10T10:31:21Z	flatProps.evaluate_length	proved	no	Verified by Lean.
+2026-12-10T10:31:21Z	flatProps.do_app_state_unchanged	unproved	no	Case expansion of do_app timed out.
+2026-12-10T10:31:21Z	flatProps.do_app_ptr_eq_oracle	unproved	no	Requires analyzing the PtrEq-specific state update in do_app.
+2026-12-10T10:31:21Z	flatProps.do_app_add_to_clock	unproved	no	Requires clock-invariance across do_app branches.
+2026-12-10T10:31:21Z	flatProps.do_app_add_to_clock_NONE	unproved	no	Requires showing failure behavior is invariant under clock updates.
+2026-12-10T10:31:21Z	flatProps.evaluate_add_to_clock	unproved	no	Depends on the unproved do_app clock-invariance lemmas.
+2026-12-10T10:31:21Z	flatProps.do_app_io_events_mono	unproved	no	Requires analyzing I/O event updates in do_app branches.
+2026-12-10T10:31:21Z	flatProps.evaluate_io_events_mono	unproved	no	Depends on do_app I/O event monotonicity.
+2026-12-10T10:31:21Z	flatProps.evaluate_add_to_clock_io_events_mono	unproved	no	Depends on clock invariance and I/O event monotonicity.
+2026-12-10T10:31:21Z	flatProps.IMP_semantics_eq	unproved	no	Requires the full semantic relation induction.
+2026-12-10T10:31:21Z	flatProps.simple_do_app_thm	unproved	no	Requires a simulation proof for every do_app operation.
+2026-12-10T10:41:09Z	flatProps.evaluate_io_events_mono	proved	yes	Mutual evaluator induction and FFI projection through fix_clock. Uses flatProps.do_app_io_events_mono.
+2026-12-10T10:47:15Z	flatProps.do_app_state_unchanged	proved	no	Projected the evaluation configuration in every successful primitive branch.
+2026-12-10T10:47:15Z	flatProps.do_app_ptr_eq_oracle	proved	no	Only the excluded PtrEq branch can update the oracle.
+2026-12-10T10:47:15Z	flatProps.do_app_add_to_clock	proved	no	Specialized the clock-parametric operation result at success.
+2026-12-10T10:47:15Z	flatProps.do_app_add_to_clock_NONE	proved	no	Specialized the clock-parametric operation result at failure.
+2026-12-10T10:47:15Z	flatProps.do_app_io_events_mono	proved	no	Successful external calls extend the event prefix. All other branches preserve it.
+2026-12-10T10:47:15Z	flatProps.evaluate_io_events_mono	proved	no	The primitive I/O monotonicity dependency is now proved.
+2026-12-10T10:53:22Z	flatProps.evaluate_add_to_clock	proved	yes	Mutual induction on the smaller evaluation. Uses flatSem.evaluate_def and flatSem.fix_clock_evaluate.
+2026-12-10T11:04:58Z	flatProps.evaluate_add_to_clock_io_events_mono	proved	yes	Compares traces through timeouts using evaluator induction, stable completed runs and I/O prefixes. Uses flatSem.evaluate_def and flatSem.fix_clock_evaluate.
+2026-12-10T11:04:58Z	flatProps.IMP_semantics_eq	proved	yes	Transfers terminating observations and proves cofinal trace families have the same least upper bound. Uses the two evaluator clock theorems.
+2026-12-10T11:10:44Z	flatProps.simple_do_app_thm	unproved	no	Argument case analysis left relational obligations for array copies, store assignments and thunk operations. Final project build passed.
+2026-12-14T15:13:05Z	flatProps.simple_do_app_thm	proved	no	Checked all successful primitive argument shapes. Full build passed. Axioms: propext, Classical.choice, Quot.sound.

@@ -1,0 +1,5 @@
+`cd lean && lake build` succeeded with all 84 jobs. Lean checked all **43 assigned theorems** in `FlatTicksProof.lean`. No assigned theorem remains unproved, refuted, or suspected false.
+
+The axiom check found that 35 proofs are independent of `sorryAx`. The other 8 depend on imported theorems containing `sorry`. I recorded the result for each theorem in [PROGRESS.tsv](C:/Users/sarah/ws/lean/PROGRESS.tsv).
+
+RUN COMPLETE

@@ -1,0 +1,5 @@
+Proved all 53 theorems in [BackendProps.lean](/run/astra_job/ws/lean/CakeML/Compiler/Backend/Semantics/BackendProps.lean). There are no unproved or refuted theorems, and I have no statements to report as suspect. The proofs use no other `sorry` theorems. Results are recorded in [PROGRESS.tsv](/run/astra_job/ws/lean/PROGRESS.tsv).
+
+`cd lean && lake build` completed successfully. I also checked that the theorem statements and existing definitions match the original.
+
+RUN COMPLETE

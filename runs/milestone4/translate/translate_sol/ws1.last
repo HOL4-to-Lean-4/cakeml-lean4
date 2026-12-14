@@ -1,0 +1,22 @@
+Translated all 163 source declaration blocks across the eight milestone modules.
+
+| Lean module | Source blocks translated |
+|---|---:|
+| `Asm` | 28 |
+| `BackendCommon` | 40 |
+| `BackendProps` | 18 |
+| `FlatLang` | 8 |
+| `FlatSem` | 46 |
+| `FlatProps` | 16 |
+| `FlatTicks` | 2 |
+| `FlatTicksProof` | 5 |
+
+Added 5 library definitions in `Prelude.Backend` and 11 in `Prelude.BackendSize`. Updated the name map and conventions for stage 2, including all 15 local theorem names.
+
+The translation reuses the frozen mappings for sets, finite maps, characters, strings, words, and division and modulus. Flat environments use ordered association lists. Nested relational premises use equal lengths and pointwise conditions. Evaluation uses lexicographic recursion on the clock and syntax size. Choice uses `HOL.option_some` and `HOL.SELECT`. The non-float branch of `the_Litv_Float64` uses the `ARB` value specified in the saved HOL4 definition.
+
+One `problem` remains in `PROGRESS.tsv`. The supplied files omit the definition of `lprefix_lub$build_lprefix_lub`. The Lean mapping selects a least prefix upper bound, which matches the available prefix-chain specification. Its behavior outside prefix chains remains unverified. The 107 unmapped template rows are generated datatype encodings, unused case combinators, and record-update functions. Lean `match` and record update syntax cover the operations used in the target statements.
+
+`lake build` passed with 84 jobs. Lean resolved all 396 mapped non-theorem rows, and the focused definition checks passed. There are no new `sorry` or opaque declarations. The workspace did not contain `workflow/scans/scan.py`.
+
+I followed the clean-room rules and included no HOL4 proof text.

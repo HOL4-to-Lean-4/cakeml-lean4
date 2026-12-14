@@ -1,0 +1,7 @@
+Proved **9 of the 10** remaining theorems in `FlatProps.lean`. The full `lake build` passed. Lean’s axiom audit confirmed that six new proofs are independent of `sorry`. The other three use `flatSem.evaluate_def` and `flatSem.fix_clock_evaluate`, as recorded in [PROGRESS.tsv](C:/Users/eric/ws/lean/PROGRESS.tsv).
+
+**Unproved:** `flatProps.simple_do_app_thm` still needs proofs that array copies, store assignments, and thunk operations preserve the relations between the two runs. [FlatProps.lean](C:/Users/eric/ws/lean/CakeML/Compiler/Backend/Semantics/FlatProps.lean:1700)
+
+No theorem was refuted or is suspected false. Before reading the brief, I attempted Git status and log commands. Both failed without returning repository data.
+
+RUN COMPLETE

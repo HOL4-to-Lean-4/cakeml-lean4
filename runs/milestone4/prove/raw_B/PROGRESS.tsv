@@ -1,0 +1,53 @@
+2026-12-10T09:49:22Z	backendProps.index_in_bounds_NONE_is_smallnum	proved	no	Reduced the 32-bit and 64-bit bounds to integer inequalities.
+2026-12-10T09:49:22Z	backendProps.bounded_smallnum_app_arch	proved	no	Transferred the operand and integer-result bounds through the small-number operation.
+2026-12-10T09:49:22Z	backendProps.index_in_bounds_mono	proved	no	Used monotonicity of the two integer bounds.
+2026-12-10T09:49:22Z	backendProps.bounded_smallnum_app_mono	proved	no	Transferred the operand and integer-result checks along the given implication.
+2026-12-10T09:49:22Z	backendProps.FST_state_co	proved	no	Reduced the state oracle projection.
+2026-12-10T09:49:22Z	backendProps.SND_state_co	proved	no	Reduced the program projection.
+2026-12-10T09:49:22Z	backendProps.the_eqn	proved	no	Split on the optional value.
+2026-12-10T09:49:22Z	backendProps.the_F_eq	proved	no	Constructed and recovered the proposition witness.
+2026-12-10T09:49:22Z	backendProps.SND_pure_co	proved	no	Reduced the program projection.
+2026-12-10T09:49:22Z	backendProps.FST_pure_co	proved	no	Reduced the configuration projection.
+2026-12-10T09:49:22Z	backendProps.pure_co_comb_pure_co	proved	no	Used definitional equality of the composed functions.
+2026-12-10T09:49:22Z	backendProps.pure_co_I	proved	no	Reduced the identity transformation on pairs.
+2026-12-10T09:49:22Z	backendProps.pure_cc_I	proved	no	Reduced the identity program transformation.
+2026-12-10T09:49:22Z	backendProps.oracle_monotonic_step	proved	no	Applied the step condition.
+2026-12-10T09:49:22Z	backendProps.oracle_monotonic_init	proved	no	Applied the initial condition.
+2026-12-10T09:49:22Z	backendProps.oracle_monotonic_step2	proved	no	Applied the step condition with the reordered premises.
+2026-12-10T09:49:22Z	backendProps.oracle_monotonic_subset	proved	no	Applied both subset inclusions before the oracle conditions.
+2026-12-10T09:49:22Z	backendProps.oracle_monotonic_shift_subset	proved	no	Recovered image witnesses and handled indices below the shift.
+2026-12-10T09:49:22Z	backendProps.oracle_monotonic_shift_seq	proved	no	Applied monotonicity at shifted indices and split the initial union.
+2026-12-10T09:49:22Z	backendProps.oracle_monotonic_DISJOINT_init	proved	no	Used irreflexivity to rule out membership in the intersection.
+2026-12-10T09:49:22Z	backendProps.is_state_oracle_shift	proved	no	Split the recurrence into its zero and successor cases.
+2026-12-10T09:49:22Z	backendProps.is_state_oracle_shift_imp	proved	no	Applied the recurrence at the translated index.
+2026-12-10T09:49:22Z	backendProps.is_state_oracle_k	proved	no	Used the projections of the oracle entry as witnesses.
+2026-12-10T09:49:22Z	backendProps.state_co_add_state_co	proved	no	Reduced both sides to the same state and program projections.
+2026-12-10T09:49:22Z	backendProps.pure_co_syntax_to_full_oracle	proved	no	Reduced composition and the syntax oracle.
+2026-12-10T09:49:22Z	backendProps.syntax_to_full_oracle_o_assoc	proved	no	Used definitional associativity of composition.
+2026-12-10T09:49:22Z	backendProps.oracle_monotonic_SND_syntax_to_full	proved	no	Reduced the syntax projection and composition.
+2026-12-10T09:49:22Z	backendProps.is_state_oracle_add_state_co	proved	no	Unfolded the successor state of the constructed oracle.
+2026-12-10T09:49:22Z	backendProps.syntax_oracle_unpack	proved	no	Combined the definitional equalities and the constructed state oracle recurrence.
+2026-12-10T09:49:22Z	backendProps.FST_add_state_co_0	proved	no	Reduced the zero case of the state recurrence.
+2026-12-10T09:49:22Z	backendProps.state_orac_states_inv	proved	no	Inducted on the oracle index using preservation of the invariant.
+2026-12-10T09:49:22Z	backendProps.oracle_monotonic_state_with_inv	proved	no	Inducted to propagate the invariant and compare state bounds at ordered indices.
+2026-12-10T09:49:22Z	backendProps.oracle_monotonic_state_with_inv_init	proved	no	Derived the initial bound from the preceding compiler step.
+2026-12-10T09:49:22Z	backendProps.oracle_monotonic_state	proved	no	Instantiated the state invariant with True.
+2026-12-10T09:49:22Z	backendProps.oracle_monotonic_state_init	proved	no	Instantiated the initialized state invariant with True.
+2026-12-10T09:49:22Z	backendProps.restrict_nonzero_SUBSET	proved	no	Projected membership from the restriction.
+2026-12-10T09:49:22Z	backendProps.restrict_nonzero_SUBSET_left	proved	no	Applied the original inclusion to restricted membership.
+2026-12-10T09:49:22Z	backendProps.restrict_nonzero_left_union	proved	no	Preserved the nonzero condition in the left union branch.
+2026-12-10T09:49:22Z	backendProps.restrict_nonzero_right_union	proved	no	Preserved the nonzero condition in the right union branch.
+2026-12-10T09:49:22Z	backendProps.restrict_nonzero_mono	proved	no	Transferred membership and kept the nonzero condition.
+2026-12-10T09:49:22Z	backendProps.restrict_nonzero_BIGUNION	proved	no	Transported union witnesses through the restriction image in both directions.
+2026-12-10T09:49:22Z	backendProps.option_le_refl	proved	no	Split on the optional bound.
+2026-12-10T09:49:22Z	backendProps.option_le_SOME_0	proved	no	Reduced to zero being below every natural bound.
+2026-12-10T09:49:22Z	backendProps.option_le_trans	proved	no	Split on the optional bounds and used transitivity on naturals.
+2026-12-10T09:49:22Z	backendProps.option_le_max	proved	no	Reduced to the two branches of the natural maximum.
+2026-12-10T09:49:22Z	backendProps.option_le_max_right	proved	no	Reduced to the two branches of the natural maximum.
+2026-12-10T09:49:22Z	backendProps.option_add_comm	proved	no	Used commutativity of natural addition in the present cases.
+2026-12-10T09:49:22Z	backendProps.option_add_assoc	proved	no	Used associativity of natural addition in the present cases.
+2026-12-10T09:49:22Z	backendProps.option_le_eq_eqns	proved	no	Canceled the common natural summand after splitting the optional arguments.
+2026-12-10T09:49:22Z	backendProps.option_map2_max_add	proved	no	Compared the branches of maximum before and after addition.
+2026-12-10T09:49:22Z	backendProps.option_le_add	proved	no	Used the lower bound of a natural sum.
+2026-12-10T09:49:22Z	backendProps.OPTION_MAP2_MAX_COMM	proved	no	Compared both orderings of the natural arguments.
+2026-12-10T09:49:22Z	backendProps.OPTION_MAP2_MAX_ASSOC	proved	no	Split the natural maximum comparisons and used linear arithmetic.

@@ -1,0 +1,5 @@
+Translated all 84 assigned `flatProps` theorems in HOL4 source order, each with `:= by sorry`. All 84 name mappings were already correct in `lean/NAMES.tsv`, and all 84 entries are recorded in `PROGRESS.tsv`.
+
+I added no definitions and found no confirmed statement discrepancies or stage 1 definition errors. One inherited uncertainty remains in the divergence branch used by `IMP_semantics_eq` and `IMP_semantics_eq_no_fail`. The supplied HOL4 files do not establish how `build_lprefix_lub` behaves outside prefix chains. The traces in these statements are prefix chains by clock monotonicity.
+
+The final `lake build` succeeded with 86 jobs and 84 expected `sorry` warnings for the new theorems. I followed the clean-room rules and rule 7. No HOL4 proof text was copied into the deliverables.

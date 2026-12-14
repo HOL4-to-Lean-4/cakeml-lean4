@@ -1,0 +1,25 @@
+[
+ {
+  "id": "FlatSem-F1",
+  "declaration": "flatSem.evaluate_def",
+  "kind": "theorem",
+  "lean": "lean/CakeML/Compiler/Backend/Semantics/FlatSem.lean:1033",
+  "hol4": "hol4/export/flatSem.txt:1076",
+  "class": "V-P",
+  "explanation": "The evaluate_dec conjunct uses the pattern `(s',Rval [Unitv])`. In Lean, `Unitv` is a plain `def`: it is not a constructor and has no `[match_pattern]` attribute. So the pattern binds a fresh variable named `Unitv` and matches every singleton list. The Lean clause therefore says evaluate_dec returns `(s',none)` whenever evaluation gives any single value. HOL4 says this only when the value is `Conv NONE []`; for any other value it gives `SOME (Rabort Rtype_error)`. Take e = Lit t (IntLit 0): the definition gives `some (Rabort Rtype_error)`, but the stated theorem claims `none`. The Lean statement is false where the HOL4 one is true.",
+  "repair": "(∀ (s : state κ φ) (e : flatLang.exp), evaluate_dec s e = match evaluate ⟨[]⟩ s [e] with\n    | (s',Rval x) => if x = [Unitv] then (s',none) else (s',some (Rabort Rtype_error)) | (s',Rerr e) => (s',some e)) ∧",
+  "confidence": 0.85,
+  "lean_check": null,
+  "hol4_check": "evaluate_dec (s:('c,'ffi) flatSem$state) (Lit None (IntLit 0)) = (s, SOME (Rabort Rtype_error))"
+ },
+ {
+  "id": "SCAN-1",
+  "declaration": "flatSem.pmatch_rows_Match_exp_alt_size",
+  "kind": "theorem",
+  "class": "V-P",
+  "lean": "lean/CakeML/Compiler/Backend/Semantics/FlatSem.lean:1901",
+  "hol4": "hol4/cakeml/compiler/backend/semantics/flatSemScript.sml:958",
+  "explanation": "Lost polymorphism (blocking scan report TYVARS-LOST: HOL4 3 type variables, Lean 2 type binders). The HOL4 statement `!pes s v env e. pmatch_rows pes s v = Match (env',p,e) ==> ...` quantifies a variable `env` that the body does not use, so HOL4 gives it its own type variable 'c. The Lean statement drops this bound variable and with it the type variable.",
+  "repair": "Keep the universally quantified `env` with its own type variable, as HOL4 states it."
+ }
+]

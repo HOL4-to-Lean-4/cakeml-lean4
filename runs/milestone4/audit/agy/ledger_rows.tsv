@@ -1,0 +1,16 @@
+2026-12-10T06:17:45.314597+00:00	20261210-m4-s1-opus-pkg/astra__CakeML.Compiler.Backend.FlatTicks	claude-opus-5-5-high	b91512a0-25be-46b0-bdbb-6164ed81ba0c	15962	1051	0	79063	20.471902464	SUCCESS
+2026-12-10T06:18:01.792888+00:00	20261210-m4-s1-opus-pkg/astra__CakeML.Compiler.Backend.Proofs.FlatTicksProof	claude-opus-5-5-high	8bd27714-975e-4cbf-819a-89b231798e43	33051	2309	0	154767	36.188700112	SUCCESS
+2026-12-10T06:18:01.857683+00:00	20261210-m4-s1-opus-pkg/astra__CakeML.Compiler.Backend.FlatLang	claude-opus-5-5-high	b01bbc0b-0aa4-4bb6-b6ea-44d3567f8597	43324	2606	0	144676	36.871320063	SUCCESS
+2026-12-10T06:18:04.732382+00:00	20261210-m4-s1-opus-pkg/astra__CakeML.Compiler.Backend.BackendCommon	claude-opus-5-5-high	677d1e97-230f-4506-945a-117bfdd014ee	44676	3116	0	149759	39.533329797	SUCCESS
+2026-12-10T06:18:16.030259+00:00	20261210-m4-s1-opus-pkg/astra__CakeML.Compiler.Backend.Semantics.BackendProps	claude-opus-5-5-high	ea9a2b82-db0c-4ef3-b3c1-8ee7ace0e7f8	37930	1947	0	99409	26.876534707	SUCCESS
+2026-12-10T06:19:19.021936+00:00	20261210-m4-s1-opus-pkg/sol__CakeML.Compiler.Backend.BackendCommon	claude-opus-5-5-high	4cc65b8a-95d1-48bd-b281-c9aab02f39f1	56174	2169	0	185118	33.112134853	SUCCESS
+2026-12-10T06:19:36.879243+00:00	20261210-m4-s1-opus-pkg/astra__CakeML.Compiler.Backend.Semantics.FlatProps	claude-opus-5-5-high	fb543be2-a783-4a8d-914f-18fcd8f85b14	72916	4190	0	229877	50.253320977	SUCCESS
+2026-12-10T06:20:16.029806+00:00	20261210-m4-s1-opus-pkg/sol__CakeML.Compiler.Backend.FlatTicks	claude-opus-5-5-high	3a9cbc8e-7dd2-4bef-95f5-8aa9a978993e	24039	947	0	77516	20.153954816	SUCCESS
+2026-12-10T06:20:38.847817+00:00	20261210-m4-s1-opus-pkg/sol__CakeML.Compiler.Backend.FlatLang	claude-opus-5-5-high	7b70ef1c-671a-47c4-99a1-c7505356b2a1	46001	2853	0	149228	40.184828316	SUCCESS
+2026-12-10T06:20:54.842011+00:00	20261210-m4-s1-opus-pkg/sol__CakeML.Compiler.Backend.Proofs.FlatTicksProof	claude-opus-5-5-high	b5aa278f-0d85-4821-862d-d53ada526ba7	45652	2022	0	150017	35.223565084	SUCCESS
+2026-12-10T06:21:19.366358+00:00	20261210-m4-s1-opus-pkg/astra__CakeML.Compiler.Encoders.Asm.Asm	claude-opus-5-5-high	6f1a44b1-a906-4338-8b20-47944df65f08	90506	5498	0	617998	84.106838917	SUCCESS
+2026-12-10T06:21:20.888366+00:00	20261210-m4-s1-opus-pkg/sol__CakeML.Compiler.Backend.Semantics.BackendProps	claude-opus-5-5-high	bc0ca709-9476-42ff-b75c-68448fd7dfd9	61447	2407	0	153259	38.417011939	SUCCESS
+2026-12-10T06:22:09.142644+00:00	20261210-m4-s1-opus-pkg/sol__CakeML.Compiler.Backend.Semantics.FlatProps	claude-opus-5-5-high	a3673fc7-d284-4325-a722-c7517de51f04	96970	4979	0	394100	70.793255625	SUCCESS
+2026-12-10T06:22:27.177943+00:00	20261210-m4-s1-opus-pkg/sol__CakeML.Compiler.Encoders.Asm.Asm	claude-opus-5-5-high	11128fdb-ac3a-42dc-96e5-b1ac65f316cf	87171	3900	0	574502	62.77008719	SUCCESS
+2026-12-10T06:23:00.278275+00:00	20261210-m4-s1-opus-pkg/astra__CakeML.Compiler.Backend.Semantics.FlatSem	claude-opus-5-5-high	056e99f8-4364-4528-b314-84215dc15da7	136615	16780	0	734031	182.358857312	SUCCESS
+2026-12-10T06:23:31.768610+00:00	20261210-m4-s1-opus-pkg/sol__CakeML.Compiler.Backend.Semantics.FlatSem	claude-opus-5-5-high	3e0eaeb1-87dc-432a-87c5-9aa3bdfdfb48	162719	12210	0	362756	128.69194004	SUCCESS

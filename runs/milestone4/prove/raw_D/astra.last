@@ -1,0 +1,7 @@
+**23 of 24 assigned theorems proved.** The full project build succeeded. Lean’s axiom audit confirmed that all 23 proofs and the refutation are free of `sorryAx`.
+
+**Refuted — `flatSem.evaluate_def`.** For the integer literal `0`, `evaluate_dec` returns a type error. The saved equation accepts the singleton result because `Unitv` in its pattern binds a variable. I kept the checked refutation in the Part D directory to respect its file restriction. [Refuted.lean](C:/Users/eric/ws/lean/CakeML/Aux/M4PartD/Refuted.lean:6)
+
+No other assigned theorem remains unproved or is suspected false. [PROGRESS.tsv](C:/Users/eric/ws/lean/PROGRESS.tsv)
+
+RUN COMPLETE

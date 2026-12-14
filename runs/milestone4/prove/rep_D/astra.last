@@ -1,0 +1,11 @@
+Proved all **3** remaining assigned theorems without `sorry` dependencies.
+
+- `flat_ticks.remove_ticks_exps_MAP`
+- `flatSem.evaluate_clock`
+- `flatSem.evaluate_def`
+
+No assigned theorems remain unproved, refuted, or suspected false. The results are recorded in `lean/PROGRESS.tsv`.
+
+**The full build failed** in the supplied proof of `Aux.M4PartD.primitive_clock`. Lean reported a timeout at line 1930 and a parser error at line 1940 of `FlatSem.lean`. That proof was outside the permitted edits. Lean checked both new evaluator proofs independently and confirmed that neither depends on `sorryAx`.
+
+RUN COMPLETE

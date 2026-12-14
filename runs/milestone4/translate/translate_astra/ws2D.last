@@ -1,0 +1,8 @@
+Implemented 24 of 26 assigned theorem declarations with `sorry` proofs across the requested Lean modules.
+
+Two theorems remain unresolved:
+
+- `flatSem.case_eq_thms` because stage 1’s generated case helpers do not expose the callable signatures needed for HOL’s bundled statement.
+- `flatSem.evaluate_ind` because the explicit HOL mutual induction schema does not directly map to a theorem type inferred from Lean’s generated recursor.
+
+`exp6_alt_size` was written as `exp6_alt_size_thm`, matching the existing `NAMES.tsv` convention. Progress entries were added, and `lake build` completes successfully. No definitions were added, and clean-room and rule 7 requirements were followed.

@@ -541,3 +541,37 @@ The author gave the go on 10 December (03:57 UTC: "use SSS GPT KEY BACK and BACK
     `flatProps` proof) was stripped from every M4 prover workspace by `strip_flagged.py`, as in DECISIONS 38.
     *Why:* the faults are in the environment (as DECISIONS 37, 48); reruns start from the workspace state and do not count as
     continuation rounds.
+58. **Build-fix rounds for repaired parts C and D.** After the restarts, the reruns of repaired parts C and D reported 0 sorry
+    but their workspaces did not build: proofs and `Aux.M4PartC/D` helpers written by the cut sessions failed (D: a helper
+    timed out at `isDefEq`; C: nine proof bodies in `FlatTicksProof`). The reruns took that text for supplied, frozen text and
+    left it. Each part got one continuation round (P7) whose prompt states the build failure and that the failing text is the
+    part's own (statements and definitions stay fixed). D was fixed in 2 minutes (helper removed, theorem proved directly) and C in 4 minutes (all 43 theorems build).
+    *Why:* the fault comes from the restart, not from the model, and a prompt that names the failing text as the model's own
+    is the smallest fair correction. *Insight:* a prover's "0 sorry" claim is not a result; only the merged build and
+    `check_proved` count, which is how both faults were caught. From now on the prover driver's sorry count is read only
+    together with a build of the part.
+59. **Raw translation: one refuted statement makes 46 other proofs conditional.** Raw part D refuted `flatSem.evaluate_def`
+    with a Lean-checked counterexample (the `Unitv` pattern of DECISIONS 56), so it stays `sorry`. The proved-phase scan then
+    blocks on 47 theorems: `evaluate_def` itself and 46 proofs of parts A and C (and their `Aux` helpers) that use it and so
+    depend on `sorryAx`. *Insight:* in the raw (unrepaired) arm a single false equation is not a local defect; the provers
+    built on it, so their proofs show nothing until the statement is repaired. The repaired arm has no such dependency.
+60. **GPT-6.3 Astra run of M4 (author, 14 Dec 2026).** GPT-6.3 Astra (`gpt-6.3-astra` via SSS, BACK2 key first) repeats every
+    role 6.2 Astra had on M4: translator (stage 1 with continuation rounds, stage 2 in 4 parts, merge), auditor of the same
+    units, repairer and prover of its repaired and raw translations. Same briefs, runner, reasoning effort (high) and rules;
+    context window 500k (`CODEX_CONTEXT_WINDOW`, the author's choice); outputs in `/root/work/cakeml_m4_a63` and
+    `runs/milestone4_astra63/`. The 8-part stage-2 sensitivity run is not repeated. Cost at OpenAI's list price, which is the
+    same for 6.3 as for 6.2 ($8 / $0.40 / $40 per M input / cached / output tokens); the model is logged per call.
+    *Why:* only an identical setup makes 6.2 and 6.3 directly comparable, and the comparison decides whether 6.3 takes the
+    Astra role from M5 on. BACK2 first keeps 6.3 off the key the 6.2 provers were using. The 8-part run answered its question
+    (P9) on 6.2 and repeating it would add cost without a new answer.
+61. **GPT-6.3 Astra as auditor and stage-1 result.** On the 32 merged-translation units 6.2 Astra audited, 6.3 Astra found both
+    real errors (the `Unitv` pattern in 6.2's translation, which 6.2 missed in its own translation, and the lost polymorphism
+    in Sol's) and nothing else. 6.3's own stage 1 (32 min: first run 17 min against 31 min for 6.2, then all 4 continuation rounds, as 6.2) builds, leaves the base unchanged and has
+    0 blocking scan reports; 6.2 Astra and 6.3 Astra each audited its 8 units and reported 0 findings.
+    *Insight:* as auditor 6.3 matched the union of Opus and Neon on M4 with no false findings, where 6.2 missed its own error.
+62. **Merge keeps stage 1's NAMES.tsv rows verbatim.** 6.3 Astra's stage 1 appended a second row for the base constant
+    `mlstring$mlstring_size` (mapping it, where the M1 base row says `-`); appending is allowed. The stage-2 merge collapsed
+    rows by key and so rewrote the base row in place, and the frozen-base check failed on the merged NAMES.tsv. The merge now
+    keeps stage 1's rows as they are and appends changed rows (readers take the last row of a key). The 6.3 merge was redone;
+    the Lean files are identical and the frozen check passes. The 6.2 and Sol merges were not affected (their checks passed).
+    *Why:* the fault is in the merge tool, not in the model; the frozen-base rule (append-only) is what caught it.

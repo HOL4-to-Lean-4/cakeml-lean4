@@ -299,16 +299,17 @@ def merge(a):
     # the whole ws1/lean, so the base files (frozen) are kept; only scratch is left out
     shutil.copytree(os.path.join(root, "ws1", "lean"), m + "/lean", ignore=shutil.ignore_patterns("scratch"), symlinks=True)
     names = {}
-    order = []
     np_ = os.path.join(m, "lean", "NAMES.tsv")
     if not os.path.exists(np_):
         np_ = os.path.join(root, "ws1", "hol4", "export", "NAMES_TEMPLATE.tsv")
         print("warning: stage 1 wrote no lean/NAMES.tsv; starting from the template")
-    for l in io.open(np_, encoding="utf-8").read().split("\n")[1:]:
-        if l.strip():
-            c = l.split("\t"); k = (c[0], c[2] if len(c) > 2 else "")   # (hol4, kind): a type and a constant may share a hol4 name
-            names[k] = l
-            order.append(k)
+    # stage 1's rows are kept verbatim (duplicates too), so the frozen base prefix of NAMES.tsv stays a prefix
+    # (DECISIONS 62); a part's changed row is appended, and readers take the last row of a key
+    base_lines = [l for l in io.open(np_, encoding="utf-8").read().split("\n")[1:] if l.strip()]
+    for l in base_lines:
+        c = l.split("\t"); k = (c[0], c[2] if len(c) > 2 else "")   # (hol4, kind): a type and a constant may share a hol4 name
+        names[k] = l
+    added = []
     for L in "ABCDEFGH":
         w = os.path.join(root, "ws2" + L)
         if not os.path.isdir(w):
@@ -322,11 +323,10 @@ def merge(a):
         for l in (io.open(wn, encoding="utf-8").read().split("\n")[1:] if os.path.exists(wn) else []):
             if l.strip():
                 c = l.split("\t"); k = (c[0], c[2] if len(c) > 2 else "")
-                if k[0] in mine or k not in names:
-                    if k not in names:
-                        order.append(k)
+                if (k[0] in mine or k not in names) and names.get(k) != l:
                     names[k] = l
-    io.open(os.path.join(m, "lean", "NAMES.tsv"), "w", encoding="utf-8", newline="\n").write("hol4\tlean\tkind\n" + "\n".join(names[k] for k in order) + "\n")
+                    added.append(l)
+    io.open(os.path.join(m, "lean", "NAMES.tsv"), "w", encoding="utf-8", newline="\n").write("hol4\tlean\tkind\n" + "\n".join(base_lines + added) + "\n")
     print("merged into", m + "/lean")
 
 

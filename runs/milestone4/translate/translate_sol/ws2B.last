@@ -1,0 +1,5 @@
+Translated all 53 assigned `backendProps` theorems in source order, each with a `sorry` proof. Verified all 53 existing `NAMES.tsv` mappings and recorded 53 `done` entries in `PROGRESS.tsv`.
+
+No definitions were added, and I found no errors in the stage 1 definitions used by these statements. I found no semantic differences. For `syntax_oracle_unpack`, I reconstructed the shared type parameters from HOL4’s parser order because the export omits the binder types.
+
+`lake build` succeeded with 86 jobs. I followed the clean-room rules and rule 7. All HOL4 quotations contain statements only.

@@ -1,0 +1,5 @@
+Translated **84 of 84** assigned `flatProps` theorem statements in source order, each with a `sorry` proof. Verified all 84 `NAMES.tsv` mappings and recorded one `done` entry per theorem in `PROGRESS.tsv`.
+
+No theorem was omitted. I added no definitions and found no stage 1 definition error or known difference in meaning from HOL4.
+
+The final `lake build` succeeded with 84 jobs. I followed the clean-room rules and rule 7. No HOL4 proof text was copied into the deliverables.

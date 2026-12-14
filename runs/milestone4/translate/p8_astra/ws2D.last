@@ -1,0 +1,10 @@
+Implemented all 10 assigned theorem statements in [BackendCommon.lean](/run/sol_job/ws/lean/CakeML/Compiler/Backend/BackendCommon.lean).
+
+- All 10/10 theorems stated with `sorry` proofs.
+- Existing `NAMES.tsv` entries were already correct.
+- Added 10 `done` entries to root `PROGRESS.tsv`.
+- No definitions added.
+- No stage 1 definition issues identified.
+- Notation differences are standard mappings: `%` for `MOD`, qualified `sptree.lookup`, and `mlstring.explode`.
+- Full `lake build` completed successfully.
+- Clean-room rules and rule 7 were followed.

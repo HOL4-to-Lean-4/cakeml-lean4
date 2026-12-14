@@ -1,0 +1,50 @@
+2026-12-10T10:33:41Z	flat_ticksProof.pmatch_thm	proved	no	Mutual induction on patterns and pattern lists.
+2026-12-10T10:33:41Z	flat_ticksProof.pmatch_rows_thm	proved	no	Related row lookup by induction on the rows.
+2026-12-10T10:33:41Z	flat_ticksProof.do_eval_thm	proved	no	Related compiler configurations and equal decoded arguments.
+2026-12-10T10:33:41Z	flat_ticksProof.do_eval_NONE	proved	no	The compiler configuration relation preserves failure.
+2026-12-10T10:33:41Z	flat_ticksProof.dest_thunk_thm	proved	no	Related store lookups preserve the thunk mode and value.
+2026-12-10T10:33:41Z	flat_ticksProof.update_thunk_thm	proved	no	Related thunk assignment preserves the state relation.
+2026-12-10T10:53:35Z	flat_ticksProof.evaluate_remove_ticks	proved	yes	Mutual clock/size induction. Uses imported remove_ticks_exps_MAP, evaluate_clock, evaluate_def, evaluate_length, evaluate_add_to_clock, pmatch_rows_ignore_clock, flat_evaluate_def, and simple_do_app_thm. All seven checked together in isolation. Whole build stopped on previously present non-sorry proof bodies.
+2026-12-14T16:19:49Z	flat_ticksProof.v_rel_l_cases	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.env_rel_def	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.simple_val_rel	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.simple_state_rel	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.do_app_thm	proved	yes	Uses simple_do_app_thm.
+2026-12-14T16:19:49Z	flat_ticksProof.state_rel_dec_clock	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.env_rel_ALOOKUP	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.remove_ticks_exp_cases	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.evaluate_mk_Ticks	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.mk_Ticks_suff	proved	yes	Uses evaluate_add_to_clock.
+2026-12-14T16:19:49Z	flat_ticksProof.state_rel_store_lookup	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.pmatch_thm	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.pmatch_rows_thm	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.find_recfun_remove_ticks_funs	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.MAP_FST_remove_ticks_funs	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.build_rec_env_rel	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.do_opapp_thm	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.env_rel_opt_bind	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.v_rel_Unitv	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.do_if_thm	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.remove_ticks_decs_NIL	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.do_eval_thm	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.v_rel_r_cases	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.LIST_REL_flip	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.OPTREL_flip	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.simple_val_rel_flip	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.sv_rel_flip	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.flip_v_rel_simps	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.simple_state_rel_flip	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.do_app_flip_thm	proved	yes	Uses simple_do_app_thm.
+2026-12-14T16:19:49Z	flat_ticksProof.do_opapp_NONE	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.do_eval_NONE	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.dest_thunk_thm	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.update_thunk_thm	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.evaluate_dec_more_clock	proved	yes	Uses evaluate_add_to_clock.
+2026-12-14T16:19:49Z	flat_ticksProof.evaluate_more_clock	proved	yes	Uses evaluate_add_to_clock.
+2026-12-14T16:19:49Z	flat_ticksProof.evaluate_remove_ticks	proved	yes	Mutual simulation verified in the full build. Imported dependencies are listed in the earlier entry.
+2026-12-14T16:19:49Z	flat_ticksProof.remove_ticks_decs_eval_sim	proved	yes	Uses evaluate_remove_ticks and remove_ticks_exps_MAP.
+2026-12-14T16:19:49Z	flat_ticksProof.remove_ticks_decs_semantics	proved	yes	Uses remove_ticks_decs_eval_sim and IMP_semantics_eq_no_fail.
+2026-12-14T16:19:49Z	flat_ticksProof.remove_ticks_set_globals	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.remove_ticks_esgc_free	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.remove_ticks_decs_esgc_free	proved	no	Verified by full build and axiom check.
+2026-12-14T16:19:49Z	flat_ticksProof.remove_ticks_decs_elist_globals	proved	no	Verified by full build and axiom check.

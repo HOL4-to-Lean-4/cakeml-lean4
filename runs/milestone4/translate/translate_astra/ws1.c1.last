@@ -1,0 +1,22 @@
+Translated all **163 source definition blocks**. The final `lake build` succeeded with **84 jobs and no errors**. No milestone definition contains `sorry`. One library operation still has an open faithfulness check.
+
+| Theory module | Source definition blocks |
+|---|---:|
+| `asm` | 28 |
+| `backend_common` | 40 |
+| `backendProps` | 18 |
+| `flatLang` | 8 |
+| `flatSem` | 46 |
+| `flatProps` | 16 |
+| `flat_ticks` | 2 |
+| `flat_ticksProof` | 5 |
+
+The two Prelude modules supply 35 library declarations. All 689 export-template rows are accounted for, and Lean resolved all 469 distinct public names mapped in this stage. The 206 theorem statements remain for stage 2.
+
+**Open problem.** `HOL.build_lprefix_lub` selects the unique least upper bound on prefix chains, the case used by flat evaluation. On incompatible traces, the Lean definition returns `HOL.ARB`. The supplied workspace omits the HOL4 example theory that determines whether this agrees on those inputs. This is the sole `problem` entry. [PROGRESS.tsv](<C:/Users/laura92/ws/lean/PROGRESS.tsv:217>)
+
+**Modelling and omissions.** The translation reuses the base representations for predicate sets, finite maps, byte characters, strings, words and Hilbert choice. Bags retain multiplicities. Small-integer division and modulus use floor semantics and reject zero divisors. The evaluator terminates by clock and expression size. The recursive value relation expresses list relatedness through equal lengths and in-bounds indices. The manifest identifies 43 unused datatype representation internals and eight unused enum decoders omitted under the native-datatype convention. [CONVENTIONS.md](<C:/Users/laura92/ws/lean/CONVENTIONS.md:519>)
+
+The edge-case checks passed for negative-divisor modulus, zero-clock ticks, pattern-row error precedence and the exported `ARB` fallback. The workspace lacks `scan.py`. Direct validation found one pre-existing malformed row in the frozen part of the name manifest. [NAMES.tsv](<C:/Users/laura92/ws/lean/NAMES.tsv:3914>)
+
+**Clean-room exception.** Before reading the brief, I ran `git status`. It failed without returning repository data. I used no external sources or subagents. Rule 8 was followed throughout.

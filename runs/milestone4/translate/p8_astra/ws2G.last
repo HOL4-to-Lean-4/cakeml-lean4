@@ -1,0 +1,5 @@
+Translated **1 of 1** assigned theorems, `asm.asm_if_lemma`, with proof `by sorry`. The existing `NAMES.tsv` row was correct, and I recorded completion in `PROGRESS.tsv`.
+
+I found no semantic differences from the HOL4 statement and no stage 1 definition errors affecting it. No definitions were added.
+
+`lake build` succeeded (84 jobs). I followed the clean-room rules and rule 7. The Lean comment contains only the HOL4 statement.

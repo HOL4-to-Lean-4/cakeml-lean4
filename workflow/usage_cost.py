@@ -14,7 +14,7 @@ import glob, json, os, sys
 
 # Claude cache writes: 5-minute 1.25x input, 1-hour 2x input (Claude Code writes 1-hour entries); checked on an M3 Opus audit:
 # these prices reproduce `claude -p`'s total_cost_usd exactly.
-PRICES = {"gpt-6.2-astra": (8.00, 0.40, 40.00), "gpt-6.2-sol": (2.00, 0.10, 10.00),
+PRICES = {"gpt-6.2-astra": (8.00, 0.40, 40.00), "gpt-6.3-astra": (8.00, 0.40, 40.00), "gpt-6.2-sol": (2.00, 0.10, 10.00),
           "claude-opus-5-5": (4.00, 0.20, 20.00), "claude-sonnet-5-5": (2.00, 0.10, 10.00), "claude-haiku-5-5": (0.10, 0.01, 0.50)}
 HERE = os.path.dirname(os.path.abspath(__file__))
 for cand in (os.environ.get("ASTRA_GATEWAY_DIR", ""), os.path.join(HERE, "..", "..", "candle-hol4-lean4-study", "tools", "astra_gateway")):

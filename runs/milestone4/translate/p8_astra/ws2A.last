@@ -1,0 +1,5 @@
+Translated all **84 of 84** assigned `flatProps` theorems in source order. Each has a HOL4 statement comment and a `by sorry` proof. Verified all 84 existing `NAMES.tsv` mappings and recorded every theorem in `PROGRESS.tsv`.
+
+Added no definitions. I found no new stage 1 definition errors or differences in theorem meaning. The existing uncertainty about `build_lprefix_lub` concerns incompatible traces. The assigned semantics statements use chains of evaluation traces.
+
+The final `lake build` succeeded across all 84 jobs. I followed the clean-room rules and rule 7. No HOL4 proof text was copied.

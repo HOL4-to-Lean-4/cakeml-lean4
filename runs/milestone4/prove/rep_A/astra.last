@@ -1,0 +1,9 @@
+Implemented and verified 14 proofs in `FlatProps.lean`, including global-bag lemmas, closure relations, list relations, state updates, and evaluator base cases. Added progress entries in `lean/PROGRESS.tsv`.
+
+The full command `cd lean && lake build` succeeds.
+
+62 theorems remain unproved because they require deeper evaluator, pattern-matching, or semantic simulation induction.
+
+No theorems were refuted.
+
+RUN COMPLETE

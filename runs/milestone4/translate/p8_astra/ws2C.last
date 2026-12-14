@@ -1,0 +1,5 @@
+Translated all **43 of 43** assigned theorem statements in `FlatTicksProof.lean`, in HOL4 source order, each with proof `:= by sorry`. Verified all 43 `NAMES.tsv` mappings and recorded each theorem as `done` in `PROGRESS.tsv`.
+
+The local theorem `flip_v_rel_simps` has no saved export. I reconstructed its five conjuncts in source order. I found no known difference in meaning from HOL4 and no stage 1 definition error. No definitions were added.
+
+The final `lake build` succeeded with **84 jobs**. I followed the clean-room rules and rule 7. No HOL4 proof text was written to the deliverables.

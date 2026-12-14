@@ -1,0 +1,43 @@
+2026-12-10T09:43:11Z	flat_ticksProof.v_rel_l_cases	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.env_rel_def	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.simple_val_rel	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.simple_state_rel	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.do_app_thm	proved	yes	flatProps.simple_do_app_thm
+2026-12-10T09:43:11Z	flat_ticksProof.state_rel_dec_clock	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.env_rel_ALOOKUP	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.remove_ticks_exp_cases	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.evaluate_mk_Ticks	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.mk_Ticks_suff	proved	yes	flatProps.evaluate_add_to_clock
+2026-12-10T09:43:11Z	flat_ticksProof.state_rel_store_lookup	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.pmatch_thm	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.pmatch_rows_thm	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.find_recfun_remove_ticks_funs	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.MAP_FST_remove_ticks_funs	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.build_rec_env_rel	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.do_opapp_thm	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.env_rel_opt_bind	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.v_rel_Unitv	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.do_if_thm	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.remove_ticks_decs_NIL	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.do_eval_thm	proved	yes	flatProps.simple_val_rel_v_to_mlstring and simple_val_rel_v_to_words
+2026-12-10T09:43:11Z	flat_ticksProof.v_rel_r_cases	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.LIST_REL_flip	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.OPTREL_flip	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.simple_val_rel_flip	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.sv_rel_flip	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.flip_v_rel_simps	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.simple_state_rel_flip	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.do_app_flip_thm	proved	yes	flatProps.simple_do_app_thm
+2026-12-10T09:43:11Z	flat_ticksProof.do_opapp_NONE	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.do_eval_NONE	proved	yes	flatProps.simple_val_rel_v_to_mlstring and simple_val_rel_v_to_words
+2026-12-10T09:43:11Z	flat_ticksProof.dest_thunk_thm	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.update_thunk_thm	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.evaluate_dec_more_clock	proved	yes	flatProps.evaluate_add_to_clock
+2026-12-10T09:43:11Z	flat_ticksProof.evaluate_more_clock	proved	yes	flatProps.evaluate_add_to_clock
+2026-12-10T09:43:11Z	flat_ticksProof.remove_ticks_decs_eval_sim	proved	yes	evaluate_remove_ticks and flat_ticks.remove_ticks_exps_MAP
+2026-12-10T09:43:11Z	flat_ticksProof.remove_ticks_decs_semantics	proved	yes	remove_ticks_decs_eval_sim and flatProps.IMP_semantics_eq_no_fail
+2026-12-10T09:43:11Z	flat_ticksProof.remove_ticks_set_globals	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.remove_ticks_esgc_free	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.remove_ticks_decs_esgc_free	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T09:43:11Z	flat_ticksProof.remove_ticks_decs_elist_globals	proved	no	Lean kernel checked; no sorry dependencies
+2026-12-10T10:21:11Z	flat_ticksProof.evaluate_remove_ticks	proved	yes	Mutual simulation on target clock and source size. Uses flatSem.evaluate_def and evaluate_clock, flatProps.flat_evaluate_def, evaluate_sing, evaluate_add_to_clock and pmatch_rows_ignore_clock, and flat_ticks.remove_ticks_exps_MAP. Primitive and dynamic evaluation also use simple_do_app_thm, simple_val_rel_v_to_mlstring and simple_val_rel_v_to_words. Public name resolves to flat_ticksProof.flat_ticksProof.evaluate_remove_ticks.

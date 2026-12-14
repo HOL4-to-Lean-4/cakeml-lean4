@@ -1,0 +1,5 @@
+Proved all **53 of 53** assigned theorems in `BackendProps.lean` and recorded each proof in `lean/PROGRESS.tsv`. Lean confirmed that none depends on `sorryAx`. The full project build succeeded across all 84 jobs.
+
+No assigned theorems remain unproved, were refuted, or are suspected to be false.
+
+RUN COMPLETE

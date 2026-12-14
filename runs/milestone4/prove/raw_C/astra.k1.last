@@ -1,0 +1,7 @@
+Proved `flat_ticksProof.evaluate_remove_ticks`, the last `sorry` in the assigned file. All 43 assigned theorems now have proofs, and the full project builds successfully. The new proof uses imported theorems that still contain `sorry`, as recorded in [PROGRESS.tsv](./lean/PROGRESS.tsv).
+
+The starting file had seven theorems in a duplicated namespace. I exported their documented names and verified that all seven resolve.
+
+Unproved, refuted, or suspected incorrect among the assigned theorems: none.
+
+RUN COMPLETE

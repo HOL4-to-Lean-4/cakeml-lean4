@@ -1,0 +1,9 @@
+Implemented and verified 42 proofs in `FlatTicksProof.lean`.
+
+Unproved:
+
+- `evaluate_remove_ticks` — evaluator simulation proof remains incomplete.
+
+`cd lean && lake build` succeeds. Progress is recorded in `lean/PROGRESS.tsv`.
+
+RUN COMPLETE

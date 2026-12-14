@@ -1,0 +1,19 @@
+{
+  "module": "CakeML.Compiler.Backend.Semantics.FlatProps",
+  "checked": 107,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "flatProps.build_rec_env_help_lem",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/FlatProps.lean:286",
+      "hol4": "hol4/cakeml/compiler/backend/semantics/flatPropsScript.sml:247",
+      "class": "V-P",
+      "explanation": "Both the fold and the map use only the first field of each triple in `funs`. HOL4 therefore gives `funs` the type `List (varN × α × β)` for independent type variables `α` and `β`. Only `funs'`, which is passed to `Recclosure`, requires function definitions. Lean gives both lists the concrete function-definition type, losing instances such as `funs : List (varN × Nat × Unit)`.",
+      "repair": "theorem build_rec_env_help_lem {α β : Type} (env' : List (varN × v)) :\n    ∀ (funs : List (varN × α × β)) (env : environment v) (funs' : List (varN × varN × exp)),\n      funs.foldr (fun (f, _, _) bs => (f, Recclosure env funs' f) :: bs) env' =\n        funs.map (fun (f, _, _) => (f, Recclosure env funs' f)) ++ env' := by\n  intro funs env funs'\n  induction funs with\n  | nil => rfl\n  | cons entry rest ih =>\n    rcases entry with ⟨f, x, e⟩\n    exact congrArg (List.cons (f, Recclosure env funs' f)) ih",
+      "confidence": 1.0,
+      "lean_check": null,
+      "hol4_check": null
+    }
+  ]
+}

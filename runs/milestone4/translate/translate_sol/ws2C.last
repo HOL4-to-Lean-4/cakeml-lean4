@@ -1,0 +1,5 @@
+Translated all 43 assigned `flat_ticksProof` theorems in HOL4 source order, each with a statement-only HOL4 comment and a `sorry` proof. Verified all 43 `lean/NAMES.tsv` mappings and logged completion in `PROGRESS.tsv`. No definitions were added or changed.
+
+No statement mismatch was found. `remove_ticks_decs_semantics` inherits one recorded uncertainty from stage 1. The supplied HOL4 files omit the definition corresponding to `HOL.build_lprefix_lub`, so its behavior outside prefix chains remains unverified.
+
+The full `lake build` succeeded with 86 jobs and the expected `sorry` warnings. I followed the clean-room rules and rule 7. No HOL4 proof text was copied into the deliverables.

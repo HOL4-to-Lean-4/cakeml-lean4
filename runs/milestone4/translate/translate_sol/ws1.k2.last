@@ -1,0 +1,20 @@
+Milestone 4 covers **163 HOL4 definition blocks** across eight Lean modules. `lake build` passed all 86 jobs. Lean resolved 414 mapped declarations, including the six added library size operators. All 206 stage-2 theorem names are recorded in `NAMES.tsv`.
+
+| Theory module | Blocks |
+|---|---:|
+| `Asm` | 28 |
+| `BackendCommon` | 40 |
+| `BackendProps` | 18 |
+| `FlatLang` | 8 |
+| `FlatSem` | 46 |
+| `FlatProps` | 16 |
+| `FlatTicks` | 2 |
+| `FlatTicksProof` | 5 |
+
+The Prelude additions contain 5 definitions in `Backend`, 17 in `BackendSize`, 8 in `BackendCase`, and 4 in `PatternMatches`.
+
+I restored HOL4’s polymorphism in `ctor_same_type`, `pmatch_stamps_ok`, and `index_witness_length`, and corrected trace operator precedence to match HOL4 arithmetic. The translation reuses the frozen base mappings for sets, finite maps, characters, strings, words, integer division and modulus, and `ARB`. It preserves ordered environment bindings, uses lexicographic clock and syntax recursion for evaluation, and expresses recursive list-relation premises pointwise. Lean constructors, matches, and record updates cover the generated operations needed in stage 2. Unused generated encodings and case operators are marked `-` in `NAMES.tsv`.
+
+**One open problem remains.** `build_lprefix_lub` uses Hilbert choice to select a least upper bound. The supplied files omit its HOL4 defining theory, so its exact behavior outside prefix chains remains unverified. This is the only `problem` entry. The milestone definitions contain no `sorry` and introduce no opaque constants. [PROGRESS.tsv](<C:/Users/laura92/ws/lean/PROGRESS.tsv:204>)
+
+An initial `git status` attempt failed before I read `BRIEF.md`. All translation evidence came from the supplied workspace, and I copied no HOL4 proof text.

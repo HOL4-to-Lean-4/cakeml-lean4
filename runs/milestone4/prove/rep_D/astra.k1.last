@@ -1,0 +1,7 @@
+`cd lean && lake build` succeeded. All **24 assigned theorems** are proved. Lean’s `#print axioms` confirmed that none depends on `sorryAx`.
+
+I removed the failing `primitive_clock` helper and proved `flatSem.do_app_const` directly with the existing `Aux.M4PartD.do_app_result_clock` lemma. [FlatSem.lean](C:/Users/jason53/ws/lean/CakeML/Compiler/Backend/Semantics/FlatSem.lean:2057)
+
+No assigned theorem remains unproved, refuted, or suspected false. [PROGRESS.tsv](C:/Users/jason53/ws/lean/PROGRESS.tsv)
+
+RUN COMPLETE

@@ -1,0 +1,17 @@
+Proved 74 theorems in [FlatProps.lean](/run/astra_job/ws/lean/CakeML/Compiler/Backend/Semantics/FlatProps.lean). The full `lake build` completed successfully. The progress log is [PROGRESS.tsv](/run/astra_job/ws/lean/PROGRESS.tsv).
+
+The remaining 10 theorems are:
+
+- `do_app_state_unchanged` — expanding `do_app` across operation cases timed out.
+- `do_app_ptr_eq_oracle` — requires analyzing the `PtrEq` state update.
+- `do_app_add_to_clock` and `do_app_add_to_clock_NONE` — require proving clock invariance across `do_app` branches.
+- `evaluate_add_to_clock` — depends on the unproved `do_app` clock lemmas.
+- `do_app_io_events_mono` — requires analyzing I/O event updates across `do_app` branches.
+- `evaluate_io_events_mono` — depends on `do_app` I/O event monotonicity.
+- `evaluate_add_to_clock_io_events_mono` — depends on clock invariance and I/O event monotonicity.
+- `IMP_semantics_eq` — requires the full semantic relation induction.
+- `simple_do_app_thm` — requires a simulation proof covering `do_app` operations.
+
+No theorems were refuted. I have no suspected false statements.
+
+RUN COMPLETE

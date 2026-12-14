@@ -1,0 +1,5 @@
+Translated **4 of 4** assigned `flatLang` theorem statements in HOL4 source order, each with proof `:= by sorry`. Verified all four existing `NAMES.tsv` mappings and recorded completion in `PROGRESS.tsv`.
+
+No definitions were added. I found no errors in the stage 1 definitions used and no differences in meaning from the saved HOL4 statements.
+
+The full `lake build` succeeded (84 jobs). I followed the clean-room rules and rule 7. No HOL4 proof text was copied.

@@ -1,0 +1,23 @@
+Corrected three record updates in `flatSem`. `environment.v_fupd`, `state.ffi_fupd`, and `state.eval_config_fupd` now accept different input and output types, as their saved HOL4 equations require. Lean checked all three constructor equations at distinct types and resolved 480 mapped names through the root `CakeML` import.
+
+**The final `lake build` passed all 84 jobs**, with warnings. The milestone definitions contain no `sorry`. The 206 theorem statements remain reserved for stage 2.
+
+| Theory | Source definition blocks translated |
+|---|---:|
+| `asm` | 28 |
+| `backend_common` | 40 |
+| `backendProps` | 18 |
+| `flatLang` | 8 |
+| `flatSem` | 46 |
+| `flatProps` | 16 |
+| `flat_ticks` | 2 |
+| `flat_ticksProof` | 5 |
+| **Total** | **163** |
+
+`BackendSupport` supplies 23 additional library declarations and `FlatSemSupport` supplies 12.
+
+**One `problem` entry remains.** The supplied HOL4 files omit the defining theory for `build_lprefix_lub`. The Lean definition selects the unique least upper bound on prefix chains. For incompatible traces it yields `ARB`. I could not verify that off-chain behavior against HOL4. The translation also omits 43 generated `_ABS`, `_REP`, and `_CONS` representation functions under the native Lean datatype convention. None occurs in the 206 target statements.
+
+The translation uses predicates for sets, multiplicity functions for bags, finite-support maps, and ordered lists for bindings and stores. HOL4 characters use `Fin 256`, strings use character lists, and `mlstring` wraps a HOL4 string. Word operations retain the base widths and signedness. Natural subtraction truncates at zero, and small-integer division and modulus check for zero before using floor division. HOL4 choice and `ARB` follow the base conventions. The eight enum inverses use input-dependent opaque results for invalid codes. Evaluator termination uses the HOL4 clock and expression size. The tick-removal relations express `LIST_REL` through equal lengths and in-bounds indices.
+
+**Clean-room disclosure.** Before reading `BRIEF.md`, I attempted `git status`, which failed, and listed `~/.elan/bin` while locating Lake. Those checks exceeded the brief’s command restrictions. I used no external source material and followed rule 8 throughout.

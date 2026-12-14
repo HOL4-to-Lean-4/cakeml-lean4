@@ -1,0 +1,5 @@
+Translated **43 of 43 assigned theorems** in source order, each with `:= by sorry`. All 43 name mappings were already correct in `lean/NAMES.tsv`, and each theorem has a `done` entry in `PROGRESS.tsv`. The final `lake build` succeeded with 84 jobs.
+
+I added no definitions and found no stage 1 definition error or statement-level difference from HOL4. The local `flip_v_rel_simps` has no saved export, so I reconstructed its five conjuncts from the source declaration. For `remove_ticks_decs_semantics`, the existing conventions document one inherited uncertainty about `build_lprefix_lub` on incompatible traces.
+
+I followed the clean-room rules and rule 7. No HOL4 proof text was copied into the deliverables.

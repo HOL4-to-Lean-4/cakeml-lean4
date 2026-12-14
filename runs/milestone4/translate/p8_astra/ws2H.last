@@ -1,0 +1,5 @@
+Translated **1 of 1** assigned theorems, [flat_ticks.remove_ticks_exps_MAP](/run/sol_job/ws/lean/CakeML/Compiler/Backend/FlatTicks.lean:60), with proof `by sorry`. The Lean statement preserves all three universally quantified equations in one conjunction. I found no semantic differences or errors in the stage 1 definitions used, and added no definitions.
+
+The existing `NAMES.tsv` row was correct. I recorded completion in [PROGRESS.tsv](/run/sol_job/ws/PROGRESS.tsv:2). The full `lake build` succeeded (84 jobs).
+
+I followed the clean-room rules and rule 7. The theorem comment contains only the HOL4 statement.

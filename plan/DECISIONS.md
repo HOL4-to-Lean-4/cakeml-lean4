@@ -781,3 +781,23 @@ The author gave the go on 10 December (03:57 UTC: "use SSS GPT KEY BACK and BACK
     generalizations in 89 declarations). (2) The 3 `StringProg` errors are the third instance of one kind: a character
     literal copied wrongly inside a long generated term (here `#"\""`, the escaped quote, became the escaped backslash
     printed next to it), like M5's swapped clauses: positional copying of long printed terms. The scan cannot see it.
+79. **M6 stage-1 findings after Neon's review; repairs; delta audit.** Neon (gemini-4-neon-high, slot 1; 1.23M input,
+    0.06M output, 2.99M cache read) reviewed the 10 accepted findings: 9 accepted with the same class, `SetProg.empty_1_v`
+    (V-C) rejected. Neon's argument, checked against the saved statements: `empty_1_v_thm` (now about `empty_1_v_0`) says
+    `((a --> a --> ORDERING_TYPE) --> MLSET_TYPE a) mlset$empty empty_1_v_0`; with `a` the empty relation the premise is
+    vacuous, the closure `empty_1_v_0` evaluates to `Conv Set [cmp_v; empty_1_v]` (its environment `SetProg_env_59` binds
+    `empty` to `empty_1_v`, export 513), and `MLSET_TYPE`/`BALANCED_MAP_TYPE` then force `empty_1_v` to be the `Tip`
+    constructor value. So the saved theorems fix the value and Lean's concrete definition is faithful; the finding is
+    rejected and counted as a false Opus finding. GPT-6.3 Astra had repaired all 10 in one round (13 minutes; build ok,
+    scan 0 blocking, frozen-base check 0); its repair of `empty_1_v` (an unspecified choice) was undone, because it would
+    make the saved `empty_1_v_thm` unprovable in Lean (kept as `repair_s1_astra/SetProg.astra_repair.lean`). Opus re-audited
+    the changed declarations (4 delta units: `StringProg` 3, `VectorProg` 4, `ArrayLocalStateProg` 1, `BalancedMap` 4):
+    0 findings. Stage 2 started at 18:42 UTC on the repaired definitions.
+    Result: Astra stage 1 has 6 counted errors (3 wrong character literals, 2 side conditions with an extra argument,
+    1 `Int` for `num`) plus 3 errors in the reconstructed `balanced_map` (listed apart, DECISIONS 78).
+    *Why:* the reviewer's rejection is settled by evaluating saved definitions and theorems only, the saved-theorems rule
+    of 26 November; a repair that makes a saved theorem unprovable cannot be kept. The `StringProg` delta subagent's result
+    file was overwritten (two subagents wrote the same file name); its one-line answer (3 checked, 0 findings) is recorded.
+    *Insight:* V-C needs the closure of all saved theorems, not only the theorems that name the constant. Here the
+    constant's value is fixed indirectly, through a closure that looks it up by name; Opus checked the direct theorems only.
+    The review step caught it, which is the reason DECISIONS 14 asks a second model to review every accepted finding.

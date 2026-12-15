@@ -1,0 +1,6 @@
+folder	findings
+astra__CakeML.Basis.SetProg	1
+astra__CakeML.Basis.StringProg	3
+astra__CakeML.Basis.VectorProg	2
+astra__CakeML.Translator.Monadic.Examples.ArrayLocalStateProg	1
+astra__PreludeNew	3

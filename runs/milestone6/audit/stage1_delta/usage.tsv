@@ -1,0 +1,5 @@
+unit	subagent_tokens	tool_uses	duration_ms
+CakeML.Basis.StringProg	95838	10	36318
+CakeML.Basis.VectorProg	82012	5	16963
+CakeML.Translator.Monadic.Examples.ArrayLocalStateProg	81517	6	22464
+PreludeNew	86441	9	41692

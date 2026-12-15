@@ -15,7 +15,8 @@ for f in re.findall(r"`([^`]+\.lean)`", m.group(1)):
 print(n)
 PY
 }
-[ -n "${SKIP_PREFLIGHT:-}" ] || python3 "$HERE/preflight_prover.py" "$R/ws" > "$R/preflight.log" 2>&1 || { echo "PREFLIGHT FAILED $R"; exit 1; }   # SKIP_PREFLIGHT: resume of a workspace that already holds the prover's own proofs
+# PREFLIGHT_ARGS: e.g. the --manifest list the workspace was built with (default: every milestone manifest)
+[ -n "${SKIP_PREFLIGHT:-}" ] || python3 "$HERE/preflight_prover.py" "$R/ws" ${PREFLIGHT_ARGS:-} > "$R/preflight.log" 2>&1 || { echo "PREFLIGHT FAILED $R"; exit 1; }   # SKIP_PREFLIGHT: resume of a workspace that already holds the prover's own proofs
 [ -s "$R/astra.last" ] || bash "$HERE/run_astra_prover.sh" "$R" "${PROVER_MODEL:-gpt-6.2-astra}" ws/BRIEF.md astra
 echo "Continue the task of ws/BRIEF.md from where you stopped: some theorems of your part are still \`sorry\`. Check the current state of lean/ first. Same rules as before." > "$R/continue_prompt.md"
 for k in $(seq ${FIRST_K:-1} 4); do

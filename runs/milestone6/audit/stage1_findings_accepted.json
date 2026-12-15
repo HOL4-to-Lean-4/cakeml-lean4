@@ -1,0 +1,102 @@
+[
+ {
+  "id": "S1-SET-F1",
+  "declaration": "SetProg.empty_1_v",
+  "kind": "definition",
+  "lean": "lean/CakeML/Basis/SetProg.lean:32",
+  "hol4": "hol4/cakeml/basis/SetProgScript.sml:97",
+  "class": "V-C",
+  "explanation": "In HOL4, empty_1_v (from `translate empty_def`) is a val constant introduced by new_specification with the spec binding deleted. Its only characterising theorem, empty_1_v_thm (BALANCED_MAP_TYPE a b empty empty_1_v), was overwritten via allowing_rebind when mlset$empty was translated (export SetProg.txt:1968 now states empty_1_v_thm about empty_1_v_0). No saved SetProg theorem fixes the value of empty_1_v; it occurs only in SetProg_env_31 and lookup lemmas. Lean defines it concretely as Conv (some (TypeStamp \"Tip\" 9 0)) [], which proves an equation the saved theorems leave open. Compare delta_v and ratio_v, which saved NUM theorems pin down, and the *_po constants, which are kept opaque.",
+  "repair": "private structure empty_1Value where\n  val : v\n  deriving Nonempty\ndef empty_1_v : v := (Classical.choice (inferInstance : Nonempty empty_1Value)).val"
+ },
+ {
+  "id": "S1-STR-F1",
+  "declaration": "StringProg.char_escape_seq_v",
+  "kind": "definition",
+  "lean": "lean/CakeML/Basis/StringProg.lean:238",
+  "hol4": "hol4/export/StringProg.txt:1482",
+  "class": "V-P",
+  "explanation": "The fourth test of the closure body compares v1 with Lit (Char (CHR 92)) (backslash) and returns Some \"\\\\\\\"\". HOL4 compares with Lit (Char #\"\\\"\") (CHR 34, double quote). So the Lean AST has a duplicated backslash test and no double-quote case. The resulting value differs from the HOL4 closure, and its evaluation differs for input '\"', which yields None in Lean but Some \"\\\\\\\"\" in HOL4.",
+  "repair": "replace the second `ast.Lit (ast.Char (HOL.CHR 92))` (the condition guarding `ast.StrLit (mlit \"\\\\\\\"\")`) with `ast.Lit (ast.Char (HOL.CHR 34))`"
+ },
+ {
+  "id": "S1-STR-F2",
+  "declaration": "StringProg.escape_str_v",
+  "kind": "definition",
+  "lean": "lean/CakeML/Basis/StringProg.lean:246",
+  "hol4": "hol4/export/StringProg.txt:1246",
+  "class": "V-P",
+  "explanation": "In HOL4 the body is Implode (#\"\\\"\" :: ... ++ [#\"\\\"\"]): the string is wrapped in double quotes (CHR 34). In Lean both wrapping literals are Lit (Char (CHR 92)), which is a backslash. The closure therefore differs, and the program wraps the escaped string in backslashes instead of quotes.",
+  "repair": "replace both `ast.Lit (ast.Char (HOL.CHR 92))` in escape_str_v with `ast.Lit (ast.Char (HOL.CHR 34))`"
+ },
+ {
+  "id": "S1-STR-F3",
+  "declaration": "StringProg.escape_char_v",
+  "kind": "definition",
+  "lean": "lean/CakeML/Basis/StringProg.lean:250",
+  "hol4": "hol4/export/StringProg.txt:1279",
+  "class": "V-P",
+  "explanation": "HOL4: Implode ([#\"#\"; #\"\\\"\"] ++ char_escaped v1 ++ [#\"\\\"\"]), which uses CHR 35, CHR 34 and CHR 34. Lean uses CHR 35, CHR 92 and CHR 92 (backslash instead of double quote). The closure AST differs from the HOL4 definition.",
+  "repair": "replace both `ast.Lit (ast.Char (HOL.CHR 92))` in escape_char_v with `ast.Lit (ast.Char (HOL.CHR 34))`"
+ },
+ {
+  "id": "S1-VEC-F1",
+  "declaration": "VectorProg.foldri_aux_side",
+  "kind": "definition",
+  "lean": "lean/CakeML/Basis/VectorProg.lean:24",
+  "hol4": "hol4/export/VectorProg.txt:544 (hol4/cakeml/basis/VectorProgScript.sml:85-86,93-94)",
+  "class": "V-P",
+  "explanation": "HOL4 foldri_aux_side has four arguments (f, e, vec, n), mirroring foldri_aux f e vec n which counts down from n; it is equivalent to n <= length vec. The Lean definition takes a spurious fifth argument (an index i, copied from the foldli pattern) and is n = 0 \\/ i+n <= length x. The constant has a different type than the HOL4 one, and for i > 0 it differs from the HOL4 meaning (e.g. i=1, n=length x gives False where HOL4 gives True). Only the instance i = 0 used in foldri_1_side coincides.",
+  "repair": "def foldri_aux_side (_ : Nat \u2192 \u03b1 \u2192 \u03b2 \u2192 \u03b2) (_ : \u03b2) (x : vector \u03b1) (n : Nat) := n \u2264 length x\ndef foldri_1_side (f : Nat \u2192 \u03b1 \u2192 \u03b2 \u2192 \u03b2) (a : \u03b2) (x : vector \u03b1) := foldri_aux_side f a x (length x)"
+ },
+ {
+  "id": "S1-VEC-F2",
+  "declaration": "VectorProg.foldr_aux_side",
+  "kind": "definition",
+  "lean": "lean/CakeML/Basis/VectorProg.lean:22",
+  "hol4": "hol4/export/VectorProg.txt:609 (hol4/cakeml/basis/VectorProgScript.sml:104-105,112-113)",
+  "class": "V-P",
+  "explanation": "HOL4 foldr_aux_side has four arguments (f, e, vec, n), mirroring foldr_aux f e vec n; it is equivalent to n <= length vec. The Lean definition adds a fifth argument i and is n = 0 \\/ i+n <= length x, so its type differs from the HOL4 constant and it differs in meaning whenever i > 0 (e.g. i=1, n=length x > 0 gives False, HOL4 True). Only the i = 0 instance used by foldr_1_side agrees.",
+  "repair": "def foldr_aux_side (_ : \u03b1 \u2192 \u03b2 \u2192 \u03b2) (_ : \u03b2) (x : vector \u03b1) (n : Nat) := n \u2264 length x\ndef foldr_1_side (f : \u03b1 \u2192 \u03b2 \u2192 \u03b2) (a : \u03b2) (x : vector \u03b1) := foldr_aux_side f a x (length x)"
+ },
+ {
+  "id": "S1-ALS-F1",
+  "declaration": "array_local_stateProg.farray_init_farray2",
+  "kind": "definition",
+  "lean": "lean/CakeML/Translator/Monadic/Examples/ArrayLocalStateProg.lean:106",
+  "hol4": "hol4/cakeml/translator/monadic/examples/array_local_stateProgScript.sml:50",
+  "class": "V-P",
+  "explanation": "The script registers fixed array farray2 with init value ``0 : num`` (line 50, unlike array_global_stateProg which uses ``0 : int``). mk_farray_init (ml_monad_translator_interfaceLib.sml:206-211) defines farray_init_<name> with the type of the init value, so HOL4's farray_init_farray2 is the num constant 0 (export: farray_init_farray2 = 0, no type variables). The Lean translation gives it type Int, which is a different constant from the one HOL4 defines (num maps to Nat).",
+  "repair": "def farray_init_farray2 : Nat := 0"
+ },
+ {
+  "id": "S1-BMAP-F1",
+  "declaration": "balanced_map.invariant",
+  "kind": "definition",
+  "lean": "lean/CakeML/Prelude/BalancedMap.lean:45",
+  "hol4": "hol4/HOL4-examples/balanced_bst/balanced_mapScript.sml:869",
+  "class": "V-P",
+  "explanation": "HOL requires key_ordered cmp k l Greater, i.e. cmp k k' = Greater for every key k' of the left subtree (key_ordered_def, line 847). Lean requires c k' x = LESS instead: the arguments are swapped, and the result is flipped. For a cmp that is not antisymmetric (invariant has no good_cmp assumption) the two differ. Example: c = fun _ _ => GREATER, t = Bin 2 0 v (Bin 1 1 v Tip Tip) Tip. HOL invariant holds (cmp 0 1 = Greater). Lean needs c 1 0 = LESS, which is false. The right-subtree conjunct (c x k = LESS) is correct. (The HOL4 source of balanced_map is hol4/HOL4-examples/balanced_bst/balanced_mapScript.sml; compare every balanced_map declaration you change with it.)",
+  "repair": "every (fun k _ => c x k = GREATER) l \u2227 every (fun k _ => c x k = LESS) r \u2227 invariant c l \u2227 invariant c r"
+ },
+ {
+  "id": "S1-BMAP-F2",
+  "declaration": "balanced_map.key_set",
+  "kind": "definition",
+  "lean": "lean/CakeML/Prelude/BalancedMap.lean:30",
+  "hol4": "hol4/HOL4-examples/balanced_bst/balanced_mapScript.sml:188",
+  "class": "V-P",
+  "explanation": "HOL key_set cmp k = {k' | cmp k k' = Equal} has no type constraint, so its type is ('a -> 'b -> ordering) -> 'a -> 'b set. Lean fixes cmp to C \u03b1 = \u03b1 \u2192 \u03b1 \u2192 ordering, so the polymorphism is lost. to_fmap (line 31, HOL line 825) inherits the same restriction: HOL to_fmap has type ('k -> 'b -> ordering) -> ('k,'v) balanced_map -> ('b set,'v) fmap. (The HOL4 source of balanced_map is hol4/HOL4-examples/balanced_bst/balanced_mapScript.sml; compare every balanced_map declaration you change with it.)",
+  "repair": "def key_set (c : \u03b1 \u2192 \u03ba \u2192 ordering) (k : \u03b1) : set \u03ba := fun x => c k x = EQUAL\ndef to_fmap (c : \u03b1 \u2192 \u03ba \u2192 ordering) : Tree \u03b1 \u03b2 \u2192 fmap (set \u03ba) \u03b2"
+ },
+ {
+  "id": "S1-BMAP-F3",
+  "declaration": "balanced_map.compare",
+  "kind": "definition",
+  "lean": "lean/CakeML/Prelude/BalancedMap.lean:217",
+  "hol4": "hol4/HOL4-examples/balanced_bst/balanced_mapScript.sml:761",
+  "class": "V-P",
+  "explanation": "HOL compare cmp1 cmp2 t1 t2 = list_cmp (pair_cmp cmp1 cmp2) (toAscList t1) (toAscList t2). list_compare has type ('a -> 'b -> ordering) -> 'a list -> 'b list -> ordering, and pair_compare compares 'a#'b with 'c#'d. So HOL compare has type ('a->'b->ordering) -> ('c->'d->ordering) -> ('a,'c) balanced_map -> ('b,'d) balanced_map -> ordering. Lean restricts both comparators to C \u03b1 and C \u03b2, and both trees to the same type Tree \u03b1 \u03b2, so the polymorphism is lost. (The HOL4 source of balanced_map is hol4/HOL4-examples/balanced_bst/balanced_mapScript.sml; compare every balanced_map declaration you change with it.)",
+  "repair": "def compare (c : \u03b1 \u2192 \u03ba \u2192 ordering) (f : \u03b2 \u2192 \u03b3 \u2192 ordering) (s : Tree \u03b1 \u03b2) (t : Tree \u03ba \u03b3) := list_compare (fun p q => match c p.1 q.1 with | .EQUAL => f p.2 q.2 | r => r) (toAscList s) (toAscList t)"
+ }
+]

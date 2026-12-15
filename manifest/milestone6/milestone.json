@@ -8,5 +8,7 @@
   "milestone3",
   "milestone5"
  ],
- "hol4_examples": []
+ "hol4_examples": [
+  "examples/data-structures/balanced_bst"
+ ]
 }

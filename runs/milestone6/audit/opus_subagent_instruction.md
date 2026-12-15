@@ -12,3 +12,8 @@ only working directory, and this added text:
 > pattern-matched constants that Lean could read as pattern variables, and underspecified constants (V-C).
 > Do not sample and do not stop early to save tokens. "checked" must be the number of declarations you actually compared.
 > Your final message is the JSON object of PROMPT.md and nothing else.
+
+M6 additions: HOL4 example theories in the closure are under `hol4/HOL4-examples/` (M6: `balanced_bst`, the source of
+`balanced_map`, which `mlmap` uses); compare against them like the library sources. Instead of only returning the JSON,
+the subagent writes it to `/root/work/cakeml_m6/audit_s1_opus/<unit>.json` (its only write) and returns one line
+"<unit>: checked N, findings K". (Reason: 56 units; keeps the orchestrating session's context small.)

@@ -1,0 +1,45 @@
+{
+ "module": "CakeML.Basis.StringProg",
+ "checked": 132,
+ "findings": [
+  {
+   "id": "F1",
+   "declaration": "StringProg.char_escape_seq_v",
+   "kind": "definition",
+   "lean": "lean/CakeML/Basis/StringProg.lean:238",
+   "hol4": "hol4/export/StringProg.txt:1482",
+   "class": "V-P",
+   "explanation": "The fourth test of the closure body compares v1 with Lit (Char (CHR 92)) (backslash) and returns Some \"\\\\\\\"\". HOL4 compares with Lit (Char #\"\\\"\") (CHR 34, double quote). So the Lean AST has a duplicated backslash test and no double-quote case. The resulting value differs from the HOL4 closure, and its evaluation differs for input '\"', which yields None in Lean but Some \"\\\\\\\"\" in HOL4.",
+   "repair": "replace the second `ast.Lit (ast.Char (HOL.CHR 92))` (the condition guarding `ast.StrLit (mlit \"\\\\\\\"\")`) with `ast.Lit (ast.Char (HOL.CHR 34))`",
+   "confidence": 0.95,
+   "lean_check": null,
+   "hol4_check": null
+  },
+  {
+   "id": "F2",
+   "declaration": "StringProg.escape_str_v",
+   "kind": "definition",
+   "lean": "lean/CakeML/Basis/StringProg.lean:246",
+   "hol4": "hol4/export/StringProg.txt:1246",
+   "class": "V-P",
+   "explanation": "In HOL4 the body is Implode (#\"\\\"\" :: ... ++ [#\"\\\"\"]): the string is wrapped in double quotes (CHR 34). In Lean both wrapping literals are Lit (Char (CHR 92)), which is a backslash. The closure therefore differs, and the program wraps the escaped string in backslashes instead of quotes.",
+   "repair": "replace both `ast.Lit (ast.Char (HOL.CHR 92))` in escape_str_v with `ast.Lit (ast.Char (HOL.CHR 34))`",
+   "confidence": 0.95,
+   "lean_check": null,
+   "hol4_check": null
+  },
+  {
+   "id": "F3",
+   "declaration": "StringProg.escape_char_v",
+   "kind": "definition",
+   "lean": "lean/CakeML/Basis/StringProg.lean:250",
+   "hol4": "hol4/export/StringProg.txt:1279",
+   "class": "V-P",
+   "explanation": "HOL4: Implode ([#\"#\"; #\"\\\"\"] ++ char_escaped v1 ++ [#\"\\\"\"]), which uses CHR 35, CHR 34 and CHR 34. Lean uses CHR 35, CHR 92 and CHR 92 (backslash instead of double quote). The closure AST differs from the HOL4 definition.",
+   "repair": "replace both `ast.Lit (ast.Char (HOL.CHR 92))` in escape_char_v with `ast.Lit (ast.Char (HOL.CHR 34))`",
+   "confidence": 0.95,
+   "lean_check": null,
+   "hol4_check": null
+  }
+ ]
+}

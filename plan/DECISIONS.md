@@ -744,3 +744,40 @@ The author gave the go on 10 December (03:57 UTC: "use SSS GPT KEY BACK and BACK
     *Insight:* 4 of the 11 sampled modules have no theorem. M6 is the first milestone where many scripts are translator
     output (`*Prog` scripts: generated CakeML code and refinement invariants with few or no theorems), so the definitions,
     not the statements, carry most of the fidelity risk; the 0-theorem strata make Neon look at exactly those.
+78. **M6 stage 1, the `balanced_map` source gap, and the stage-1 findings.** GPT-6.3 Astra's stage 1 ran 39 minutes and
+    then all 4 continuation rounds (DECISIONS 28), each still changing files (11, 15, 30, 22), so the round limit, not the
+    model, ended it; build, frozen-base check and scan (0 blocking) passed. Astra's final report said that the HOL4 theory
+    `balanced_map`, which `mlmap` and `MapProg`/`SetProg` use, was not in its workspace and that it reconstructed it
+    (`Prelude/BalancedMap.lean`). Cause: the drafted `manifest/milestone6/milestone.json` listed no `hol4_examples`;
+    `balanced_map` lives in HOL4's `examples/data-structures/balanced_bst`, outside `src/`. A check of every theory the M6
+    export uses found it as the only new theory outside HOL4 `src/` and CakeML (`lprefix_lub`, `regexp_compiler`,
+    `set_sep` are already in the released `lean/`). The manifest now lists it, the example sources were added to the
+    stage-1 workspace before the audit units were built, and stage 2 gets them from the manifest. Stage 1 was not rerun.
+    Opus 5.5 (Claude Code subagents, full-depth instruction `runs/milestone6/audit/opus_subagent_instruction.md`) audited
+    56 units (55 modules + `PreludeNew`), 3,756 declarations compared, 5.28M subagent tokens: 10 findings in 5 units, each
+    settled by a fixed check:
+    - `StringProg.char_escape_seq_v`, `escape_str_v`, `escape_char_v` (V-P): `CHR 92` (backslash) where the saved closures
+      have `#"\""` (`CHR 34`); `hol4/export/StringProg.txt` 1504 and the two Implode bodies.
+    - `VectorProg.foldr_aux_side`, `foldri_aux_side` (V-P): Lean adds a fifth index argument; the saved definitions have
+      four arguments (`a0 a1 a2 a3`, export 544, 609), so the constants have a different type and meaning when the index is
+      not 0.
+    - `array_local_stateProg.farray_init_farray2` (V-P): the script registers its init value as ``0 : num`` (line 50),
+      Lean declares it `Int`.
+    - `SetProg.empty_1_v` (V-C): no saved theorem fixes its value (its `_v_thm` name was rebound to `empty_1_v_0`), but Lean
+      defines it concretely; same rule as `cfFFIType` in DECISIONS 68.
+    - `balanced_map.invariant` (V-P; left-subtree order `c k' x = LESS` for HOL4's `cmp x k' = Greater`, which differ for
+      a comparison that is not antisymmetric; `balanced_mapScript.sml` 869), `balanced_map.key_set` and `balanced_map.compare`
+      (V-P, lost polymorphism: HOL4's comparators have type `'a -> 'b -> ordering`; script 188, 761).
+    Counting: the 7 findings outside `balanced_map` are Astra errors. The 3 `balanced_map` findings are listed apart as
+    errors of a translation made without its source (a workspace fault, not counted against Astra's error rate), but they
+    are repaired like the others. GPT-6.3 Astra repairs all 10 in one round (`repair_s1_astra/`, with the example source);
+    Opus re-audits the changed declarations; Neon reviews the 10 accepted findings.
+    *Why:* each finding is settled by a saved statement or a script line (DECISIONS 10, 12). Rerunning stage 1 for one
+    missing library theory would replace a translation the audit already covered; adding the source for audit and repair
+    gives a faithful release, and keeping the reconstruction's errors apart keeps the error count about the model, not about
+    our manifest.
+    *Insight:* (1) Astra reported the missing source itself, which is how the gap was found; a translator that reconstructs
+    a library from memory gets its shape right and its details wrong (an argument order flip and two lost type
+    generalizations in 89 declarations). (2) The 3 `StringProg` errors are the third instance of one kind: a character
+    literal copied wrongly inside a long generated term (here `#"\""`, the escaped quote, became the escaped backslash
+    printed next to it), like M5's swapped clauses: positional copying of long printed terms. The scan cannot see it.

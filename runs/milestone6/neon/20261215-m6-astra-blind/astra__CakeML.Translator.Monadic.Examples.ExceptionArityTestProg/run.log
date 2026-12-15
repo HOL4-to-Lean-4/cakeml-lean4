@@ -1,0 +1,2 @@
+dbus-daemon[670]: Failed to start message bus: Failed to bind socket "/run/agy-dbus.sock": Address already in use
+SUCCESS {'input_tokens': 347411, 'output_tokens': 41342, 'thinking_tokens': 37286, 'cache_read_tokens': 4426999, 'total_tokens': 388753}

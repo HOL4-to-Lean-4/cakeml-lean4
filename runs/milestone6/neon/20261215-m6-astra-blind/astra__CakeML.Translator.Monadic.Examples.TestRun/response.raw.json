@@ -1,0 +1,1 @@
+{"conversation_id":"399cf846-fd6d-42ea-accf-444d5691417b","status":"SUCCESS","response":"{\"module\": \"CakeML.Translator.Monadic.Examples.TestRun\", \"checked\": 145, \"findings\": []}\n","duration_seconds":379.667620727,"num_turns":1,"usage":{"input_tokens":256307,"output_tokens":58407,"thinking_tokens":55813,"cache_read_tokens":2300909,"total_tokens":314714}}

@@ -100,14 +100,14 @@ Opus and Astra. Unlike every GPT translator, Opus and Sonnet did not stop stage 
 
 Source: `runs/milestone4_claude/RESULTS.md`.
 
-## F6. Proving cannot see errors that keep every statement true (M5)
+## F7. Proving cannot see errors that keep every statement true (M5)
 
 In M5 GPT-6.3 Astra's stage-1 errors were two swapped clauses in generated refinement invariants (two constructors get
 each other's type stamp), 7 constructors defined concretely where HOL4 deletes their definitions (V-C), and 3 cases of
 lost polymorphism. Its raw translation, which keeps the swaps, the concrete constructors and one lost type variable, was
 proved in full (905 of 905, 0 refuted). A consistent exchange of two stamps and a too-concrete definition leave every
 saved statement provable, so the prover had nothing to refute. Only Opus's audit (11 of 12) and the scan (3, two shared)
-found them. F2 shows that proving catches errors that audits miss; F6 shows the reverse, so neither check can replace the
+found them. F2 shows that proving catches errors that audits miss; F7 shows the reverse, so neither check can replace the
 other. The swaps repeat Astra's error class from F1 (the shape of a long formula, here the order of printed clauses) in a
 newer model version, so F5's removal of one error does not mean the class is gone.
 

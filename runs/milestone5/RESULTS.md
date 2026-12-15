@@ -25,7 +25,7 @@ reviews every accepted finding (DECISIONS 14).
    refuted, although that translation keeps the swaps, the concrete FFI constructors and `f_fupd`'s lost type variable
    (the scan of the proved raw library still reports it). A consistent exchange of two type stamps and a too-concrete
    definition leave every saved statement provable. In M1 and M3 the raw prover refuted the statements that the errors
-   made false (FINDINGS F2); here the audits and the scan were the only checks that saw the errors (FINDINGS F6).
+   made false (FINDINGS F2); here the audits and the scan were the only checks that saw the errors (FINDINGS F7).
 3. **Opus found 11 of the 12 findings and the scan 3 (2 of them also Opus's); Neon accepted all 11 Opus findings.**
    Opus compared 1,482 declarations at stage 1 and 2,456 in the merged translation. Neon's blind audit of 5 modules of
    the merged (already repaired) translation found no counted error, in agreement with Opus's 0 merged findings. Its 8

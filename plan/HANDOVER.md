@@ -56,7 +56,7 @@ reset time; `drive_translate.sh` reads the reset time itself. A model is not nee
 - Weekly Claude limits stop runs for hours; the drivers sleep until the reset, but a container restart kills them.
 
 ## State at the end of milestone 5 (15 Dec), GPT-6.3 Astra-led
-Milestone 5 is done (`runs/milestone5/RESULTS.md`, DECISIONS 66-72); `lean/` now holds M1-M3 and M5 (M4 stays a sibling
+Milestone 5 is done (`runs/milestone5/RESULTS.md`, DECISIONS 66-71, 76); `lean/` now holds M1-M3 and M5 (M4 stays a sibling
 arm, `runs/milestone4*`). Astra = GPT-6.3 in every role (DECISIONS 65); Opus audits as Claude Code subagents while agy's
 Claude quota is out (DECISIONS 64; prefer agy again when it is back). Practice from M5, to reuse:
 - Drivers: raw repository `cakeml-lean4/milestone5-work/drivers/` (`setup_m5.sh`, `m5_stage1.sh`, `m5_s1_prep.sh`,

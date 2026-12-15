@@ -1,0 +1,67 @@
+{
+ "milestone": "milestone5",
+ "seed": 20261204,
+ "n": 5,
+ "of": 21,
+ "rule": "plan v3.5 P11: strata of near-equal size by theorem count, one module per stratum",
+ "strata": [
+  [
+   "translator/ml_module_demoScript.sml:0",
+   "characteristic/xcfScript.sml:3",
+   "translator/ml_translator_demoScript.sml:5",
+   "translator/ml_pmatch_demoScript.sml:6"
+  ],
+  [
+   "translator/ml_translator_testScript.sml:9",
+   "translator/ml_pmatchScript.sml:10",
+   "characteristic/cfNormaliseScript.sml:11",
+   "characteristic/cfHeapsScript.sml:15"
+  ],
+  [
+   "characteristic/cfStoreScript.sml:15",
+   "translator/ml_optimiseScript.sml:15",
+   "characteristic/cfFFITypeScript.sml:16",
+   "characteristic/cfTacticsScript.sml:18"
+  ],
+  [
+   "translator/evaluate_decScript.sml:21",
+   "semantics/proofs/semanticsPropsScript.sml:24",
+   "translator/monadic/ml_monadStoreScript.sml:30",
+   "characteristic/cfAppScript.sml:38"
+  ],
+  [
+   "translator/monadic/ml_monad_translatorBaseScript.sml:62",
+   "characteristic/cfScript.sml:85",
+   "translator/ml_progScript.sml:88",
+   "characteristic/cfHeapsBaseScript.sml:103",
+   "translator/ml_translatorScript.sml:337"
+  ]
+ ],
+ "modules": [
+  {
+   "script": "translator/ml_pmatch_demoScript.sml",
+   "module": "CakeML.Translator.MlPmatchDemo",
+   "theorems": 6
+  },
+  {
+   "script": "translator/ml_translator_testScript.sml",
+   "module": "CakeML.Translator.MlTranslatorTest",
+   "theorems": 9
+  },
+  {
+   "script": "characteristic/cfFFITypeScript.sml",
+   "module": "CakeML.Characteristic.CfFFIType",
+   "theorems": 16
+  },
+  {
+   "script": "translator/evaluate_decScript.sml",
+   "module": "CakeML.Translator.EvaluateDec",
+   "theorems": 21
+  },
+  {
+   "script": "characteristic/cfScript.sml",
+   "module": "CakeML.Characteristic.Cf",
+   "theorems": 85
+  }
+ ]
+}

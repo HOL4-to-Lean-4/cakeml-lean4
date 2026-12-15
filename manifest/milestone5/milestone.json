@@ -1,0 +1,11 @@
+{
+ "milestone": "milestone5",
+ "target_script": "characteristic/cfTacticsScript.sml, characteristic/xcfScript.sml, translator/monadic/ml_monadStoreScript.sml, translator/ml_module_demoScript.sml, translator/ml_pmatch_demoScript.sml, translator/ml_translator_demoScript.sml, translator/ml_translator_testScript.sml",
+ "target_theorem": "cf_sound (characteristic formulae are sound for the CakeML semantics) and the proof-producing translator's lemmas (ml_translator, ml_prog, ml_pmatch, ml_monad_translatorBase)",
+ "description": "plan v3.5 P10 milestone M5, translator and characteristic formulae: the separation-logic heaps and characteristic formulae of CakeML (cfHeapsBase, cf, cfApp, cfNormalise, cfStore, cfFFIType) with the soundness theorem cf_sound, the translator's refinement invariants and program-building theory (ml_translator, ml_prog, evaluate_dec, ml_pmatch, ml_optimise, monadic base and store), semanticsProps, and the translator demos and tests",
+ "base": [
+  "milestone1",
+  "milestone3"
+ ],
+ "hol4_examples": []
+}

@@ -602,3 +602,12 @@ The author gave the go on 10 December (03:57 UTC: "use SSS GPT KEY BACK and BACK
     translation in full, took about half the time, cost $0.41 instead of $0.59 per theorem, and as auditor found both real
     M4 errors with no false finding (`runs/milestone4_astra63/RESULTS.md`). Switching at a milestone boundary keeps every
     milestone's results from one model.
+66. **M5 scope, base and Neon sample.** `manifest/milestone5/` lists the 21 scripts of P10's M5 (the closure of `cfTactics`,
+    `xcf`, `ml_monadStore` and the translator demos and tests, minus the scripts of M1-M4; 911 theorems, 17,683 lines),
+    in dependency order. Outside these 21 scripts they import only M1 scripts and three M3 scripts (`mlint`, `mlvector`,
+    `ml_monadBase`), none of M4, so the base is the released `lean/` (M1-M3) and M5 does not wait for the M4 Claude arms.
+    Neon's blind module sample (P11: 20% of 21 rounded up = 5, stratified by theorem count, seed 20261204) is drawn and
+    committed before any audit: `MlPmatchDemo` (6), `MlTranslatorTest` (9), `CfFFIType` (16), `EvaluateDec` (21), `Cf` (85).
+    `mk_translate_ws.py` takes `ASTRA_MODEL` so the workspace metadata names the model that runs (gpt-6.3-astra).
+    *Why:* P12's DAG puts M5 on level 2 after M3 only; using the released `lean/` as base is the rule of every earlier
+    milestone, and fixing the sample before the audits keeps Neon's sample independent of what the other auditors report.

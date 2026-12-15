@@ -670,8 +670,8 @@ The author gave the go on 10 December (03:57 UTC: "use SSS GPT KEY BACK and BACK
     0.34M cache read) and accepted all 11 with the same classes.
     *Why:* each blind finding is settled by a fixed check (the HOL4 library line, the rule of DECISIONS 29), so no witness
     check is needed.
-    *Insight:* the blind sample found no counted error; the 4 counted M5 error kinds all lie in modules Opus also flagged.
-    Neon's 6 false findings come from one wrong belief about a HOL4 library definition that the folder does not include
+    *Insight:* the blind sample ran on the merged translation, after the stage-1 repairs, and found no counted error, which
+    agrees with Opus's 0 merged findings. Neon's 6 false findings come from one wrong belief about a HOL4 library definition that the folder does not include
     (HOL4 library sources are not in the audit folder), so a reviewer without the library guesses; Opus, with the same
     folder, did not make that claim.
 

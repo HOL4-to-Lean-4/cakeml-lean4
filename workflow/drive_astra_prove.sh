@@ -4,6 +4,9 @@
 # make codex_astra.sh wait (GW_WAIT) on GPT_HH. PROVER_MODEL (default gpt-6.2-astra) picks the model. usage: drive_astra_prove.sh PROVE_ROOT
 set -uo pipefail
 R=$(realpath "$1"); HERE=$(cd "$(dirname "$0")" && pwd); export GW_WAIT=${GW_WAIT:-21600} ASTRA_GATEWAY=${GATEWAY:-GPT_HH}
+# One driver per part: a second start on a part whose driver is alive exits (e.g. a part started early by hand).
+if [ -s "$R/DRIVER.pid" ] && kill -0 "$(cat "$R/DRIVER.pid")" 2>/dev/null; then echo "driver already running on $R (pid $(cat "$R/DRIVER.pid"))"; exit 0; fi
+echo $$ > "$R/DRIVER.pid"
 open_count() { python3 - "$R" <<'PY'
 import re, sys, os
 r = sys.argv[1]; b = open(os.path.join(r, "ws", "BRIEF.md")).read()

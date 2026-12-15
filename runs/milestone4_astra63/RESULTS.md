@@ -8,8 +8,9 @@ context window 500k (author's choice). DECISIONS 60-63. Each run's record shows 
 
 **Opus audit (DECISIONS 64).** Claude via agy was out until 17 December, so on the author's instruction (15 December) Opus
 5.5 audited the 8 merged-translation units as subagents of a Claude Code session on the author's subscription, read-only,
-with the unchanged unit prompt. It reported 0 findings on all 8 modules. The 8 stage-1 units were not audited by Opus: stage
-1 had no repair, so every stage-1 definition is unchanged in the merged units.
+with the unit prompt unchanged plus an instruction to compare every declaration with the whole HOL4 script and the saved
+statements. It reported 0 findings on all 8 modules (404 declarations compared). Stage 1 had no repair, so the merged units
+contain every stage-1 definition unchanged.
 
 ## Main results
 
@@ -61,7 +62,7 @@ prover comparison favours 6.3 by some minutes; translation and audit times are f
 | 6.3 as auditor of the 6.2 Astra and Sol translations | 29.61 |
 | **Total GPT** | **126.11** |
 
-Neon's blind audit used 9.5M input and 0.30M output tokens (subscription, not priced). Opus used 0.69M tokens in total
+Neon's blind audit used 9.5M input and 0.30M output tokens (subscription, not priced). Opus used 0.81M tokens in total
 (Claude Code subscription; subagents report only a total, so it is not priced; `audit/opus_subagents/usage.tsv`).
 
 ## Records

@@ -1,0 +1,9 @@
+unit	model	route	total_tokens	tool_uses	seconds
+CakeML.Compiler.Encoders.Asm.Asm	claude-opus-5-5	claude-code-subagent	59672	3	18
+CakeML.Compiler.Backend.BackendCommon	claude-opus-5-5	claude-code-subagent	70800	5	19
+CakeML.Compiler.Backend.Semantics.BackendProps	claude-opus-5-5	claude-code-subagent	78868	4	47
+CakeML.Compiler.Backend.FlatLang	claude-opus-5-5	claude-code-subagent	69066	5	17
+CakeML.Compiler.Backend.Semantics.FlatSem	claude-opus-5-5	claude-code-subagent	145576	6	44
+CakeML.Compiler.Backend.Semantics.FlatProps	claude-opus-5-5	claude-code-subagent	124480	9	71
+CakeML.Compiler.Backend.FlatTicks	claude-opus-5-5	claude-code-subagent	48829	5	12
+CakeML.Compiler.Backend.Proofs.FlatTicksProof	claude-opus-5-5	claude-code-subagent	90698	6	24

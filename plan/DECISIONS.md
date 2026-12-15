@@ -622,7 +622,7 @@ The author gave the go on 10 December (03:57 UTC: "use SSS GPT KEY BACK and BACK
     *Why:* the brief allows extra files, and a declaration nobody audits can carry an error into every later stage; the
     companions hold 255 declarations of `ml_translator_test` alone, where one of the stage-1 errors was found.
 68. **Stage-1 findings of M5 settled; Astra repairs 12.** Opus 5.5 (Claude Code subagents, full-depth instruction of
-    DECISIONS 64) audited the 22 units: 1,413 declarations compared, 11 findings in 3 modules; the scan had 3 blocking
+    DECISIONS 64) audited the 22 units: 1,482 declarations compared (1.90M subagent tokens in total), 11 findings in 3 modules; the scan had 3 blocking
     TYVARS-LOST reports. Accepted, with the fixed check that settles each:
     - `cf.letrec_pull_params`, `cf.fun_rec_aux`: lost polymorphism; Opus and the scan (TYVARS-LOST) agree.
     - `ML_TRANSLATOR_TEST_BAR2_v`, `AST_WORD_SIZE_v`: the two constructors get each other's value (`Ta` gets `Ti_1`'s stamp,

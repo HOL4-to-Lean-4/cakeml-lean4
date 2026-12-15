@@ -1,0 +1,13 @@
+{
+ "milestone": "milestone7",
+ "target_script": "basis/UnsafeProofScript.sml, basis/basisProg_cvScript.sml, characteristic/examples/cf_examplesScript.sml, characteristic/examples/cf_tutorialScript.sml, translator/monadic/examples/fibProgScript.sml, translator/monadic/examples/monadic_helloProgScript.sml, basis/pure/basis_cvScript.sml, translator/okasaki-examples/BankersQueueScript.sml, translator/okasaki-examples/BatchedQueueScript.sml, translator/okasaki-examples/BinaryRandomAccessListsScript.sml, translator/okasaki-examples/BinomialHeapScript.sml, translator/okasaki-examples/BottomUpMergeSortScript.sml, translator/okasaki-examples/HoodMelvilleQueueScript.sml, translator/okasaki-examples/ImplicitQueueScript.sml, translator/okasaki-examples/LazyPairingHeapScript.sml, translator/okasaki-examples/LeftistHeapScript.sml, translator/okasaki-examples/PairingHeapScript.sml, translator/okasaki-examples/PhysicistsQueueScript.sml, translator/okasaki-examples/RealTimeQueueScript.sml, translator/okasaki-examples/RedBlackSetScript.sml, translator/okasaki-examples/SplayHeapScript.sml, translator/okasaki-examples/UnbalancedSetScript.sml, translator/okasaki-examples/benchmarkScript.sml, translator/other-examples/example_91Script.sml, translator/other-examples/example_balanced_bstScript.sml, translator/other-examples/example_copying_gcScript.sml, translator/other-examples/example_fmapProgScript.sml, translator/other-examples/example_parser_genScript.sml, translator/other-examples/example_primality_testScript.sml, translator/other-examples/example_qsortScript.sml, translator/other-examples/example_regexp_matcherScript.sml",
+ "target_theorem": "-",
+ "description": "plan v3.5 P10 milestone M7: Basis I/O and translator clients (manifest prepared 15 Dec 2026; base and targets to be checked when the milestone starts)",
+ "base": [
+  "milestone1",
+  "milestone3",
+  "milestone5",
+  "milestone6"
+ ],
+ "hol4_examples": []
+}

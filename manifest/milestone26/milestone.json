@@ -1,0 +1,18 @@
+{
+ "milestone": "milestone26",
+ "target_script": "compiler/bootstrap/compilation/ag32/proofs/ag32BootstrapProofScript.sml, compiler/bootstrap/compilation/x64/proofs/x64BootstrapProofScript.sml, compiler/bootstrap/compilation/arm8/proofs/arm8BootstrapProofScript.sml",
+ "target_theorem": "-",
+ "description": "plan v3.5 P10 milestone M26: Verified bootstraps (manifest prepared 15 Dec 2026; base and targets to be checked when the milestone starts)",
+ "base": [
+  "milestone1",
+  "milestone5",
+  "milestone7",
+  "milestone15",
+  "milestone16",
+  "milestone21",
+  "milestone22",
+  "milestone24",
+  "milestone25"
+ ],
+ "hol4_examples": []
+}

@@ -1,0 +1,15 @@
+**188 of 189 theorems proved.** The full project builds successfully.
+
+- 183 proofs are independent of `sorry`.
+- Five checked proofs depend on the remaining `sorry`, as recorded in `lean/PROGRESS.tsv`.
+
+**Unproved**
+
+- `cf.cf_sound` — The general soundness induction remains incomplete, particularly primitive operations and clock composition.
+
+**Refuted:** None.  
+**Suspected incorrect statements:** None.
+
+All 189 assigned theorem statements remain unchanged.
+
+RUN COMPLETE

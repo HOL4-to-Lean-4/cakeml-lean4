@@ -1,0 +1,85 @@
+`cd lean && lake build` completed successfully. The project records **115 proved theorems**. In this continuation, I proved `CELL_HPROP_SAT_EQ` and `REFS_PRED_FRAME_imp`. No theorems were refuted, and I have no remaining statement I suspect is false.
+
+The remaining `sorry` theorems in my assigned files are listed below. The notes describe the proof work left unfinished.
+
+**`Cf.lean`**
+
+- `Fun_body_exp_size` — needs a structural argument connecting `Fun_body` to expression size.
+- `Fun_params_Fun_body_repack` — needs a proof relating nested function parameters to repacking.
+- `find_recfun_letrec_pull_params` — needs a lookup argument across parameter pulling.
+- `app_one_naryClosure` — needs an application proof for n-ary closures.
+- `curried_naryClosure` — needs an induction on the closure’s parameter list.
+- `do_opapp_naryRecclosure` — needs a recursive-closure application proof.
+- `app_one_naryRecclosure` — needs an application proof for n-ary recursive closures.
+- `curried_naryRecclosure` — needs a currying proof for recursive closures.
+- `extend_env_v_zip` — needs a list-alignment proof for environment extension.
+- `build_rec_env_zip_aux` — needs a fold and environment-binding proof.
+- `build_rec_env_zip` — needs the recursive-environment construction proof.
+- `extend_env_rec_build_rec_env` — needs a recursive environment equivalence proof.
+- `v_of_pat_list_length` — needs a pattern-matching induction tracking result length.
+- `v_of_pat_insts_length` — needs an induction tracking consumed instantiations.
+- `v_of_pat_wildcards_count` — needs an induction tracking wildcard consumption.
+- `v_of_pat_extend_insts` — needs an append argument for pattern instantiations.
+- `v_of_pat_extend_wildcards` — needs an append argument for wildcard results.
+- `v_of_pat_NONE_extend_insts` — needs a failure-case pattern induction.
+- `v_of_pat_remove_rest_insts` — needs an argument about preserving unused instantiations.
+- `v_of_pat_insts_unique` — needs uniqueness of pattern instantiation results.
+- `v_of_pat_norest_insts_length` — needs a pattern induction tracking instantiation length.
+- `v_of_pat_norest_wildcards_count` — needs a pattern induction tracking wildcard count.
+- `v_of_pat_norest_insts_unique` — needs uniqueness for the no-rest pattern matcher.
+- `v_of_pat_pmatch` — needs a correspondence proof between value patterns and `pmatch`.
+- `v_of_pat_norest_pmatch` — needs the corresponding no-rest matching proof.
+- `pmatch_v_of_pat` — needs the reverse correspondence between `pmatch` and value patterns.
+- `pmatch_v_of_pat_norest` — needs the reverse no-rest correspondence proof.
+- `cf_cases_local` — needs a locality proof for case analysis.
+- `sound_local` — needs a soundness argument for the local wrapper.
+- `app_of_htriple_valid` — needs a proof connecting application triples to validity.
+- `app_rec_of_htriple_valid_aux` — needs the recursive application-triple argument.
+- `app_rec_of_htriple_valid` — needs the recursive application-triple result.
+- `SPLIT_FFI_SET_IMP_DISJOINT` — needs a heap-split argument for FFI set disjointness.
+- `SPLIT_IMP_Mem_NOT_IN` — needs a heap-split exclusion argument.
+- `FLOOKUP_FUPDATE_LIST` — needs a lookup proof for list updates.
+- `ALL_DISTINCT_FLAT_MEM_IMP` — needs a list-membership argument for flattened distinct lists.
+- `ALL_DISTINCT_FLAT_FST_IMP` — needs a distinctness argument for flattened pair projections.
+- `cf_local` — needs a structural locality proof for the characteristic formula.
+- `cf_letrec_sound_aux` — needs the auxiliary let-rec soundness induction.
+- `cf_letrec_sound` — depends on completing the let-rec soundness argument.
+- `pmatch_NIL_IMP` — needs a proof transferring successful matching from the empty reference list.
+- `cf_cases_evaluate_match` — needs a semantic proof connecting cases and match evaluation.
+- `cf_ffi_sound` — needs an FFI soundness proof.
+- `evaluate_add_to_clock_lemma` — needs an evaluation invariance proof under clock adjustment.
+- `evaluate_match_add_to_clock_lemma` — needs the corresponding match-evaluation clock proof.
+- `lprefix_lub_subset` — needs a prefix and least-upper-bound argument.
+- `LPREFIX_fromList_fromList` — needs a list-prefix characterization.
+- `IMP_xor_bytes_SOME` — needs a length-based existence proof for XOR output.
+- `cf_sound` — needs the main structural soundness induction.
+- `cf_sound'` — needs the detailed evaluation and heap soundness proof.
+- `cf_sound_local` — needs the local-form soundness proof.
+- `app_basic_of_cf` — needs an application proof derived from a characteristic formula.
+- `app_of_cf` — needs the general application proof.
+- `app_rec_of_cf` — needs the recursive application proof.
+
+**`MlMonadTranslatorBase.lean`**
+
+- `REFS_PRED_FRAME_trans` — needs composition of two frame-preservation steps.
+- `STORE_APPEND_JUNK` — needs a heap decomposition for an appended store.
+- `STATE_APPEND_JUNK` — needs the corresponding state-heap decomposition.
+- `STATE_SPLIT_REFS` — needs a split proof for appended references.
+- `REFS_PRED_append` — needs preservation of the reference predicate under append.
+- `REFS_PRED_qappend` — needs the same append preservation for a quantified suffix.
+- `REFS_PRED_FRAME_append` — needs a frame construction for appended references.
+- `SEPARATE_STORE_ELEM_IN_HEAP` — needs a three-way store-heap split.
+- `STATE_SAT_CELL_STAR_H_EQ` — needs a cell and residual-heap equivalence proof.
+- `STATE_SAT_REF_STAR_H_EQ` — needs the corresponding reference equivalence proof.
+- `STATE_SAT_ARRAY_STAR_H_EQ` — needs the corresponding array equivalence proof.
+- `STATE_UPDATE_HPROP_CELL` — needs a heap-preserving cell update proof.
+- `STATE_UPDATE_HPROP_REF` — needs a heap-preserving reference update proof.
+- `STATE_UPDATE_HPROP_ARRAY` — needs a heap-preserving array update proof.
+- `RARRAY_HPROP_SAT_EQ` — needs an existential reference and array heap characterization.
+- `REFS_PRED_FRAME_remove_junk` — needs a frame argument removing an appended suffix.
+
+**`Xcf.lean`**
+
+- `cf_STOP_rewrite` — needs the expanded characteristic-formula equations with the `STOP` wrappers simplified.
+
+I moved the `REFS_PRED_FRAME_imp` declaration below `GC_ABSORB_L` so its proof can use that lemma. Its statement is unchanged. **RUN COMPLETE**

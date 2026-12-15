@@ -1,0 +1,50 @@
+**Stage 1 coverage is complete.** The final `lake build` passed all 189 jobs.
+
+This continuation added `CakeML.Prelude.Numerals` with four definitions, registered 26 library mappings, and documented the two distinct `state_fold_trans_ind` bindings.
+
+### Coverage
+
+| Theory | Source blocks | Mapped declarations |
+|---|---:|---:|
+| cfFFIType | 11 | 31 |
+| cfHeapsBase | 36 | 68 |
+| cfHeaps | 2 | 2 |
+| evaluate_dec | 7 | 8 |
+| semanticsProps | 6 | 6 |
+| ml_prog | 24 | 24 |
+| ml_translator | 80 | 83 |
+| cfStore | 6 | 6 |
+| cfNormalise | 3 | 3 |
+| cfApp | 7 | 7 |
+| cf | 93 | 95 |
+| cfTactics | 0 | 0 |
+| ml_module_demo | 4 | 34 |
+| ml_pmatch | 5 | 5 |
+| ml_monad_translatorBase | 9 | 9 |
+| ml_monadStore | 0 | 0 |
+| ml_optimise | 6 | 8 |
+| ml_pmatch_demo | 16 | 108 |
+| ml_translator_demo | 0 | 11 |
+| ml_translator_test | 111 | 967 |
+| xcf | 1 | 1 |
+| **Total** | **427** | **1,476** |
+
+### Verification
+
+- All 2,298 export-template entries have concrete mappings.
+- 152 additional library mappings.
+- 1,584 distinct declarations checked without `sorryAx` dependencies.
+- 1,024 stage 2 theorem names checked for availability.
+- No unresolved M5 `problem` entries or known untranslated declarations.
+
+### Modelling choices and limitations
+
+The translation retains predicate sets, finite-support maps, byte characters, character-list strings, fixed-width words, truncated natural subtraction, HOL4 integer division and remainder conventions, classical choice, and unspecified partial-function results. Recursive definitions use structural recursion or decreasing measures.
+
+The 93 temporary expression bindings use independent unrestricted values because their defining equations are absent from the saved exports. Their earlier placeholder rows remain under the append-only rule. Equivalence of the generated datatype carrier representations to HOL4's cardinal construction remains mechanically unproved.
+
+### Compliance
+
+Frozen base files were preserved. Rule 8 was followed. No subagents or external sources were used.
+
+**One clean-room violation occurred.** Before reading `BRIEF.md`, I attempted `git status`. It failed because the workspace was not a Git repository and changed nothing. No further Git commands were issued.

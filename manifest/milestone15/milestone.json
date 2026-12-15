@@ -1,0 +1,15 @@
+{
+ "milestone": "milestone15",
+ "target_script": "candle/overloading/monadic/holKernelProofScript.sml, candle/prover/compute/computeProofScript.sml, candle/overloading/ml_kernel/ml_hol_initScript.sml, candle/overloading/ml_checker/ml_cyclicityCheckerProgScript.sml, candle/overloading/ml_kernel/ppKernelScript.sml",
+ "target_theorem": "-",
+ "description": "plan v3.5 P10 milestone M15: Candle overloading kernel and computation (manifest prepared 15 Dec 2026; base and targets to be checked when the milestone starts)",
+ "base": [
+  "milestone1",
+  "milestone3",
+  "milestone5",
+  "milestone6",
+  "milestone7",
+  "milestone14"
+ ],
+ "hol4_examples": []
+}

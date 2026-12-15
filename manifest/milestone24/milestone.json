@@ -1,0 +1,14 @@
+{
+ "milestone": "milestone24",
+ "target_script": "candle/standard/syntax/little_theories/littleTheoriesSyntaxNewSystemScript.sml, candle/standard/ml_kernel/runtime_check_testScript.sml",
+ "target_theorem": "-",
+ "description": "plan v3.5 P10 milestone M24: Candle standard kernel and little theories (manifest prepared 15 Dec 2026; base and targets to be checked when the milestone starts)",
+ "base": [
+  "milestone1",
+  "milestone3",
+  "milestone5",
+  "milestone6",
+  "milestone7"
+ ],
+ "hol4_examples": []
+}

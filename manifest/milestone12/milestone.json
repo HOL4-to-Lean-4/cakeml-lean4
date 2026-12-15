@@ -1,0 +1,13 @@
+{
+ "milestone": "milestone12",
+ "target_script": "compiler/backend/proofs/word_allocProofScript.sml, compiler/backend/proofs/word_bignumProofScript.sml, compiler/backend/proofs/word_depthProofScript.sml, compiler/backend/proofs/word_gcFunctionsScript.sml",
+ "target_theorem": "-",
+ "description": "plan v3.5 P10 milestone M12: Word semantics and allocation (manifest prepared 15 Dec 2026; base and targets to be checked when the milestone starts)",
+ "base": [
+  "milestone1",
+  "milestone3",
+  "milestone4",
+  "milestone9"
+ ],
+ "hol4_examples": []
+}

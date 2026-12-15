@@ -1,0 +1,4 @@
+{"requested_model": "gpt-6.3-astra", "reported_model": "gpt-6.3-astra", "usage": {"input_tokens": 25527825, "cached_input_tokens": 24505737, "cache_write_input_tokens": 0, "output_tokens": 68815, "reasoning_output_tokens": 5629}, "seconds": 4451, "rc": 0}
+2026-12-15T11:19:07Z prove_raw_A: 0 sorry left before round k1
+2026-12-15T11:19:07Z prove_raw_A final: 0 sorry left
+2026-12-15T11:19:08Z prove_raw_A final build ok

@@ -1,0 +1,16 @@
+{
+ "milestone": "milestone17",
+ "target_script": "compiler/backend/proofs/bvi_to_dataProofScript.sml, compiler/backend/semantics/data_monadScript.sml, compiler/backend/proofs/lab_to_targetProofScript.sml",
+ "target_theorem": "-",
+ "description": "plan v3.5 P10 milestone M17: BVI to data and lab to target (manifest prepared 15 Dec 2026; base and targets to be checked when the milestone starts)",
+ "base": [
+  "milestone1",
+  "milestone4",
+  "milestone5",
+  "milestone10",
+  "milestone11",
+  "milestone12",
+  "milestone16"
+ ],
+ "hol4_examples": []
+}

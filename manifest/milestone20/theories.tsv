@@ -1,0 +1,6 @@
+script	lines	theorems	definitions
+compiler/backend/proofs/stack_allocProofScript.sml	6451	119	11
+compiler/backend/proofs/stack_namesProofScript.sml	681	39	2
+compiler/backend/proofs/stack_rawcallProofScript.sml	982	23	2
+compiler/backend/proofs/stack_removeProofScript.sml	4510	125	23
+compiler/backend/proofs/stack_to_labProofScript.sml	5288	171	17

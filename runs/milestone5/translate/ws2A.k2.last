@@ -1,0 +1,10 @@
+**All 337 assignment entries are complete**, covering 399 Lean theorem statements after expanding the two generators.
+
+- Verified theorem names, source order, HOL4 comments, and progress records.
+- No missing theorems, new definitions, suspected stage 1 errors, or known semantic discrepancies.
+- `lake build` passed all 189 jobs. Direct Lean checking also passed.
+- Rule 7 passed. All 399 `sorry` occurrences are theorem proofs.
+
+No edits were needed during this continuation.
+
+**Clean-room disclosure:** I attempted `git status` twice before reading the brief. Both attempts failed without returning repository data. I otherwise followed the clean-room restrictions.

@@ -1,0 +1,12 @@
+{"module": "CakeML.Translator.MlTranslatorTest", "checked": 955, "findings": [
+ {"id": "F1", "declaration": "ml_translator_test.ML_TRANSLATOR_TEST_BAR2_v", "kind": "definition", "lean": "lean/CakeML/Translator/MlTranslatorTest.lean:2905", "hol4": "hol4/export/ml_translator_test.txt:4823", "class": "V-P",
+  "explanation": "The constructor images are swapped. HOL saves ML_TRANSLATOR_TEST_BAR2_v TI = Conv (SOME (TypeStamp «Ti_1» 18 1)) [] and ML_TRANSLATOR_TEST_BAR2_v Ta = Conv (SOME (TypeStamp «Ta_1» 18 0)) []. Lean maps .Ta to the «Ti_1» 18 1 stamp and .TI to the «Ta_1» 18 0 stamp, so the definition differs on both inputs. It is also inconsistent with ML_TRANSLATOR_TEST_BAR2_TYPE, which Lean defines correctly.",
+  "repair": "def ML_TRANSLATOR_TEST_BAR2_v : bar2 → v\n  | .Ta => Conv (some (TypeStamp (mlit \"Ta_1\") 18 0)) []\n  | .TI => Conv (some (TypeStamp (mlit \"Ti_1\") 18 1)) []", "confidence": 0.95,
+  "lean_check": null,
+  "hol4_check": "ML_TRANSLATOR_TEST_BAR2_v Ta = Conv (SOME (TypeStamp «Ta_1» 18 0)) []"},
+ {"id": "F2", "declaration": "ml_translator_test.AST_WORD_SIZE_v", "kind": "definition", "lean": "lean/CakeML/Translator/MlTranslatorTest.lean:3135", "hol4": "hol4/export/ml_translator_test.txt:7263", "class": "V-P",
+  "explanation": "The constructor images are swapped. HOL saves AST_WORD_SIZE_v W64 = Conv (SOME (TypeStamp «W64» 31 1)) [] and AST_WORD_SIZE_v W8 = Conv (SOME (TypeStamp «W8» 31 0)) []. Lean maps .W8 to the «W64» 31 1 stamp and .W64 to the «W8» 31 0 stamp. This also changes AST_PRIM_v_v (WordT w) and AST_SHAPE_ASSERT_v, which use it. It is inconsistent with AST_WORD_SIZE_TYPE.",
+  "repair": "def AST_WORD_SIZE_v : word_size → v\n  | .W8 => Conv (some (TypeStamp (mlit \"W8\") 31 0)) []\n  | .W64 => Conv (some (TypeStamp (mlit \"W64\") 31 1)) []", "confidence": 0.95,
+  "lean_check": null,
+  "hol4_check": "AST_WORD_SIZE_v W8 = Conv (SOME (TypeStamp «W8» 31 0)) []"}
+]}

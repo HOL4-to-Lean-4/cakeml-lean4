@@ -1,0 +1,15 @@
+file	line	reason
+CONVENTIONS.md	507	VOC
+CakeML/Prelude/SemanticsSizes.lean	247	WINDOW
+CakeML/Prelude/SemanticsSizes.lean	315	WINDOW
+CakeML/Prelude/SemanticsSizes.lean	406	WINDOW
+CakeML/Semantics/Evaluate.lean	393	REGION
+CakeML/Semantics/Proofs/EvaluateProps.lean	1208	REGION
+CakeML/Semantics/Proofs/Weakening.lean	963	REGION
+CakeML/Semantics/TypeSystem.lean	1243	REGION
+CakeML/Translator/EvaluateDec.lean	57	REGION
+CakeML/Translator/MlTranslator.lean	1812	VOC
+CakeML/Translator/MlTranslator.lean	1821	VOC
+CakeML/Translator/MlTranslator.lean	4096	REGION
+CakeML/Translator/MlTranslatorDemo.lean	283	REGION
+CakeML/Translator/MlTranslatorDemo.lean	287	REGION

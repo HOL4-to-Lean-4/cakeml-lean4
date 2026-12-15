@@ -1,0 +1,23 @@
+{
+ "milestone": "milestone21",
+ "target_script": "compiler/backend/proofs/backendProofScript.sml, compiler/proofs/compilerProofScript.sml, compiler/backend/proofs/backend_itreeProofScript.sml, compiler/scheme/proofs/scheme_to_machine_code_correctScript.sml, compiler/bootstrap/translation/compiler_mainProgScript.sml, compiler/printing/test/printingTestScript.sml, profiler/profiler_testScript.sml",
+ "target_theorem": "-",
+ "description": "plan v3.5 P10 milestone M21: Generic compiler and Scheme correctness (manifest prepared 15 Dec 2026; base and targets to be checked when the milestone starts)",
+ "base": [
+  "milestone1",
+  "milestone3",
+  "milestone4",
+  "milestone5",
+  "milestone8",
+  "milestone9",
+  "milestone10",
+  "milestone11",
+  "milestone12",
+  "milestone13",
+  "milestone16",
+  "milestone17",
+  "milestone19",
+  "milestone20"
+ ],
+ "hol4_examples": []
+}

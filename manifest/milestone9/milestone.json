@@ -1,0 +1,12 @@
+{
+ "milestone": "milestone9",
+ "target_script": "compiler/backend/proofs/source_to_flatProofScript.sml, compiler/backend/proofs/flat_to_closProofScript.sml, compiler/backend/pattern_matching/pattern_exh_testsScript.sml",
+ "target_theorem": "-",
+ "description": "plan v3.5 P10 milestone M9: Source to flat to closures (manifest prepared 15 Dec 2026; base and targets to be checked when the milestone starts)",
+ "base": [
+  "milestone1",
+  "milestone4",
+  "milestone8"
+ ],
+ "hol4_examples": []
+}

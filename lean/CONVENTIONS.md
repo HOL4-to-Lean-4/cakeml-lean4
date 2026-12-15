@@ -650,3 +650,496 @@ The pinned `inferSoundScript.sml` exports `infertype_prog_inc_sound` for the inc
 In `CakeML.Prelude.FirstOrder`, `walkstar.walkstarR (s : subst.subst α)` compares two values of `term.term β`. The substitution orders variable numbers, and the two terms supply bags of variable numbers and pair counts. Keep both type variables in `unify.walkstarR_trans` and `unify.subterm_walkstarR`. In `CakeML.Prelude.Unification`, `unifDef.allvars` likewise takes a substitution over `α` and two terms over `β`, and returns a set of natural numbers.
 
 In the local `mlint` statements that apply `HD` or `STRLEN` to `toString (i : num)`, use `HOL.num_to_dec_string : Nat → HOL.string` from `CakeML.Prelude.String`. In `fromNatString_toString`, the argument to `mlint.fromNatString` uses `mlint.num_to_str : Nat → mlstring.mlstring`. The source spells list prefix as `pfx <<= master` in `pegCompleteScript.sml`. Both the `list` and the `rich_list` overloads map to `HOL.isPREFIX pfx master` in `CakeML.Prelude.List`.
+
+## Milestone 5, stage 1
+
+The theory namespace is the exact HOL4 name. Use qualified references for ambiguous names, especially `ffi`, `ffi_result`, `state`, `List`, `Eq`, `And`, `Var` and `If`. Write `cfHeaps.local` or unqualified `«local»`. Statement files can use `noncomputable section` and `open Classical`. The following are the other opens in each target file. Counts give source blocks from TARGETS.tsv and mapped non-theorem rows from the export template, including the companion modules.
+
+| Namespace | Module | Blocks | Mapped | Opens |
+|---|---|---:|---:|---|
+| `cfFFIType` | `CakeML.Characteristic.CfFFIType` | 11 | 31 | `open HOL mlstring` |
+| `cfHeapsBase` | `CakeML.Characteristic.CfHeapsBase` | 36 | 68 | `open HOL mlstring semanticPrimitives set_sep`<br>`open cfFFIType (ffi Num Cons)`<br>`open ffi (io_event io_event_size)` |
+| `cfHeaps` | `CakeML.Characteristic.CfHeaps` | 2 | 2 | `open HOL mlstring cfHeapsBase set_sep` |
+| `evaluate_dec` | `CakeML.Translator.EvaluateDec` | 7 | 8 | `open HOL mlstring ast «namespace» ffi semanticPrimitives evaluate semanticPrimitivesProps evaluateProps` |
+| `semanticsProps` | `CakeML.Semantics.Proofs.SemanticsProps` | 6 | 6 | `open HOL mlstring semantics typeSoundInvariants ffi` |
+| `ml_prog` | `CakeML.Translator.MlProg` | 24 | 24 | `open HOL mlstring ast «namespace» ffi semanticPrimitives evaluate semanticPrimitivesProps evaluateProps evaluate_dec` |
+| `ml_translator` | `CakeML.Translator.MlTranslator` | 80 | 83 | `open HOL mlstring ast «namespace» ffi semanticPrimitives evaluate semanticPrimitivesProps evaluateProps ml_prog fpSem` |
+| `cfStore` | `CakeML.Characteristic.CfStore` | 6 | 6 | `open HOL mlstring ast «namespace» ffi semanticPrimitives evaluate semanticPrimitivesProps evaluateProps set_sep cfHeapsBase cfHeaps` |
+| `cfNormalise` | `CakeML.Characteristic.CfNormalise` | 3 | 3 | `open HOL mlstring ast «namespace» ffi semanticPrimitives evaluate semanticPrimitivesProps evaluateProps set_sep cfHeapsBase cfHeaps` |
+| `cfApp` | `CakeML.Characteristic.CfApp` | 7 | 7 | `open HOL mlstring ast «namespace» ffi semanticPrimitives evaluate semanticPrimitivesProps evaluateProps set_sep cfHeapsBase cfHeaps cfStore` |
+| `cf` | `CakeML.Characteristic.Cf` | 93 | 95 | `open HOL mlstring ast «namespace» ffi semanticPrimitives evaluate semanticPrimitivesProps evaluateProps set_sep cfHeapsBase cfHeaps cfApp cfStore cfNormalise`<br>`open ml_translator (types_match no_closures)` |
+| `cfTactics` | `CakeML.Characteristic.CfTactics` | 0 | 0 | `open HOL mlstring ast «namespace» ffi semanticPrimitives evaluate semanticPrimitivesProps evaluateProps set_sep cfHeapsBase cfHeaps cf cfStore cfNormalise cfApp` |
+| `ml_module_demo` | `CakeML.Translator.MlModuleDemo` | 4 | 31 | `open HOL mlstring ast «namespace» ffi semanticPrimitives ml_prog`<br>`open ml_translator hiding Eq And` |
+| `ml_pmatch` | `CakeML.Translator.MlPmatch` | 5 | 5 | `open HOL mlstring ast «namespace» ffi semanticPrimitives evaluate semanticPrimitivesProps evaluateProps ml_prog`<br>`open ml_translator hiding Eq And` |
+| `ml_monad_translatorBase` | `CakeML.Translator.Monadic.MlMonadTranslatorBase` | 9 | 9 | `open HOL mlstring ast «namespace» ffi semanticPrimitives evaluate semanticPrimitivesProps evaluateProps set_sep cfHeapsBase cfHeaps cfStore` |
+| `ml_monadStore` | `CakeML.Translator.Monadic.MlMonadStore` | 0 | 0 | `open HOL mlstring ast «namespace» ffi semanticPrimitives evaluate semanticPrimitivesProps evaluateProps set_sep cfHeapsBase cfHeaps cf cfApp cfStore ml_monad_translatorBase` |
+| `ml_optimise` | `CakeML.Translator.MlOptimise` | 6 | 8 | `open HOL mlstring ast «namespace» ffi semanticPrimitives evaluate semanticPrimitivesProps evaluateProps` |
+| `ml_pmatch_demo` | `CakeML.Translator.MlPmatchDemo` | 16 | 100 | `open HOL mlstring`<br>`open ast hiding If Let Raise Handle Var`<br>`open «namespace» ffi semanticPrimitives ml_prog`<br>`open ml_translator hiding Eq And` |
+| `ml_translator_demo` | `CakeML.Translator.MlTranslatorDemo` | 0 | 10 | `open HOL mlstring ast «namespace» ffi semanticPrimitives ml_prog`<br>`open ml_translator hiding Eq And` |
+| `ml_translator_test` | `CakeML.Translator.MlTranslatorTest` | 111 | 886 | `open HOL mlstring ast «namespace» ffi semanticPrimitives ml_prog`<br>`open ml_translator hiding Eq And`<br>`open mlint` |
+| `xcf` | `CakeML.Characteristic.Xcf` | 1 | 1 | `open HOL mlstring ast «namespace» ffi semanticPrimitives evaluate semanticPrimitivesProps evaluateProps set_sep cfHeapsBase cfHeaps cf cfApp cfStore cfNormalise` |
+
+The target files already contained definitions. To preserve their contents, the following additional modules extend the same namespaces. Import the companion module when using the listed generated names. All are available through `import CakeML`. For statements using word-count shifts, import `CakeML.Prelude.WordShifts` directly when working inside a theory.
+
+| Companion module | Additional names within the theory |
+|---|---|
+| `CakeML.Characteristic.CfFFITypeExtras` | `ffi_inner_CONS` |
+| `CakeML.Translator.MlPmatchDemoExtras` | `type_CONS`, `tree_CONS`, `term_CONS`, `exp_CONS` |
+| `CakeML.Translator.MlTranslatorTestExtras` | `tyAST_CONS`, `tt_CONS`, `t_CONS`, `rose_tree_CONS`, `pexp_CONS`, `patAST_CONS`, `list_data_CONS`, `foo_REP`, `foo_CONS`, `foo_ABS`, `a_type_CONS`, `a_c_type_CONS`, `a_b_type_CONS` |
+| `CakeML.Translator.MlTranslatorTestRaw` | `induction_tree_raw_CONS`, `induction_tree_rawSET`, `induction_tree_rawREL`, `induction_tree_rawMAP`, `induction_tree_REP`, `induction_tree_CONS`, `induction_tree_ABS`, `induction_aux_raw_CONS`, `induction_aux_rawSET`, `induction_aux_rawREL`, `induction_aux_rawMAP`, `induction_aux_REP`, `induction_aux_CONS`, `induction_aux_ABS`, `expdostmtAST_raw_REP`, `expdostmtAST_raw_CONS`, `expdostmtAST_raw_ABS`, `expdostmtAST_rawSET2`, `expdostmtAST_rawSET1`, `expdostmtAST_rawREL`, `expdostmtAST_rawMAP`, `expdostmtAST_REP`, `expdostmtAST_CONS`, `expdostmtAST_ABS`, `expdecAST_raw_REP`, `expdecAST_raw_CONS`, `expdecAST_raw_ABS`, `expdecAST_rawSET`, `expdecAST_rawREL`, `expdecAST_rawMAP`, `expdecAST_REP`, `expdecAST_CONS`, `expdecAST_ABS`, `expAST_raw_CONS`, `expAST_REP`, `expAST_CONS`, `expAST_ABS`, `b_ty_raw_REP`, `b_ty_raw_CONS`, `b_ty_raw_ABS`, `b_ty_rawSET`, `b_ty_rawREL`, `b_ty_rawMAP`, `b_ty_REP`, `b_ty_CONS`, `b_ty_ABS`, `a_ty_raw_CONS`, `a_ty_REP`, `a_ty_CONS`, `a_ty_ABS`, `induction_tree_raw`, `induction_aux_raw`, `expdostmtAST_raw`, `expdecAST_raw`, `expAST_raw`, `b_ty_raw`, `a_ty_raw` |
+| `CakeML.Translator.MlTranslatorTestCarriers` | `induction_tree_raw_fcarrier_REP`, `induction_tree_raw_fcarrier_ABS`, `induction_tree_raw_carrier_REP`, `induction_tree_raw_carrier_ABS`, `induction_tree_raw_REP`, `induction_tree_raw_ABS`, `induction_aux_raw_fcarrier_REP`, `induction_aux_raw_fcarrier_ABS`, `induction_aux_raw_carrier_REP`, `induction_aux_raw_carrier_ABS`, `induction_aux_raw_REP`, `induction_aux_raw_ABS`, `expAST_raw_fcarrier_REP`, `expAST_raw_fcarrier_ABS`, `expAST_raw_carrier_REP`, `expAST_raw_carrier_ABS`, `expAST_raw_REP`, `expAST_raw_ABS`, `a_ty_raw_fcarrier_REP`, `a_ty_raw_fcarrier_ABS`, `a_ty_raw_carrier_REP`, `a_ty_raw_carrier_ABS`, `a_ty_raw_REP`, `a_ty_raw_ABS`, `induction_tree_raw_fcarrier`, `induction_tree_raw_carrier`, `induction_aux_raw_fcarrier`, `induction_aux_raw_carrier`, `expAST_raw_fcarrier`, `expAST_raw_carrier`, `a_ty_raw_fcarrier`, `a_ty_raw_carrier` |
+
+### Stage 2 names
+
+Use `thy.name` for every template row except the differences below and the 93 retired temporary bindings listed in PROGRESS.tsv. The record type `foo` and the numerical function `foo` have separate rows. Record selectors use structure projections. Constructor rows give the full kernel name, even where Lean exports a shorter alias. Unqualified HOL4 notation in the table is scoped to the theory before the dollar sign. Use the indicated Lean constant as a function.
+
+| HOL4 | Lean | Module |
+|---|---|---|
+| `cfFFIType$iStream` | `cfFFIType.ffi_inner.iStream` | `CakeML.Characteristic.CfFFIType` |
+| `cfFFIType$iStr` | `cfFFIType.ffi_inner.iStr` | `CakeML.Characteristic.CfFFIType` |
+| `cfFFIType$iNum` | `cfFFIType.ffi_inner.iNum` | `CakeML.Characteristic.CfFFIType` |
+| `cfFFIType$iList` | `cfFFIType.ffi_inner.iList` | `CakeML.Characteristic.CfFFIType` |
+| `cfFFIType$iCons` | `cfFFIType.ffi_inner.iCons` | `CakeML.Characteristic.CfFFIType` |
+| `cfFFIType$FFI_TYPE` | `cfFFIType.ffi.FFI_TYPE` | `CakeML.Characteristic.CfFFIType` |
+| `cfHeapsBase$Val` | `cfHeapsBase.res.Val` | `CakeML.Characteristic.CfHeapsBase` |
+| `cfHeapsBase$Mem` | `cfHeapsBase.heap_part.Mem` | `CakeML.Characteristic.CfHeapsBase` |
+| `cfHeapsBase$FFIreturn` | `cfHeapsBase.ffi_result.FFIreturn` | `CakeML.Characteristic.CfHeapsBase` |
+| `cfHeapsBase$FFIdiverge` | `cfHeapsBase.ffi_result.FFIdiverge` | `CakeML.Characteristic.CfHeapsBase` |
+| `cfHeapsBase$FFI_split` | `cfHeapsBase.heap_part.FFI_split` | `CakeML.Characteristic.CfHeapsBase` |
+| `cfHeapsBase$FFI_part` | `cfHeapsBase.heap_part.FFI_part` | `CakeML.Characteristic.CfHeapsBase` |
+| `cfHeapsBase$FFI_full` | `cfHeapsBase.heap_part.FFI_full` | `CakeML.Characteristic.CfHeapsBase` |
+| `cfHeapsBase$FFIDiv` | `cfHeapsBase.res.FFIDiv` | `CakeML.Characteristic.CfHeapsBase` |
+| `cfHeapsBase$Exn` | `cfHeapsBase.res.Exn` | `CakeML.Characteristic.CfHeapsBase` |
+| `cfHeapsBase$Div` | `cfHeapsBase.res.Div` | `CakeML.Characteristic.CfHeapsBase` |
+| `ml_module_demo$Even` | `ml_module_demo.even.Even` | `CakeML.Translator.MlModuleDemo` |
+| `ml_pmatch_demo$Vart` | `ml_pmatch_demo.term.Vart` | `CakeML.Translator.MlPmatchDemo` |
+| `ml_pmatch_demo$Var` | `ml_pmatch_demo.exp.Var` | `CakeML.Translator.MlPmatchDemo` |
+| `ml_pmatch_demo$Tyvar` | `ml_pmatch_demo.type.Tyvar` | `CakeML.Translator.MlPmatchDemo` |
+| `ml_pmatch_demo$Tyapp` | `ml_pmatch_demo.type.Tyapp` | `CakeML.Translator.MlPmatchDemo` |
+| `ml_pmatch_demo$Tick` | `ml_pmatch_demo.exp.Tick` | `CakeML.Translator.MlPmatchDemo` |
+| `ml_pmatch_demo$Red` | `ml_pmatch_demo.tree.Red` | `CakeML.Translator.MlPmatchDemo` |
+| `ml_pmatch_demo$Raise` | `ml_pmatch_demo.exp.Raise` | `CakeML.Translator.MlPmatchDemo` |
+| `ml_pmatch_demo$Op` | `ml_pmatch_demo.exp.Op` | `CakeML.Translator.MlPmatchDemo` |
+| `ml_pmatch_demo$Let` | `ml_pmatch_demo.exp.Let` | `CakeML.Translator.MlPmatchDemo` |
+| `ml_pmatch_demo$If` | `ml_pmatch_demo.exp.If` | `CakeML.Translator.MlPmatchDemo` |
+| `ml_pmatch_demo$Handle` | `ml_pmatch_demo.exp.Handle` | `CakeML.Translator.MlPmatchDemo` |
+| `ml_pmatch_demo$Empty` | `ml_pmatch_demo.tree.Empty` | `CakeML.Translator.MlPmatchDemo` |
+| `ml_pmatch_demo$Const` | `ml_pmatch_demo.term.Const` | `CakeML.Translator.MlPmatchDemo` |
+| `ml_pmatch_demo$Comb` | `ml_pmatch_demo.term.Comb` | `CakeML.Translator.MlPmatchDemo` |
+| `ml_pmatch_demo$Call` | `ml_pmatch_demo.exp.Call` | `CakeML.Translator.MlPmatchDemo` |
+| `ml_pmatch_demo$Black` | `ml_pmatch_demo.tree.Black` | `CakeML.Translator.MlPmatchDemo` |
+| `ml_pmatch_demo$Abs` | `ml_pmatch_demo.term.Abs` | `CakeML.Translator.MlPmatchDemo` |
+| `ml_translator_test$tyVar` | `ml_translator_test.tyAST.tyVar` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$tyTup` | `ml_translator_test.tyAST.tyTup` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$tyOp` | `ml_translator_test.tyAST.tyOp` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$ti` | `ml_translator_test.bar1.ti` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$ta` | `ml_translator_test.bar1.ta` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$recordtype.idrec.seldef.v_fupd` | `ml_translator_test.idrec.v_fupd` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$recordtype.idrec.seldef.v` | `ml_translator_test.idrec.v` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$recordtype.idrec.seldef.f_fupd` | `ml_translator_test.idrec.f_fupd` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$recordtype.idrec.seldef.f` | `ml_translator_test.idrec.f` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$recordtype.idrec` | `ml_translator_test.idrec.mk` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$recordtype.foo.seldef.start_fupd` | `ml_translator_test.fooRec.start_fupd` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$recordtype.foo.seldef.start` | `ml_translator_test.fooRec.start` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$recordtype.foo.seldef.next_loc_fupd` | `ml_translator_test.fooRec.next_loc_fupd` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$recordtype.foo.seldef.next_loc` | `ml_translator_test.fooRec.next_loc` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$recordtype.foo.seldef.do_mti_fupd` | `ml_translator_test.fooRec.do_mti_fupd` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$recordtype.foo.seldef.do_mti` | `ml_translator_test.fooRec.do_mti` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$recordtype.foo.seldef.do_known_fupd` | `ml_translator_test.fooRec.do_known_fupd` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$recordtype.foo.seldef.do_known` | `ml_translator_test.fooRec.do_known` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$recordtype.foo.seldef.do_call_fupd` | `ml_translator_test.fooRec.do_call_fupd` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$recordtype.foo.seldef.do_call` | `ml_translator_test.fooRec.do_call` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$recordtype.foo` | `ml_translator_test.fooRec.mk` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$patVar` | `ml_translator_test.patAST.patVar` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$patUScore` | `ml_translator_test.patAST.patUScore` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$patTup` | `ml_translator_test.patAST.patTup` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$patLit` | `ml_translator_test.patAST.patLit` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$patApp` | `ml_translator_test.patAST.patApp` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$my_case3` | `ml_translator_test.my_type.my_case3` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$my_case2` | `ml_translator_test.my_type.my_case2` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$my_case1` | `ml_translator_test.my_type.my_case1` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$litString` | `ml_translator_test.litAST.litString` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$litInt` | `ml_translator_test.litAST.litInt` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$expdostmtLet` | `ml_translator_test.expdostmtAST.expdostmtLet` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$expdostmtExp` | `ml_translator_test.expdostmtAST.expdostmtExp` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$expdostmtBind` | `ml_translator_test.expdostmtAST.expdostmtBind` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$expdecTysig` | `ml_translator_test.expdecAST.expdecTysig` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$expdecPatbind` | `ml_translator_test.expdecAST.expdecPatbind` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$expdecFunbind` | `ml_translator_test.expdecAST.expdecFunbind` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$expVar` | `ml_translator_test.expAST.expVar` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$expTup` | `ml_translator_test.expAST.expTup` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$expOp` | `ml_translator_test.expAST.expOp` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$expLit` | `ml_translator_test.expAST.expLit` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$expLet` | `ml_translator_test.expAST.expLet` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$expIf` | `ml_translator_test.expAST.expIf` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$expDo` | `ml_translator_test.expAST.expDo` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$expCon` | `ml_translator_test.expAST.expCon` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$expCase` | `ml_translator_test.expAST.expCase` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$expApp` | `ml_translator_test.expAST.expApp` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$expAbs` | `ml_translator_test.expAST.expAbs` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$clash` | `ml_translator_test.clash_ty.clash` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$Word8` | `ml_translator_test.oldlit.Word8` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$Word64` | `ml_translator_test.oldlit.Word64` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$V` | `ml_translator_test.t.V` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$Ta` | `ml_translator_test.bar2.Ta` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$TI` | `ml_translator_test.bar2.TI` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$Subscript` | `ml_translator_test.exn_type.Subscript` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$StrLit` | `ml_translator_test.oldlit.StrLit` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$SomE` | `ml_translator_test.my_type3.SomE` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$ShapeTestB` | `ml_translator_test.shape_test.ShapeTestB` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$ShapeTestA` | `ml_translator_test.shape_test.ShapeTestA` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$STZ` | `ml_translator_test.simple_type.STZ` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$STY` | `ml_translator_test.simple_type.STY` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$STX` | `ml_translator_test.simple_type.STX` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$STC` | `ml_translator_test.simple_type.STC` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$STB` | `ml_translator_test.simple_type.STB` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$STA` | `ml_translator_test.simple_type.STA` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$ST2Z` | `ml_translator_test.simple_type2.ST2Z` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$ST2Y` | `ml_translator_test.simple_type2.ST2Y` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$ST2X` | `ml_translator_test.simple_type2.ST2X` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$ST2C` | `ml_translator_test.simple_type2.ST2C` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$ST2B` | `ml_translator_test.simple_type2.ST2B` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$ST2A` | `ml_translator_test.simple_type2.ST2A` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$RoseNode` | `ml_translator_test.rose_tree.RoseNode` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$RoseLeaf` | `ml_translator_test.rose_tree.RoseLeaf` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$PMat` | `ml_translator_test.pexp.PMat` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$PLit` | `ml_translator_test.pexp.PLit` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$PCon` | `ml_translator_test.pexp.PCon` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$Non_Eq_Type` | `ml_translator_test.non_eq_type.Non_Eq_Type` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$NonE` | `ml_translator_test.my_type3.NonE` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$ListData` | `ml_translator_test.list_data.ListData` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$LeafData` | `ml_translator_test.list_data.LeafData` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$IntLit` | `ml_translator_test.oldlit.IntLit` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$IndTip` | `ml_translator_test.induction_tree.IndTip` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$IndLink` | `ml_translator_test.induction_tree.IndLink` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$IndBranch` | `ml_translator_test.induction_tree.IndBranch` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$IndAuxTip` | `ml_translator_test.induction_aux.IndAuxTip` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$IndAuxBranch` | `ml_translator_test.induction_aux.IndAuxBranch` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$IndAux` | `ml_translator_test.induction_aux.IndAux` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$Float64` | `ml_translator_test.oldlit.Float64` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$Fail` | `ml_translator_test.exn_type.Fail` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$F` | `ml_translator_test.t.F` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$EE1` | `ml_translator_test.tt.EE1` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$DD1` | `ml_translator_test.tt.DD1` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$D` | `ml_translator_test.t.D` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$Clash` | `ml_translator_test.clash_ty.Clash` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$Char` | `ml_translator_test.oldlit.Char` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$CC1` | `ml_translator_test.tt.CC1` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$BB1` | `ml_translator_test.tt.BB1` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$B2` | `ml_translator_test.b_ty.B2` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$B1` | `ml_translator_test.a_ty.B1` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$AT_Rec` | `ml_translator_test.a_type.AT_Rec` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$AT_Nil` | `ml_translator_test.a_type.AT_Nil` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$ACT_Two` | `ml_translator_test.a_c_type.ACT_Two` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$ACT_Rec` | `ml_translator_test.a_c_type.ACT_Rec` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$ACT_One` | `ml_translator_test.a_c_type.ACT_One` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$ACT_Nil` | `ml_translator_test.a_c_type.ACT_Nil` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$ABT_Rec` | `ml_translator_test.a_b_type.ABT_Rec` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$ABT_Nil` | `ml_translator_test.a_b_type.ABT_Nil` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$AA1` | `ml_translator_test.tt.AA1` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$A2` | `ml_translator_test.b_ty.A2` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$A1` | `ml_translator_test.a_ty.A1` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$foo (type)` | `ml_translator_test.fooRec` | `CakeML.Translator.MlTranslatorTest` |
+| `bool$LET` | `HOL.LET` | `CakeML.Prelude.Translator` |
+| `num$num_CASE` | `HOL.num_CASE` | `CakeML.Prelude.Translator` |
+| `pair$pair_CASE` | `HOL.pair_CASE` | `CakeML.Prelude.Translator` |
+| `alist_tree$option_choice_f` | `HOL.option_choice_f` | `CakeML.Prelude.Translator` |
+| `sorting$QSORT` | `HOL.QSORT` | `CakeML.Prelude.Translator` |
+| `words$word_lsl_bv` | `HOL.word_lsl_bv` | `CakeML.Prelude.WordShifts` |
+| `words$word_lsr_bv` | `HOL.word_lsr_bv` | `CakeML.Prelude.WordShifts` |
+| `words$word_asr_bv` | `HOL.word_asr_bv` | `CakeML.Prelude.WordShifts` |
+| `words$word_ror_bv` | `HOL.word_ror_bv` | `CakeML.Prelude.WordShifts` |
+| `bnfPrelims$optSET` | `HOL.optSET` | `CakeML.Prelude.InitialAlgebra` |
+| `bnfInitial$bnfFIN` | `HOL.bnfFIN` | `CakeML.Prelude.InitialAlgebra` |
+| `bnfInitial$bnfALG` | `HOL.bnfALG` | `CakeML.Prelude.InitialAlgebra` |
+| `bnfInitial$bnfMINSET` | `HOL.bnfMINSET` | `CakeML.Prelude.InitialAlgebra` |
+| `bnfInitial$bnfMKALG` | `HOL.bnfMKALG` | `CakeML.Prelude.InitialAlgebra` |
+| `bnfInitial$bnfBIGPROD` | `HOL.bnfBIGPROD` | `CakeML.Prelude.InitialAlgebra` |
+| `bnfInitial$bnfICONS` | `HOL.bnfICONS` | `CakeML.Prelude.InitialAlgebra` |
+| `bnfInitial$bnfIALG` | `HOL.bnfIALG` | `CakeML.Prelude.InitialAlgebra` |
+| `bnfInitial$bnfNCONS` | `HOL.bnfNCONS` | `CakeML.Prelude.InitialAlgebra` |
+| `wellorder$inf` | `HOL.inf` | `CakeML.Prelude.InitialAlgebra` |
+| `wellorder$wellorder` | `HOL.wellorder` | `CakeML.Prelude.InitialAlgebra` |
+| `wellorder$orderiso` | `HOL.orderiso` | `CakeML.Prelude.InitialAlgebra` |
+| `ordinalBasic$ordinal` | `HOL.ordinal` | `CakeML.Prelude.InitialAlgebra` |
+| `words$<<~` | `HOL.word_lsl_bv` | `CakeML.Prelude.WordShifts` |
+| `words$>>~` | `HOL.word_asr_bv` | `CakeML.Prelude.WordShifts` |
+| `words$>>>~` | `HOL.word_lsr_bv` | `CakeML.Prelude.WordShifts` |
+| `words$#>>~` | `HOL.word_ror_bv` | `CakeML.Prelude.WordShifts` |
+| `cfHeapsBase$loc` | `cfHeapsBase.loc` | `CakeML.Characteristic.CfHeapsBase` |
+| `cfHeapsBase$ffi_next` | `cfHeapsBase.ffi_next` | `CakeML.Characteristic.CfHeapsBase` |
+| `cfHeapsBase$heap` | `cfHeapsBase.heap` | `CakeML.Characteristic.CfHeapsBase` |
+| `cfHeapsBase$hprop` | `cfHeapsBase.hprop` | `CakeML.Characteristic.CfHeapsBase` |
+| `cfHeapsBase$ffi_proj` | `cfHeapsBase.ffi_proj` | `CakeML.Characteristic.CfHeapsBase` |
+| `cfFFIType$ffi_app` | `cfFFIType.ffi_app` | `CakeML.Characteristic.CfFFIType` |
+| `ml_translator$True_ast` | `ml_translator.True_ast` | `CakeML.Translator.MlTranslator` |
+| `ml_translator$False_ast` | `ml_translator.False_ast` | `CakeML.Translator.MlTranslator` |
+| `ml_translator$ShiftExp` | `ml_translator.ShiftExp` | `CakeML.Translator.MlTranslator` |
+| `ml_translator_test$boolTy` | `ml_translator_test.boolTy` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$intTy` | `ml_translator_test.intTy` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$listTy` | `ml_translator_test.listTy` | `CakeML.Translator.MlTranslatorTest` |
+| `ml_translator_test$funTy` | `ml_translator_test.funTy` | `CakeML.Translator.MlTranslatorTest` |
+| `cfHeapsBase$*+` | `cfHeapsBase.STARPOST` | `CakeML.Characteristic.CfHeapsBase` |
+| `cfHeapsBase$==>>` | `set_sep.SEP_IMP` | `CakeML.Prelude.SetSep` |
+| `cfHeapsBase$==+>` | `cfHeapsBase.SEP_IMPPOST` | `CakeML.Characteristic.CfHeapsBase` |
+| `cfHeapsBase$==v>` | `cfHeapsBase.SEP_IMPPOSTv` | `CakeML.Characteristic.CfHeapsBase` |
+| `cfHeapsBase$==e>` | `cfHeapsBase.SEP_IMPPOSTe` | `CakeML.Characteristic.CfHeapsBase` |
+| `cfHeapsBase$==f>` | `cfHeapsBase.SEP_IMPPOSTf` | `CakeML.Characteristic.CfHeapsBase` |
+| `cfHeapsBase$==d>` | `cfHeapsBase.SEP_IMPPOSTd` | `CakeML.Characteristic.CfHeapsBase` |
+| `cfHeapsBase$=~v>` | `cfHeapsBase.SEP_IMPPOSTv_inv` | `CakeML.Characteristic.CfHeapsBase` |
+| `cfHeapsBase$=~e>` | `cfHeapsBase.SEP_IMPPOSTe_inv` | `CakeML.Characteristic.CfHeapsBase` |
+| `cfHeapsBase$&` | `set_sep.cond` | `CakeML.Prelude.SetSep` |
+| `cfHeapsBase$~~>>` | `cfHeapsBase.cell` | `CakeML.Characteristic.CfHeapsBase` |
+| `cfHeapsBase$~~>` | `cfHeapsBase.REF` | `CakeML.Characteristic.CfHeapsBase` |
+| `ml_translator$-->` | `ml_translator.Arrow` | `CakeML.Translator.MlTranslator` |
+| `ml_translator$state` | `semanticPrimitives.state` | `CakeML.Semantics.SemanticPrimitives` |
+| `cfApp$state` | `semanticPrimitives.state` | `CakeML.Semantics.SemanticPrimitives` |
+| `ml_monad_translatorBase$state` | `semanticPrimitives.state` | `CakeML.Semantics.SemanticPrimitives` |
+
+Keep the 822 template theorem rows for stage 2. The 137 additional target entries absent from those rows use the script spelling within the theory namespace. The two old-style `Eval_` entries at ml_translator script lines 2469 and 3515 are name-generating sites. Inspect the generated export names when expanding them. The distinct fallback names `Eval_generated_2469` and `Eval_generated_3515` were included in the collision check. This stage adds no theorem statements.
+
+### Types and operations
+
+* Use `Prop` for HOL booleans, including data fields. Use `Nat` for num with truncated subtraction and Lean natural division and remainder. Divide by zero gives zero on naturals and remainder returns the dividend. Use `Int` with `HOL.int_div`, `HOL.int_mod`, `HOL.int_quot`, `HOL.int_rem` for floor and truncating operations respectively. The frozen library preserves unspecified integer cases at zero.
+* Use `HOL.char` with its `Fin 256` field, `HOL.string` for lists of such characters and `mlstring.mlstring` for CakeML strings. Use `HOL.lit` for HOL strings and `mlstring.mlit` for ML strings. Use `List`, `Option`, right-associated products and sums, and `Unit`. Use `HOL.HD`, `HOL.EL`, `HOL.THE` and other frozen selectors at partial inputs. Lists preserve order and multiplicity. The translator quicksort calls the existing accumulator-based partition, then concatenates the recursive results around the pivot. Its termination measure is list length.
+* Use `HOL.set α` for unrestricted predicates and `HOL.fmap α β` for maps with finite support. In particular `cfHeapsBase.heap` is a predicate on heap parts. A heap proposition is a predicate on heaps. A postcondition maps `cfHeapsBase.res` to a heap proposition. Use `set_sep` for the underlying separating conjunction and split predicates. Keep the external FFI state parameter distinct from `cfFFIType.ffi`.
+* Use the frozen `HOL.word α`, `HOL.word8`, `HOL.word64`, `HOL.dimindex`, and `HOL.float (Fin 52) (Fin 11)`. The four variable shifts use the unsigned value of a same-width count, with the frozen shift or rotation semantics. Use `HOL.PMATCH` and `HOL.PMATCH_ROW` from the pattern-matching prelude as in the earlier milestones, or equivalent ordered matches with the same incomplete cases.
+* Use `HOL.SELECT` and `HOL.ARB` for HOL choice and arbitrary values. Keep nonempty type assumptions when required by the frozen library. Unspecified cases use classical choice of a whole function where the input may affect the result. The FFI destructors recognize the seven constructor images. They are unconstrained outside their union. Keep the function representation of FFI and avoid assuming that these images exhaust it. The internal `ffi_app` is retained for definitions even though the script retires its name.
+* The translator tests retain individual pointer-oracle choices. Enumeration inverses outside the constructor range and missing pattern cases use arbitrary functions where the saved equations supply no value. Recursive definitions use structural recursion, size measures, lengths or decreasing numeric differences. The evaluator's clock remains an explicit semantic parameter.
+
+### Datatype package
+
+The generated single-layer domains are right-associated sums of products, with unit for nullary alternatives. Where HOL4 saves only a bijection, choice supplies a pair of inverses. Where no equation about a layer constructor survives, choice supplies an unspecified function. For `tree_CONS`, `t_CONS` and `a_c_type_CONS`, choice ranges over polymorphic functions satisfying the map and support equations. It leaves the correspondence with the public constructors open.
+
+The mutual types in the translator tests use direct Lean inductives. Auxiliary raw functors carry their own map, set and relation operations. The induction pair uses a chosen presentation preserving maps, support and the saved link equation. The expression and list-recursive presentations use chosen inverse pairs. The recursive raw representations are folds evaluated at every algebra index. The second component of `bnfMKALG` always equals that index's operation. Abstraction chooses a preimage when present and an arbitrary input-dependent result otherwise. The auxiliary carrier type uses predicates on ordinals over the one-layer functor at ordinals on a countably infinite type. This represents the infinite bound by `Nat` up to equipotence. The two carrier conversion functions have no saved inverse equations, while the functor-carrier conversions are a chosen bijection. The ordinal model uses order-isomorphism classes of well-orders on subsets. Equivalence of these internal representations to the HOL4 cardinal construction has not been mechanically proved in this definitions stage.
+
+Names beginning with `@temp____` occur only in the template. No type or defining equation for them occurs in the supplied scripts or saved statements. They remain unmapped. The public translated values, environments, states and refinement predicates use their own rows.
+
+### Temporary expression bindings recovered from the generator
+
+This correction supersedes the preceding paragraph on `@temp____` names and the four corresponding problem entries from 06:10 UTC. Use the appended named rows in `NAMES.tsv` for these 93 keys. The earlier `-` placeholders remain in the append-only file. Each key has one concrete Lean mapping.
+
+The generator `abbrev_code` in `translator/ml_translatorLib.sml` takes the expression argument of `Eval` and gives the new constant that argument's type. Thus all these names denote `ast.exp`, including those for functions. HOL4 omits temporary bindings from the saved definitions. No exported equation relates these constants to the public closures, values or one another. Each companion module uses classical choice of a private record with one unrestricted expression field per binding. This allows any combination of values and imposes no equalities or disequalities. In particular, the fields do not all reduce to `HOL.ARB`. Use the public constants for the exported value and environment equations.
+
+| HOL4 | Lean | Module |
+| --- | --- | --- |
+| `ml_module_demo$@temp____zero_code____` | `ml_module_demo.temp_zero_code` | `CakeML.Translator.MlModuleDemoCode` |
+| `ml_module_demo$@temp____two_code____` | `ml_module_demo.temp_two_code` | `CakeML.Translator.MlModuleDemoCode` |
+| `ml_module_demo$@temp____add_code____` | `ml_module_demo.temp_add_code` | `CakeML.Translator.MlModuleDemoCode` |
+| `ml_pmatch_demo$@temp____variant_code____` | `ml_pmatch_demo.temp_variant_code` | `CakeML.Translator.MlPmatchDemoCode` |
+| `ml_pmatch_demo$@temp____trans_code____` | `ml_pmatch_demo.temp_trans_code` | `CakeML.Translator.MlPmatchDemoCode` |
+| `ml_pmatch_demo$@temp____is_var_code____` | `ml_pmatch_demo.temp_is_var_code` | `CakeML.Translator.MlPmatchDemoCode` |
+| `ml_pmatch_demo$@temp____foo_code____` | `ml_pmatch_demo.temp_foo_code` | `CakeML.Translator.MlPmatchDemoCode` |
+| `ml_pmatch_demo$@temp____foo1_code____` | `ml_pmatch_demo.temp_foo1_code` | `CakeML.Translator.MlPmatchDemoCode` |
+| `ml_pmatch_demo$@temp____dest_seq_code____` | `ml_pmatch_demo.temp_dest_seq_code` | `CakeML.Translator.MlPmatchDemoCode` |
+| `ml_pmatch_demo$@temp____codomain_code____` | `ml_pmatch_demo.temp_codomain_code` | `CakeML.Translator.MlPmatchDemoCode` |
+| `ml_pmatch_demo$@temp____balance_black_code____` | `ml_pmatch_demo.temp_balance_black_code` | `CakeML.Translator.MlPmatchDemoCode` |
+| `ml_translator_demo$@temp____partition_code____` | `ml_translator_demo.temp_partition_code` | `CakeML.Translator.MlTranslatorDemoCode` |
+| `ml_translator_test$@temp____zip4_code____` | `ml_translator_test.temp_zip4_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____word_msb_code____` | `ml_translator_test.temp_word_msb_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____uses_hidden2_code____` | `ml_translator_test.temp_uses_hidden2_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____uses_hidden1_code____` | `ml_translator_test.temp_uses_hidden1_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____the_code____` | `ml_translator_test.temp_the_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____test_code____` | `ml_translator_test.temp_test_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____test2_code____` | `ml_translator_test.temp_test2_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____test1_code____` | `ml_translator_test.temp_test1_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____strcat_code____` | `ml_translator_test.temp_strcat_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____str_ex6_code____` | `ml_translator_test.temp_str_ex6_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____str_ex5_code____` | `ml_translator_test.temp_str_ex5_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____str_ex4_code____` | `ml_translator_test.temp_str_ex4_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____str_ex3_code____` | `ml_translator_test.temp_str_ex3_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____str_ex2_code____` | `ml_translator_test.temp_str_ex2_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____str_ex1_code____` | `ml_translator_test.temp_str_ex1_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____smallnum_sub_str_pre_test_code____` | `ml_translator_test.temp_smallnum_sub_str_pre_test_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____smallnum_sub_pre_test_code____` | `ml_translator_test.temp_smallnum_sub_pre_test_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____smallnum_mod_str_pre_test_code____` | `ml_translator_test.temp_smallnum_mod_str_pre_test_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____smallnum_mod_pre_test_code____` | `ml_translator_test.temp_smallnum_mod_pre_test_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____smallnum_div_test_code____` | `ml_translator_test.temp_smallnum_div_test_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____smallnum_div_str_pre_test_code____` | `ml_translator_test.temp_smallnum_div_str_pre_test_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____smallnum_div_pre_test_code____` | `ml_translator_test.temp_smallnum_div_pre_test_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____smallnum_add_vec_test_code____` | `ml_translator_test.temp_smallnum_add_vec_test_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____smallint_mod_str_pre_test_code____` | `ml_translator_test.temp_smallint_mod_str_pre_test_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____smallint_mod_pre_test_code____` | `ml_translator_test.temp_smallint_mod_pre_test_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____smallint_lt_vec_test_code____` | `ml_translator_test.temp_smallint_lt_vec_test_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____smallint_lt_str_pre_test_code____` | `ml_translator_test.temp_smallint_lt_str_pre_test_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____smallint_div_test_code____` | `ml_translator_test.temp_smallint_div_test_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____smallint_div_str_pre_test_code____` | `ml_translator_test.temp_smallint_div_str_pre_test_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____smallint_div_pre_test_code____` | `ml_translator_test.temp_smallint_div_pre_test_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____shift_test_code____` | `ml_translator_test.temp_shift_test_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____recordtypeidrecseldefv_fupd_code____` | `ml_translator_test.temp_recordtypeidrecseldefv_fupd_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____recordtypeidrecseldefv_code____` | `ml_translator_test.temp_recordtypeidrecseldefv_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____recordtypeidrecseldeff_fupd_code____` | `ml_translator_test.temp_recordtypeidrecseldeff_fupd_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____recordtypeidrecseldeff_code____` | `ml_translator_test.temp_recordtypeidrecseldeff_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____recordtypefooseldefstart_fupd_code____` | `ml_translator_test.temp_recordtypefooseldefstart_fupd_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____recordtypefooseldefstart_code____` | `ml_translator_test.temp_recordtypefooseldefstart_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____recordtypefooseldefnext_loc_fupd_code____` | `ml_translator_test.temp_recordtypefooseldefnext_loc_fupd_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____recordtypefooseldefnext_loc_code____` | `ml_translator_test.temp_recordtypefooseldefnext_loc_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____recordtypefooseldefdo_mti_fupd_code____` | `ml_translator_test.temp_recordtypefooseldefdo_mti_fupd_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____recordtypefooseldefdo_mti_code____` | `ml_translator_test.temp_recordtypefooseldefdo_mti_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____recordtypefooseldefdo_known_fupd_code____` | `ml_translator_test.temp_recordtypefooseldefdo_known_fupd_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____recordtypefooseldefdo_known_code____` | `ml_translator_test.temp_recordtypefooseldefdo_known_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____recordtypefooseldefdo_call_fupd_code____` | `ml_translator_test.temp_recordtypefooseldefdo_call_fupd_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____recordtypefooseldefdo_call_code____` | `ml_translator_test.temp_recordtypefooseldefdo_call_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____ptr_eq_pre_test_code____` | `ml_translator_test.temp_ptr_eq_pre_test_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____ptr_eq_pair_fast_code____` | `ml_translator_test.temp_ptr_eq_pair_fast_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____ptr_eq_many_guard_fast_code____` | `ml_translator_test.temp_ptr_eq_many_guard_fast_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____ptr_eq_guard_fast_code____` | `ml_translator_test.temp_ptr_eq_guard_fast_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____ptr_eq_grouped_guard_fast_code____` | `ml_translator_test.temp_ptr_eq_grouped_guard_fast_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____ptr_eq_fast_eq_code____` | `ml_translator_test.temp_ptr_eq_fast_eq_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____ptr_eq_conj_pre_test_code____` | `ml_translator_test.temp_ptr_eq_conj_pre_test_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____or_pre_code____` | `ml_translator_test.temp_or_pre_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____my_fun_code____` | `ml_translator_test.temp_my_fun_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____module_f5_code____` | `ml_translator_test.temp_module_f5_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____module_f4_code____` | `ml_translator_test.temp_module_f4_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____m4_m5_f_code____` | `ml_translator_test.temp_m4_m5_f_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____m4_f_code____` | `ml_translator_test.temp_m4_f_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____m1_m3_f_code____` | `ml_translator_test.temp_m1_m3_f_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____m1_m2_f_code____` | `ml_translator_test.temp_m1_m2_f_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____m1_f_code____` | `ml_translator_test.temp_m1_f_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____inc_list_code____` | `ml_translator_test.temp_inc_list_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____hidden_f3_code____` | `ml_translator_test.temp_hidden_f3_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____hidden_f1_code____` | `ml_translator_test.temp_hidden_f1_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____hidden_code____` | `ml_translator_test.temp_hidden_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____global_f6_code____` | `ml_translator_test.temp_global_f6_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____global_f2_code____` | `ml_translator_test.temp_global_f2_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____foo_sub_code____` | `ml_translator_test.temp_foo_sub_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____foo_sub_1_code____` | `ml_translator_test.temp_foo_sub_1_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____foo2_code____` | `ml_translator_test.temp_foo2_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____foo1_code____` | `ml_translator_test.temp_foo1_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____dest_var_code____` | `ml_translator_test.temp_dest_var_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____dest_a2_code____` | `ml_translator_test.temp_dest_a2_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____char_to_byte_code____` | `ml_translator_test.temp_char_to_byte_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____char_at_unsafe_code____` | `ml_translator_test.temp_char_at_unsafe_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____char_at_code____` | `ml_translator_test.temp_char_at_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____bar_code____` | `ml_translator_test.temp_bar_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____assert_shape_test_code____` | `ml_translator_test.temp_assert_shape_test_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____assert_cons_test_code____` | `ml_translator_test.temp_assert_cons_test_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____assert_cons_list_test_code____` | `ml_translator_test.temp_assert_cons_list_test_code` | `CakeML.Translator.MlTranslatorTestCode` |
+| `ml_translator_test$@temp____and_pre_code____` | `ml_translator_test.temp_and_pre_code` | `CakeML.Translator.MlTranslatorTestCode` |
+
+### Stage 2 name corrections
+
+The 905 theorem targets include 137 local declarations and two name generators. Two local theorems share their spelling with constants. Keep the constants unchanged and use these theorem names in `CakeML.Translator.MlTranslatorTest`.
+
+| HOL4 local theorem | Lean theorem |
+| --- | --- |
+| `ml_translator_test$induction_fold_ind` (line 163) | `ml_translator_test.induction_fold_ind_local` |
+| `ml_translator_test$arith_shift_right_ind` (line 526) | `ml_translator_test.arith_shift_right_ind_local` |
+
+Use the other 135 local names in their theory namespaces. For the two `Eval_` generators in `CakeML.Translator.MlTranslator`, use the following saved names in `ml_translator` in place of the provisional fallback names above.
+
+* Line 2469 generates `Eval_FLOAT_LESS`, `Eval_FLOAT_LESS_EQ`, `Eval_FLOAT_GREATER` and `Eval_FLOAT_GREATER_EQ`.
+* Line 3515 generates 60 names. Combine `Eval_smallnum_` or `Eval_smallint_` with one of `add`, `sub`, `mul`, `div`, `mod`, `lt`, `le`, `gt`, `ge`, `eq`. Append the empty suffix, `_vec` or `_str`.
+
+All 822 template theorem names, 137 local names and 64 generated names were checked for collisions against the built project. No statements are introduced here.
+
+### Additional library overloads used by the scripts and exports
+
+| HOL4 | Lean | Module |
+| --- | --- | --- |
+| `integer$/` | `HOL.int_div` | `CakeML.Prelude.Int` |
+| `integer$%` | `HOL.int_mod` | `CakeML.Prelude.Int` |
+| `integer$quot` | `HOL.int_quot` | `CakeML.Prelude.Int` |
+| `integer$rem` | `HOL.int_rem` | `CakeML.Prelude.Int` |
+| `words$&&` | `HOL.word_and` | `CakeML.Prelude.Words` |
+| `words$\|\|` | `HOL.word_or` | `CakeML.Prelude.Words` |
+| `words$??` | `HOL.word_xor` | `CakeML.Prelude.Words` |
+| `words$~` | `HOL.word_1comp` | `CakeML.Prelude.Words` |
+| `words$<<` | `HOL.word_lsl` | `CakeML.Prelude.Words` |
+| `words$>>` | `HOL.word_asr` | `CakeML.Prelude.Words` |
+| `words$>>>` | `HOL.word_lsr` | `CakeML.Prelude.Words` |
+| `words$#>>` | `HOL.word_ror` | `CakeML.Prelude.Words` |
+| `words$<+` | `HOL.word_lo` | `CakeML.Prelude.Words` |
+| `words$<=+` | `HOL.word_ls` | `CakeML.Prelude.Words` |
+| `words$>+` | `HOL.word_hi` | `CakeML.Prelude.Words` |
+| `words$>=+` | `HOL.word_hs` | `CakeML.Prelude.Words` |
+| `words$⊕` | `HOL.word_xor` | `CakeML.Prelude.Words` |
+| `words$‖` | `HOL.word_or` | `CakeML.Prelude.Words` |
+| `fcp$:+` | `HOL.FCP_UPDATE` | `CakeML.Prelude.Words` |
+| `finite_map$\|+` | `HOL.FUPDATE` | `CakeML.Prelude.FiniteMap` |
+| `finite_map$\|++` | `HOL.FUPDATE_LIST` | `CakeML.Prelude.FiniteMap` |
+| `list$++` | `HOL.APPEND` | `CakeML.Prelude.List` |
+| `semanticPrimitives$+++` | `semanticPrimitives.extend_dec_env` | `CakeML.Semantics.SemanticPrimitives` |
+
+### Collection brackets and printed operators
+
+Import `CakeML.Prelude.CollectionOverloads` to use the named list and finite-map overloads. In the saved statements, `xs❲i❳` means `HOL.fEL xs i`, and `xs❲i ↦ v❳` means `HOL.fLUPDATE i v xs`. These abbreviate `HOL.EL i xs` and `HOL.LUPDATE v i xs`. An out-of-range read retains the frozen selector semantics and an out-of-range update preserves the list. For maps, `m⟨k⟩` means `HOL.FAPPLY m k` and `m⟨k ↦ v⟩` means `HOL.fmupdate k v m`, which is `HOL.FUPDATE m (k, v)`. In particular a missing key has the frozen unspecified result.
+
+In word expressions, `≫` is arithmetic right shift and `⋙` is logical right shift. These take natural counts. Use the separate `_bv` operations for counts that are words. The subscript-plus comparisons are unsigned. Resolve `*` between heap predicates as separating conjunction and `**` in natural arithmetic as exponentiation (`HPow.hPow`, Lean `^`).
+
+| HOL4 | Lean | Module |
+| --- | --- | --- |
+| `list$fEL` | `HOL.fEL` | `CakeML.Prelude.CollectionOverloads` |
+| `list$fLUPDATE` | `HOL.fLUPDATE` | `CakeML.Prelude.CollectionOverloads` |
+| `finite_map$fmupdate` | `HOL.fmupdate` | `CakeML.Prelude.CollectionOverloads` |
+| `finite_map$'` | `HOL.FAPPLY` | `CakeML.Prelude.FiniteMap` |
+| `list$≼` | `HOL.isPREFIX` | `CakeML.Prelude.List` |
+| `list$⧺` | `HOL.APPEND` | `CakeML.Prelude.List` |
+| `relation$꙳` | `HOL.RTC` | `CakeML.Prelude.Core` |
+| `set_sep$*` | `set_sep.STAR` | `CakeML.Prelude.SetSep` |
+| `integer$&` | `HOL.int_of_num` | `CakeML.Prelude.Int` |
+| `fcp$'` | `HOL.fcp_index` | `CakeML.Prelude.Words` |
+| `words$≪` | `HOL.word_lsl` | `CakeML.Prelude.Words` |
+| `words$≫` | `HOL.word_asr` | `CakeML.Prelude.Words` |
+| `words$⋙` | `HOL.word_lsr` | `CakeML.Prelude.Words` |
+| `words$⇄` | `HOL.word_ror` | `CakeML.Prelude.Words` |
+| `words$<₊` | `HOL.word_lo` | `CakeML.Prelude.Words` |
+| `words$≤₊` | `HOL.word_ls` | `CakeML.Prelude.Words` |
+| `words$>₊` | `HOL.word_hi` | `CakeML.Prelude.Words` |
+| `words$≥₊` | `HOL.word_hs` | `CakeML.Prelude.Words` |
+| `words$+` | `HOL.word_add` | `CakeML.Prelude.Words` |
+| `words$-` | `HOL.word_sub` | `CakeML.Prelude.Words` |
+| `words$−` | `HOL.word_sub` | `CakeML.Prelude.Words` |
+
+### Updated stage 1 counts
+
+Including the recovered temporary expression bindings, the mapped counts in the opening milestone 5 table increase to 34 for `ml_module_demo`, 108 for `ml_pmatch_demo`, 11 for `ml_translator_demo` and 967 for `ml_translator_test`. Source block counts stay unchanged. The 21 theories together account for 1,476 non-theorem mappings and 822 theorem reservations from the template. The 99 additional library rows include aliases for existing declarations.
+
+### Logical operators and type witnesses
+
+Import `CakeML.Prelude.LogicalOverloads` when a statement uses quantification as a function, as in `ml_translator.FORALL_SPLIT`. Write `HOL.FORALL P` for `$! P`. This unfolds to `∀ x, P x`, equivalent by function and proposition extensionality to equality of P with the constantly true predicate. Use `Exists` for the existential quantifier. `HOL.EXISTS` is a list operation. HOL4 equivalence is equality on propositions, interchangeable with Lean's `↔` by proposition extensionality. Keep `$= x` in its original argument order as `Eq x`. The HOL4 kernel calls Hilbert choice `min$@`. Both this name and the earlier `bool$@` entry refer to the same selector.
+
+The type `HOL.itself α` has one inhabitant, `HOL.itself.the_value`. Its parameter identifies the HOL4 type even when the witness occurs as an argument. Write `HOL.univ (HOL.itself.the_value : HOL.itself α)` or simply `(HOL.UNIV : HOL.set α)` for `𝕌(:α)`. Existing operations that take a Lean type directly, such as `HOL.dimindex α`, retain that convention. The 27 additional library rows bring the milestone total to 126.
+
+| HOL4 | Lean | Module |
+| --- | --- | --- |
+| `min$==>`, `min$⇒` | `HOL.IMP` | `CakeML.Prelude.LogicalOverloads` |
+| `min$@` | `HOL.SELECT` | `CakeML.Prelude.Core` |
+| `bool$!`, `bool$∀` | `HOL.FORALL` | `CakeML.Prelude.LogicalOverloads` |
+| `bool$?`, `bool$∃` | `Exists` | `Init` |
+| `bool$<=>`, `bool$⇔` | `Eq` at `Prop` | `Init` |
+| `bool$<>`, `bool$≠` | `Ne` | `Init` |
+| `bool$¬`, `bool$∧`, `bool$∨` | `Not`, `And`, `Or` | `Init` |
+| `bool$itself`, `bool$the_value` | `HOL.itself`, `HOL.itself.the_value` | `CakeML.Prelude.LogicalOverloads` |
+| `bool$itself_case` | `HOL.itself_case` | `CakeML.Prelude.LogicalOverloads` |
+| `bool$∈` | `HOL.IN` | `CakeML.Prelude.PredSet` |
+| `bool$NOTIN`, `bool$∉` | `HOL.NOTIN` | `CakeML.Prelude.LogicalOverloads` |
+| `pred_set$univ`, `pred_set$𝕌` | `HOL.univ` | `CakeML.Prelude.LogicalOverloads` |
+| `pred_set$∅`, `pred_set$∪`, `pred_set$⊆` | `HOL.EMPTY`, `HOL.UNION`, `HOL.SUBSET` | `CakeML.Prelude.PredSet` |
+| `arithmetic$**` | `HPow.hPow` at `Nat` | `Init` |
+| `combin$∘` | `Function.comp` | `Init` |
+
+### Numerals, association lists and comparisons
+
+Use ordinary Lean natural literals for printed HOL4 numerals. For an unexpanded numeral term, import `CakeML.Prelude.Numerals`. The tag `HOL.NUMERAL` is the identity. The two digits in HOL4's bijective base-two notation send n to 2n + 1 and 2n + 2. For example, `HOL.NUMERAL (HOL.BIT2 (HOL.BIT1 HOL.ZERO))` represents 4. Apply `HOL.int_of_num` or `HOL.n2w` for an integer or word injection.
+
+The association lists used by `cf.build_rec_env_aux` have the existing type `«namespace».alist α β`. Its expansion is `List (α × β)`. Keep list order and duplicate keys. For ML string comparisons, the named predicates below match the printed argument order, including for greater-than and greater-than-or-equal. For `Eval_char_*` use the separate `HOL.char_lt`, `HOL.char_le`, `HOL.char_gt` and `HOL.char_ge` from `CakeML.Prelude.String`.
+
+| HOL4 | Lean | Module |
+|---|---|---|
+| `arithmetic$NUMERAL`, `arithmetic$ZERO` | `HOL.NUMERAL`, `HOL.ZERO` | `CakeML.Prelude.Numerals` |
+| `arithmetic$BIT1`, `arithmetic$BIT2` | `HOL.BIT1`, `HOL.BIT2` | `CakeML.Prelude.Numerals` |
+| `alist$alist` | `namespace.alist` | `CakeML.Semantics.Namespace` |
+| `list$::`, `list$[]` | `List.cons`, `List.nil` | `Init` |
+| `arithmetic$−`, `arithmetic$≤`, `arithmetic$≥` | `HSub.hSub`, `LE.le`, `GE.ge` at `Nat` | `Init` |
+| `integer$+`, `integer$-` or `integer$−`, `integer$*` | `HAdd.hAdd`, `HSub.hSub`, `HMul.hMul` at `Int` | `Init` |
+| `integer$<`, `integer$<=` or `integer$≤` | `LT.lt`, `LE.le` at `Int` | `Init` |
+| `integer$>`, `integer$>=` or `integer$≥` | `GT.gt`, `GE.ge` at `Int` | `Init` |
+| `mlstring$<`, `mlstring$<=` or `mlstring$≤` | `mlstring.mlstring_lt`, `mlstring.mlstring_le` | `CakeML.Basis.Pure.Mlstring` |
+| `mlstring$>`, `mlstring$>=` or `mlstring$≥` | `mlstring.mlstring_gt`, `mlstring.mlstring_ge` | `CakeML.Basis.Pure.Mlstring` |
+
+These 26 additional mappings bring the milestone total to 152 library rows.
+
+### Replaced test binding
+
+The two occurrences of `state_fold_trans_ind` in `ml_translator_testScript.sml` are distinct theorem targets. Use `ml_translator_test.state_fold_trans_ind_stale` for the original list induction binding at line 116 in `CakeML.Translator.MlTranslatorTest`. Line 130 replaces it with induction over lists with a universally quantified state. Keep `ml_translator_test.state_fold_trans_ind` for that saved version, the only one in the export template. Counting the retired binding separately brings the stage 2 name count to 1,024.

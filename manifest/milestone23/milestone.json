@@ -1,0 +1,14 @@
+{
+ "milestone": "milestone23",
+ "target_script": "compiler/dafny/proofs/dafny_compilerProofScript.sml, compiler/dafny/compilation/dafny_compilerCompileScript.sml, compiler/dafny/vcg/examples/dafny_vcg_exampleScript.sml, compiler/scheme/compilation/scheme_compilerCompileScript.sml",
+ "target_theorem": "-",
+ "description": "plan v3.5 P10 milestone M23: Dafny verification and front-end builds (manifest prepared 15 Dec 2026; base and targets to be checked when the milestone starts)",
+ "base": [
+  "milestone1",
+  "milestone3",
+  "milestone5",
+  "milestone7",
+  "milestone21"
+ ],
+ "hol4_examples": []
+}

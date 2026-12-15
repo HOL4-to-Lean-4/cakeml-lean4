@@ -1,0 +1,76 @@
+## M5 stage 1 summary
+
+**Final `lake build` succeeded, with 182 jobs and no errors.**
+
+The 21 target modules already contained definitions when I inspected the workspace. I preserved them and added seven companion and library modules to supply missing declarations.
+
+### Coverage
+
+| Theory | Source blocks | Mapped declarations |
+|---|---:|---:|
+| cfFFIType | 11 | 31 |
+| cfHeapsBase | 36 | 68 |
+| cfHeaps | 2 | 2 |
+| evaluate_dec | 7 | 8 |
+| semanticsProps | 6 | 6 |
+| ml_prog | 24 | 24 |
+| ml_translator | 80 | 83 |
+| cfStore | 6 | 6 |
+| cfNormalise | 3 | 3 |
+| cfApp | 7 | 7 |
+| cf | 93 | 95 |
+| cfTactics | 0 | 0 |
+| ml_module_demo | 4 | 31 |
+| ml_pmatch | 5 | 5 |
+| ml_monad_translatorBase | 9 | 9 |
+| ml_monadStore | 0 | 0 |
+| ml_optimise | 6 | 8 |
+| ml_pmatch_demo | 16 | 100 |
+| ml_translator_demo | 0 | 10 |
+| ml_translator_test | 111 | 886 |
+| xcf | 1 | 1 |
+| **Total** | **427** | **1,383** |
+
+The new modules contain 168 Lean declarations, including implementation helpers.
+
+| New module | Declarations |
+|---|---:|
+| CfFFITypeExtras | 1 |
+| MlPmatchDemoExtras | 6 |
+| MlTranslatorTestExtras | 19 |
+| MlTranslatorTestRaw | 75 |
+| MlTranslatorTestCarriers | 49 |
+| Prelude.InitialAlgebra | 14 |
+| Prelude.WordShifts | 4 |
+
+### Modelling choices
+
+- Reused the frozen predicate sets, finite maps, byte characters, HOL strings, ML strings, words and arithmetic conventions.
+- Preserved unspecified cases through classical choice. Retained the existing `HOL.ARB` and Hilbert-choice conventions.
+- Used chosen inverse pairs for datatype representations and constrained polymorphic choices for generated constructors with saved map and support equations.
+- Represented recursive raw datatypes through algebra folds and ordinal-based carriers. Equivalence to HOL4's internal cardinal construction remains mechanically unverified.
+- Used structural recursion and proved decreasing measures. No new opaque declarations were required.
+
+### Outstanding problems
+
+Four `problem` entries in `PROGRESS.tsv` cover **93 temporary code bindings** whose types and defining equations were unavailable in the supplied scripts and exports.
+
+| Theory | Unmapped temporary bindings |
+|---|---:|
+| ml_module_demo | 3 |
+| ml_pmatch_demo | 8 |
+| ml_translator_demo | 1 |
+| ml_translator_test | 81 |
+
+These have `-` entries in `NAMES.tsv`. Consequently, complete preservation and conservativity remain unverified.
+
+### Verification
+
+- Accounted for all 2,298 template rows and added 55 library and overload mappings.
+- Lean resolved all 1,421 distinct mapped names checked.
+- All 959 checked theorem-name reservations were free.
+- **Zero `sorry` occurrences in definitions.**
+- No stage-2 theorem statements were added.
+- Appended the milestone documentation and progress records.
+
+I followed the clean-room restrictions and rule 8. I used no external translations, network access, Git or subagents, and copied no HOL4 proof text into the deliverables.

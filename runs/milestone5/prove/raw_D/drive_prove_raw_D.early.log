@@ -1,0 +1,7 @@
+{"requested_model": "gpt-6.3-astra", "reported_model": "gpt-6.3-astra", "usage": {"input_tokens": 14167000, "cached_input_tokens": 13464724, "cache_write_input_tokens": 0, "output_tokens": 46904, "reasoning_output_tokens": 5002}, "seconds": 2760, "rc": 0}
+2026-12-15T11:18:24Z prove_raw_D: 1 sorry left before round k1
+{"requested_model": "gpt-6.3-astra", "reported_model": "gpt-6.3-astra", "usage": {"input_tokens": 4496851, "cached_input_tokens": 4192362, "cache_write_input_tokens": 0, "output_tokens": 21358, "reasoning_output_tokens": 859}, "seconds": 706, "rc": 0}
+2026-12-15T11:30:14Z round k1 changed 1 files
+2026-12-15T11:30:14Z prove_raw_D: 0 sorry left before round k2
+2026-12-15T11:30:14Z prove_raw_D final: 0 sorry left
+2026-12-15T11:30:15Z prove_raw_D final build ok

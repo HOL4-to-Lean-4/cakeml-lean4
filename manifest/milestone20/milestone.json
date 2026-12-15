@@ -1,0 +1,15 @@
+{
+ "milestone": "milestone20",
+ "target_script": "compiler/backend/proofs/stack_to_labProofScript.sml",
+ "target_theorem": "-",
+ "description": "plan v3.5 P10 milestone M20: Stack to labelled assembly (manifest prepared 15 Dec 2026; base and targets to be checked when the milestone starts)",
+ "base": [
+  "milestone5",
+  "milestone12",
+  "milestone13",
+  "milestone16",
+  "milestone17",
+  "milestone19"
+ ],
+ "hol4_examples": []
+}

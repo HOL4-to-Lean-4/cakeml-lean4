@@ -1,0 +1,12 @@
+{
+ "milestone": "milestone8",
+ "target_script": "compiler/backend/proofs/source_to_sourceProofScript.sml, compiler/backend/proofs/source_eval_initProofScript.sml, compiler/inference/proofs/inferCompleteScript.sml, compiler/parsing/proofs/parserProofScript.sml, semantics/alt_semantics/proofs/alt_semanticsScript.sml, semantics/proofs/cmlPtreeConversionPropsScript.sml, compiler/parsing/pegexec_cml_foScript.sml, compiler/parsing/tests/cmlTestsScript.sml, compiler/parsing/tests/lexerTestsScript.sml, semantics/proofs/wordShiftPropsScript.sml, semantics/ffi/simpleIOScript.sml, compiler/inference/tests/basisTypeCheckScript.sml, compiler/inference/tests/wordShiftTypeCheckScript.sml, compiler/backend/tests/source_dce_testScript.sml, compiler/backend/tests/source_lift_consts_testScript.sml",
+ "target_theorem": "-",
+ "description": "plan v3.5 P10 milestone M8: Source passes and front-end completion (manifest prepared 15 Dec 2026; base and targets to be checked when the milestone starts)",
+ "base": [
+  "milestone1",
+  "milestone3",
+  "milestone7"
+ ],
+ "hol4_examples": []
+}

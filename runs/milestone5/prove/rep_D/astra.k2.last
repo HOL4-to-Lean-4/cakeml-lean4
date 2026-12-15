@@ -1,0 +1,11 @@
+Proved **73 of the 74 remaining theorems** across the six assigned files.
+
+- 68 proofs have no `sorry` dependencies.
+- 5 proofs depend on `cf.cf_sound`, recorded in `lean/PROGRESS.tsv`.
+- The full `lake build` succeeded with all 189 jobs.
+
+**Unproved:** `cf.cf_sound` — the general expression soundness induction remains unfinished, including primitive operations, application, and sequencing.
+
+No theorems were refuted or identified as suspect. All original theorem statements remain unchanged.
+
+RUN COMPLETE

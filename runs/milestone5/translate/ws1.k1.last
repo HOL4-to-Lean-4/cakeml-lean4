@@ -1,0 +1,49 @@
+**Stage 1 is complete.** All 427 source definition blocks and 2,298 template entries are accounted for. The final `lake build` passed all 186 jobs.
+
+### Declaration coverage
+
+| Theory | Source blocks | Mapped declarations |
+|---|---:|---:|
+| cfFFIType | 11 | 31 |
+| cfHeapsBase | 36 | 68 |
+| cfHeaps | 2 | 2 |
+| evaluate_dec | 7 | 8 |
+| semanticsProps | 6 | 6 |
+| ml_prog | 24 | 24 |
+| ml_translator | 80 | 83 |
+| cfStore | 6 | 6 |
+| cfNormalise | 3 | 3 |
+| cfApp | 7 | 7 |
+| cf | 93 | 95 |
+| cfTactics | 0 | 0 |
+| ml_module_demo | 4 | 34 |
+| ml_pmatch | 5 | 5 |
+| ml_monad_translatorBase | 9 | 9 |
+| ml_monadStore | 0 | 0 |
+| ml_optimise | 6 | 8 |
+| ml_pmatch_demo | 16 | 108 |
+| ml_translator_demo | 0 | 11 |
+| ml_translator_test | 111 | 967 |
+| xcf | 1 | 1 |
+| **Total** | **427** | **1,476** |
+
+### Work completed this run
+
+- Recovered all 93 previously unresolved temporary expression bindings across four new companion modules.
+- Added 23 library overload mappings, bringing the milestone total to 78.
+- Verified 1,535 distinct Lean names and 1,023 stage 2 theorem name reservations.
+- Documented two local theorem naming collisions and their resolutions.
+
+### Modelling choices and limitations
+
+The translation retains predicate sets, finite-support maps, byte-valued characters, HOL strings, ML strings, natural and integer division conventions, classical choice, `ARB`, and total recursion with decreasing measures.
+
+Temporary expression bindings use independently unconstrained `ast.exp` fields because their equations are absent from the saved HOL4 theories. The generated datatype carrier and ordinal representations remain modelling choices whose equivalence has not been mechanically proved.
+
+The append-only ledger retains the original 93 `-` placeholders alongside their corrected mappings.
+
+**No `sorry` in definitions. No outstanding milestone 5 problem entries.** All four earlier problem groups have corresponding resolution entries.
+
+### Compliance
+
+No HOL4 proof text was added. No subagents or external sources were used. I did attempt `git status` during initial inspection before reading the brief. It failed because the workspace was not a Git repository. This was a clean-room rule violation. All subsequent work followed the brief's restrictions.

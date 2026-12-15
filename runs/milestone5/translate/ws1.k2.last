@@ -1,0 +1,47 @@
+**Stage 1 is complete.** The final `lake build` passed all 187 jobs with warnings only.
+
+This continuation added `CakeML.Prelude.CollectionOverloads` with three definitions, documented 18 additional operator mappings, and updated the append-only tracking files.
+
+### Coverage
+
+| Theory | Source blocks | Mapped declarations |
+|---|---:|---:|
+| cfFFIType | 11 | 31 |
+| cfHeapsBase | 36 | 68 |
+| cfHeaps | 2 | 2 |
+| evaluate_dec | 7 | 8 |
+| semanticsProps | 6 | 6 |
+| ml_prog | 24 | 24 |
+| ml_translator | 80 | 83 |
+| cfStore | 6 | 6 |
+| cfNormalise | 3 | 3 |
+| cfApp | 7 | 7 |
+| cf | 93 | 95 |
+| cfTactics | 0 | 0 |
+| ml_module_demo | 4 | 34 |
+| ml_pmatch | 5 | 5 |
+| ml_monad_translatorBase | 9 | 9 |
+| ml_monadStore | 0 | 0 |
+| ml_optimise | 6 | 8 |
+| ml_pmatch_demo | 16 | 108 |
+| ml_translator_demo | 0 | 11 |
+| ml_translator_test | 111 | 967 |
+| xcf | 1 | 1 |
+| **Total** | **427** | **1,476** |
+
+All 2,298 template rows have concrete mappings, with 99 additional library rows. Lean verified 1,546 distinct mapped declarations without `sorry` dependencies and confirmed that all 1,023 stage 2 names are available.
+
+### Modelling and outstanding issues
+
+- Retained the frozen representations for sets, finite maps, characters, strings, words, division, remainder, Hilbert choice and `ARB`.
+- Preserved unspecified selector results and input-dependent choices. Recursive definitions use structural recursion or proven decreasing measures.
+- The 93 temporary expression bindings use independent classical choices. Their four historical `problem` entries are resolved. The earlier placeholder rows remain under the append-only rule.
+- The generated datatype carrier representation remains a modelling choice whose equivalence to HOL4’s cardinal construction has not been mechanically established.
+
+**No unresolved M5 problem entries, untranslated template declarations, or definition `sorry`s remain.**
+
+### Compliance
+
+Rule 8 was followed. No HOL4 proof text was added. No subagents or external sources were used.
+
+One clean-room violation occurred during initial inspection. I attempted `git status` before reading the brief’s Git prohibition. It failed because the workspace was not a Git repository and returned no repository data. All subsequent work respected that restriction.

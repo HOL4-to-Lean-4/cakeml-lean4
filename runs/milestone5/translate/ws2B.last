@@ -1,0 +1,6 @@
+- **188 of 188 theorems translated**, each with a HOL4 statement comment and `:= by sorry`. None omitted.
+- Updated `lean/NAMES.tsv` and recorded all 188 targets in `PROGRESS.tsv`.
+- Added no definitions and found no stage 1 definition errors.
+- No known semantic discrepancies. The retired `state_fold_trans_ind` was reconstructed as polymorphic list induction because only its replacement is exported. `pmatch_imp_Pmatch` follows the saved HOL4 statement.
+- **Final `lake build` succeeded** with 189 jobs.
+- Followed the clean-room rules and rule 7. No HOL4 proof text was written.

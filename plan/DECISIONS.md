@@ -718,3 +718,13 @@ The author gave the go on 10 December (03:57 UTC: "use SSS GPT KEY BACK and BACK
     found by Astra alone, is counted because the export lists 4 type variables and the Lean statement keeps 2. Sonnet is
     measured only (P4), so it is not repaired or proved. With no finding, the released Opus translation is the raw one;
     Astra 6.2 and Opus both proved it 206 of 206.
+
+72. **M5 done; the repaired translation is released.** GPT-6.3 Astra proved all 905 theorems of the repaired translation
+    and all of its raw translation (0 refuted). Checks on the repaired proofs: build ok, `check_proved.py` 0 statements and
+    0 definitions changed, `check_frozen.py` 0 violations, `scan.py --phase proved` 0 blocking; `cf.cf_sound` uses only
+    `propext`, `Classical.choice`, `Quot.sound`. `lean/` now holds M1-M3 and M5 (P1: the repaired translation is
+    released). GPT cost US$451.15 measured, US$0.50 per theorem; one repaired part-D prover run cost US$253.72 (63% cache
+    hits against 94-97% elsewhere). Records: `runs/milestone5/`.
+    *Why:* the release rule is the one of M1-M4 (every theorem proved, statements unchanged, base frozen, scan clean).
+    *Insight:* M5 is the first milestone where the raw prover refuted nothing although stage 1 had real errors (FINDINGS
+    F6): the errors kept every statement true. Audits stay necessary even when the raw translation proves in full.

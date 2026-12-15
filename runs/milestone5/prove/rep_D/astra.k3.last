@@ -1,0 +1,12 @@
+Proved `cf.cf_sound`, the last remaining `sorry` in the six assigned files. Lean verified that it has no `sorryAx` dependency.
+
+- **Proved** — 189 total, including 1 this run.
+- **Unproved** — none.
+- **Refuted** — none.
+- **Suspected incorrect statements** — none.
+
+Two existing proofs still depend on unfinished external heap lemmas, `cf.cf_sound'` and `cf.cf_sound_local`. Both dependencies are recorded in `PROGRESS.tsv`.
+
+The full project build passed all 189 jobs.
+
+RUN COMPLETE

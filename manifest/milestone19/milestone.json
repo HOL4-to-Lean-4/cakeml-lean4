@@ -1,0 +1,17 @@
+{
+ "milestone": "milestone19",
+ "target_script": "compiler/backend/proofs/data_to_wordProofScript.sml, compiler/backend/proofs/data_to_word_syntaxProofScript.sml",
+ "target_theorem": "-",
+ "description": "plan v3.5 P10 milestone M19: Data-to-word correctness (manifest prepared 15 Dec 2026; base and targets to be checked when the milestone starts)",
+ "base": [
+  "milestone1",
+  "milestone4",
+  "milestone5",
+  "milestone12",
+  "milestone13",
+  "milestone16",
+  "milestone17",
+  "milestone18"
+ ],
+ "hol4_examples": []
+}

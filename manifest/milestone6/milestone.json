@@ -1,0 +1,12 @@
+{
+ "milestone": "milestone6",
+ "target_script": "basis/ListProofScript.sml, basis/RuntimeProofScript.sml, basis/HashtableProofScript.sml, basis/CommandLineProofScript.sml, basis/DoubleFFIScript.sml, translator/monadic/examples/array_global_stateProgScript.sml, translator/monadic/examples/array_local_stateProgScript.sml, translator/monadic/examples/assert_shapeProgScript.sml, translator/monadic/examples/exceptionProgScript.sml, translator/monadic/examples/exception_arity_testProgScript.sml, translator/monadic/examples/floyd_warshallProgScript.sml, translator/monadic/examples/monadic_array_searchProgScript.sml, translator/monadic/examples/monadic_doubleArgProgScript.sml, translator/monadic/examples/monadic_ptr_eqScript.sml, translator/monadic/examples/poly_array_sortProgScript.sml, translator/monadic/examples/ref_stateProgScript.sml, translator/monadic/examples/runProgScript.sml, translator/monadic/examples/test_assumProgScript.sml, translator/monadic/examples/test_precondProgScript.sml, translator/monadic/examples/test_runScript.sml",
+ "target_theorem": "-",
+ "description": "plan v3.5 P10 milestone M6: Basis containers and monadic translation (manifest prepared 15 Dec 2026; base and targets to be checked when the milestone starts)",
+ "base": [
+  "milestone1",
+  "milestone3",
+  "milestone5"
+ ],
+ "hol4_examples": []
+}

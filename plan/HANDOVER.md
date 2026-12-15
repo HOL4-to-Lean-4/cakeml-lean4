@@ -55,6 +55,25 @@ reset time; `drive_translate.sh` reads the reset time itself. A model is not nee
   after idle periods and kill drivers (relaunch `drive_translate.sh ... FIRST_N` with the next resume number).
 - Weekly Claude limits stop runs for hours; the drivers sleep until the reset, but a container restart kills them.
 
+## State at the end of milestone 5 (15 Dec), GPT-6.3 Astra-led
+Milestone 5 is done (`runs/milestone5/RESULTS.md`, DECISIONS 66-72); `lean/` now holds M1-M3 and M5 (M4 stays a sibling
+arm, `runs/milestone4*`). Astra = GPT-6.3 in every role (DECISIONS 65); Opus audits as Claude Code subagents while agy's
+Claude quota is out (DECISIONS 64; prefer agy again when it is back). Practice from M5, to reuse:
+- Drivers: raw repository `cakeml-lean4/milestone5-work/drivers/` (`setup_m5.sh`, `m5_stage1.sh`, `m5_s1_prep.sh`,
+  `m5_repair_s1.sh`, `m5_stage2.sh`, `m5_audit_prep.sh`, `m5_prove.sh`, `m5_sorry.py`, `restart_all.sh`, `backup_m5.sh`).
+- Audit units: after `mk_audit_units.py`, run `audit/extend_units.py` so companion files and new Prelude files are audited
+  (DECISIONS 67).
+- Raw translation: undo only the stage-1 repairs that stage 2 does not depend on (DECISIONS 69).
+- Prover preflight: released files are exempt from WINDOW matches in code only (DECISIONS 71); `drive_astra_prove.sh`
+  runs one driver per part, so a part can be started early by hand on a freed slot.
+- Costs: `workflow/sol/costs_m5.py WORK_ROOT NEON_LEDGER OUT`.
+- M6-M26 head start (author, 15 Dec): `manifest/milestone6..26/` hold drafted `theories.tsv` and `milestone.json`
+  (check base and targets when each milestone starts). The HOL4 build of all their theories was at M16
+  (`compiler_commonProg`, 95 of 178 targets built) when M5 ended. Rerun `allms_build_export.sh` (raw repository
+  `cakeml-lean4/milestone5-work/drivers/`, with `/root/work/allms/build_targets.tsv`); it skips built targets and then
+  exports `statements.jsonl` for every milestone that lacks one. Holmake is incremental, so a container restart loses
+  only the theory in progress.
+
 ## State at the end of milestone 3 (9 Dec), Astra-led (plan v3.5 P5)
 Milestone 3 is done (`runs/milestone3/RESULTS.md`); `lean/` now holds M1-M3 (the repaired Astra translation of M3, all
 1,141 theorems proved). Next by P12: level 1 also has M4 (4-way `flat_ticksProof`) and M14; the author plans to move later

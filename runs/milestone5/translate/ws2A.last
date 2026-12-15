@@ -1,0 +1,6 @@
+- **Completed 399/399 theorem statements** from 337 assignment rows, including 64 generated theorems. None remain unstated.
+- Updated `lean/NAMES.tsv` and `PROGRESS.tsv` for all statements.
+- Added no definitions. Found no confirmed stage 1 definition errors.
+- No known semantic discrepancies. The HOL4 `Case` marker was expanded as `K True`, consistent with its definition. Implicit polymorphic types were reconstructed from the source and exports.
+- **Final `lake build` succeeded** across all 189 jobs, with the expected `sorry` warnings.
+- Followed the clean-room restrictions and rule 7. No HOL4 proof text was written.

@@ -1,0 +1,12 @@
+{
+ "milestone": "milestone11",
+ "target_script": "compiler/backend/proofs/bvl_jumpProofScript.sml, compiler/backend/proofs/bvl_to_bviProofScript.sml, compiler/backend/tests/bvi_tailrec_testScript.sml",
+ "target_theorem": "-",
+ "description": "plan v3.5 P10 milestone M11: BVL and BVI optimizations (manifest prepared 15 Dec 2026; base and targets to be checked when the milestone starts)",
+ "base": [
+  "milestone4",
+  "milestone9",
+  "milestone10"
+ ],
+ "hol4_examples": []
+}

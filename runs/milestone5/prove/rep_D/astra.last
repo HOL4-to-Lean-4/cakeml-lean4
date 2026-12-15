@@ -1,0 +1,94 @@
+Proved **113 theorems**. The full `cd lean && lake build` completed successfully. Two proofs are recorded in `lean/PROGRESS.tsv` as using an existing `sorry`: `can_pmatch_all_NIL_IMP` uses `pmatch_NIL_IMP`, and `st2heap_SPLIT` uses `STATE_SPLIT_REFS`.
+
+No theorems were refuted, and I have no statement to report as suspected false.
+
+### Remaining theorems
+
+**`Cf.lean`**
+
+- `Fun_body_exp_size` — needs an induction relating expression size to `Fun_body`.
+- `Fun_params_Fun_body_repack` — needs a structural proof about function parameter extraction and repacking.
+- `find_recfun_letrec_pull_params` — needs a list proof connecting the pulled-back function entries to recursive lookup.
+- `app_one_naryClosure` — needs an application-semantics argument across closure parameter binding.
+- `curried_naryClosure` — needs induction on the closure’s parameter list and application semantics.
+- `do_opapp_naryRecclosure` — needs to relate recursive-closure lookup and environment construction.
+- `app_one_naryRecclosure` — needs recursive-closure application semantics and environment decomposition.
+- `curried_naryRecclosure` — needs recursive-closure application semantics and list reasoning.
+- `extend_env_v_zip` — needs an induction aligning bindings with the reversed zipped lists.
+- `build_rec_env_zip_aux` — needs a proof that namespace construction matches the fold of recursive bindings.
+- `build_rec_env_zip` — needs recursive-environment and list-map reasoning.
+- `extend_env_rec_build_rec_env` — needs a correspondence proof between recursive environment extension and environment construction.
+- `v_of_pat_list_length` — needs induction over pattern-list evaluation.
+- `v_of_pat_insts_length` — needs pattern-evaluation length accounting.
+- `v_of_pat_wildcards_count` — needs pattern-evaluation wildcard accounting.
+- `v_of_pat_extend_insts` — needs an extension property for successful pattern-list evaluation.
+- `v_of_pat_extend_wildcards` — needs an extension property for wildcard inputs.
+- `v_of_pat_NONE_extend_insts` — needs a failure-case induction for pattern-list evaluation.
+- `v_of_pat_remove_rest_insts` — needs a decomposition proof for consumed and remaining pattern inputs.
+- `v_of_pat_insts_unique` — needs uniqueness reasoning for successful pattern evaluation.
+- `v_of_pat_norest_insts_length` — needs induction over pattern evaluation.
+- `v_of_pat_norest_wildcards_count` — needs wildcard accounting for successful pattern evaluation.
+- `v_of_pat_norest_insts_unique` — needs uniqueness reasoning for successful pattern evaluation.
+- `v_of_pat_pmatch` — needs induction connecting pattern-value construction with matching.
+- `v_of_pat_norest_pmatch` — needs induction connecting no-rest pattern construction with matching.
+- `pmatch_v_of_pat` — needs a matching correctness proof for pattern lists.
+- `pmatch_v_of_pat_norest` — needs a matching correctness proof for no-rest patterns.
+- `cf_cases_local` — needs a locality proof by cases over pattern rows.
+- `sound_local` — needs a heap-frame argument preserving triple validity under locality.
+- `app_of_htriple_valid` — needs induction over the arguments of a n-ary closure.
+- `app_rec_of_htriple_valid_aux` — needs recursive-closure application and recursive-environment reasoning.
+- `app_rec_of_htriple_valid` — needs recursive-closure and function-list decomposition.
+- `SPLIT_FFI_SET_IMP_DISJOINT` — needs heap-split reasoning that excludes overlapping FFI parts.
+- `SPLIT_IMP_Mem_NOT_IN` — needs heap-split reasoning that excludes duplicate memory locations.
+- `FLOOKUP_FUPDATE_LIST` — needs induction over the list of map updates.
+- `ALL_DISTINCT_FLAT_MEM_IMP` — needs list membership and distinctness reasoning.
+- `ALL_DISTINCT_FLAT_FST_IMP` — needs list membership and distinctness reasoning over tuple projections.
+- `cf_local` — needs a structural proof of locality for each expression form.
+- `cf_letrec_sound_aux` — needs a soundness proof for recursive function groups and their environment.
+- `cf_letrec_sound` — needs the recursive-function soundness result for the full group.
+- `pmatch_NIL_IMP` — needs an induction proving that reference inputs do not affect successful matching.
+- `cf_cases_evaluate_match` — needs a semantic evaluation argument over pattern rows and outcomes.
+- `cf_ffi_sound` — needs a semantic soundness proof for the FFI application case.
+- `evaluate_add_to_clock_lemma` — needs induction over evaluation to track clock offsets.
+- `evaluate_match_add_to_clock_lemma` — needs induction over match evaluation to track clock offsets.
+- `lprefix_lub_subset` — needs an order-theoretic proof about prefix limits.
+- `LPREFIX_fromList_fromList` — needs a proof relating lazy-list prefixes to finite-list prefixes.
+- `IMP_xor_bytes_SOME` — needs a construction showing the byte XOR operation succeeds under the length bound.
+- `cf_sound` — needs the main structural soundness proof for the characteristic formula.
+- `cf_sound'` — needs the operational soundness theorem for expression evaluation.
+- `cf_sound_local` — needs the operational soundness theorem with a framed heap.
+- `app_basic_of_cf` — needs to derive application validity from the characteristic formula’s soundness.
+- `app_of_cf` — needs induction over n-ary closure application.
+- `app_rec_of_cf` — needs recursive-closure soundness and environment reasoning.
+
+**`MlMonadTranslatorBase.lean`**
+
+- `REFS_PRED_FRAME_refs_ptr_eq_oracle` — needs unfolding of the frame predicate and state projection.
+- `REFS_PRED_FRAME_imp` — needs the frame predicate’s heap implication.
+- `REFS_PRED_FRAME_trans` — needs composition of heap frames and separating conjunctions.
+- `store2heap_GC` — needs a split construction for the appended store heap.
+- `STATE_APPEND_JUNK` — needs the store append split together with the FFI heap.
+- `STATE_SPLIT_REFS` — needs composition of store and FFI heap splits.
+- `REFS_PRED_append` — needs the appended-store heap frame property.
+- `REFS_PRED_qappend` — needs the appended-store heap frame property.
+- `REFS_PRED_FRAME_append` — needs construction of a state frame after appending references.
+- `SEPARATE_STORE_ELEM_IN_HEAP` — needs a three-way split isolating one store element.
+- `CELL_HPROP_SAT_EQ` — needs unfolding of singleton heap assertions.
+- `REF_HPROP_SAT_EQ` — needs unfolding of reference assertions and singleton heaps.
+- `ARRAY_HPROP_SAT_EQ` — needs unfolding of array assertions and singleton heaps.
+- `STATE_SAT_CELL_STAR_H_EQ` — needs decomposition and uniqueness of a store-cell heap split.
+- `STATE_SAT_REF_STAR_H_EQ` — needs reference assertion decomposition and heap-split reasoning.
+- `STATE_SAT_ARRAY_STAR_H_EQ` — needs array assertion decomposition and heap-split reasoning.
+- `STATE_UPDATE_HPROP_CELL` — needs a heap update preservation argument.
+- `STATE_UPDATE_HPROP_REF` — needs a reference update preservation argument.
+- `STATE_UPDATE_HPROP_ARRAY` — needs an array update preservation argument.
+- `RARRAY_HPROP_SAT_EQ` — needs decomposition of the reference and array heap assertions.
+- `REFS_PRED_FRAME_remove_junk` — needs to cancel an appended-reference frame.
+
+**`Xcf.lean`**
+
+- `cf_STOP_rewrite` — needs per-constructor unfolding, including recursive-map normalization for letrec.
+
+Some proved results use the existing project `sorry` dependencies noted above. I restored `cf_STOP_rewrite` to its original `sorry` after simplification left unresolved recursive-map goals.
+
+RUN COMPLETE

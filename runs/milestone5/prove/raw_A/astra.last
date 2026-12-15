@@ -1,0 +1,12 @@
+**All 399 assigned theorems proved** in `CakeML/Translator/MlTranslator.lean`.
+
+- Unproved theorems: 0
+- Refuted theorems: 0
+- Suspected incorrect statements: 0
+- Proofs depending on `sorry`: 0
+
+All frozen theorem statements were preserved. Lean’s axiom audit passed for every assigned theorem, and the full `lake build` completed successfully across all 189 jobs.
+
+Updated `lean/PROGRESS.tsv` with all 399 results.
+
+RUN COMPLETE

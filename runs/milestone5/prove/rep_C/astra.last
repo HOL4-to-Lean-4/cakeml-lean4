@@ -1,0 +1,11 @@
+**Proved all 191 assigned theorems.** The full project build passed all 189 jobs.
+
+- 156 proofs have no `sorry` dependencies.
+- 35 rely on unfinished theorems outside the assigned files, recorded in `lean/PROGRESS.tsv`.
+- Unproved theorems: none.
+- Refuted theorems: none.
+- Suspected incorrect statements: none.
+
+All frozen statements and definitions were preserved.
+
+RUN COMPLETE

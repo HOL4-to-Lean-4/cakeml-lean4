@@ -1,0 +1,6 @@
+- **191/191 theorems translated** across all seven assigned Lean files, each with `:= by sorry`. None omitted.
+- Added 40 missing theorem rows to `lean/NAMES.tsv` and verified all 191 mappings. Recorded all 191 entries in `PROGRESS.tsv`.
+- Added no definitions. Found no errors in stage 1 definitions.
+- No known semantic discrepancies remain. Four `cfApp` statements explicitly require nonempty types to preserve HOL4 semantics. Unused and shadowed quantifiers were retained.
+- **Final `lake build` succeeded**, completing all 189 jobs.
+- Confirmed compliance with the clean-room rules and rule 7. No HOL4 proof text was copied into the deliverables.

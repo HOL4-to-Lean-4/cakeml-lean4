@@ -1,0 +1,11 @@
+{
+ "milestone": "milestone18",
+ "target_script": "compiler/backend/proofs/data_to_word_memoryProofScript.sml",
+ "target_theorem": "-",
+ "description": "plan v3.5 P10 milestone M18: Data-to-word memory correspondence (manifest prepared 15 Dec 2026; base and targets to be checked when the milestone starts)",
+ "base": [
+  "milestone12",
+  "milestone17"
+ ],
+ "hol4_examples": []
+}

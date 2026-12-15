@@ -1,0 +1,17 @@
+{
+ "milestone": "milestone22",
+ "target_script": "compiler/backend/ag32/proofs/ag32_basis_ffiProofScript.sml, compiler/backend/arm7/proofs/arm7_configProofScript.sml, compiler/backend/arm8_asl/arm8_asl_configProofScript.sml, compiler/encoders/arm8/proofs/arm8_targetProofLemmasScript.sml, compiler/backend/mips/proofs/mips_configProofScript.sml, compiler/backend/riscv/proofs/riscv_configProofScript.sml, compiler/backend/x64/proofs/x64_configProofScript.sml, compiler/backend/San/SanScript.sml, compiler/encoders/monadic_enc/monadic_enc32Script.sml, compiler/encoders/tests/asmSignedTestsScript.sml, compiler/encoders/arm7/arm7_eval_encodeScript.sml, compiler/encoders/x64/x64_eval_encodeScript.sml, compiler/backend/cv_compute/backend_arm7Script.sml, compiler/backend/cv_compute/backend_mipsScript.sml, cv_translator/backend_ag32_cvScript.sml, cv_translator/backend_arm8_cvScript.sml, cv_translator/backend_riscv_cvScript.sml, cv_translator/backend_x64_cvScript.sml, compiler/bootstrap/translation/compiler_ag32ProgScript.sml, compiler/bootstrap/translation/compiler_arm8ProgScript.sml, compiler/bootstrap/translation/compiler_x64ProgScript.sml",
+ "target_theorem": "-",
+ "description": "plan v3.5 P10 milestone M22: Encoders, configurations and machine FFI (manifest prepared 15 Dec 2026; base and targets to be checked when the milestone starts)",
+ "base": [
+  "milestone1",
+  "milestone3",
+  "milestone4",
+  "milestone7",
+  "milestone16",
+  "milestone17",
+  "milestone18",
+  "milestone21"
+ ],
+ "hol4_examples": []
+}

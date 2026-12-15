@@ -1,0 +1,4 @@
+unit	model	route	total_tokens	tool_uses	seconds
+CfFFIType	claude-opus-5-5	claude-code-subagent	66664	4	33
+Cf	claude-opus-5-5	claude-code-subagent	97906	11	53
+MlTranslatorTest	claude-opus-5-5	claude-code-subagent	65715	9	35

@@ -1,0 +1,19 @@
+**Proved all 188 assigned theorems.**
+
+| Module | Proved |
+|---|---:|
+| CfHeapsBase | 103 |
+| CfHeaps | 15 |
+| EvaluateDec | 21 |
+| MlPmatch | 10 |
+| MlMonadStore | 30 |
+| MlTranslatorTest | 9 |
+
+- **Unproved:** None
+- **Refuted:** None
+- **Suspected incorrect statements:** None
+- **Proofs depending on `sorry`:** None, verified by axiom audit
+
+The final `cd lean && lake build` succeeded across all 189 jobs. All 188 results are recorded in `lean/PROGRESS.tsv`.
+
+RUN COMPLETE

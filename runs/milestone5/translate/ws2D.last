@@ -1,0 +1,7 @@
+- **189/189 theorems translated**, each with `:= by sorry`. None omitted.
+- Added 29 missing local theorem entries to `lean/NAMES.tsv` and recorded all 189 completions in `PROGRESS.tsv`.
+- No definitions added or changed. No suspected stage 1 definition errors or known semantic discrepancies.
+- Four generated theorems use their exported HOL4 statements in comments.
+- **Final `lake build` passed** with 189 jobs.
+
+I followed the clean-room rules and rule 7. No HOL4 proof text was included.

@@ -1,0 +1,10 @@
+**Proved all 399 theorems** in `CakeML/Translator/MlTranslator.lean`.
+
+- Unproved theorems — none.
+- Refuted theorems — none.
+- Suspected incorrect statements — none.
+- Dependencies on `sorry` — none, verified by Lean’s axiom audit.
+
+All frozen statements and definitions remain unchanged. The full `lake build` succeeded across all 189 jobs, and `lean/PROGRESS.tsv` records the results.
+
+RUN COMPLETE

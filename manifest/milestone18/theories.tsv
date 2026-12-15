@@ -1,0 +1,6 @@
+script	lines	theorems	definitions
+compiler/backend/gc/copying_gcScript.sml	695	23	5
+compiler/backend/gc/gen_gcScript.sml	2047	61	8
+compiler/backend/gc/gen_gc_partialScript.sml	3300	110	26
+compiler/backend/gc/gc_combinedScript.sml	40	0	2
+compiler/backend/proofs/data_to_word_memoryProofScript.sml	22559	778	133

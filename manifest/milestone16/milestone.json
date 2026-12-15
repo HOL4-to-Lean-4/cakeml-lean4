@@ -1,0 +1,22 @@
+{
+ "milestone": "milestone16",
+ "target_script": "compiler/bootstrap/translation/compiler_commonProgScript.sml, cv_translator/backend_cvScript.sml, cv_translator/backend_word_cvScript.sml, cv_translator/to_data_cvScript.sml, cv_translator/fmap_cvScript.sml, cv_translator/backend_x64_evalScript.sml, compiler/backend/tests/shift_lit_testScript.sml, compiler/bootstrap/translation/decodeProgScript.sml",
+ "target_theorem": "-",
+ "description": "plan v3.5 P10 milestone M16: Translated compiler and CV equations (manifest prepared 15 Dec 2026; base and targets to be checked when the milestone starts)",
+ "base": [
+  "milestone1",
+  "milestone3",
+  "milestone4",
+  "milestone5",
+  "milestone6",
+  "milestone7",
+  "milestone8",
+  "milestone9",
+  "milestone10",
+  "milestone11",
+  "milestone12",
+  "milestone13",
+  "milestone15"
+ ],
+ "hol4_examples": []
+}

@@ -1,0 +1,45 @@
+{
+  "module": "CakeML.Compiler.Backend.Semantics.BackendProps",
+  "checked": 73,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "backendProps.state_cc",
+      "kind": "definition",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/BackendProps.lean:48",
+      "hol4": "hol4/export/backendProps.txt:64",
+      "class": "V-P",
+      "explanation": "HOL4 gives the input state and the state returned by f independent types. Lean uses σ for both. For example, HOL4 accepts a pass that reads a natural-number state and returns a Boolean state, then includes that Boolean in the successful compilation result. The Lean signature excludes this pass.",
+      "repair": "def state_cc {σ σ' π π' κ κ' δ δ' : Type} (f : σ → π → σ' × π') (cc : κ → π' → Option (δ × δ' × κ')) : σ × κ → π → Option (δ × δ' × σ' × κ') :=\n  fun sc prog =>\n    let (state1, prog1) := f sc.1 prog\n    match cc sc.2 prog1 with\n    | none => none\n    | some (code, data, cfg1) => some (code, data, state1, cfg1)",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "backendProps$state_cc (λ(n:num) p. (n = 0,p)) (λcfg p. SOME (p,p,cfg)) (0,0) (1:num) = SOME (1,1,T,0)"
+    },
+    {
+      "id": "F2",
+      "declaration": "backendProps.state_co",
+      "kind": "definition",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/BackendProps.lean:60",
+      "hol4": "hol4/export/backendProps.txt:58",
+      "class": "V-P",
+      "explanation": "HOL4 permits any oracle index type and discards the state returned by f, whose type is independent of the input state. Lean fixes the index to Nat and requires both state types to be σ. A Boolean-indexed oracle paired with a pass from natural-number state to Boolean state exhibits both restrictions. The separate state_co_general definition has the full HOL4 signature.",
+      "repair": "def state_co {σ σ' κ π π' γ : Type} (f : σ → π → σ' × π') (co : γ → (σ × κ) × π) : γ → κ × π' :=\n  fun n =>\n    let ((state, cfg), prog) := co n\n    (cfg, (f state prog).2)",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "backendProps$state_co (λ(n:num) p. (n = 0,p)) (λ(b:bool). ((0,b),(1:num))) T = (T,1)"
+    },
+    {
+      "id": "F3",
+      "declaration": "backendProps.syntax_to_full_oracle",
+      "kind": "definition",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/BackendProps.lean:79",
+      "hol4": "hol4/export/backendProps.txt:22",
+      "class": "V-P",
+      "explanation": "HOL4 pairs mk progs i with progs i for an arbitrary index type. Lean fixes i and the domains of both oracle functions to Nat, excluding Boolean-indexed program oracles, for example. The separate syntax_to_full_oracle_general definition preserves this polymorphism.",
+      "repair": "def syntax_to_full_oracle {γ π κ : Type} (mk : (γ → π) → γ → κ) (progs : γ → π) (i : γ) : κ × π :=\n  (mk progs i, progs i)",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "backendProps$syntax_to_full_oracle (λprogs i. ¬(progs i)) (λ(b:bool). b) T = (F,T)"
+    }
+  ]
+}

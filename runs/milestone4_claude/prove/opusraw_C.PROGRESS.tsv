@@ -1,0 +1,45 @@
+2026-12-15T03:13:58Z	flat_ticksProof.v_rel_l_cases	proved	no	cases on the mutual inductive
+2026-12-15T03:13:58Z	flat_ticksProof.env_rel_def	proved	no
+2026-12-15T03:13:58Z	flat_ticksProof.simple_val_rel	proved	no
+2026-12-15T03:13:58Z	flat_ticksProof.simple_state_rel	proved	no
+2026-12-15T03:13:58Z	flat_ticksProof.do_app_thm	proved	yes	flatProps.simple_do_app_thm (sorry upstream)
+2026-12-15T03:13:58Z	flat_ticksProof.state_rel_dec_clock	proved	no
+2026-12-15T03:13:58Z	flat_ticksProof.env_rel_ALOOKUP	proved	no
+2026-12-15T03:13:58Z	flat_ticksProof.remove_ticks_exp_cases	proved	no
+2026-12-15T03:13:58Z	flat_ticksProof.evaluate_mk_Ticks	proved	no	evaluate equation by rw [evaluate]
+2026-12-15T03:13:58Z	flat_ticksProof.mk_Ticks_suff	proved	yes	flatProps.evaluate_add_to_clock (sorry upstream)
+2026-12-15T03:13:58Z	flat_ticksProof.state_rel_store_lookup	proved	no
+2026-12-15T03:13:58Z	flat_ticksProof.pmatch_thm	proved	no
+2026-12-15T03:13:58Z	flat_ticksProof.pmatch_rows_thm	proved	no
+2026-12-15T03:13:58Z	flat_ticksProof.find_recfun_remove_ticks_funs	proved	no
+2026-12-15T03:13:58Z	flat_ticksProof.MAP_FST_remove_ticks_funs	proved	no
+2026-12-15T03:13:58Z	flat_ticksProof.build_rec_env_rel	proved	no
+2026-12-15T03:13:58Z	flat_ticksProof.do_opapp_thm	proved	no
+2026-12-15T03:13:58Z	flat_ticksProof.env_rel_opt_bind	proved	no
+2026-12-15T03:13:58Z	flat_ticksProof.v_rel_Unitv	proved	no
+2026-12-15T03:13:58Z	flat_ticksProof.do_if_thm	proved	no
+2026-12-15T03:13:58Z	flat_ticksProof.remove_ticks_decs_NIL	proved	no
+2026-12-15T03:13:58Z	flat_ticksProof.do_eval_thm	proved	no
+2026-12-15T03:20:37Z	remove_ticks_decs_eval_sim	proved	yes	via evaluate_remove_ticks (still sorry)
+2026-12-15T03:20:37Z	remove_ticks_decs_semantics	proved	yes	via IMP_semantics_eq_no_fail (sorry) and eval_sim
+2026-12-15T03:31:17Z	v_rel_r_cases	proved	no	
+2026-12-15T03:31:17Z	LIST_REL_flip	proved	no	
+2026-12-15T03:31:17Z	OPTREL_flip	proved	no	
+2026-12-15T03:31:17Z	simple_val_rel_flip	proved	no	
+2026-12-15T03:31:17Z	sv_rel_flip	proved	no	
+2026-12-15T03:31:17Z	flip_v_rel_simps	proved	no	
+2026-12-15T03:31:17Z	simple_state_rel_flip	proved	no	
+2026-12-15T03:31:17Z	do_opapp_NONE	proved	no	
+2026-12-15T03:31:17Z	do_eval_NONE	proved	no	
+2026-12-15T03:31:17Z	dest_thunk_thm	proved	no	
+2026-12-15T03:31:17Z	update_thunk_thm	proved	no	
+2026-12-15T03:31:17Z	remove_ticks_set_globals	proved	no	
+2026-12-15T03:31:17Z	remove_ticks_esgc_free	proved	no	
+2026-12-15T03:31:17Z	remove_ticks_decs_esgc_free	proved	no	
+2026-12-15T03:31:17Z	remove_ticks_decs_elist_globals	proved	no	
+2026-12-15T03:31:17Z	do_app_flip_thm	proved	yes	flatProps.simple_do_app_thm (sorry)
+2026-12-15T03:31:17Z	evaluate_dec_more_clock	proved	yes	flatProps.evaluate_add_to_clock (sorry)
+2026-12-15T03:31:17Z	evaluate_more_clock	proved	yes	flatProps.evaluate_add_to_clock (sorry)
+2026-12-15T03:31:17Z	evaluate_remove_ticks	proved	yes	via flatSem.evaluate_ind/evaluate_def, flatProps.evaluate_sing/evaluate_add_to_clock, simple_do_app_thm (all sorry)
+2026-12-15T03:31:17Z	remove_ticks_decs_eval_sim	proved	yes	now via proved evaluate_remove_ticks (transitively sorry deps)
+2026-12-15T03:31:17Z	remove_ticks_decs_semantics	proved	yes	IMP_semantics_eq_no_fail (sorry)

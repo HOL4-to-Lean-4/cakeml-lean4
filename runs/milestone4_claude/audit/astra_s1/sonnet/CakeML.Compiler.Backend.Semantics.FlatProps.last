@@ -1,0 +1,32 @@
+{
+  "module": "CakeML.Compiler.Backend.Semantics.FlatProps",
+  "checked": 25,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "flatProps.store_v_vs",
+      "kind": "definition",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/FlatProps.lean:163",
+      "hol4": "hol4/export/flatProps.txt:11",
+      "class": "V-P",
+      "explanation": "HOL4 preserves the element type of the store cell. For example, applying store_v_vs to Refv (0 : num) yields [0]. Lean fixes the element type to flatSem.v, so a Refv containing a Nat is outside its domain.",
+      "repair": "def store_v_vs {α : Type} : store_v α → List α\n  | .Varray vs => vs\n  | .Refv x => [x]\n  | .Thunk _ x => [x]\n  | .W8array _ => []",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "flatProps$store_v_vs (semanticPrimitives$Refv (0 : num)) = [0]"
+    },
+    {
+      "id": "F2",
+      "declaration": "flatProps.result_vs",
+      "kind": "definition",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/FlatProps.lean:169",
+      "hol4": "hol4/export/flatProps.txt:139",
+      "class": "V-P",
+      "explanation": "HOL4 uses one arbitrary type for both successful list elements and raised values. For example, result_vs applied to Rerr (Rraise (0 : num)) yields [0]. Lean fixes that shared type to flatSem.v, excluding results with a Nat payload.",
+      "repair": "def result_vs {α : Type} : result (List α) α → List α\n  | Rval xs => xs\n  | Rerr (Rraise x) => [x]\n  | Rerr (Rabort _) => []",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "flatProps$result_vs (semanticPrimitives$Rerr (semanticPrimitives$Rraise (0 : num))) = [0]"
+    }
+  ]
+}

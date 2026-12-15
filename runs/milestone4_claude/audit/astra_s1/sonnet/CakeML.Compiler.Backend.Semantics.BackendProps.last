@@ -1,0 +1,45 @@
+{
+  "module": "CakeML.Compiler.Backend.Semantics.BackendProps",
+  "checked": 18,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "backendProps.state_cc",
+      "kind": "definition",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/BackendProps.lean:48",
+      "hol4": "hol4/export/backendProps.txt:64",
+      "class": "V-P",
+      "explanation": "HOL4 allows the input state and the state returned by f to have independent types. Lean uses σ for both. A pass that takes a natural-number state and returns a Boolean state is a valid HOL4 argument that Lean excludes.",
+      "repair": "def state_cc {σ σ' π π' κ κ' δ δ' : Type} (f : σ → π → σ' × π') (cc : κ → π' → Option (δ × δ' × κ')) : σ × κ → π → Option (δ × δ' × σ' × κ') :=\n  fun sc prog =>\n    match f sc.1 prog with\n    | (state1, prog1) =>\n      match cc sc.2 prog1 with\n      | none => none\n      | some (code, data, cfg1) => some (code, data, state1, cfg1)",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "state_cc (λ(s:num) p. (s = 0,p)) (λc p. SOME (p,p,c)) (0,F) T = SOME (T,T,T,F)"
+    },
+    {
+      "id": "F2",
+      "declaration": "backendProps.state_co",
+      "kind": "definition",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/BackendProps.lean:60",
+      "hol4": "hol4/export/backendProps.txt:58",
+      "class": "V-P",
+      "explanation": "HOL4 passes the index directly to co and discards the first component returned by f. The index can therefore have any type, and the discarded component has its own type. Lean fixes the index to Nat and requires the discarded component to have the input state type σ. HOL4 admits a Boolean-indexed oracle whose pass takes a natural-number state and returns a Boolean state.",
+      "repair": "def state_co {ι σ σ' κ π π' : Type} (f : σ → π → σ' × π') (co : ι → (σ × κ) × π) : ι → κ × π' :=\n  fun n =>\n    match co n with\n    | ((state, cfg), progs) =>\n      match f state progs with\n      | (_, progs') => (cfg, progs')",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "state_co (λ(s:num) p. (s = 0,p)) (λb. ((0,b),b)) T = (T,T)"
+    },
+    {
+      "id": "F3",
+      "declaration": "backendProps.syntax_to_full_oracle",
+      "kind": "definition",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/BackendProps.lean:79",
+      "hol4": "hol4/export/backendProps.txt:22",
+      "class": "V-P",
+      "explanation": "HOL4 uses i only to index mk progs and progs, so their shared index type is polymorphic. Lean fixes it to Nat, excluding Boolean-indexed program families.",
+      "repair": "def syntax_to_full_oracle {ι π κ : Type} (mk : (ι → π) → ι → κ) (progs : ι → π) (i : ι) : κ × π :=\n  (mk progs i, progs i)",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "syntax_to_full_oracle (λps b. ¬(ps b)) (λb. b) F = (T,F)"
+    }
+  ]
+}

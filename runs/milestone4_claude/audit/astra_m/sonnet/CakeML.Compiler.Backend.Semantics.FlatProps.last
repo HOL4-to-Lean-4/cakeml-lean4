@@ -1,0 +1,97 @@
+{
+  "module": "CakeML.Compiler.Backend.Semantics.FlatProps",
+  "checked": 109,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "flatProps.store_v_vs",
+      "kind": "definition",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/FlatProps.lean:163",
+      "hol4": "hol4/export/flatProps.txt:11",
+      "class": "V-P",
+      "explanation": "HOL4 preserves the element type of the store cell. For example, extracting the contents of a reference to a natural number gives a singleton list of natural numbers. Lean fixes the element type to flatSem.v, excluding that input.",
+      "repair": "def store_v_vs {α : Type} : store_v α → List α\n  | .Varray vs => vs\n  | .Refv x => [x]\n  | .Thunk _ x => [x]\n  | .W8array _ => []",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "store_v_vs (Refv (1:num)) = [1]"
+    },
+    {
+      "id": "F2",
+      "declaration": "flatProps.result_vs",
+      "kind": "definition",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/FlatProps.lean:169",
+      "hol4": "hol4/export/flatProps.txt:139",
+      "class": "V-P",
+      "explanation": "HOL4 uses one arbitrary element type for the success list and the raised value. It can therefore extract [1] from a result that raises the natural number 1. Lean fixes both occurrences of the element type to flatSem.v.",
+      "repair": "def result_vs {α : Type} : result (List α) α → List α\n  | Rval xs => xs\n  | Rerr (Rraise x) => [x]\n  | Rerr (Rabort _) => []",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "result_vs (Rerr (Rraise (1:num))) = [1]"
+    },
+    {
+      "id": "F3",
+      "declaration": "flatProps.ctor_same_type_OPTREL",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/FlatProps.lean:211",
+      "hol4": "hol4/export/flatProps.txt:657",
+      "class": "V-P",
+      "explanation": "HOL4 quantifies over optional pairs with arbitrary component types. Its theorem applies, for example, to two optional Boolean pairs. Lean restricts the components to ctor_id and type_id. The repaired statement requires the corresponding polymorphic signature for flatSem.ctor_same_type.",
+      "repair": "theorem ctor_same_type_OPTREL {α β : Type} :\n    ∀ (c1 c2 : Option (α × β)),\n      ctor_same_type c1 c2 ↔ OPTREL (inv_image (fun a b => a = b) Prod.snd) c1 c2 := by\n  sorry",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "flatSem$ctor_same_type (SOME (T,F)) (SOME (F,F))"
+    },
+    {
+      "id": "F4",
+      "declaration": "flatProps.pmatch_rows_ignore_clock",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/FlatProps.lean:360",
+      "hol4": "hol4/export/flatProps.txt:149",
+      "class": "V-P",
+      "explanation": "HOL4 permits an arbitrary payload alongside each row's pattern, independently of the two state parameters. Clock invariance thus applies to rows carrying natural numbers. Lean requires every payload to be a flatLang.exp. The repaired statement requires flatSem.pmatch_rows to be polymorphic in the row payload.",
+      "repair": "theorem pmatch_rows_ignore_clock {γ φ α : Type} :\n    ∀ (pes : List (flatLang.pat × α)) (s : state γ φ) (x : v) (c : Nat),\n      pmatch_rows pes { s with clock := c } x = pmatch_rows pes s x := by\n  sorry",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F5",
+      "declaration": "flatProps.pmatch_rows_IMP_pmatch",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/FlatProps.lean:365",
+      "hol4": "hol4/export/flatProps.txt:146",
+      "class": "V-P",
+      "explanation": "HOL4 establishes successful pattern matching and row membership for any payload type. If a selected row carries a natural number, the membership conclusion identifies the row with that number. Lean restricts both the input rows and the returned payload e' to expressions. The repaired statement requires the polymorphic row payload in flatSem.pmatch_rows.",
+      "repair": "theorem pmatch_rows_IMP_pmatch {γ φ α : Type} :\n    ∀ (pes : List (flatLang.pat × α)) (s : state γ φ) (x : v)\n      (env' : List (ast.varN × v)) (p' : flatLang.pat) (e' : α),\n      pmatch_rows pes s x = Match (env', p', e') →\n      pmatch s p' x [] = Match env' ∧ MEM (p', e') pes := by\n  sorry",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F6",
+      "declaration": "flatProps.build_rec_env_help_lem",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/FlatProps.lean:372",
+      "hol4": "hol4/cakeml/compiler/backend/semantics/flatPropsScript.sml:247",
+      "class": "V-P",
+      "explanation": "The HOL4 fold and map use only the first component of each triple in funs. The other two components have independent arbitrary types, so funs can contain a name, a Boolean, and a natural number. Only the separate funs' argument supplies function definitions to Recclosure. Lean gives both lists the function-definition type.",
+      "repair": "theorem build_rec_env_help_lem {α β : Type} :\n    ∀ (funs : List (ast.varN × α × β)) (env : environment v)\n      (funs' : List (ast.varN × ast.varN × flatLang.exp)) (env' : List (ast.varN × v)),\n      FOLDR (fun fxe acc => (fxe.1, Recclosure env funs' fxe.1) :: acc) env' funs =\n        MAP (fun fxe => (fxe.1, Recclosure env funs' fxe.1)) funs ++ env' := by\n  sorry",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": null
+    },
+    {
+      "id": "F7",
+      "declaration": "flatProps.flat_evaluate_def",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/FlatProps.lean:886",
+      "hol4": "hol4/export/flatProps.txt:343",
+      "class": "V-P",
+      "explanation": "HOL4 saves four type variables. The clauses taken from flatSem.evaluate_def use one pair of state parameters. The four appended clauses for Handle, Mat, and evaluate_match use a second pair. A single HOL4 instantiation can therefore give the two groups different configuration and FFI types. Lean uses state γ φ throughout, identifying both pairs.",
+      "repair": "-- Replace the theorem header at line 886.\ntheorem flat_evaluate_def {γ φ γ' φ' : Type} :\n-- Replace the state binder at lines 1002, 1011, 1020, and 1022 with\n(s : state γ' φ')",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": null
+    }
+  ]
+}

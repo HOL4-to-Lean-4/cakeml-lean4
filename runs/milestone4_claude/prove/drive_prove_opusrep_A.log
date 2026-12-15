@@ -1,0 +1,11 @@
+/run/astra_stage.QmGz/codex_astra.sh: line 59:   909 Killed                  ( cd "$W" && codex exec -m "$MODEL" -s "$SANDBOX" --skip-git-repo-check -c model_provider=sss -c model_providers.sss.name=SSS -c "model_providers.sss.base_url=\"$B\"" -c "model_providers.sss.env_key=\"$KV\"" -c 'model_providers.sss.wire_api="responses"' -c project_doc_max_bytes=0 -c web_search=disabled -c model_reasoning_effort=high ${CODEX_CONTEXT_WINDOW:+-c model_context_window=$CODEX_CONTEXT_WINDOW} --json -o "$OUT.last" "${DIS[@]}" - ) > "$OUT.raw" 2> "$OUT.err"
+{"requested_model": "gpt-6.2-astra", "reported_model": "gpt-6.2-astra", "usage": {"input_tokens": 17385342, "cached_input_tokens": 15788679, "cache_write_input_tokens": 0, "output_tokens": 45723, "reasoning_output_tokens": 22983, "total_tokens": 17431065}, "seconds": 4051, "rc": 137}
+2026-12-15T09:35:17Z prove_opusrep_A: 3 sorry left before round k1
+{"requested_model": "gpt-6.2-astra", "reported_model": "gpt-6.2-astra", "usage": {"input_tokens": 18709555, "cached_input_tokens": 16429690, "cache_write_input_tokens": 0, "output_tokens": 38084, "reasoning_output_tokens": 13793}, "seconds": 3059, "rc": 0}
+2026-12-15T10:26:20Z round k1 changed 3 files
+2026-12-15T10:26:20Z prove_opusrep_A: 1 sorry left before round k2
+{"requested_model": "gpt-6.2-astra", "reported_model": "gpt-6.2-astra", "usage": {"input_tokens": 22136838, "cached_input_tokens": 21042230, "cache_write_input_tokens": 0, "output_tokens": 39579, "reasoning_output_tokens": 8416}, "seconds": 1375, "rc": 0}
+2026-12-15T10:49:17Z round k2 changed 5 files
+2026-12-15T10:49:17Z prove_opusrep_A: 0 sorry left before round k3
+2026-12-15T10:49:17Z prove_opusrep_A final: 0 sorry left
+2026-12-15T10:49:18Z prove_opusrep_A final build ok

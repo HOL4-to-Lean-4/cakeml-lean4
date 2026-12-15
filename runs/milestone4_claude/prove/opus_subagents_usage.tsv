@@ -1,0 +1,6 @@
+run	model	total_tokens	tool_uses	seconds	note
+A	claude-opus-5-5	360431	123	2950	cut by the 5-hour subscription limit
+A.r2	claude-opus-5-5	301329	240	3422	continuation after the reset
+B	claude-opus-5-5	119601	66	622	
+C	claude-opus-5-5	185132	193	2551	
+D	claude-opus-5-5	285273	99	1603	

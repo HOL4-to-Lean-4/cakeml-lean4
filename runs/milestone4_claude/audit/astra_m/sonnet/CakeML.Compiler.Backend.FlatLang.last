@@ -1,0 +1,19 @@
+{
+  "module": "CakeML.Compiler.Backend.FlatLang",
+  "checked": 23,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "flatLang.exp_size",
+      "kind": "definition",
+      "lean": "lean/CakeML/Compiler/Backend/FlatLang.lean:99",
+      "hol4": "hol4/export/flatLang.txt:181",
+      "class": "V-P",
+      "explanation": "HOL4's pair_size adds 1 for each pair constructor. Aux.pe_list_size omits that 1 for every (pattern, expression) branch in Handle and Mat. For e = Con None NONE [], Lean gives Handle None e [(Pany, e)] size 4, while HOL4 gives 5. Aux.fun_list_size likewise omits 2 per Letrec binding because (name, parameter, body) contains two nested pairs.",
+      "repair": "def Aux.pe_list_size : List (pat × exp) → Nat\n  | [] => 0\n  | (p, e) :: l => 1 + ((1 + (pat_size p + exp_size e)) + Aux.pe_list_size l)\ndef Aux.fun_list_size : List (ast.varN × ast.varN × exp) → Nat\n  | [] => 0\n  | (a, b, e) :: l =>\n      1 + ((1 + (mlstring.mlstring_size a + (1 + (mlstring.mlstring_size b + exp_size e)))) + Aux.fun_list_size l)",
+      "confidence": 1,
+      "lean_check": "import CakeML.Compiler.Backend.FlatLang\n\nopen flatLang\n\nexample : exp_size (.Handle .None (.Con .None none []) [(.Pany, .Con .None none [])]) = 4 := by\n  simp [exp_size, Aux.pe_list_size, Aux.exp_list_size, pat_size, backend_common.tra_size, HOL.option_size]",
+      "hol4_check": "let e = flatLang$Con backend_common$None NONE [] in flatLang$exp_size (flatLang$Handle backend_common$None e [(flatLang$Pany,e)]) = 5"
+    }
+  ]
+}

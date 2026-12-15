@@ -1,0 +1,29 @@
+2026-12-15T07:08:33Z	asm.asm_if_lemma	proved	no	Applied the negated branch condition.
+2026-12-15T07:09:19Z	backend_common.runtime_ctor_tag_lt	proved	no	Piecewise arithmetic.
+2026-12-15T07:09:19Z	backend_common.runtime_ctor_tag_eq	proved	no	Piecewise arithmetic.
+2026-12-15T07:09:19Z	backend_common.is_exn_tag_ctor	proved	no	Parity of constructor tags.
+2026-12-15T07:09:19Z	backend_common.is_exn_tag_exn	proved	no	Parity of exception tags.
+2026-12-15T07:09:19Z	backend_common.clos_tag_shift_lt	proved	no	Piecewise arithmetic.
+2026-12-15T07:09:19Z	backend_common.is_exn_tag_shift	proved	no	Shifting by two preserves parity.
+2026-12-15T07:09:19Z	backend_common.data_num_stubs_EVEN	proved	no	Reduced the numeric definition.
+2026-12-15T07:09:19Z	backend_common.bvl_num_stub_MOD	proved	no	Reduced the numeric definition.
+2026-12-15T07:09:19Z	backend_common.lookup_list_delete	proved	no	Induction on deleted keys using lookup_delete.
+2026-12-15T07:09:19Z	backend_common.bytes_to_mlstring_explode	proved	no	Composed the byte-character and string round trips.
+2026-12-15T07:09:37Z	flatLang.encode_ctor_tag_eq	proved	no	Cases on type identifiers and tag arithmetic.
+2026-12-15T07:09:37Z	flatLang.is_exn_tag_encode	proved	no	Applied exception and constructor tag lemmas.
+2026-12-15T07:09:37Z	flatLang.encode_ctor_tag_small	proved	no	Reduced the three small tags.
+2026-12-15T07:09:37Z	flatLang.SmartIf_PMATCH	proved	no	Unfolded the defining match.
+2026-12-15T07:14:16Z	flatSem.do_if_either_or	proved	no	Split the two Boolean-value comparisons.
+2026-12-15T07:14:16Z	flatSem.fix_clock_IMP	proved	no	Bounded the minimum by the input clock.
+2026-12-15T07:14:16Z	flatSem.exp6_alt_size_thm	proved	no	Induction on the expression list.
+2026-12-15T07:14:16Z	flatSem.pmatch_rows_Match_exp_alt_size	proved	no	Induction on the pattern rows.
+2026-12-15T07:14:16Z	flatSem.case_eq_thms	proved	no	Constructor cases and simplification.
+2026-12-15T07:14:16Z	flatSem.fix_clock_evaluate	proved	yes	Applied the three evaluate_clock bounds.
+2026-12-15T07:14:16Z	flat_ticks.remove_ticks_exps_MAP	proved	no	Induction on each of the three lists.
+2026-12-15T08:38:53Z	flatSem.evaluate_def	proved	yes	Rewrites using fix_clock_evaluate, which currently depends on evaluate_clock.
+2026-12-15T08:43:20Z	flatSem.evaluate_ind	proved	yes	Lexicographic induction using evaluate_clock for intermediate states.
+2026-12-15T08:48:25Z	flatSem.do_app_const	proved	no	Checked every primitive result branch for clock preservation.
+2026-12-15T08:48:25Z	flatSem.evaluate_clock	proved	no	Simultaneous induction on clock and expression or declaration size.
+2026-12-15T08:48:25Z	flatSem.fix_clock_evaluate	proved	no	Existing proof now has its evaluate_clock dependency discharged.
+2026-12-15T08:48:25Z	flatSem.evaluate_def	proved	no	Final dependency audit after proving evaluate_clock.
+2026-12-15T08:48:25Z	flatSem.evaluate_ind	proved	no	Final dependency audit after proving evaluate_clock.

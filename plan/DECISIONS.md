@@ -685,3 +685,36 @@ The author gave the go on 10 December (03:57 UTC: "use SSS GPT KEY BACK and BACK
     code is visible to every later prover anyway, since it is the base it builds on.
     *Insight:* as the released library grows, proofs written in Lean from the same lemma names start to match HOL4 proof
     windows; the check must tell new input from earlier output.
+
+72. **M4 Claude arms run as Claude Code subagents on the author's subscription (author, 15 December 2026: "use my claude
+    subscription in your cloud session").** Opus 5.5 and Sonnet 5.5 translated M4 and Opus audited and proved, each unit as
+    one subagent (model `opus` or `sonnet`) given the unit's brief unchanged, in the same workspaces, with the same
+    continuation rule and 4-part stage 2 as the GPT arms. *Why:* agy Claude was out until 17 December and the Claude Code
+    CLI is not signed in in this container; the author chose this route over waiting. *Limit:* a subagent reports only its
+    total tokens, tool uses and wall time, so Claude cost is listed in tokens and not priced. Results:
+    `runs/milestone4_claude/RESULTS.md`.
+
+73. **Clean room for the Opus prover by deleting local HOL4 copies (author approved, 15 December 2026).** Subagents cannot be
+    fenced by a settings deny-list as the M1-M3 CLI provers were, and the author required that the prover "see only the
+    lean 4 part". After a push to the private raw repository, every local copy of the M4 HOL4 scripts was deleted: the
+    `hol4/` folders, all translator and auditor transcripts, the CakeML clone's scripts, `.lem`, `.git` and `.hol/docs`, and the fork and raw-repository clones.
+    A search for proof text then found none. The scripts were restored from GitHub (CakeML 080a3bd) after the 4 Opus provers
+    finished, and the preflight on their workspaces found 0 HOL4 proof text. *Why:* deletion gives the same guarantee as
+    the deny-list (author: "A gives same guarantee"). What remained, and is reported: the compressed Neon packages in the
+    shared project folder and the session's own log. The subagents also broke the brief's Bash list (sed, python, pipes,
+    a `/tmp` scratch file), each saying so itself.
+
+74. **Astra's prover preflight uses the workspace's manifests (`PREFLIGHT_ARGS`).** `drive_astra_prove.sh` ran the preflight
+    with every milestone's manifest, including M3, which M4 does not import. A statement comment in M1's `EvaluateProps`
+    then matched a proof region of an M3 script, and all 4 parts stopped at start. The workspace's own preflight (built
+    with M1, M2 and M4) had passed. *Why:* the start check must match the build check; DECISIONS 47 already says statement
+    text is not proof text. The restart that cut Astra's runs at 07:14 UTC left parts B and C with non-building proofs,
+    fixed by one build-fix round each, as DECISIONS 58.
+
+75. **M4 Claude-arm findings settled.** The Opus translation has no error: Astra, Opus and Neon all report 0 on 32 + 8
+    units. The single scan TYVARS-LOST (`backendProps.syntax_oracle_unpack`) binds the type variables per conjunct, which is
+    equivalent, so it is a scan artifact. Sonnet has 17 errors: 15 lost polymorphism, `flatLang.exp_size` dropping
+    `pair_size`'s `+1`, and `flatSem.evaluate_def` matching `Rval [Unitv]` (the 6.2 Astra error). `flat_evaluate_def`,
+    found by Astra alone, is counted because the export lists 4 type variables and the Lean statement keeps 2. Sonnet is
+    measured only (P4), so it is not repaired or proved. With no finding, the released Opus translation is the raw one;
+    Astra 6.2 and Opus both proved it 206 of 206.

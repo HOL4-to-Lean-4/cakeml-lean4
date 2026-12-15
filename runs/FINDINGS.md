@@ -88,3 +88,14 @@ early and used all 4 continuation rounds (F1's workflow point holds across versi
 not a rate.
 
 Source: `runs/milestone4_astra63/RESULTS.md`.
+
+## F6. On M4, Opus and GPT-6.3 Astra translated with no error; Sonnet lost type generality (M4, Claude arms)
+
+Of the five M4 translators, two had no error that any check found: Opus 5.5 and GPT-6.3 Astra. GPT-6.2 Astra and Sol had
+one or two each (F4), and Sonnet 5.5 had 17. Fifteen of Sonnet's 17 errors fix a type that HOL4 leaves general, which
+matches M1, where Sonnet lost the most polymorphism. Its `Unitv` error is the one 6.2 Astra made, so a constant inside a
+HOL4 case pattern traps translators of both families. Astra found all 17 of Sonnet's errors, Neon found 16 and Opus 10.
+Opus again missed theorem-level polymorphism (as with Sol in M2, F3). The Opus translation was proved 206 of 206 by both
+Opus and Astra. Unlike every GPT translator, Opus and Sonnet did not stop stage 1 early.
+
+Source: `runs/milestone4_claude/RESULTS.md`.

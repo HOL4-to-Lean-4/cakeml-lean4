@@ -1,0 +1,8 @@
+CakeML.Compiler.Encoders.Asm.Asm	claude-opus-5-5	claude-code-subagent	84217	9	33	findings=0	checked=39
+CakeML.Compiler.Backend.BackendCommon	claude-opus-5-5	claude-code-subagent	73599	6	30	findings=1	checked=41
+CakeML.Compiler.Backend.Semantics.BackendProps	claude-opus-5-5	claude-code-subagent	78005	6	69	findings=3	checked=18
+CakeML.Compiler.Backend.FlatLang	claude-opus-5-5	claude-code-subagent	114105	22	81	findings=1	checked=19
+CakeML.Compiler.Backend.Semantics.FlatSem	claude-opus-5-5	claude-code-subagent	125563	8	71	findings=0	checked=66
+CakeML.Compiler.Backend.Semantics.FlatProps	claude-opus-5-5	claude-code-subagent	140194	8	63	findings=2	checked=17
+CakeML.Compiler.Backend.FlatTicks	claude-opus-5-5	claude-code-subagent	51967	7	16	findings=0	checked=5
+CakeML.Compiler.Backend.Proofs.FlatTicksProof	claude-opus-5-5	claude-code-subagent	88588	9	26	findings=0	checked=7

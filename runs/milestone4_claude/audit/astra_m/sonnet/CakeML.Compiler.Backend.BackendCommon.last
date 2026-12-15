@@ -1,0 +1,19 @@
+{
+  "module": "CakeML.Compiler.Backend.BackendCommon",
+  "checked": 51,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "backend_common.add_metadata",
+      "kind": "definition",
+      "lean": "lean/CakeML/Compiler/Backend/BackendCommon.lean:40",
+      "hol4": "hol4/export/backend_common.txt:647",
+      "class": "V-P",
+      "explanation": "HOL4 gives `md` an independent fourth type variable. For example, `add_metadata (7:num) [(1,2,3)]` yields `[(1,2,3,7)]`. Lean fixes both `md` and the fourth output component to `metadata`, so it rejects this natural-number instance.",
+      "repair": "def add_metadata {α β γ δ : Type} (md : δ) (xs : List (α × β × γ)) : List (α × β × γ × δ) :=\n  MAP (fun p => (p.1, p.2.1, p.2.2, md)) xs",
+      "confidence": 1,
+      "lean_check": "import CakeML.Compiler.Backend.BackendCommon\n\nexample : List (Nat × Nat × Nat × Nat) := by\n  fail_if_success exact backend_common.add_metadata (7 : Nat) [(1, 2, 3)]\n  exact []",
+      "hol4_check": "backend_common$add_metadata (7:num) [(1:num,2:num,3:num)] = [(1,2,3,7)]"
+    }
+  ]
+}

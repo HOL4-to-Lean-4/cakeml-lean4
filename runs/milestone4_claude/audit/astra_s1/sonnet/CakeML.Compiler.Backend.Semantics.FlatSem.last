@@ -1,0 +1,58 @@
+{
+  "module": "CakeML.Compiler.Backend.Semantics.FlatSem",
+  "checked": 64,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "flatSem.ctor_same_type",
+      "kind": "definition",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/FlatSem.lean:70",
+      "hol4": "hol4/export/flatSem.txt:3208",
+      "class": "V-P",
+      "explanation": "HOL4 gives the two constructor tags independent types and compares only the second components, which share a third type. For example, a Boolean tag and a list tag compare successfully when both second components are 0. Lean fixes both tag types to ctor_id and the shared component type to type_id.",
+      "repair": "def ctor_same_type {α β τ : Type} : Option (α × τ) → Option (β × τ) → Prop\n  | some (_, t), some (_, t') => t = t'\n  | none, none => True\n  | _, _ => False",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "flatSem$ctor_same_type (SOME (T, 0n)) (SOME (([] : num list), 0n))"
+    },
+    {
+      "id": "F2",
+      "declaration": "flatSem.index_witness_length",
+      "kind": "definition",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/FlatSem.lean:246",
+      "hol4": "hol4/export/flatSem.txt:812",
+      "class": "V-P",
+      "explanation": "HOL4 leaves the store element type polymorphic. Looking up a location containing a Varray uses only its length, so a one-element Boolean array yields SOME 256. Lean requires the array elements to have type flatSem.v, excluding this input.",
+      "repair": "def index_witness_length {α : Type} (refs : List (store_v α)) : v → Option Nat\n  | Vectorv vs => some (256 * LENGTH vs)\n  | Litv (StrLit str) => some (32 * strlen str)\n  | Loc _ n =>\n    match store_lookup n refs with\n    | some (.Varray vs) => some (256 * LENGTH vs)\n    | some (.W8array ws) => some (32 * LENGTH ws)\n    | _ => none\n  | _ => none",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "flatSem$index_witness_length [semanticPrimitives$Varray [T]] (flatSem$Loc F 0) = SOME 256"
+    },
+    {
+      "id": "F3",
+      "declaration": "flatSem.pmatch_stamps_ok",
+      "kind": "inductive",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/FlatSem.lean:672",
+      "hol4": "hol4/export/flatSem.txt:582",
+      "class": "V-P",
+      "explanation": "The HOL4 rules are polymorphic in the constructor tag, type identifier, and arity. They use equality and list membership, so the constructor rule can use Booleans for all three. Lean fixes all three to Nat, restricting the relation to the instance used by pmatch.",
+      "repair": "inductive pmatch_stamps_ok {Tag Ty Arity : Type} :\n    Option (Tag × Option (Ty × List (Tag × Arity))) → Option (Tag × Option Ty) → Arity → Arity → Prop where\n  | exn (cn cn' : Tag) (n_ps n_vs : Arity) :\n      pmatch_stamps_ok (some (cn, none)) (some (cn', none)) n_ps n_vs\n  | ctor (ty_id ty_id' : Ty) (cn cn' : Tag) (n_ps n_vs : Arity) (ctor_set : List (Tag × Arity)) :\n      ty_id = ty_id' → MEM (cn, n_ps) ctor_set → MEM (cn', n_vs) ctor_set →\n      pmatch_stamps_ok (some (cn, some (ty_id, ctor_set))) (some (cn', some ty_id')) n_ps n_vs\n  | tuple (n_ps n_vs : Arity) : n_ps = n_vs → pmatch_stamps_ok none none n_ps n_vs",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "flatSem$pmatch_stamps_ok (SOME (T, SOME (F, [(T,F)]))) (SOME (T, SOME F)) F F"
+    },
+    {
+      "id": "F4",
+      "declaration": "flatSem.pmatch_rows",
+      "kind": "definition",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/FlatSem.lean:715",
+      "hol4": "hol4/export/flatSem.txt:615",
+      "class": "V-P",
+      "explanation": "HOL4 allows each row to pair a pattern with a payload of any type. A single wildcard row carrying T returns a match carrying T. Lean fixes the payload to flatLang.exp in both the input rows and the match result, excluding Boolean payloads.",
+      "repair": "def pmatch_rows {γ φ α : Type} :\n    List (flatLang.pat × α) → state γ φ → v →\n      match_result (List (ast.varN × v) × flatLang.pat × α)\n  | [], _, _ => No_match\n  | (p, e) :: pes, s, x =>\n    match pmatch s p x [] with\n    | Match_type_error => Match_type_error\n    | No_match => pmatch_rows pes s x\n    | Match env =>\n      match pmatch_rows pes s x with\n      | Match_type_error => Match_type_error\n      | _ => Match (env, p, e)",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "flatSem$pmatch_rows [(flatLang$Pany,T)] s v = semanticPrimitives$Match ([],flatLang$Pany,T)"
+    }
+  ]
+}

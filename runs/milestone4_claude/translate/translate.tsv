@@ -1,0 +1,13 @@
+run	model	total_tokens	tool_uses	seconds
+opus/ws1	claude-opus-5-5	293019	288	2368
+sonnet/ws1	claude-sonnet-5-5	134263	192	1817
+opus/ws1.k1	claude-opus-5-5	91425	12	39
+sonnet/ws1.k1	claude-sonnet-5-5	56446	5	34
+opus/ws2A	claude-opus-5-5	282555	39	462
+opus/ws2B	claude-opus-5-5	158253	31	243
+opus/ws2C	claude-opus-5-5	263469	33	303
+opus/ws2D	claude-opus-5-5	254662	68	427
+sonnet/ws2A	claude-sonnet-5-5	269836	57	542
+sonnet/ws2B	claude-sonnet-5-5	142306	22	302
+sonnet/ws2C	claude-sonnet-5-5	173325	32	233
+sonnet/ws2D	claude-sonnet-5-5	169616	60	327

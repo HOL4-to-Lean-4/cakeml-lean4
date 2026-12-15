@@ -1,0 +1,19 @@
+{
+  "module": "CakeML.Compiler.Backend.FlatLang",
+  "checked": 19,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "flatLang.exp_size",
+      "kind": "definition",
+      "lean": "lean/CakeML/Compiler/Backend/FlatLang.lean:120",
+      "hol4": "hol4/export/flatLang.txt:181",
+      "class": "V-P",
+      "explanation": "HOL4’s pair_size adds one for each pair constructor. Aux.pe_list_size omits one per branch in Handle and Mat, and Aux.fun_list_size omits two per Letrec binding because each triple contains two nested pairs. Let e be Con None NONE [] and n the empty mlstring. For Handle None e [(Pany,e)], Lean gives 4 and HOL4 gives 5. For Letrec n [(n,n,e)] e, Lean gives 7 and HOL4 gives 9.",
+      "repair": "def Aux.pe_list_size : List (pat × exp) → Nat\n  | [] => 0\n  | (p, e) :: l => 2 + (pat_size p + exp_size e) + Aux.pe_list_size l\ndef Aux.fun_list_size : List (ast.varN × ast.varN × exp) → Nat\n  | [] => 0\n  | (a, b, e) :: l =>\n      3 + (mlstring.mlstring_size a + (mlstring.mlstring_size b + exp_size e)) + Aux.fun_list_size l",
+      "confidence": 1,
+      "lean_check": "import CakeML.Compiler.Backend.FlatLang\n\nopen flatLang\n\nprivate def e : exp := Con backend_common.None none []\nprivate def n : ast.varN := mlstring.implode []\n\nexample : exp_size (Handle backend_common.None e [(Pany, e)]) = 4 := by\n  simp [e, exp_size, Aux.pe_list_size, Aux.exp_list_size, pat_size, backend_common.tra_size, HOL.option_size]\n\nexample : exp_size (Letrec n [(n, n, e)] e) = 7 := by\n  simp [e, n, exp_size, Aux.fun_list_size, Aux.exp_list_size, mlstring.mlstring_size, HOL.list_size, backend_common.tra_size, HOL.option_size]",
+      "hol4_check": "let e = flatLang$Con backend_common$None NONE []; n = mlstring$implode [] in flatLang$exp_size (flatLang$Handle backend_common$None e [(flatLang$Pany,e)]) = 5 /\\ flatLang$exp_size (flatLang$Letrec n [(n,n,e)] e) = 9"
+    }
+  ]
+}

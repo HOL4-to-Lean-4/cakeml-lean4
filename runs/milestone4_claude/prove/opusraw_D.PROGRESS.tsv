@@ -1,0 +1,26 @@
+2026-12-15T02:58:23Z	asm.asm_if_lemma	proved	no	if_neg
+2026-12-15T02:58:23Z	backend_common.runtime_ctor_tag_lt	proved	no	split+omega
+2026-12-15T02:58:23Z	backend_common.runtime_ctor_tag_eq	proved	no	split+omega
+2026-12-15T02:58:23Z	backend_common.is_exn_tag_ctor	proved	no	omega
+2026-12-15T02:58:23Z	backend_common.is_exn_tag_exn	proved	no	omega
+2026-12-15T02:58:23Z	backend_common.clos_tag_shift_lt	proved	no	omega
+2026-12-15T02:58:23Z	backend_common.is_exn_tag_shift	proved	no	omega
+2026-12-15T02:58:23Z	backend_common.data_num_stubs_EVEN	proved	no	decide
+2026-12-15T02:58:23Z	backend_common.bvl_num_stub_MOD	proved	no	decide
+2026-12-15T02:58:23Z	backend_common.lookup_list_delete	proved	no	induction + Aux.lookup_delete
+2026-12-15T02:58:23Z	backend_common.bytes_to_mlstring_explode	proved	no	misc.CHR_w2n_n2w_ORD_simp
+2026-12-15T02:58:23Z	flatLang.encode_ctor_tag_eq	proved	no	omega
+2026-12-15T02:58:23Z	flatLang.is_exn_tag_encode	proved	no
+2026-12-15T02:58:23Z	flatLang.encode_ctor_tag_small	proved	no	simp
+2026-12-15T02:58:23Z	flatLang.SmartIf_PMATCH	proved	no	rfl
+2026-12-15T02:58:23Z	flat_ticks.remove_ticks_exps_MAP	proved	no	induction
+2026-12-15T02:58:23Z	flatSem.do_if_either_or	proved	no
+2026-12-15T02:58:23Z	flatSem.fix_clock_IMP	proved	no
+2026-12-15T02:58:23Z	flatSem.exp6_alt_size_thm	proved	no
+2026-12-15T02:58:23Z	flatSem.pmatch_rows_Match_exp_alt_size	proved	no
+2026-12-15T02:58:23Z	flatSem.case_eq_thms	proved	no	cases+simp
+2026-12-15T03:17:35Z	flatSem.do_app_const	proved	no	matcher-free case tactic Aux.M4PartD (CaseTac.lean)
+2026-12-15T03:17:35Z	flatSem.evaluate_clock	proved	no	lexicographic (clock,size) induction, Aux.M4PartD.clock_all
+2026-12-15T03:17:35Z	flatSem.fix_clock_evaluate	proved	no	from clock_all
+2026-12-15T03:17:35Z	flatSem.evaluate_def	proved	no	equation lemmas + fix_clock_evaluate, generalize
+2026-12-15T03:17:35Z	flatSem.evaluate_ind	proved	no	lexicographic induction + evaluate_clock

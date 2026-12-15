@@ -1,0 +1,71 @@
+{
+  "module": "CakeML.Compiler.Backend.Semantics.FlatSem",
+  "checked": 74,
+  "findings": [
+    {
+      "id": "F1",
+      "declaration": "flatSem.ctor_same_type",
+      "kind": "definition",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/FlatSem.lean:70",
+      "hol4": "hol4/export/flatSem.txt:3208",
+      "class": "V-P",
+      "explanation": "HOL4 allows the two constructor tags to have independent types and gives the two compared fields a third, shared type. For example, it can compare a Boolean-tagged pair with a natural-tagged pair whose second fields are both Boolean. Lean fixes both tags to Nat and both second fields to Option Nat.",
+      "repair": "def ctor_same_type {α β τ : Type} : Option (α × τ) → Option (β × τ) → Prop\n  | some (_, t), some (_, t') => t = t'\n  | none, none => True\n  | _, _ => False",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "flatSem$ctor_same_type (SOME (T,F)) (SOME (0n,F))"
+    },
+    {
+      "id": "F2",
+      "declaration": "flatSem.index_witness_length",
+      "kind": "definition",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/FlatSem.lean:246",
+      "hol4": "hol4/export/flatSem.txt:812",
+      "class": "V-P",
+      "explanation": "HOL4 allows any store element type because the Varray branch only takes the array length. At location zero in a store containing Varray [T], the result is SOME 256. Lean requires the array elements to be flatSem.v, which excludes this input.",
+      "repair": "def index_witness_length {α : Type} (refs : List (store_v α)) : v → Option Nat\n  | Vectorv vs => some (256 * LENGTH vs)\n  | Litv (StrLit str) => some (32 * strlen str)\n  | Loc _ n =>\n    match store_lookup n refs with\n    | some (.Varray vs) => some (256 * LENGTH vs)\n    | some (.W8array ws) => some (32 * LENGTH ws)\n    | _ => none\n  | _ => none",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "flatSem$index_witness_length [semanticPrimitives$Varray [T]] (flatSem$Loc F 0) = SOME 256"
+    },
+    {
+      "id": "F3",
+      "declaration": "flatSem.pmatch_stamps_ok",
+      "kind": "inductive",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/FlatSem.lean:676",
+      "hol4": "hol4/export/flatSem.txt:582",
+      "class": "V-P",
+      "explanation": "The HOL4 rules are polymorphic in the constructor identifier, type identifier, and arity. For example, the tuple rule accepts T and T as equal arities. Lean fixes all three types to Nat.",
+      "repair": "inductive pmatch_stamps_ok {C T N : Type} :\n    Option (C × Option (T × List (C × N))) → Option (C × Option T) → N → N → Prop where\n  | exn (cn cn' : C) (n_ps n_vs : N) :\n      pmatch_stamps_ok (some (cn, none)) (some (cn', none)) n_ps n_vs\n  | ctor (ty_id ty_id' : T) (cn cn' : C) (n_ps n_vs : N) (ctor_set : List (C × N)) :\n      ty_id = ty_id' → MEM (cn, n_ps) ctor_set → MEM (cn', n_vs) ctor_set →\n      pmatch_stamps_ok (some (cn, some (ty_id, ctor_set))) (some (cn', some ty_id')) n_ps n_vs\n  | tuple (n_ps n_vs : N) : n_ps = n_vs → pmatch_stamps_ok none none n_ps n_vs",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "flatSem$pmatch_stamps_ok NONE NONE T T"
+    },
+    {
+      "id": "F4",
+      "declaration": "flatSem.pmatch_rows",
+      "kind": "definition",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/FlatSem.lean:719",
+      "hol4": "hol4/export/flatSem.txt:615",
+      "class": "V-P",
+      "explanation": "HOL4 returns the selected row's payload without inspecting it, so its type is arbitrary. A single wildcard row carrying 7 can return Match ([], Pany, 7). Lean requires every row payload to be a flatLang.exp.",
+      "repair": "def pmatch_rows {γ φ α : Type} :\n    List (flatLang.pat × α) → state γ φ → v →\n      match_result (List (ast.varN × v) × flatLang.pat × α)\n  | [], _, _ => No_match\n  | (p, e) :: pes, s, x =>\n    match pmatch s p x [] with\n    | Match_type_error => Match_type_error\n    | No_match => pmatch_rows pes s x\n    | Match env =>\n      match pmatch_rows pes s x with\n      | Match_type_error => Match_type_error\n      | _ => Match (env, p, e)",
+      "confidence": 1,
+      "lean_check": null,
+      "hol4_check": "!s v. flatSem$pmatch_rows [(flatLang$Pany,7n)] s v = semanticPrimitives$Match ([],flatLang$Pany,7n)"
+    },
+    {
+      "id": "F5",
+      "declaration": "flatSem.evaluate_def",
+      "kind": "theorem",
+      "lean": "lean/CakeML/Compiler/Backend/Semantics/FlatSem.lean:1289",
+      "hol4": "hol4/cakeml/compiler/backend/semantics/flatSemScript.sml:1084",
+      "class": "V-P",
+      "explanation": "In the Lean theorem's pattern `Rval [Unitv]`, the bare identifier `Unitv` binds the singleton element. The theorem therefore says that evaluating an integer literal as a declaration succeeds. HOL4 tests equality with `[Unitv]` and returns a type error for that literal. The Lean definition of `evaluate_dec` at line 1026 already performs the HOL4 test.",
+      "repair": "| (s', Rval [Conv none []]) => (s', none)",
+      "confidence": 0.99,
+      "lean_check": "import CakeML.Compiler.Backend.Semantics.FlatSem\n\nopen flatSem\n\nexample {γ φ : Type} (s : state γ φ) :\n    evaluate_dec s (flatLang.Lit backend_common.None (ast.IntLit 7)) = (s, none) := by\n  rcases (flatSem.evaluate_def (γ := γ) (φ := φ)) with\n    ⟨_, _, hLit, _, _, _, _, _, _, _, _, _, _, _, _, hDec, _⟩\n  rw [hDec, hLit]",
+      "hol4_check": "!s. flatSem$evaluate_dec s (flatLang$Lit backend_common$None (ast$IntLit 7)) = (s,SOME (semanticPrimitives$Rabort semanticPrimitives$Rtype_error))"
+    }
+  ]
+}

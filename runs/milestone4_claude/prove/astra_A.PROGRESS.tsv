@@ -1,0 +1,90 @@
+2026-12-15T08:37:02Z	flatProps.simple_do_cmp_thm_ind	proved	no	Checked independently by mutual value and list comparison.
+2026-12-15T08:37:02Z	flatProps.simple_val_rel_v_to_words	proved	no	Checked independently by alignment of lists of word literals.
+2026-12-15T08:37:02Z	flatProps.check_type_LIST_REL_same	proved	no	Checked independently by classification of primitive-typed values.
+2026-12-15T10:17:12Z	flatProps.evaluate_add_to_clock	proved	no	Proof uses Aux.M4PartA.replay_eval. Integrated file check is pending because Evaluation.lean compilation is killed by the environment.
+2026-12-15T10:17:12Z	flatProps.IMP_semantics_eq	proved	no	Proof uses Aux.M4PartA.semantics_of_runs. Integrated file check is pending because Evaluation.lean compilation is killed by the environment.
+2026-12-15T10:17:12Z	flatProps.simple_do_app_thm	unproved	no	Remaining theorem. FlatProps.lean cannot currently be elaborated because its Evaluation.lean dependency is killed during compilation.
+2026-12-15T10:48:41Z	flatProps.ctor_same_type_OPTREL	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.pats_bindings_FLAT_MAP	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.pmatch_state	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.pmatch_extend	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.pmatch_bindings	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.pmatch_length	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.pmatch_any_match	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.pmatch_any_no_match	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.pmatch_any_match_error	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.pmatch_list_pairwise	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.pmatch_list_snoc_nil	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.pmatch_list_append	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.pmatch_list_snoc	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.map_match_eq_case	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.pmatch_append	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.pmatch_nil	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.pmatch_ignore_clock	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.pmatch_rows_ignore_clock	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.pmatch_rows_IMP_pmatch	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.build_rec_env_help_lem	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.build_rec_env_merge	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.evaluate_length	proved	yes	Full build passed. The transitive axiom check includes sorryAx from imported proofs.
+2026-12-15T10:48:41Z	flatProps.evaluate_cons	proved	yes	Full build passed. The transitive axiom check includes sorryAx from imported proofs.
+2026-12-15T10:48:41Z	flatProps.evaluate_sing	proved	yes	Full build passed. The transitive axiom check includes sorryAx from imported proofs.
+2026-12-15T10:48:41Z	flatProps.evaluate_append	proved	yes	Full build passed. The transitive axiom check includes sorryAx from imported proofs.
+2026-12-15T10:48:41Z	flatProps.do_app_state_unchanged	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.do_app_ptr_eq_oracle	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.evaluate_decs_append	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.do_app_add_to_clock	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.do_app_add_to_clock_NONE	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.evaluate_add_to_clock	proved	yes	Full build passed. The transitive axiom check includes sorryAx from imported proofs.
+2026-12-15T10:48:41Z	flatProps.evaluate_decs_add_to_clock	proved	yes	Full build passed. The transitive axiom check includes sorryAx from imported proofs.
+2026-12-15T10:48:41Z	flatProps.do_app_io_events_mono	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.evaluate_io_events_mono	proved	yes	Full build passed. The transitive axiom check includes sorryAx from imported proofs.
+2026-12-15T10:48:41Z	flatProps.evaluate_io_events_mono_IMP	proved	yes	Full build passed. The transitive axiom check includes sorryAx from imported proofs.
+2026-12-15T10:48:41Z	flatProps.with_clock_ffi	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.evaluate_add_to_clock_io_events_mono	proved	yes	Full build passed. The transitive axiom check includes sorryAx from imported proofs.
+2026-12-15T10:48:41Z	flatProps.evaluate_dec_io_events_mono	proved	yes	Full build passed. The transitive axiom check includes sorryAx from imported proofs.
+2026-12-15T10:48:41Z	flatProps.evaluate_dec_add_to_clock_io_events_mono	proved	yes	Full build passed. The transitive axiom check includes sorryAx from imported proofs.
+2026-12-15T10:48:41Z	flatProps.evaluate_decs_io_events_mono	proved	yes	Full build passed. The transitive axiom check includes sorryAx from imported proofs.
+2026-12-15T10:48:41Z	flatProps.evaluate_decs_add_to_clock_io_events_mono	proved	yes	Full build passed. The transitive axiom check includes sorryAx from imported proofs.
+2026-12-15T10:48:41Z	flatProps.evaluate_MAP_Var_local	proved	yes	Full build passed. The transitive axiom check includes sorryAx from imported proofs.
+2026-12-15T10:48:41Z	flatProps.evaluate_vars	proved	yes	Full build passed. The transitive axiom check includes sorryAx from imported proofs.
+2026-12-15T10:48:41Z	flatProps.pmatch_list_MAP_Pvar	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.evaluate_decs_add_to_clock_initial_state	proved	yes	Full build passed. The transitive axiom check includes sorryAx from imported proofs.
+2026-12-15T10:48:41Z	flatProps.evaluate_decs_add_to_clock_initial_state_io_events_mono	proved	yes	Full build passed. The transitive axiom check includes sorryAx from imported proofs.
+2026-12-15T10:48:41Z	flatProps.initial_state_with_clock	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.SND_SND_lemma	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.IMP_semantics_eq	proved	yes	Full build passed. The transitive axiom check includes sorryAx from imported proofs.
+2026-12-15T10:48:41Z	flatProps.semantics_Fail	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.IMP_semantics_eq_no_fail	proved	yes	Full build passed. The transitive axiom check includes sorryAx from imported proofs.
+2026-12-15T10:48:41Z	flatProps.esgc_free_def	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.elist_globals_eq_empty	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.elist_globals_append	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.elist_globals_FOLDR	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.elist_globals_REVERSE	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.initial_state_clock	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.build_rec_env_eq_MAP	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.evaluate_decs_add_to_clock_io_events_mono_alt	proved	yes	Full build passed. The transitive axiom check includes sorryAx from imported proofs.
+2026-12-15T10:48:41Z	flatProps.isClosure_simps	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.simple_val_rel_rew	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.simple_val_rel_simps	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.simple_val_rel_isClosure	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.LIST_REL_NULL	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.simple_do_cmp_thm_ind	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.simple_do_cmp_thm	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.simple_state_rel_store_assign	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.simple_state_rel_store_alloc	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.simple_state_rel_store_lookup	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.simple_v_to_char_list_v_rel	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.simple_v_to_list_v_rel	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.simple_v_rel_list_to_v	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.simple_vs_to_string_v_rel	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.simple_val_rel_v_to_words	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.simple_val_rel_v_to_mlstring	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.check_type_LIST_REL_same	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.simple_index_witness_length	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.simple_unsafe_index_bound	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.simple_do_app_thm	proved	no	Proved by transport over each successful primitive operation. Full build and axiom check passed.
+2026-12-15T10:48:41Z	flatProps.evaluate_Mat	proved	yes	Full build passed. The transitive axiom check includes sorryAx from imported proofs.
+2026-12-15T10:48:41Z	flatProps.evaluate_Handle	proved	yes	Full build passed. The transitive axiom check includes sorryAx from imported proofs.
+2026-12-15T10:48:41Z	flatProps.evaluate_match_NIL	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.evaluate_match_CONS	proved	no	Full build passed. The transitive axiom check is free of sorryAx.
+2026-12-15T10:48:41Z	flatProps.flat_evaluate_def	proved	yes	Full build passed. The transitive axiom check includes sorryAx from imported proofs.

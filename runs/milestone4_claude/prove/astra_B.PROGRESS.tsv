@@ -1,0 +1,53 @@
+2026-12-15T08:30:08Z	backendProps.option_le_refl	proved	no	Reflexivity by option cases
+2026-12-15T08:30:08Z	backendProps.option_le_SOME_0	proved	no	Zero is a lower bound by option cases
+2026-12-15T08:30:08Z	backendProps.option_le_trans	proved	no	Transitivity by option cases and natural number order
+2026-12-15T08:30:08Z	backendProps.option_le_max	proved	no	Upper bound for maximum by option cases
+2026-12-15T08:30:08Z	backendProps.option_le_max_right	proved	no	Lower bound for maximum by option cases
+2026-12-15T08:30:08Z	backendProps.option_add_comm	proved	no	Lifted addition is commutative
+2026-12-15T08:30:08Z	backendProps.option_add_assoc	proved	no	Lifted addition is associative
+2026-12-15T08:30:08Z	backendProps.option_le_eq_eqns	proved	no	Cancellation by option cases and arithmetic
+2026-12-15T08:30:08Z	backendProps.option_map2_max_add	proved	no	Addition distributes over maximum by option cases and arithmetic
+2026-12-15T08:30:08Z	backendProps.option_le_add	proved	no	Addition gives an upper bound
+2026-12-15T08:30:08Z	backendProps.OPTION_MAP2_MAX_COMM	proved	no	Lifted maximum is commutative
+2026-12-15T08:30:08Z	backendProps.OPTION_MAP2_MAX_ASSOC	proved	no	Lifted maximum is associative
+2026-12-15T08:40:34Z	backendProps.index_in_bounds_NONE_is_smallnum	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.bounded_smallnum_app_arch	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.index_in_bounds_mono	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.bounded_smallnum_app_mono	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.FST_state_co	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.SND_state_co	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.the_eqn	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.the_F_eq	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.SND_pure_co	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.FST_pure_co	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.pure_co_comb_pure_co	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.pure_co_I	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.pure_cc_I	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.oracle_monotonic_step	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.oracle_monotonic_init	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.oracle_monotonic_step2	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.oracle_monotonic_subset	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.oracle_monotonic_shift_subset	proved	no	Use x < i and i ≤ i + b in the count case
+2026-12-15T08:40:34Z	backendProps.oracle_monotonic_shift_seq	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.oracle_monotonic_DISJOINT_init	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.is_state_oracle_shift	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.is_state_oracle_shift_imp	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.is_state_oracle_k	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.state_co_add_state_co	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.pure_co_syntax_to_full_oracle	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.syntax_to_full_oracle_o_assoc	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.oracle_monotonic_SND_syntax_to_full	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.is_state_oracle_add_state_co	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.syntax_oracle_unpack	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.FST_add_state_co_0	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.state_orac_states_inv	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.oracle_monotonic_state_with_inv	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.oracle_monotonic_state_with_inv_init	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.oracle_monotonic_state	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.oracle_monotonic_state_init	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.restrict_nonzero_SUBSET	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.restrict_nonzero_SUBSET_left	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.restrict_nonzero_left_union	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.restrict_nonzero_right_union	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.restrict_nonzero_mono	proved	no	Verified by full build and #print axioms
+2026-12-15T08:40:34Z	backendProps.restrict_nonzero_BIGUNION	proved	no	Verified by full build and #print axioms

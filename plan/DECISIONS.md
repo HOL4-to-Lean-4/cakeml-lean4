@@ -595,3 +595,10 @@ The author gave the go on 10 December (03:57 UTC: "use SSS GPT KEY BACK and BACK
     skipping any declaration. *Measurement:* subagents report one total per unit (0.81M for the full run), not input,
     cached and output tokens, so this Opus audit is listed with its tokens and not priced. This total is the size of each
     unit's context; agy's figures count cached input once per turn, so the two are not comparable.
+65. **GPT-6.3 Astra takes the Astra role from M5 on (author, 15 Dec 2026: "yes we switch to 6.3 from M5 onwards").** Every
+    role P1 and P5 give Astra (translator, repairer, prover of the repaired and the raw translation, GPT auditor) uses
+    `gpt-6.3-astra` from M5, with reasoning effort high and context window 500k; M1-M4 stay as run.
+    *Why:* on M4, with the same briefs and settings, 6.3 made no error that any check found (6.2: 2), proved its raw
+    translation in full, took about half the time, cost $0.41 instead of $0.59 per theorem, and as auditor found both real
+    M4 errors with no false finding (`runs/milestone4_astra63/RESULTS.md`). Switching at a milestone boundary keeps every
+    milestone's results from one model.

@@ -1,0 +1,19 @@
+{
+ "module": "CakeML.Basis.SetProg",
+ "checked": 175,
+ "findings": [
+  {
+   "id": "F1",
+   "declaration": "SetProg.empty_1_v",
+   "kind": "definition",
+   "lean": "lean/CakeML/Basis/SetProg.lean:32",
+   "hol4": "hol4/cakeml/basis/SetProgScript.sml:98 (translate empty_def); hol4/export/SetProg.txt:1968",
+   "class": "V-C",
+   "explanation": "SetProg.empty_1_v (the value of balanced_map$empty = Tip translated in the local block) is a translator specification constant. Its characterising theorem would be empty_1_v_thm, but that name is overwritten later by `translate mlsetTheory.empty_def` (export line 1968 states empty_1_v_thm about mlset$empty and empty_1_v_0). No saved SetProg theorem pins empty_1_v; it appears only in env equations (SetProg_env_31). Lean defines it concretely as Conv (some (TypeStamp \"Tip\" 9 0)) [], so Lean proves an equation that the saved theorems leave open. (Contrast ratio_v/delta_v, pinned by the saved NUM ratio ratio_v / NUM delta delta_v.)",
+   "repair": "private structure empty_1VOracle where\n  val : v\n  deriving Nonempty\ndef empty_1_v : v := (Classical.choice (inferInstance : Nonempty empty_1VOracle)).val",
+   "confidence": 0.45,
+   "lean_check": "import CakeML.Basis.SetProg\nopen SetProg semanticPrimitives\nexample : SetProg.empty_1_v = Conv (some (TypeStamp (mlstring.mlit \"Tip\") 9 0)) [] := rfl",
+   "hol4_check": null
+  }
+ ]
+}

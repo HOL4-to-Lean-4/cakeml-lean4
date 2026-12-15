@@ -642,3 +642,46 @@ The author gave the go on 10 December (03:57 UTC: "use SSS GPT KEY BACK and BACK
     *Insight:* the two swaps are the same kind of error as M3's three (ordering and grouping of long formulas), now in
     generated code: the printed clause order of HOL4's saved definitions differs from constructor order, and positional copying
     pairs them wrongly. The scan cannot see it (types agree); only a clause-by-clause comparison does.
+
+69. **M5 raw translation keeps the two `Cf` polymorphism repairs.** The direct baseline (P1) proves Astra's raw translation:
+    stage 2 on the stage-1 definitions as Astra first wrote them. Undoing all 12 stage-1 repairs breaks the build: stage 2
+    states `Cf` theorems at the generalized types of `letrec_pull_params` and `fun_rec_aux` (`Cf.lean:1297`, type mismatch).
+    The raw translation therefore undoes only the repairs in `CfFFIType` (7 concrete constructors) and `MlTranslatorTest`
+    (2 swapped clauses, `idrec.f_fupd`), and keeps the repaired `Cf.lean`. It builds and the frozen-base check reports 0
+    violations; raw and repaired differ in exactly those 2 files.
+    *Why:* the baseline must be a buildable Lean library, and a raw stage 2 does not exist (stage 2 ran once, on repaired
+    definitions, DECISIONS 18). Keeping 2 of 12 repairs is the smallest change that builds; it makes the raw baseline
+    slightly better than Astra's true first draft, so the raw count of refuted statements is a lower bound.
+    *Insight:* a lost-polymorphism repair is not local. Later statements use the general type, so this error kind cannot be
+    undone after stage 2, while value errors (swaps, concrete V-C definitions) can.
+
+70. **M5 Neon results settled.** Blind sample (P11; 5 modules: `Cf`, `CfFFIType`, `EvaluateDec`, `MlPmatchDemo`,
+    `MlTranslatorTest`, merged translation; slot 1; 2.97M input, 0.38M output, 20.9M cache read): 4 modules 0 findings,
+    `MlTranslatorTest` 8.
+    - F1-F6 (`expAST_size`, `pexp_size`, `tt_size`, `a_type_size`, `a_b_type_size`, `a_c_type_size`): rejected. Neon
+      claims the Lean sizes lack the `+1` that HOL4's `pair_size` adds. HOL4 `basicSizeScript.sml:14` defines
+      `pair_size f g (x,y) = 1 + (f x + g y)`, and the base `Prelude/Core.lean:168` has the same `+1`.
+    - F7-F8 (`idrec_ABS`, `idrec_REP` chosen as an arbitrary bijection, while `idrecMAP_def`, `idrecSET_def`, `idrec_wit`
+      and `idrec_inh` constrain them): true observation, not counted. These are datatype-internal constants (DECISIONS 29);
+      no Lean statement mentions them (none of the `*_wit`, `*_inh`, `*MAP_def`, `*SET_def` theorems is stated), so they
+      are listed in RESULTS and not repaired. The same modelling holds for the other BNF-style types of `ml_translator_test`
+      and `cfHeapsBase` (`ffi_result`, `induction_tree`, `induction_aux`, `b_ty_raw` ...).
+    Review (DECISIONS 14): Neon checked the 11 accepted stage-1 audit findings (3 folders, slot 1; 0.13M input, 0.02M output,
+    0.34M cache read) and accepted all 11 with the same classes.
+    *Why:* each blind finding is settled by a fixed check (the HOL4 library line, the rule of DECISIONS 29), so no witness
+    check is needed.
+    *Insight:* the blind sample found no counted error; the 4 counted M5 error kinds all lie in modules Opus also flagged.
+    Neon's 6 false findings come from one wrong belief about a HOL4 library definition that the folder does not include
+    (HOL4 library sources are not in the audit folder), so a reviewer without the library guesses; Opus, with the same
+    folder, did not make that claim.
+
+71. **Prover preflight ignores WINDOW matches in the code of released files (from M5).** The M5 preflight blocked on
+    `lean/CakeML/Basis/Pure/Mlint.lean:636`, the M3 prover's own proof `rw [fromChars_eq_unsafe, fromChars_range_unsafe_eq,
+    fromChars_range_unsafe_thm ys hd]`, which re-flows to the same 8-token window as `mlintScript.sml:617-618`.
+    `preflight_prover.py --frozen-base` (default: this repository's `lean/`) now skips `WINDOW-IN-CODE` in a workspace file
+    that is byte-identical to the released file. Comments in those files, and every non-released file, are checked as before.
+    *Why:* that code was written by a prover that never saw HOL4 proofs (its own preflight passed) and is already released;
+    a short tactic call that names the same lemmas as the HOL4 proof is a coincidence, not leaked proof text. The released
+    code is visible to every later prover anyway, since it is the base it builds on.
+    *Insight:* as the released library grows, proofs written in Lean from the same lemma names start to match HOL4 proof
+    windows; the check must tell new input from earlier output.

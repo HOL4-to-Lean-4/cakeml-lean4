@@ -42,6 +42,8 @@ def main():
     ap.add_argument("--statements", nargs="+", default=None,
                     help="statements.jsonl file(s) (default: every manifest/*/statements.jsonl); hol4_statements/*.txt identical to "
                          "its regeneration are exempt from the WINDOW scan")
+    ap.add_argument("--frozen-base", default=os.path.join(REPO, "lean"),
+                    help="released Lean library (default: this repository's lean/); see FROZEN_CODE below ('' disables)")
     ap.add_argument("--no-inventory", action="store_true", help="skip the allowed-layout check (e.g. for a workspace already worked in)")
     a = ap.parse_args()
     ws = os.path.abspath(a.workspace)
@@ -99,7 +101,16 @@ def main():
             nfiles += 1
             if rel in exempt and open(full, encoding="utf-8").read() == exempt[rel]:
                 continue
+            frozen = False
+            if a.frozen_base and rel.startswith("lean" + os.sep):
+                ref = os.path.join(a.frozen_base, rel[len("lean" + os.sep):])
+                frozen = os.path.isfile(ref) and open(ref, "rb").read() == open(full, "rb").read()
             for ln, reason, sn in hol4proof.check_file(full, ix):
+                # FROZEN_CODE (15 Dec 2026, DECISIONS 71): a file byte-identical to the released library is earlier provers'
+                # output, written under their own preflight without HOL4 proofs; a WINDOW match in its CODE is a coincidence
+                # of short tactic calls (M5: Mlint.lean, M3 prover's `rw [...]` vs mlintScript.sml:617). Comments stay checked.
+                if frozen and reason == "WINDOW-IN-CODE":
+                    continue
                 bad.append((rel, ln, reason, sn))
     for rel, ln, reason, sn in bad:
         print(f"{reason}\t{rel}:{ln}\t{sn}")

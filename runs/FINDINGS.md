@@ -66,3 +66,25 @@ both reported Sol's 3 choice-term errors. Opus avoids this error as a translator
 not flag it in another model's work. A cheap translator therefore needs an auditor that knows its error class.
 
 Source: `runs/milestone2_gpt/RESULTS.md` (result 2).
+
+## F4. A translator does not find its own errors; a second family does (M4)
+
+In M4 each GPT-6.2 translator made one real error, and in each case it was found by two auditors from other model
+families, never by the model that wrote the translation. Astra's `Unitv` pattern error (`flatSem.evaluate_def`) was found by
+Opus and Neon, while Astra's audit of its own work reported 0. Sol's lost polymorphism in a local lemma was found by Astra and
+Neon, while Opus reported 0 (as in M2, F3). Neon's blind audit of all 8 modules found both. The raw-translation prover
+refuted `evaluate_def` and found nothing new. Of its other 205 proofs, 46 used the refuted equation, so in a raw arm one
+false definition can void many proofs that build on it.
+
+Source: `runs/milestone4/RESULTS.md` (results 1-3).
+
+## F5. A newer model of the same family removed the error class (M4, GPT-6.3 Astra)
+
+GPT-6.3 Astra repeated 6.2's role on M4 with the same briefs and settings. It translated the `Unitv` clause correctly. No
+check (scan, Astra 6.2, Astra 6.3, Neon blind, Opus, prover) found an error, and the raw translation proved 206 of 206, so
+no repair was needed. It took about half the time, and the routine cost was $0.41 per theorem against $0.59. As an auditor
+it found both real M4 errors and reported nothing false. Like every GPT translator so far, its stage-1 first run stopped
+early and used all 4 continuation rounds (F1's workflow point holds across versions). One milestone shows the direction,
+not a rate.
+
+Source: `runs/milestone4_astra63/RESULTS.md`.

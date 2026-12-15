@@ -6,9 +6,10 @@ merge), auditor, and prover of its raw translation. Same briefs, runners, contin
 context window 500k (author's choice). DECISIONS 60-63. Each run's record shows the model the gateway reported, always
 `gpt-6.3-astra`.
 
-**Pending:** Opus's audits of 6.3's stage-1 and merged translation (16 units). Claude via agy is out on all three sign-ins
-until about 17 December 04:22 UTC, and Claude Code is not signed in in the cloud container (DECISIONS 63). This file is
-updated when they are in.
+**Opus audit (DECISIONS 64).** Claude via agy was out until 17 December, so on the author's instruction (15 December) Opus
+5.5 audited the 8 merged-translation units as subagents of a Claude Code session on the author's subscription, read-only,
+with the unchanged unit prompt. It reported 0 findings on all 8 modules. The 8 stage-1 units were not audited by Opus: stage
+1 had no repair, so every stage-1 definition is unchanged in the merged units.
 
 ## Main results
 
@@ -16,7 +17,7 @@ updated when they are in.
    clause as `if xs = [Unitv] then …`, the reading HOL4 means; 6.2 had matched `Rval [Unitv]` and so accepted any single
    value (FlatSem-F1). Scans: 0 blocking at stage 1 and after the merge (TYVARS reported 36 and 41, as 6.2's 38 and 43).
    Astra 6.2 and Astra 6.3 audited stage 1 and the merged translation (8 units each) and reported 0; Neon's blind audit of
-   all 8 modules reported 0.
+   all 8 modules reported 0; Opus's audit of the 8 merged units reported 0.
    *Insight:* one milestone cannot show a lower error rate, but the one error class 6.2 showed here (how a Lean pattern reads
    a HOL4 term) did not recur, and three auditors of two families agree on 0.
 2. **6.3 proved its raw translation in full: 206 of 206.** Merged build passes; `check_proved.py`: 0 statements and 0
@@ -24,7 +25,7 @@ updated when they are in.
    Parts B, C and D needed one run each; part A (flatProps) one continuation round for its 4 hardest lemmas
    (`evaluate_add_to_clock`, `evaluate_add_to_clock_io_events_mono`, `IMP_semantics_eq`, `simple_do_app_thm`).
    *Insight:* the prover is the strongest check of a statement (M1-M3); it found no false statement, which agrees with the
-   audits. If Opus also reports 0, the raw translation is the released one and no repair or second proof is needed (P1).
+   audits. With every audit at 0, the raw translation is the released one and no repair or second proof is needed (P1).
 3. **As auditor, 6.3 found both real M4 errors and nothing else.** On the 32 units 6.2 Astra audited (stage 1 and merged,
    6.2 Astra arm and Sol arm), 6.3 reported FlatSem-F1 in 6.2's translation, which 6.2 had missed in its own work, and the
    lost polymorphism in Sol's `build_rec_env_help_lem`, and no other finding.
@@ -38,7 +39,7 @@ updated when they are in.
 |---|---|---|
 | Stage 1: runs, minutes, USD | 6, 63, 24.17 | 5, 32, 19.97 |
 | Stage 2 (4 parts): minutes, USD | 81, 17.12 | 20, 9.06 |
-| Real errors in own translation | 2 (FlatSem-F1, SCAN-1) | 0 found so far (Opus pending) |
+| Real errors in own translation | 2 (FlatSem-F1, SCAN-1) | 0 (all four auditors and the prover) |
 | Repair rounds | 1 | 0 |
 | Prove released translation: minutes, USD | 149, 67.71 (repaired; incl. restart reruns) | 106, 39.87 (raw) |
 | Prove raw translation | 205 proved, 1 refuted, 46 conditional | 206 proved |
@@ -60,10 +61,11 @@ prover comparison favours 6.3 by some minutes; translation and audit times are f
 | 6.3 as auditor of the 6.2 Astra and Sol translations | 29.61 |
 | **Total GPT** | **126.11** |
 
-Neon's blind audit used 9.5M input and 0.30M output tokens (subscription, not priced). Opus: pending.
+Neon's blind audit used 9.5M input and 0.30M output tokens (subscription, not priced). Opus used 0.69M tokens in total
+(Claude Code subscription; subagents report only a total, so it is not priced; `audit/opus_subagents/usage.tsv`).
 
 ## Records
 
-`audit/astra/` (aud62, aud63: stage-1 audits of 6.3 by 6.2 and 6.3; aud62m, aud63m: merged; audit63: 6.3 auditing the 6.2
+`audit/opus_subagents/` (Opus answers and usage), `audit/astra/` (aud62, aud63: stage-1 audits of 6.3 by 6.2 and 6.3; aud62m, aud63m: merged; audit63: 6.3 auditing the 6.2
 arms), `audit/agy/` (Neon blind answers, ledger), `scans/`, `prove/` (per-part answers, PROGRESS.tsv, merge and check
 logs), `translate/`, `costs.tsv`. Work folders: raw repo `cakeml-lean4/milestone4-work/cakeml_m4_a63/`.

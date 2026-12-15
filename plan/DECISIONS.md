@@ -581,3 +581,13 @@ The author gave the go on 10 December (03:57 UTC: "use SSS GPT KEY BACK and BACK
     queued in the agy thread for the reset; the author was asked whether to add an API key instead.
     *Why:* the same route as every other M4 Opus audit keeps the audits and their usage records comparable; all other 6.3
     results are in, so the wait delays only the Opus row. If Opus reports 0, the raw translation is the released one (P1).
+64. **Opus audit of the 6.3 translation through Claude Code subagents (author, 15 Dec 2026: "opus use claude code
+    subscription, choose a way that cost less token").** Opus 5.5 audited the 8 merged-translation units as subagents of a
+    Claude Code session (read-only tools, the unit's PROMPT.md unchanged, one unit per subagent). The 8 stage-1 units were not
+    audited by Opus. All 8 answers report 0 findings; the agy run scheduled for 17 December was cancelled.
+    *Why:* the merged units contain every stage-1 definition unchanged (no stage-1 repair), so auditing them covers stage 1
+    and halves the tokens; subagents run on the subscription. *Limit:* subagents report only total tokens (0.69M), so this
+    Opus cost is not priced, and the route differs from the agy audits. The subagents used 3-9 tool calls and 0.05-0.15M
+    tokens per module, against about 0.7M per module through agy on 10 December, so they read less of the HOL4 side;
+    their 0 is weaker evidence than an agy audit's 0, and the result rests mainly on the four other checks (scan, Astra 6.2,
+    Neon blind, the prover).

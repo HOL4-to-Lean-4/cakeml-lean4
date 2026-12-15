@@ -1,0 +1,143 @@
+{
+ "milestone": "milestone6",
+ "seed": 20261204,
+ "n": 11,
+ "of": 55,
+ "rule": "plan v3.5 P11: strata of near-equal size by theorem count, one module per stratum",
+ "strata": [
+  [
+   "basis/ArrayProgScript.sml:0",
+   "basis/CommandLineProgScript.sml:0",
+   "basis/HashtableProgScript.sml:0",
+   "basis/OptionProgScript.sml:0",
+   "basis/RuntimeProgScript.sml:0"
+  ],
+  [
+   "basis/Word8ArrayProgScript.sml:0",
+   "basis/pure/mloptionScript.sml:0",
+   "basis/pure/mlsetScript.sml:0",
+   "translator/monadic/examples/array_global_stateProgScript.sml:0",
+   "translator/monadic/examples/array_local_stateProgScript.sml:0"
+  ],
+  [
+   "translator/monadic/examples/assert_shapeProgScript.sml:0",
+   "translator/monadic/examples/exceptionProgScript.sml:0",
+   "translator/monadic/examples/exception_arity_testProgScript.sml:0",
+   "translator/monadic/examples/monadic_array_searchProgScript.sml:0",
+   "translator/monadic/examples/ref_stateProgScript.sml:0"
+  ],
+  [
+   "translator/monadic/examples/runProgScript.sml:0",
+   "translator/monadic/examples/test_precondProgScript.sml:0",
+   "basis/ListProofScript.sml:1",
+   "basis/PrettyPrinterProgScript.sml:1",
+   "basis/Word64ProgScript.sml:1"
+  ],
+  [
+   "translator/monadic/examples/monadic_doubleArgProgScript.sml:1",
+   "translator/monadic/examples/test_runScript.sml:1",
+   "basis/DoubleFFIScript.sml:2",
+   "basis/mlbasicsProgScript.sml:2",
+   "translator/monadic/examples/monadic_ptr_eqScript.sml:2"
+  ],
+  [
+   "translator/monadic/examples/test_assumProgScript.sml:2",
+   "basis/CharProgScript.sml:3",
+   "basis/SetProgScript.sml:3",
+   "basis/runtimeFFIScript.sml:3",
+   "basis/RuntimeProofScript.sml:4"
+  ],
+  [
+   "basis/pure/mlprettyprinterScript.sml:4",
+   "basis/Word8ProgScript.sml:5",
+   "basis/clFFIScript.sml:5",
+   "basis/StringProgScript.sml:6",
+   "translator/std_preludeScript.sml:6"
+  ],
+  [
+   "basis/IntProgScript.sml:9",
+   "basis/VectorProgScript.sml:9",
+   "basis/MapProgScript.sml:11",
+   "translator/monadic/ml_monad_oracleScript.sml:11",
+   "translator/monadic/examples/floyd_warshallProgScript.sml:13"
+  ],
+  [
+   "characteristic/cfMainScript.sml:14",
+   "basis/ListProgScript.sml:15",
+   "translator/monadic/cfMonadScript.sml:15",
+   "basis/CommandLineProofScript.sml:17",
+   "basis/pure/mlratScript.sml:21"
+  ],
+  [
+   "basis/Word8ArrayProofScript.sml:22",
+   "basis/DoubleProgScript.sml:25",
+   "basis/RatProgScript.sml:27",
+   "basis/pure/mlmapScript.sml:32",
+   "translator/monadic/examples/poly_array_sortProgScript.sml:34"
+  ],
+  [
+   "basis/ArrayProofScript.sml:42",
+   "basis/HashtableProofScript.sml:42",
+   "characteristic/cfLetAutoScript.sml:72",
+   "characteristic/cfDivScript.sml:91",
+   "translator/monadic/ml_monad_translatorScript.sml:184"
+  ]
+ ],
+ "modules": [
+  {
+   "script": "basis/OptionProgScript.sml",
+   "module": "CakeML.Basis.OptionProg",
+   "theorems": 0
+  },
+  {
+   "script": "basis/Word8ArrayProgScript.sml",
+   "module": "CakeML.Basis.Word8ArrayProg",
+   "theorems": 0
+  },
+  {
+   "script": "translator/monadic/examples/exception_arity_testProgScript.sml",
+   "module": "CakeML.Translator.Monadic.Examples.ExceptionArityTestProg",
+   "theorems": 0
+  },
+  {
+   "script": "translator/monadic/examples/runProgScript.sml",
+   "module": "CakeML.Translator.Monadic.Examples.RunProg",
+   "theorems": 0
+  },
+  {
+   "script": "translator/monadic/examples/test_runScript.sml",
+   "module": "CakeML.Translator.Monadic.Examples.TestRun",
+   "theorems": 1
+  },
+  {
+   "script": "basis/CharProgScript.sml",
+   "module": "CakeML.Basis.CharProg",
+   "theorems": 3
+  },
+  {
+   "script": "basis/pure/mlprettyprinterScript.sml",
+   "module": "CakeML.Basis.Pure.Mlprettyprinter",
+   "theorems": 4
+  },
+  {
+   "script": "translator/monadic/examples/floyd_warshallProgScript.sml",
+   "module": "CakeML.Translator.Monadic.Examples.FloydWarshallProg",
+   "theorems": 13
+  },
+  {
+   "script": "basis/pure/mlratScript.sml",
+   "module": "CakeML.Basis.Pure.Mlrat",
+   "theorems": 21
+  },
+  {
+   "script": "basis/DoubleProgScript.sml",
+   "module": "CakeML.Basis.DoubleProg",
+   "theorems": 25
+  },
+  {
+   "script": "characteristic/cfLetAutoScript.sml",
+   "module": "CakeML.Characteristic.CfLetAuto",
+   "theorems": 72
+  }
+ ]
+}

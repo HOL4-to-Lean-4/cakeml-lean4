@@ -728,3 +728,19 @@ The author gave the go on 10 December (03:57 UTC: "use SSS GPT KEY BACK and BACK
     *Why:* the release rule is the one of M1-M4 (every theorem proved, statements unchanged, base frozen, scan clean).
     *Insight:* M5 is the first milestone where the raw prover refuted nothing although stage 1 had real errors (FINDINGS
     F7): the errors kept every statement true. Audits stay necessary even when the raw translation proves in full.
+
+## 15 December 2026: milestone 6 (plan v3.5 P5, GPT-6.3 Astra-led; thread "Migrate CakeML milestone 6")
+77. **M6 scope, base and Neon sample.** `manifest/milestone6/` lists the 55 scripts of P10's M6 (basis containers and
+    programs, `cfDiv`, `cfLetAuto`, `cfMain`, the monadic translator `ml_monad_translator` and its examples; 758 theorems,
+    25,585 lines). Checked at start: every core ancestor of the 55 scripts (`plan/v3.5/milestones/scripts.tsv`) is an M1,
+    M3, M5 or M6 script, so the base is the released `lean/` (M1-M3 and M5) and M6 needs neither M4 nor any later milestone.
+    Neon's blind module sample (P11: 20% of 55 rounded up = 11, stratified by theorem count, seed 20261204) is drawn and
+    committed before any audit: `OptionProg` (0), `Word8ArrayProg` (0), `ExceptionArityTestProg` (0), `RunProg` (0),
+    `TestRun` (1), `CharProg` (3), `Mlprettyprinter` (4), `FloydWarshallProg` (13), `Mlrat` (21), `DoubleProg` (25),
+    `CfLetAuto` (72). The container had restarted after M5, so the HOL4 build restarts from scratch; M6 builds its own
+    closure first and the M7-M26 build resumes afterwards at low priority.
+    *Why:* P12's DAG puts M6 after M5; the released `lean/` is the base of every milestone; fixing the sample before the
+    audits keeps Neon's sample independent of what the other auditors report.
+    *Insight:* 4 of the 11 sampled modules have no theorem. M6 is the first milestone where many scripts are translator
+    output (`*Prog` scripts: generated CakeML code and refinement invariants with few or no theorems), so the definitions,
+    not the statements, carry most of the fidelity risk; the 0-theorem strata make Neon look at exactly those.

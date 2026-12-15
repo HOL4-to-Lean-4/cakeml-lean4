@@ -611,3 +611,34 @@ The author gave the go on 10 December (03:57 UTC: "use SSS GPT KEY BACK and BACK
     `mk_translate_ws.py` takes `ASTRA_MODEL` so the workspace metadata names the model that runs (gpt-6.3-astra).
     *Why:* P12's DAG puts M5 on level 2 after M3 only; using the released `lean/` as base is the rule of every earlier
     milestone, and fixing the sample before the audits keeps Neon's sample independent of what the other auditors report.
+67. **Audit units cover the companion files a translator adds (from M5).** In M5 stage 1, GPT-6.3 Astra put declarations of
+    some theories into extra files beside the module (`MlTranslatorTestCode/Raw/Carriers/Extras`, `MlPmatchDemoCode/Extras`,
+    `MlModuleDemoCode`, `MlTranslatorDemoCode`, `CfFFITypeExtras`) and added six library files under `CakeML/Prelude/`.
+    `mk_audit_units.py` makes one unit per `MODULES.tsv` entry, so these files had no auditor. `audit/extend_units.py` now
+    attaches each new file to the unit of the module with the longest file stem that prefixes it (scope sentence names the
+    companions) and adds one unit `PreludeNew` for the new library files, checked against the HOL4 library sources. Stage 1
+    therefore had 22 units. A first `PreludeNew` run got the wrong scope (a prompt bug; it re-audited `CfFFIType` and repeated
+    that unit's findings); it is kept as `PreludeNew.wrongscope.last`, not counted, and the unit was rerun.
+    *Why:* the brief allows extra files, and a declaration nobody audits can carry an error into every later stage; the
+    companions hold 255 declarations of `ml_translator_test` alone, where one of the stage-1 errors was found.
+68. **Stage-1 findings of M5 settled; Astra repairs 12.** Opus 5.5 (Claude Code subagents, full-depth instruction of
+    DECISIONS 64) audited the 22 units: 1,413 declarations compared, 11 findings in 3 modules; the scan had 3 blocking
+    TYVARS-LOST reports. Accepted, with the fixed check that settles each:
+    - `cf.letrec_pull_params`, `cf.fun_rec_aux`: lost polymorphism; Opus and the scan (TYVARS-LOST) agree.
+    - `ML_TRANSLATOR_TEST_BAR2_v`, `AST_WORD_SIZE_v`: the two constructors get each other's value (`Ta` gets `Ti_1`'s stamp,
+      `W8` gets `W64`'s). Settled by reading the saved definitions (`hol4/export/ml_translator_test.txt` 4824, 7264). In both,
+      HOL4 prints the clauses in an order other than constructor order, and the Lean clauses follow constructor order with
+      the printed right-hand sides in printed order.
+    - `cfFFIType.Num` ... `Inner` (7, V-C): the HOL4 script deletes the defining theorems (`delete_binding`, cfFFIType
+      script 324-327), so the saved theorems only fix injectivity, distinctness and the `dest*` inverses; the Lean
+      definitions are concrete, so Lean proves open equations by `rfl`. This is the saved-theorems rule (author, 26 Nov) and
+      Astra's choice-tier rule (24 Nov: V-C counts when Lean proves a specific open equation). Opus reported it twice
+      (the correct unit and the wrong-scope `PreludeNew` run), with confidence 0.45-0.5.
+    - `SCAN-1` (`idrec.f_fupd`, TYVARS-LOST): blocking scan report, not reported by Opus.
+    GPT-6.3 Astra repairs all 12 in one round (`repair_s1_astra/`), then scan, build and frozen-base check; Opus re-audits the
+    changed declarations only (`--changed-since`).
+    *Why:* each finding is settled by a fixed check (scan, saved statement text, script line), so no witness check is needed
+    (DECISIONS 10, 12). Stage-1 findings are repaired before stage 2 (DECISIONS 18), so stage 2 builds on correct definitions.
+    *Insight:* the two swaps are the same kind of error as M3's three (ordering and grouping of long formulas), now in
+    generated code: the printed clause order of HOL4's saved definitions differs from constructor order, and positional copying
+    pairs them wrongly. The scan cannot see it (types agree); only a clause-by-clause comparison does.

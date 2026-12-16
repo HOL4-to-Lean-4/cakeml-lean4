@@ -9,6 +9,7 @@ private raw repository `HOL4-to-Lean-4/candle-hol4-lean4-raw`.
 | `build_targets.tsv` | every script of `manifest/milestone1..26/theories.tsv` (642 scripts, 182 directory rows) |
 | `build_all.sh` | builds Poly/ML, HOL4 and all targets at `/root/upstream`, exports M6-M26 statements, packs |
 | `snapshot.sh` | incremental snapshot of a running build (148 MB after 29 rows), so a reclaimed VM resumes instead of starting over |
+| `ckpt.py` | `push`: snapshot and upload to GitHub; `pull`: restore the snapshots on a new VM |
 | `pack.sh` | zstd parts under 1.9 GB (GitHub's limit is 2 GB per file) + `SHA256SUMS` + `PREBUILT.json` |
 | `upload.sh` | creates the release and uploads the parts (`GH_TOKEN` needed) |
 | `restore_prebuilt.sh` | downloads, checks sums, unpacks to `/root/upstream`, checks poly and the HOL heap |
@@ -33,5 +34,6 @@ the rows one at a time kept only about 1.4 of 8 cores busy on Colab, because mos
 each other. It must be one process, since two Holmake processes would race on shared dependencies. `PAR_J` sets the jobs
 (default one per 8 GB of RAM, at most nproc); `SKIP_PAR=1` skips this pass.
 
-Resume: run `snapshot.sh N` regularly with N = 0, 1, 2, ... and copy `/root/ckpt/inc-N.tar.zst` off the VM. On a new VM,
-unpack them in order with `tar -C / -xpf` and start `build_all.sh`; file times are kept, so Holmake skips what is built.
+Resume: `GH_TOKEN=... python3 ckpt.py push` every 20 minutes makes an incremental snapshot (`snapshot.sh`) and uploads it
+to the prerelease `prebuilt-checkpoint-hol5da890e-cakeml080a3bd` of the private raw repository. On a new VM run
+`python3 ckpt.py pull`, then `build_all.sh`; file times are kept, so Holmake skips what is built.

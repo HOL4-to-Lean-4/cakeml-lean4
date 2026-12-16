@@ -1,0 +1,5 @@
+- **188/188 theorems translated** across 11 Lean files, each with its HOL4 statement and `by sorry`.
+- Verified all name mappings and recorded all 188 entries in `PROGRESS.tsv`. Existing `NAMES.tsv` reservations were sufficient.
+- No missing theorems, added definitions, identified stage 1 errors, or known semantic discrepancies.
+- **Final `lake build` succeeded** with all 250 jobs completed.
+- Followed the clean-room restrictions and rule 7. No HOL4 proof text was copied. I also used `tail` for workspace-only file inspection, although it was outside the listed shell commands.

@@ -1,0 +1,68 @@
+**143 of 188 theorems proved.** The full project builds successfully with `cd lean && lake build` (250 jobs).
+
+- 127 proofs have no `sorry` dependencies.
+- 16 proofs use unfinished project theorems, recorded in `lean/PROGRESS.tsv`.
+- 45 theorems remain unproved.
+- No frozen statements or definitions were changed.
+- No theorems were refuted, and I have no specific suspected false statements.
+
+### Unproved theorems
+
+#### CfDiv
+
+| Theorem | Reason |
+|---|---|
+| `mk_single_app_F_unchanged_gen` | Mutual structural induction incomplete. |
+| `mk_single_app_NONE_evaluate` | Evaluation preservation incomplete. |
+| `mk_single_app_evaluate` | Recursive-call simulation incomplete. |
+| `evaluate_tailrec_ind_lemma` | Clock induction incomplete. |
+| `evaluate_tailrec_lemma` | Tail-recursive evaluation correspondence incomplete. |
+| `mk_single_app_unroll_lemma` | Single-step unrolling proof incomplete. |
+| `evaluate_tailrec_diverge_lemma` | Timeout trace construction incomplete. |
+| `evaluate_tailrec_div_ind_lemma` | First divergence induction incomplete. |
+| `evaluate_tailrec_div_ind_lemma2` | Second divergence induction incomplete. |
+| `mk_tailrec_closure_sound_basic` | Closure simulation incomplete. |
+| `tailrec_POSTd` | Heap invariant and trace-limit argument incomplete. |
+| `app_opapp_intro` | Nested application framing proof incomplete. |
+| `IMP_app_POSTd_old` | Tail-recursion specification transfer incomplete. |
+| `make_single_app_F_unchanged_gen` | Mutual structural induction incomplete. |
+| `make_single_app_NONE_evaluate` | Evaluation preservation incomplete. |
+| `make_single_app_SOME_evaluate` | Recursive-name simulation incomplete. |
+| `make_single_app_unroll_lemma` | Source-body correspondence incomplete. |
+| `evaluate_repeat_diverge_lemma` | Repeat divergence argument incomplete. |
+| `evaluate_repeat_div_ind_lemma` | First repeat clock induction incomplete. |
+| `evaluate_repeat_div_ind_lemma2` | Second repeat clock induction incomplete. |
+| `make_repeat_closure_sound_basic` | Repeat closure simulation incomplete. |
+| `repeat_POSTd0` | Full-FFI trace-limit proof incomplete. |
+| `IMP_app_POSTd` | Repeat specification transfer incomplete. |
+| `repeat_POSTd_one_FFI_part` | Single-part trace-limit proof incomplete. |
+| `IMP_app_POSTd_one_FFI_part` | Single-part specification transfer incomplete. |
+| `repeat_POSTd` | General divergence proof incomplete. |
+| `repeat_POSTe` | Exception postcondition proof incomplete. |
+| `LFLATTEN_fromList` | Finite-row flattening proof incomplete. |
+| `LFLATTEN_LAPPEND_fromList` | Finite-prefix commutation proof incomplete. |
+| `LFINITE_LFLATTEN_LGENERATE` | Eventual empty-tail argument incomplete. |
+| `LFLATTEN_fromList_REPLICATE_LNIL` | Empty-row search termination incomplete. |
+| `repeat_POSTd_one_FFI_part_FLATTEN` | Event chunks and divergence trace correspondence incomplete. |
+| `LFLATTEN_LGENLIST_REPEAT` | Periodic-stream index argument incomplete. |
+| `IMP_app_POSTd_one_FFI_part_FLATTEN` | Flattened-trace specification transfer incomplete. |
+
+#### Other modules
+
+| Theorem | Reason |
+|---|---|
+| `IntProg.gcd_v_thm` | Recursive evaluation of the generated closure incomplete. |
+| `IntProg.num_cmp_v_thm` | Generated comparison closure evaluation incomplete. |
+| `mlrat.inv_div` | Reciprocal identity for arbitrary Dedekind cuts incomplete. |
+| `RatProg.real_to_str_v_thm` | Generated formatter's `Arrow` proof incomplete. |
+| `MapProg.mlmap_op_v_thms` | Generated map operation evaluations incomplete. |
+| `cfMonad.ArrowP_PURE_to_app` | Pure application framing proof incomplete. |
+| `cfMonad.ArrowP_MONAD_to_app` | Success and exception framing proof incomplete. |
+| `cfMonad.ArrowP_MONAD_EqSt_to_app` | State-constrained application proof incomplete. |
+| `cfMonad.EvalM_from_app_gen` | Application-to-`EvalM` simulation incomplete. |
+| `RuntimeProof.Runtime_exit_spec` | Exit closure FFI and heap proof incomplete. |
+| `RuntimeProof.Runtime_abort_spec` | Abort closure FFI and heap proof incomplete. |
+
+All 188 outcomes are recorded in `lean/PROGRESS.tsv`.
+
+RUN COMPLETE

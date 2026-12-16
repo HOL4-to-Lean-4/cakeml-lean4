@@ -55,6 +55,21 @@ reset time; `drive_translate.sh` reads the reset time itself. A model is not nee
   after idle periods and kill drivers (relaunch `drive_translate.sh ... FIRST_N` with the next resume number).
 - Weekly Claude limits stop runs for hours; the drivers sleep until the reset, but a container restart kills them.
 
+## State at the end of milestone 6 (16 Dec), GPT-6.3 Astra-led
+Milestone 6 is done (`runs/milestone6/RESULTS.md`, DECISIONS 77-80, FINDINGS F8); `lean/` now holds M1-M3, M5 and M6.
+Practice from M6, to reuse:
+- Drivers: raw repository `cakeml-lean4/milestone6-work/drivers/` (`setup_m6.sh`, `m6_build_export.sh`, `m6_stage1.sh`,
+  `m6_s1_prep.sh`, `m6_repair_s1.sh`, `m6_stage2.sh`, `m6_audit_prep.sh`, `m6_prove.sh raw|rep`, `m6_kernel_fix.sh`,
+  `m6_check_raw.sh`/`m6_check_rep.sh`, `restart_all.sh`, `backup_m6.sh`). Costs: `workflow/sol/costs_m6.py`.
+- Check `hol4_examples` in each drafted `milestone.json` against the theories the export uses before stage 1 (M6 lacked
+  `balanced_map`, DECISIONS 78).
+- Opus subagents: give each the full output path of its result file (two wrote the same name in M6, DECISIONS 79).
+- The container has 4 cores and limited memory: at most 4 provers at once, and full library builds or scans only when
+  fewer provers run (one build beside 4 provers was killed).
+- The prover brief now forbids `decide +kernel` too (DECISIONS 80).
+- A prebuilt HOL4 + CakeML theory release (so new containers download instead of rebuilding) is being made by the thread
+  "Prebuild CakeML HOL4 theories on Colab"; use it when it exists.
+
 ## State at the end of milestone 5 (15 Dec), GPT-6.3 Astra-led
 Milestone 5 is done (`runs/milestone5/RESULTS.md`, DECISIONS 66-71, 76); `lean/` now holds M1-M3 and M5 (M4 stays a sibling
 arm, `runs/milestone4*`). Astra = GPT-6.3 in every role (DECISIONS 65); Opus audits as Claude Code subagents while agy's

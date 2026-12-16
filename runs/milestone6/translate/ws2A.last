@@ -1,0 +1,6 @@
+- **189/189 theorems translated** with `sorry` proofs. None omitted.
+- Verified all 189 existing `NAMES.tsv` entries and recorded completion in `PROGRESS.tsv`.
+- No definitions added or existing stage 1 declarations changed. No stage 1 errors identified.
+- No known semantic discrepancies. For 68 statements absent from the exports, types were checked against the HOL4 source and mapped Lean definitions.
+- **Final `lake build` passed** all 250 jobs.
+- Followed the clean-room rules and rule 7. No HOL4 proof text was included.

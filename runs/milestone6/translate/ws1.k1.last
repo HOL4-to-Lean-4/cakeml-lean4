@@ -1,0 +1,25 @@
+Resumed milestone 6 from the existing Lean translation. **The final `lake build` passed all 250 jobs**, and all 10 focused Lean checks passed.
+
+### Modules updated
+
+| Module | Mapped declarations | Changes |
+|---|---:|---|
+| `Prelude.BalancedMap` | 58 | Added 12 library mappings and corrected comparator direction and polymorphism |
+| `Basis.Pure.Mlmap` | 38 | Corrected `diff` and representation choices |
+| `PolyArraySortProg` | 103 | Constrained representation choices to preserve mapping and element sets |
+
+The milestone now covers all 55 theory modules, with **3,860 theory declarations, 87 library mappings and 805 reserved theorem names**. Per-module counts are recorded in `lean/CONVENTIONS.md`.
+
+### Remaining problem
+
+`balanced_map` remains partially unverified because its original HOL4 theory script is absent. The reconstruction assumes `ratio = 2`, `delta = 3` and the documented balancing invariant. The key-set orientation outside total orders and complete behavior on malformed trees remain uncertain.
+
+No template names are missing. No `sorry` occurs in the milestone definitions.
+
+### Modelling and compliance
+
+The translation retains the documented conventions for predicate sets, finite maps, byte strings, words, division and remainder, Hilbert choice, `ARB`, and well-founded recursion. Updated `NAMES.tsv`, `CONVENTIONS.md` and `PROGRESS.tsv`.
+
+Rule 8 was followed. No HOL4 proof text was added, and no agents or external sources were used.
+
+One clean-room violation occurred during initial inspection. I attempted `git status` before reading the brief. It failed because the workspace was not a Git repository. No Git data was obtained.

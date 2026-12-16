@@ -1,0 +1,18 @@
+**All 189 assigned theorems proved.**
+
+| File | Proved |
+|---|---:|
+| `MlbasicsProg.lean` | 2 |
+| `MlMonadTranslator.lean` | 184 |
+| `TestAssumProg.lean` | 2 |
+| `TestRun.lean` | 1 |
+| **Total** | **189** |
+
+- Unproved: none.
+- Refuted: none.
+- Suspected incorrect statements: none.
+- Dependencies on `sorry`: none, verified through Lean’s axiom audit.
+
+The full project build passed all 253 jobs. Frozen statements and definitions remain unchanged. All results are recorded in `lean/PROGRESS.tsv`.
+
+RUN COMPLETE

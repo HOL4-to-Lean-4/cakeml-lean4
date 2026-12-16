@@ -1,0 +1,73 @@
+**145 of 188 assigned theorems proved.** The full project builds successfully with all 251 Lake jobs completed.
+
+- 122 proofs have no `sorry` dependencies.
+- 23 proofs depend on unfinished project theorems, recorded in `lean/PROGRESS.tsv`.
+- 43 theorems remain unproved.
+- No theorems were refuted or identified as likely false.
+
+All 188 assigned theorems have progress entries. The original theorem statements remain unchanged.
+
+## Unproved theorems
+
+### ListProg
+
+- `tabulate_aux_inv_spec` — Recursive accumulator and callback heap invariant.
+- `tabulate_inv_spec` — Wrapper evaluation requires the accumulator specification.
+
+### Word8ArrayProof
+
+- `w8array_find_aux_spec` — Recursive predicate evaluation over array suffixes.
+- `w8array_find_spec` — Search-loop initialization and result correspondence.
+
+### ArrayProof
+
+- `array_fromList_spec` — Recursive array population and list decoding.
+- `array_tabulate_spec` — Allocation and callback loop invariant.
+- `array_copy_spec` — Full-slice wrapper evaluation.
+- `array_copyVec_spec` — Vector length and slice wrapper evaluation.
+- `array_app_aux_spec` — Callback induction with heap framing.
+- `array_app_spec` — Traversal initialization and wrapper evaluation.
+- `array_appi_aux_spec` — Indexed callback induction with heap framing.
+- `array_appi_spec` — Indexed traversal initialization.
+- `array_modify_aux_spec` — Modified-prefix invariant under callbacks.
+- `array_modify_spec` — Modification-loop initialization.
+- `array_modifyi_aux_spec` — Indexed update invariant under callbacks.
+- `array_modifyi_spec` — Indexed modification initialization.
+- `array_foldr_aux_spec` — Right-fold accumulator and heap invariant.
+- `array_foldr_spec` — Fold initialization at the array length.
+- `array_lookup_spec` — Default-value branch and subscript evaluation.
+- `array_updateResize_spec` — Resize allocation and copying after bounds failure.
+- `array_exists_aux_spec` — Short-circuit existential loop invariant.
+- `array_exists_spec` — Existential loop initialization.
+- `array_all_aux_spec` — Short-circuit universal loop invariant.
+- `array_all_spec` — Universal loop initialization.
+
+### Mlmap
+
+- `lookup_insert` — Lookup preservation through insertion rotations.
+- `lookup_delete` — Lookup preservation through deletion and joins.
+- `insert_thm` — Balance and finite-map preservation after insertion.
+- `delete_thm` — Balance and finite-map preservation after deletion.
+- `union_thm` — Hedge-union invariant and left-biased lookup.
+- `unionWithKey_thm` — Hedge-union invariant with a combining function.
+- `filterWithKey_thm` — Rebalancing and finite-map domain restriction.
+
+### HashtableProof
+
+- `hashtable_initBuckets_spec` — Initialization loop and bucket representation.
+- `hashtable_empty_spec` — Allocation and initial table invariant.
+- `hashtable_staticInsert_spec` — Heap update of an individual bucket.
+- `list_app_pairs_spec` — Pair callback traversal invariant.
+- `hashtable_insertList_spec` — Repeated insertion and table invariant.
+- `hashtable_toAscList_spec` — Bucket enumeration and heap preservation.
+- `hashtable_doubleCapacity_spec` — Rehashing into a larger bucket array.
+- `hashtable_insert_spec` — Capacity branch and insertion composition.
+- `hashtable_lookup_spec` — Bucket evaluation and value representation.
+- `hashtable_delete_spec` — Bucket mutation and table invariant.
+- `hashtable_clear_spec` — Reinitialization of every bucket.
+
+### MonadicDoubleArgProg
+
+- `double_ref_thm` — Reference updates and monadic heap correspondence.
+
+RUN COMPLETE

@@ -1,0 +1,76 @@
+**144 of 188 theorems proved.** The complete project builds successfully with `cd lean && lake build`.
+
+- 121 proofs are independent of unfinished proofs.
+- 23 proofs depend on existing `sorry` theorems, verified through Lean’s axiom reporting.
+- 44 remain unproved.
+- All 188 results are recorded in `lean/PROGRESS.tsv`.
+
+### Unproved theorems
+
+**ListProg**
+
+- `tabulate_aux_inv_spec` — Recursive callback and accumulator invariant.
+- `tabulate_inv_spec` — Wrapper evaluation and accumulator reversal.
+
+**Word8ArrayProof**
+
+- `w8array_find_aux_spec` — Recursive search over the unmatched prefix.
+- `w8array_find_spec` — Wrapper evaluation and initial search index.
+
+**ArrayProof**
+
+- `array_fromList_spec` — Recursive filling from the encoded list.
+- `array_tabulate_spec` — Allocation and callback loop.
+- `array_copy_spec` — Wrapper evaluation and destination decomposition.
+- `array_copyVec_spec` — Vector wrapper and destination decomposition.
+- `array_app_aux_spec` — Iteration invariant for callback effects.
+- `array_app_spec` — Entry into the callback loop.
+- `array_appi_aux_spec` — Indexed callback effects across iterations.
+- `array_appi_spec` — Initialization of indexed traversal.
+- `array_modify_aux_spec` — Modified prefix and untouched suffix invariant.
+- `array_modify_spec` — Entry into the modification loop.
+- `array_modifyi_aux_spec` — Indexed updates and callback heap preservation.
+- `array_modifyi_spec` — Initialization of indexed modification.
+- `array_foldr_aux_spec` — Backward traversal and accumulator relation.
+- `array_foldr_spec` — Initial fold index and accumulator.
+- `array_lookup_spec` — Bounds check and default branch evaluation.
+- `array_update_any_spec` — Exception postcondition for out-of-bounds writes.
+- `array_updateResize_spec` — Resize allocation and preservation of existing elements.
+- `array_exists_aux_spec` — Early return during existential traversal.
+- `array_exists_spec` — Initialization of existential traversal.
+- `array_all_aux_spec` — Early failure during universal traversal.
+- `array_all_spec` — Initialization of universal traversal.
+
+**Mlmap**
+
+- `lookup_insert` — Lookup preservation through insertion rotations.
+- `lookup_delete` — Lookup preservation through deletion and tree joining.
+- `insert_thm` — Balance preservation and finite-map update laws.
+- `delete_thm` — Balance preservation and domain removal.
+- `union_thm` — Hedge union invariants and left bias.
+- `unionWithKey_thm` — Key-dependent merging during hedge union.
+- `filterWithKey_thm` — Balance after filtering and joining subtrees.
+
+**HashtableProof**
+
+- `hashtable_initBuckets_spec` — Bucket initialization loop.
+- `hashtable_empty_spec` — Allocation and establishment of the table invariant.
+- `hashtable_staticInsert_spec` — Concrete bucket update and table ownership.
+- `list_app_pairs_spec` — Callback effects across the pair list.
+- `hashtable_insertList_spec` — Sequential insertion and finite-map updates.
+- `hashtable_toAscList_spec` — Traversal and concatenation of bucket entries.
+- `hashtable_doubleCapacity_spec` — Rehashing into a larger array.
+- `hashtable_insert_spec` — Resize branch and final bucket update.
+- `hashtable_lookup_spec` — Concrete hash evaluation and bucket access.
+- `hashtable_delete_spec` — Concrete deletion and table ownership.
+- `hashtable_clear_spec` — Reset of buckets and entry count.
+
+**MonadicDoubleArgProg**
+
+- `double_ref_thm` — Reference-state and exception postconditions.
+
+### Refutations
+
+None. I found no statement that I specifically suspect is false.
+
+RUN COMPLETE

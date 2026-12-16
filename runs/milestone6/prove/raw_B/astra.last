@@ -1,0 +1,44 @@
+**161 of 188 assigned theorems proved.** The full Lake build passed all 251 targets.
+
+- 144 proofs have no `sorry` dependencies.
+- 17 proofs depend on existing `sorry` theorems, recorded in `lean/PROGRESS.tsv`.
+- 27 theorems remain unproved.
+- All 188 assigned theorems have progress entries.
+
+## Unproved theorems
+
+| Theorem | Remaining obstacle |
+|---|---|
+| `cfDiv.mk_single_app_NONE_evaluate` | Mutual induction over expressions and pattern matches. |
+| `cfDiv.mk_single_app_evaluate` | Recursive-call simulation for transformed expressions. |
+| `cfDiv.evaluate_tailrec_ind_lemma` | Clock induction for tail-recursive execution. |
+| `cfDiv.evaluate_tailrec_lemma` | Transfer of evaluation results to the original body. |
+| `cfDiv.mk_single_app_unroll_lemma` | Single-step unrolling simulation. |
+| `cfDiv.evaluate_tailrec_diverge_lemma` | Timeout transfer across all clock values. |
+| `cfDiv.evaluate_tailrec_div_ind_lemma` | Forward timeout induction. |
+| `cfDiv.evaluate_tailrec_div_ind_lemma2` | Reverse abort simulation. |
+| `cfDiv.mk_tailrec_closure_sound_basic` | Heap-level closure correctness. |
+| `cfDiv.tailrec_POSTd` | Infinite event-prefix argument for divergence. |
+| `cfDiv.app_opapp_intro` | Clock and heap-frame composition for nested applications. |
+| `cfDiv.make_single_app_NONE_evaluate` | Mutual induction handling inserted type errors. |
+| `cfDiv.make_single_app_SOME_evaluate` | Recursive-call and type-error simulation. |
+| `cfDiv.make_single_app_unroll_lemma` | Unrolling the repeat transformation. |
+| `cfDiv.evaluate_repeat_diverge_lemma` | Timeout transfer for repeat execution. |
+| `cfDiv.evaluate_repeat_div_ind_lemma` | Forward clock induction for repeat. |
+| `cfDiv.evaluate_repeat_div_ind_lemma2` | Reverse abort simulation for repeat. |
+| `cfDiv.make_repeat_closure_sound_basic` | Heap-level repeat closure simulation. |
+| `cfDiv.repeat_POSTd0` | Divergence proof with full FFI heap ownership. |
+| `cfDiv.repeat_POSTd_one_FFI_part` | Divergence with a single projected FFI part. |
+| `cfDiv.repeat_POSTe` | Exception propagation through repeated applications. |
+| `cfDiv.repeat_POSTd_one_FFI_part_FLATTEN` | Event-history reconstruction across iterations. |
+| `IntProg.gcd_v_thm` | Recursive evaluation proof for the generated gcd closure. |
+| `mlrat.inv_div` | Reciprocal identity for arbitrary Dedekind cuts. |
+| `RatProg.real_to_str_v_thm` | Evaluation proof for the generated string conversion closure. |
+| `MapProg.mlmap_op_v_thms` | Joint correctness of the generated map operation closures. |
+| `RuntimeProof.Runtime_exit_spec` | Heap proof for byte-array allocation and the diverging FFI call. |
+
+**Refuted theorems:** None.
+
+**Suspected incorrect statements:** None identified with sufficient evidence.
+
+RUN COMPLETE

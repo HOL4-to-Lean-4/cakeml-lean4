@@ -1,0 +1,26 @@
+**176 of 188 assigned theorems proved.** The full project builds successfully, and all 188 results are recorded in `lean/PROGRESS.tsv`.
+
+Three completed proofs depend on unfinished theorems, as recorded in `uses_sorry` — `next_lo_fnext_lo`, `EvalM_name`, and `EvalM_arguments`.
+
+### Unproved theorems
+
+| Theorem | Remaining obstacle |
+|---|---|
+| `CommandLine_read16bit` | Byte-array read evaluation and heap preservation. |
+| `CommandLine_write16bit` | Sequential byte-array updates and heap preservation. |
+| `CommandLine_cloop_spec` | Recursive FFI loop invariant. |
+| `CommandLine_cline_spec` | Composition of argument-count retrieval and the loop. |
+| `CommandLine_name_spec` | Closure evaluation of `cline` and `List.hd`. |
+| `CommandLine_arguments_spec` | Closure evaluation of `cline` and `List.tl`. |
+| `float_is_zero_characterisation` | Nonzero real-value proof for nonzero floating-point fields. |
+| `maxulp_correct` | Real power and division identities. |
+| `abs_sub_lemma` | Ordered additive laws for the project's real-number representation. |
+| `ffloat_ulp_correct` | Floating-point spacing and rounding argument. |
+| `app_spec` | Recursive closure evaluation with heap framing. |
+| `qsort_v_thm` | `Arrow` correctness proof for the generated CakeML closure. |
+
+**Refuted:** None.
+
+**Suspected incorrect statements:** None identified.
+
+RUN COMPLETE

@@ -1,0 +1,1 @@
+M6-module theorems: 5205; axioms used: [Quot.sound, Classical.choice, propext]

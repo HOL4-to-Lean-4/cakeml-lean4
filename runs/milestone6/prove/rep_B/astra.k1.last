@@ -1,0 +1,39 @@
+**24 additional theorems proved**, bringing the cumulative total to **167 of 188**.
+
+- Full `lake build` succeeded across all 250 jobs.
+- 149 cumulative proofs are independent of `sorry`. The other 18 have recorded dependencies.
+- `PROGRESS.tsv` is updated.
+- No frozen statements or definitions were changed.
+
+### Remaining 21 theorems
+
+| Theorem | Remaining difficulty |
+|---|---|
+| `cfDiv.mk_single_app_evaluate` | Recursive-call evaluation simulation. |
+| `cfDiv.evaluate_tailrec_ind_lemma` | Clock induction for transformed recursion. |
+| `cfDiv.evaluate_tailrec_lemma` | Evaluation correspondence for the outer closure. |
+| `cfDiv.evaluate_tailrec_diverge_lemma` | Transfer of divergence across transformations. |
+| `cfDiv.evaluate_tailrec_div_ind_lemma` | Forward timeout induction. |
+| `cfDiv.evaluate_tailrec_div_ind_lemma2` | Reverse timeout induction. |
+| `cfDiv.mk_tailrec_closure_sound_basic` | Combining terminating and diverging evaluations. |
+| `cfDiv.tailrec_POSTd` | Heap invariant and trace limit. |
+| `cfDiv.make_single_app_SOME_evaluate` | Recursive-name simulation under binders. |
+| `cfDiv.evaluate_repeat_diverge_lemma` | Divergence transfer for repeat. |
+| `cfDiv.evaluate_repeat_div_ind_lemma` | Forward repeat timeout induction. |
+| `cfDiv.evaluate_repeat_div_ind_lemma2` | Reverse repeat timeout induction. |
+| `cfDiv.make_repeat_closure_sound_basic` | Repeat closure simulation. |
+| `cfDiv.repeat_POSTd0` | Full-FFI divergence invariant. |
+| `cfDiv.repeat_POSTd_one_FFI_part` | Single-part divergence invariant. |
+| `cfDiv.repeat_POSTe` | Exception propagation through iteration. |
+| `cfDiv.repeat_POSTd_one_FFI_part_FLATTEN` | Connecting event chunks to the divergence trace. |
+| `mlrat.inv_div` | Reciprocal identities for arbitrary Dedekind cuts. |
+| `RatProg.real_to_str_v_thm` | Generated rational formatter evaluation. |
+| `MapProg.mlmap_op_v_thms` | Joint evaluation of generated map operations. |
+| `RuntimeProof.Runtime_exit_spec` | FFI exit evaluation and heap preservation. |
+
+**Refuted:** None.  
+**Suspected incorrect statements:** None identified.
+
+An initial read-only Git status check failed before I read the brief. No Git data was accessed or modified.
+
+RUN COMPLETE

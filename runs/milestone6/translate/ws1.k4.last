@@ -1,0 +1,15 @@
+Continued milestone 6 from the existing Lean translation.
+
+- **55 theory modules**, covering all 437 source definition blocks and 3,880 mapped declarations.
+- **105 library mappings** and all 753 theorem targets accounted for.
+- Added missing `Nonempty` instances for 20 datatypes. All 35 mapped types now pass instance checks.
+- Verified all 3,985 mapped declarations and their dependencies without `sorryAx`.
+- **Final `lake build` passed all 250 jobs.**
+
+**One open problem remains.** The supplied HOL4 sources lack `balanced_map`. Its reconstructed operations passed 16 focused examples, but the invariant, assumed ratio 2 and delta 3, and behavior on malformed trees remain independently unverified.
+
+No target declarations were omitted. No definition contains `sorry`. The translation retains the documented conventions for sets, finite maps, strings, words, division, Hilbert choice, `ARB`, and total recursion.
+
+Per-module declaration counts and modelling details are recorded in [CONVENTIONS.md](lean/CONVENTIONS.md#L2073). Updated [PROGRESS.tsv](lean/PROGRESS.tsv).
+
+**Rule compliance:** Rule 8 was followed. I attempted `git status` before reading the clean-room restriction. It failed without returning repository data. No further Git commands, external sources, network access, or subagents were used.

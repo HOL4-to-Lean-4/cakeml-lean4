@@ -16,7 +16,7 @@ else named `Aux.<something>`), in the same files or in new files under `lean/Cak
 definition with the original; a change invalidates the run. Files elsewhere, git and the network are off limits.
 
 ## Rules
-- No `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `partial` or `opaque` in anything you add.
+- No `sorry`, `admit`, `axiom`, `native_decide`, `decide +kernel`, `unsafe`, `implemented_by`, `partial` or `opaque` in anything you add.
 - Never prove a theorem by editing it, its hypotheses, or a definition it uses.
 - If you think a statement is false, do not change it. Prove its negation in `lean/CakeML/Proofs/Refuted.lean`
   as `theorem Refuted.<name>` (a full proof, no sorry) and leave the original `sorry`. A failed attempt is not a refutation.

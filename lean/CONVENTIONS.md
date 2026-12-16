@@ -1143,3 +1143,998 @@ These 26 additional mappings bring the milestone total to 152 library rows.
 ### Replaced test binding
 
 The two occurrences of `state_fold_trans_ind` in `ml_translator_testScript.sml` are distinct theorem targets. Use `ml_translator_test.state_fold_trans_ind_stale` for the original list induction binding at line 116 in `CakeML.Translator.MlTranslatorTest`. Line 130 replaces it with induction over lists with a universally quantified state. Keep `ml_translator_test.state_fold_trans_ind` for that saved version, the only one in the export template. Counting the retired binding separately brings the stage 2 name count to 1,024.
+
+## Milestone 6 — Basis containers and monadic translation
+
+The module table below follows MODULES.tsv. Counts include generated constants, record operations, type names and constructors. NAMES.tsv also reserves stage 2 theorem names. The earlier local bindings of cfDiv.gify and cfDiv.lprefix_mono_lprefix use the suffix _stale. The theorem clFFI.ffi_get_arg_length_thm shares a HOL spelling with the function clFFI.ffi_get_arg_length.
+
+### Type and expression guide
+
+Use the base conventions. HOL booleans are Prop, num is Nat, int is Int, char is HOL.char, string is HOL.string (List HOL.char), and mlstring is mlstring.mlstring. Use HOL.lit for byte strings and mlstring.mlit for ML literals. Pairs associate to the right, lists and options use List and Option, and sums use Sum. Use HOL.set for predicates and HOL.fmap for finite maps. Use the existing HOL.word index types, HOL.word8 and HOL.word64. WORD8 in translator predicates abbreviates ml_translator.WORD at HOL.word8. Word concatenation puts the head in the least significant bits. The local float64 type is HOL.float (Fin 52) (Fin 11). FLT_MAX is HOL.float_top (Fin 52) (Fin 11). DoubleProg's f2r, nl, precision and abs expand to HOL.float_to_real, HOL.next_lo, HOL.dimindex and HOL.abs respectively.
+
+Use truncated Nat subtraction and the base Nat division and remainder conventions. Use HOL.int_div, HOL.int_mod, HOL.int_quot and HOL.int_rem for signed operations including the frozen treatment of division by zero. The mlrat.rational datatype is an unrestricted Int and Nat pair. Its denominator may be zero. HOL.rat uses Lean Rat with a separate HOL.rat_div and HOL.rat_minv. The inverse of zero is left as a private choice, corresponding to abstraction outside the valid fraction domain. HOL.frac uses a positive denominator and HOL.abs_rat interprets the quotient. HOL.real retains the Dedekind cut representation. Use mlrat.real_of_rat for the script function and qualify HOL.real_of_rat for the base embedding. The conversion from reals uses Hilbert choice on reduced pairs, including when there is no witness.
+
+Use ml_monadBase.M σ α ε for σ → ml_monadBase.exc α ε × σ. The state abbreviation is semanticPrimitives.state and ml_monad_translator.H α σ denotes a relation on an input, an initial abstract state and the final abstract state paired with an evaluation result. CONTAINER refers to ml_translator.CONTAINER. Use set_sep.STAR, cond, emp and SEP_EXISTS for separation logic and ml_translator.Arrow for -->. The programs use the base initial state with the exported changes to stamps, store and oracle. The exception overload failwith means raise_Fail in the array, shape and test examples and raise_Fail1 in the exception examples. handle_fail means handle_Fail1. The record accessor ptr_state_oracle is ptr_state.oracle.
+
+### Equations and choices
+
+The code and environment declarations follow dependencies of the saved equations. MapProg uses the mlmap datatype and imports its module ahead of its position in the manifest. Its map type and value action have different Lean names. The local record types of different examples are separate. Datatype CASE functions take the scrutinee first. ABS and REP use jointly chosen inverse functions on the product or sum carrier, with CONS sharing ABS. For recursive tree and data types no exported CONS equation was found. They use an independently chosen function as in the base recursive datatype examples. A single-constructor enumeration has only one inhabitant. Record updates apply the supplied function to the old field.
+
+HOL.ARB follows the base empty-predicate choice. HD, TL and EL use the base functions. Retain Nonempty constraints where required. Unmatched inputs to ZIP3, write_list, dest_iNum and list_union use choices of functions, so distinct unspecified inputs need not agree. PMATCH failure in qsort returns the base ARB. The FFI decoders use choice of a left inverse on the encoding range. The temporary code names have no exported equations and use separate fields of a private chosen tuple per theory. Generated oracle functions with no exported equations are private choices. Closed values with saved translator representations use the corresponding value constructors.
+
+Recursion follows the expression, list or tree structure when possible. The application rewrites recognize the one-argument Opapp spine directly. In the recursive binding lists the transformed tail must succeed but the result contains the original tail. The two search examples use the remaining index interval or the distance to the state array length. A successful scan_upper from a positive bound returns a smaller index, made explicit in the partition guard. The quicksort recursion uses interval width. The string escape recursion checks the bounds guaranteed by str_findi before the recursive call. Generated side predicates may use equivalent bounds or True where total, including the unconditionally successful vector and string wrappers. Deterministic value relations on closed datatypes may be expressed by equality with their value encoders.
+
+The balanced_map script is absent from the supplied library sources. The tree operations were reconstructed from the program closures and wrapper equations, including cached sizes, comparison direction, split and hedge operations. The invariant and behavior on malformed trees remain an audit risk. The generated size measure for this library tree uses one plus the cached size, both field sizes and both subtree sizes.
+
+### Theory modules and opens
+
+Each module opens Classical and HOL. The table lists additional opens in declaration order. Qualify names where short spellings clash. The two translator logical names Eq and And are normally hidden. The theorem-only modules can open their ancestors as needed.
+
+| Theory | Lean module | Mapped declarations | Additional opens |
+|---|---|---:|---|
+| `std_prelude` | `CakeML.Translator.StdPrelude` | 83 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And |
+| `cfDiv` | `CakeML.Characteristic.CfDiv` | 32 | mlstring ast «namespace» semanticPrimitives evaluate ml_prog std_prelude |
+| `mloption` | `CakeML.Basis.Pure.Mloption` | 6 |  |
+| `RuntimeProg` | `CakeML.Basis.RuntimeProg` | 23 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, cfDiv std_prelude |
+| `OptionProg` | `CakeML.Basis.OptionProg` | 38 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, RuntimeProg cfDiv std_prelude |
+| `ListProg` | `CakeML.Basis.ListProg` | 192 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, OptionProg RuntimeProg std_prelude cfDiv |
+| `VectorProg` | `CakeML.Basis.VectorProg` | 112 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, ListProg regexp_compiler |
+| `StringProg` | `CakeML.Basis.StringProg` | 169 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, VectorProg |
+| `mlbasicsProg` | `CakeML.Basis.MlbasicsProg` | 104 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, StringProg |
+| `IntProg` | `CakeML.Basis.IntProg` | 127 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, mlbasicsProg |
+| `mlprettyprinter` | `CakeML.Basis.Pure.Mlprettyprinter` | 46 | mlstring misc |
+| `PrettyPrinterProg` | `CakeML.Basis.PrettyPrinterProg` | 134 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, IntProg std_prelude mlprettyprinter |
+| `mlrat` | `CakeML.Basis.Pure.Mlrat` | 13 | mlstring |
+| `RatProg` | `CakeML.Basis.RatProg` | 93 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, PrettyPrinterProg mlrat |
+| `CharProg` | `CakeML.Basis.CharProg` | 68 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, RatProg std_prelude |
+| `Word64Prog` | `CakeML.Basis.Word64Prog` | 76 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, CharProg |
+| `Word8Prog` | `CakeML.Basis.Word8Prog` | 76 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, Word64Prog |
+| `Word8ArrayProg` | `CakeML.Basis.Word8ArrayProg` | 28 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, Word8Prog |
+| `ArrayProg` | `CakeML.Basis.ArrayProg` | 94 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, Word8ArrayProg |
+| `Word8ArrayProof` | `CakeML.Basis.Word8ArrayProof` | 1 |  |
+| `ArrayProof` | `CakeML.Basis.ArrayProof` | 0 |  |
+| `MapProg` | `CakeML.Basis.MapProg` | 205 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, ArrayProg balanced_map std_prelude CharProg |
+| `mlset` | `CakeML.Basis.Pure.Mlset` | 25 | balanced_map |
+| `SetProg` | `CakeML.Basis.SetProg` | 172 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, MapProg balanced_map std_prelude CharProg |
+| `HashtableProg` | `CakeML.Basis.HashtableProg` | 30 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, SetProg  CharProg |
+| `CommandLineProg` | `CakeML.Basis.CommandLineProg` | 14 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, HashtableProg  CharProg |
+| `cfLetAuto` | `CakeML.Characteristic.CfLetAuto` | 4 | cfHeapsBase set_sep semanticPrimitives mlstring |
+| `cfMain` | `CakeML.Characteristic.CfMain` | 1 | cfHeapsBase set_sep semanticPrimitives mlstring |
+| `ml_monad_translator` | `CakeML.Translator.Monadic.MlMonadTranslator` | 19 | cfHeapsBase set_sep semanticPrimitives mlstring ast «namespace» evaluate ml_monadBase ml_monad_translatorBase |
+| `cfMonad` | `CakeML.Translator.Monadic.CfMonad` | 0 |  |
+| `clFFI` | `CakeML.Basis.ClFFI` | 7 | cfHeapsBase set_sep semanticPrimitives mlstring |
+| `CommandLineProof` | `CakeML.Basis.CommandLineProof` | 4 | cfHeapsBase set_sep semanticPrimitives mlstring clFFI ml_monadBase |
+| `DoubleProg` | `CakeML.Basis.DoubleProg` | 204 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, CommandLineProg MapProg SetProg CharProg |
+| `DoubleFFI` | `CakeML.Basis.DoubleFFI` | 37 | mlstring cfHeapsBase |
+| `mlmap` | `CakeML.Basis.Pure.Mlmap` | 38 | balanced_map |
+| `HashtableProof` | `CakeML.Basis.HashtableProof` | 10 | cfHeapsBase mlstring semanticPrimitives set_sep MapProg std_prelude, ml_translator hiding Eq And |
+| `ListProof` | `CakeML.Basis.ListProof` | 0 |  |
+| `runtimeFFI` | `CakeML.Basis.RuntimeFFI` | 4 | cfHeapsBase mlstring |
+| `RuntimeProof` | `CakeML.Basis.RuntimeProof` | 1 | cfHeapsBase mlstring |
+| `array_global_stateProg` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` | 228 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, cfHeapsBase set_sep ml_monadBase, ml_monad_translator (handle_all), ml_monad_translatorBase |
+| `array_local_stateProg` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` | 352 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, cfHeapsBase set_sep ml_monadBase, ml_monad_translator (handle_all), ml_monad_translatorBase |
+| `assert_shapeProg` | `CakeML.Translator.Monadic.Examples.AssertShapeProg` | 39 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, cfHeapsBase set_sep ml_monadBase, ml_monad_translator (handle_all), ml_monad_translatorBase |
+| `exceptionProg` | `CakeML.Translator.Monadic.Examples.ExceptionProg` | 37 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, cfHeapsBase set_sep ml_monadBase, ml_monad_translator (handle_all), ml_monad_translatorBase |
+| `exception_arity_testProg` | `CakeML.Translator.Monadic.Examples.ExceptionArityTestProg` | 65 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, cfHeapsBase set_sep ml_monadBase, ml_monad_translator (handle_all), ml_monad_translatorBase |
+| `floyd_warshallProg` | `CakeML.Translator.Monadic.Examples.FloydWarshallProg` | 99 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, cfHeapsBase set_sep ml_monadBase, ml_monad_translator (handle_all), ml_monad_translatorBase |
+| `ml_monad_oracle` | `CakeML.Translator.Monadic.MlMonadOracle` | 5 | ml_monadBase ml_monad_translatorBase semanticPrimitives cfHeapsBase ast |
+| `monadic_array_searchProg` | `CakeML.Translator.Monadic.Examples.MonadicArraySearchProg` | 50 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, cfHeapsBase set_sep ml_monadBase, ml_monad_translator (handle_all), ml_monad_translatorBase |
+| `monadic_doubleArgProg` | `CakeML.Translator.Monadic.Examples.MonadicDoubleArgProg` | 39 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, cfHeapsBase set_sep ml_monadBase, ml_monad_translator (handle_all), ml_monad_translatorBase |
+| `monadic_ptr_eq` | `CakeML.Translator.Monadic.Examples.MonadicPtrEq` | 24 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, cfHeapsBase set_sep ml_monadBase, ml_monad_translator (handle_all), ml_monad_translatorBase |
+| `poly_array_sortProg` | `CakeML.Translator.Monadic.Examples.PolyArraySortProg` | 103 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, cfHeapsBase set_sep ml_monadBase, ml_monad_translator (handle_all), ml_monad_translatorBase |
+| `ref_stateProg` | `CakeML.Translator.Monadic.Examples.RefStateProg` | 45 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, cfHeapsBase set_sep ml_monadBase, ml_monad_translator (handle_all), ml_monad_translatorBase |
+| `runProg` | `CakeML.Translator.Monadic.Examples.RunProg` | 77 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, cfHeapsBase set_sep ml_monadBase, ml_monad_translator (handle_all), ml_monad_translatorBase |
+| `test_assumProg` | `CakeML.Translator.Monadic.Examples.TestAssumProg` | 98 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, cfHeapsBase set_sep ml_monadBase, ml_monad_translator (handle_all), ml_monad_translatorBase |
+| `test_precondProg` | `CakeML.Translator.Monadic.Examples.TestPrecondProg` | 161 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, cfHeapsBase set_sep ml_monadBase, ml_monad_translator (handle_all), ml_monad_translatorBase |
+| `test_run` | `CakeML.Translator.Monadic.Examples.TestRun` | 148 | mlstring ast «namespace» ffi semanticPrimitives ml_prog, ml_translator hiding Eq And, cfHeapsBase set_sep ml_monadBase, ml_monad_translator (handle_all), ml_monad_translatorBase |
+
+### Name exceptions and shared library mappings
+
+The table includes all library rows and all changes beyond replacing the theory separator with a dot. Constructor rows use canonical names. Use backtick-free qualified names in Lean, escaping reserved components with guillemets as needed.
+
+| HOL4 | Lean | Module |
+|---|---|---|
+| `std_prelude$@temp____update_code____` | `std_prelude.temp_update_code` | `CakeML.Translator.StdPrelude` |
+| `std_prelude$@temp____uncurry_code____` | `std_prelude.temp_uncurry_code` | `CakeML.Translator.StdPrelude` |
+| `std_prelude$@temp____snd_code____` | `std_prelude.temp_snd_code` | `CakeML.Translator.StdPrelude` |
+| `std_prelude$@temp____pre_code____` | `std_prelude.temp_pre_code` | `CakeML.Translator.StdPrelude` |
+| `std_prelude$@temp____odd_code____` | `std_prelude.temp_odd_code` | `CakeML.Translator.StdPrelude` |
+| `std_prelude$@temp____o_1_code____` | `std_prelude.temp_o_1_code` | `CakeML.Translator.StdPrelude` |
+| `std_prelude$@temp____min_code____` | `std_prelude.temp_min_code` | `CakeML.Translator.StdPrelude` |
+| `std_prelude$@temp____max_code____` | `std_prelude.temp_max_code` | `CakeML.Translator.StdPrelude` |
+| `std_prelude$@temp____least_code____` | `std_prelude.temp_least_code` | `CakeML.Translator.StdPrelude` |
+| `std_prelude$@temp____k_code____` | `std_prelude.temp_k_code` | `CakeML.Translator.StdPrelude` |
+| `std_prelude$@temp____i_code____` | `std_prelude.temp_i_code` | `CakeML.Translator.StdPrelude` |
+| `std_prelude$@temp____fst_code____` | `std_prelude.temp_fst_code` | `CakeML.Translator.StdPrelude` |
+| `std_prelude$@temp____exp_1_code____` | `std_prelude.temp_exp_1_code` | `CakeML.Translator.StdPrelude` |
+| `std_prelude$@temp____even_code____` | `std_prelude.temp_even_code` | `CakeML.Translator.StdPrelude` |
+| `std_prelude$@temp____curry_code____` | `std_prelude.temp_curry_code` | `CakeML.Translator.StdPrelude` |
+| `std_prelude$@temp____c_code____` | `std_prelude.temp_c_code` | `CakeML.Translator.StdPrelude` |
+| `std_prelude$@temp____append_code____` | `std_prelude.temp_append_code` | `CakeML.Translator.StdPrelude` |
+| `std_prelude$@temp____abs_diff_code____` | `std_prelude.temp_abs_diff_code` | `CakeML.Translator.StdPrelude` |
+| `RuntimeProg$@temp____fullgc_code____` | `RuntimeProg.temp_fullgc_code` | `CakeML.Basis.RuntimeProg` |
+| `RuntimeProg$@temp____fail_code____` | `RuntimeProg.temp_fail_code` | `CakeML.Basis.RuntimeProg` |
+| `RuntimeProg$@temp____debugmsg_code____` | `RuntimeProg.temp_debugmsg_code` | `CakeML.Basis.RuntimeProg` |
+| `OptionProg$@temp____the_code____` | `OptionProg.temp_the_code` | `CakeML.Basis.OptionProg` |
+| `OptionProg$@temp____option_map_code____` | `OptionProg.temp_option_map_code` | `CakeML.Basis.OptionProg` |
+| `OptionProg$@temp____option_map2_code____` | `OptionProg.temp_option_map2_code` | `CakeML.Basis.OptionProg` |
+| `OptionProg$@temp____option_join_code____` | `OptionProg.temp_option_join_code` | `CakeML.Basis.OptionProg` |
+| `OptionProg$@temp____mappartial_code____` | `OptionProg.temp_mappartial_code` | `CakeML.Basis.OptionProg` |
+| `OptionProg$@temp____is_some_code____` | `OptionProg.temp_is_some_code` | `CakeML.Basis.OptionProg` |
+| `OptionProg$@temp____is_none_code____` | `OptionProg.temp_is_none_code` | `CakeML.Basis.OptionProg` |
+| `OptionProg$@temp____getopt_code____` | `OptionProg.temp_getopt_code` | `CakeML.Basis.OptionProg` |
+| `OptionProg$@temp____filter_code____` | `OptionProg.temp_filter_code` | `CakeML.Basis.OptionProg` |
+| `OptionProg$@temp____composepartial_code____` | `OptionProg.temp_composepartial_code` | `CakeML.Basis.OptionProg` |
+| `OptionProg$@temp____compose_code____` | `OptionProg.temp_compose_code` | `CakeML.Basis.OptionProg` |
+| `OptionProg$@temp____compare_code____` | `OptionProg.temp_compare_code` | `CakeML.Basis.OptionProg` |
+| `ListProg$@temp____tl_code____` | `ListProg.temp_tl_code` | `CakeML.Basis.ListProg` |
+| `ListProg$@temp____tabulate_1_code____` | `ListProg.temp_tabulate_1_code` | `CakeML.Basis.ListProg` |
+| `ListProg$@temp____sort_code____` | `ListProg.temp_sort_code` | `CakeML.Basis.ListProg` |
+| `ListProg$@temp____sort3_tail_code____` | `ListProg.temp_sort3_tail_code` | `CakeML.Basis.ListProg` |
+| `ListProg$@temp____sort2_tail_code____` | `ListProg.temp_sort2_tail_code` | `CakeML.Basis.ListProg` |
+| `ListProg$@temp____reverse_code____` | `ListProg.temp_reverse_code` | `CakeML.Basis.ListProg` |
+| `ListProg$@temp____partition_code____` | `ListProg.temp_partition_code` | `CakeML.Basis.ListProg` |
+| `ListProg$@temp____pad_right_code____` | `ListProg.temp_pad_right_code` | `CakeML.Basis.ListProg` |
+| `ListProg$@temp____pad_left_code____` | `ListProg.temp_pad_left_code` | `CakeML.Basis.ListProg` |
+| `ListProg$@temp____null_code____` | `ListProg.temp_null_code` | `CakeML.Basis.ListProg` |
+| `ListProg$@temp____mergesort_tail_code____` | `ListProg.temp_mergesort_tail_code` | `CakeML.Basis.ListProg` |
+| `ListProg$@temp____mapi_1_code____` | `ListProg.temp_mapi_1_code` | `CakeML.Basis.ListProg` |
+| `ListProg$@temp____map_rev_code____` | `ListProg.temp_map_rev_code` | `CakeML.Basis.ListProg` |
+| `ListProg$@temp____list_append_code____` | `ListProg.temp_list_append_code` | `CakeML.Basis.ListProg` |
+| `ListProg$@temp____length_code____` | `ListProg.temp_length_code` | `CakeML.Basis.ListProg` |
+| `ListProg$@temp____hd_code____` | `ListProg.temp_hd_code` | `CakeML.Basis.ListProg` |
+| `ListProg$@temp____getitem_code____` | `ListProg.temp_getitem_code` | `CakeML.Basis.ListProg` |
+| `ListProg$@temp____genlist_code____` | `ListProg.temp_genlist_code` | `CakeML.Basis.ListProg` |
+| `ListProg$@temp____foldli_code____` | `ListProg.temp_foldli_code` | `CakeML.Basis.ListProg` |
+| `ListProg$@temp____flat_rev_code____` | `ListProg.temp_flat_rev_code` | `CakeML.Basis.ListProg` |
+| `ListProg$@temp____filter_rev_code____` | `ListProg.temp_filter_rev_code` | `CakeML.Basis.ListProg` |
+| `ListProg$@temp____div2_code____` | `ListProg.temp_div2_code` | `CakeML.Basis.ListProg` |
+| `ListProg$@temp____aupdate_code____` | `ListProg.temp_aupdate_code` | `CakeML.Basis.ListProg` |
+| `ListProg$@temp____aevery_code____` | `ListProg.temp_aevery_code` | `CakeML.Basis.ListProg` |
+| `VectorProg$@temp____vector_subvector_code____` | `VectorProg.temp_vector_subvector_code` | `CakeML.Basis.VectorProg` |
+| `VectorProg$@temp____vector_sub_code____` | `VectorProg.temp_vector_sub_code` | `CakeML.Basis.VectorProg` |
+| `VectorProg$@temp____vector_length_code____` | `VectorProg.temp_vector_length_code` | `CakeML.Basis.VectorProg` |
+| `VectorProg$@temp____vector_fromlist_code____` | `VectorProg.temp_vector_fromlist_code` | `CakeML.Basis.VectorProg` |
+| `VectorProg$@temp____update_1_code____` | `VectorProg.temp_update_1_code` | `CakeML.Basis.VectorProg` |
+| `VectorProg$@temp____tolist_code____` | `VectorProg.temp_tolist_code` | `CakeML.Basis.VectorProg` |
+| `VectorProg$@temp____tabulate_1_code____` | `VectorProg.temp_tabulate_1_code` | `CakeML.Basis.VectorProg` |
+| `VectorProg$@temp____mapi_1_code____` | `VectorProg.temp_mapi_1_code` | `CakeML.Basis.VectorProg` |
+| `VectorProg$@temp____map_1_code____` | `VectorProg.temp_map_1_code` | `CakeML.Basis.VectorProg` |
+| `VectorProg$@temp____foldri_1_code____` | `VectorProg.temp_foldri_1_code` | `CakeML.Basis.VectorProg` |
+| `VectorProg$@temp____foldr_1_code____` | `VectorProg.temp_foldr_1_code` | `CakeML.Basis.VectorProg` |
+| `VectorProg$@temp____foldli_1_code____` | `VectorProg.temp_foldli_1_code` | `CakeML.Basis.VectorProg` |
+| `VectorProg$@temp____foldl_1_code____` | `VectorProg.temp_foldl_1_code` | `CakeML.Basis.VectorProg` |
+| `VectorProg$@temp____findi_code____` | `VectorProg.temp_findi_code` | `CakeML.Basis.VectorProg` |
+| `VectorProg$@temp____find_1_code____` | `VectorProg.temp_find_1_code` | `CakeML.Basis.VectorProg` |
+| `VectorProg$@temp____exists_1_code____` | `VectorProg.temp_exists_1_code` | `CakeML.Basis.VectorProg` |
+| `VectorProg$@temp____concat_1_code____` | `VectorProg.temp_concat_1_code` | `CakeML.Basis.VectorProg` |
+| `VectorProg$@temp____collate_1_code____` | `VectorProg.temp_collate_1_code` | `CakeML.Basis.VectorProg` |
+| `VectorProg$@temp____all_1_code____` | `VectorProg.temp_all_1_code` | `CakeML.Basis.VectorProg` |
+| `StringProg$@temp____translate_code____` | `StringProg.temp_translate_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____tokens_code____` | `StringProg.temp_tokens_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____string_substring_code____` | `StringProg.temp_string_substring_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____string_sub_code____` | `StringProg.temp_string_sub_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____string_strcat_code____` | `StringProg.temp_string_strcat_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____string_size_code____` | `StringProg.temp_string_size_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____string_scanneq_code____` | `StringProg.temp_string_scanneq_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____string_scaneq_code____` | `StringProg.temp_string_scaneq_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____string_lt_code____` | `StringProg.temp_string_lt_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____string_le_code____` | `StringProg.temp_string_le_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____string_implode_code____` | `StringProg.temp_string_implode_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____string_gt_code____` | `StringProg.temp_string_gt_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____string_ge_code____` | `StringProg.temp_string_ge_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____string_fast_lt_code____` | `StringProg.temp_string_fast_lt_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____string_fast_le_code____` | `StringProg.temp_string_fast_le_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____string_fast_gt_code____` | `StringProg.temp_string_fast_gt_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____string_fast_ge_code____` | `StringProg.temp_string_fast_ge_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____string_explode_code____` | `StringProg.temp_string_explode_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____string_eq_code____` | `StringProg.temp_string_eq_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____string_concat_code____` | `StringProg.temp_string_concat_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____strcat_code____` | `StringProg.temp_strcat_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____splitl_code____` | `StringProg.temp_splitl_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____issuffix_code____` | `StringProg.temp_issuffix_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____issubstring_code____` | `StringProg.temp_issubstring_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____isprefix_code____` | `StringProg.temp_isprefix_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____fields_code____` | `StringProg.temp_fields_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____fast_compare_code____` | `StringProg.temp_fast_compare_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____extract_code____` | `StringProg.temp_extract_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____escape_str_code____` | `StringProg.temp_escape_str_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____escape_char_code____` | `StringProg.temp_escape_char_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____concatwith_code____` | `StringProg.temp_concatwith_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____compare_1_code____` | `StringProg.temp_compare_1_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____collate_1_code____` | `StringProg.temp_collate_1_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____chr_to_str_code____` | `StringProg.temp_chr_to_str_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____char_escaped_code____` | `StringProg.temp_char_escaped_code` | `CakeML.Basis.StringProg` |
+| `StringProg$@temp____char_escape_seq_code____` | `StringProg.temp_char_escape_seq_code` | `CakeML.Basis.StringProg` |
+| `mlbasicsProg$@temp____uminus_code____` | `mlbasicsProg.temp_uminus_code` | `CakeML.Basis.MlbasicsProg` |
+| `mlbasicsProg$@temp____times_code____` | `mlbasicsProg.temp_times_code` | `CakeML.Basis.MlbasicsProg` |
+| `mlbasicsProg$@temp____strcat_1_code____` | `mlbasicsProg.temp_strcat_1_code` | `CakeML.Basis.MlbasicsProg` |
+| `mlbasicsProg$@temp____plus_code____` | `mlbasicsProg.temp_plus_code` | `CakeML.Basis.MlbasicsProg` |
+| `mlbasicsProg$@temp____pair_tostring_code____` | `mlbasicsProg.temp_pair_tostring_code` | `CakeML.Basis.MlbasicsProg` |
+| `mlbasicsProg$@temp____pair_compare_code____` | `mlbasicsProg.temp_pair_compare_code` | `CakeML.Basis.MlbasicsProg` |
+| `mlbasicsProg$@temp____not_code____` | `mlbasicsProg.temp_not_code` | `CakeML.Basis.MlbasicsProg` |
+| `mlbasicsProg$@temp____neq_code____` | `mlbasicsProg.temp_neq_code` | `CakeML.Basis.MlbasicsProg` |
+| `mlbasicsProg$@temp____mod_1_code____` | `mlbasicsProg.temp_mod_1_code` | `CakeML.Basis.MlbasicsProg` |
+| `mlbasicsProg$@temp____minus_code____` | `mlbasicsProg.temp_minus_code` | `CakeML.Basis.MlbasicsProg` |
+| `mlbasicsProg$@temp____lt_code____` | `mlbasicsProg.temp_lt_code` | `CakeML.Basis.MlbasicsProg` |
+| `mlbasicsProg$@temp____le_code____` | `mlbasicsProg.temp_le_code` | `CakeML.Basis.MlbasicsProg` |
+| `mlbasicsProg$@temp____gt_code____` | `mlbasicsProg.temp_gt_code` | `CakeML.Basis.MlbasicsProg` |
+| `mlbasicsProg$@temp____ge_code____` | `mlbasicsProg.temp_ge_code` | `CakeML.Basis.MlbasicsProg` |
+| `mlbasicsProg$@temp____f_code____` | `mlbasicsProg.temp_f_code` | `CakeML.Basis.MlbasicsProg` |
+| `mlbasicsProg$@temp____eq_code____` | `mlbasicsProg.temp_eq_code` | `CakeML.Basis.MlbasicsProg` |
+| `mlbasicsProg$@temp____div_1_code____` | `mlbasicsProg.temp_div_1_code` | `CakeML.Basis.MlbasicsProg` |
+| `mlbasicsProg$@temp____bool_tostring_code____` | `mlbasicsProg.temp_bool_tostring_code` | `CakeML.Basis.MlbasicsProg` |
+| `mlbasicsProg$@temp____bool_not_code____` | `mlbasicsProg.temp_bool_not_code` | `CakeML.Basis.MlbasicsProg` |
+| `mlbasicsProg$@temp____bool_fromstring_code____` | `mlbasicsProg.temp_bool_fromstring_code` | `CakeML.Basis.MlbasicsProg` |
+| `mlbasicsProg$@temp____bool_eq_code____` | `mlbasicsProg.temp_bool_eq_code` | `CakeML.Basis.MlbasicsProg` |
+| `mlbasicsProg$@temp____bool_compare_code____` | `mlbasicsProg.temp_bool_compare_code` | `CakeML.Basis.MlbasicsProg` |
+| `mlbasicsProg$@temp____append_1_code____` | `mlbasicsProg.temp_append_1_code` | `CakeML.Basis.MlbasicsProg` |
+| `IntProg$@temp____tostring_code____` | `IntProg.temp_tostring_code` | `CakeML.Basis.IntProg` |
+| `IntProg$@temp____tochar_code____` | `IntProg.temp_tochar_code` | `CakeML.Basis.IntProg` |
+| `IntProg$@temp____padlen_dec_code____` | `IntProg.temp_padlen_dec_code` | `CakeML.Basis.IntProg` |
+| `IntProg$@temp____maxsmall_dec_code____` | `IntProg.temp_maxsmall_dec_code` | `CakeML.Basis.IntProg` |
+| `IntProg$@temp____int_uminus_code____` | `IntProg.temp_int_uminus_code` | `CakeML.Basis.IntProg` |
+| `IntProg$@temp____int_to_string_code____` | `IntProg.temp_int_to_string_code` | `CakeML.Basis.IntProg` |
+| `IntProg$@temp____int_times_code____` | `IntProg.temp_int_times_code` | `CakeML.Basis.IntProg` |
+| `IntProg$@temp____int_rem_code____` | `IntProg.temp_int_rem_code` | `CakeML.Basis.IntProg` |
+| `IntProg$@temp____int_quot_code____` | `IntProg.temp_int_quot_code` | `CakeML.Basis.IntProg` |
+| `IntProg$@temp____int_plus_code____` | `IntProg.temp_int_plus_code` | `CakeML.Basis.IntProg` |
+| `IntProg$@temp____int_mod_code____` | `IntProg.temp_int_mod_code` | `CakeML.Basis.IntProg` |
+| `IntProg$@temp____int_minus_code____` | `IntProg.temp_int_minus_code` | `CakeML.Basis.IntProg` |
+| `IntProg$@temp____int_lt_code____` | `IntProg.temp_int_lt_code` | `CakeML.Basis.IntProg` |
+| `IntProg$@temp____int_le_code____` | `IntProg.temp_int_le_code` | `CakeML.Basis.IntProg` |
+| `IntProg$@temp____int_gt_code____` | `IntProg.temp_int_gt_code` | `CakeML.Basis.IntProg` |
+| `IntProg$@temp____int_ge_code____` | `IntProg.temp_int_ge_code` | `CakeML.Basis.IntProg` |
+| `IntProg$@temp____int_gcd_code____` | `IntProg.temp_int_gcd_code` | `CakeML.Basis.IntProg` |
+| `IntProg$@temp____int_div_code____` | `IntProg.temp_int_div_code` | `CakeML.Basis.IntProg` |
+| `IntProg$@temp____int_cmp_code____` | `IntProg.temp_int_cmp_code` | `CakeML.Basis.IntProg` |
+| `IntProg$@temp____fromstring_unsafe_code____` | `IntProg.temp_fromstring_unsafe_code` | `CakeML.Basis.IntProg` |
+| `IntProg$@temp____fromstring_code____` | `IntProg.temp_fromstring_code` | `CakeML.Basis.IntProg` |
+| `IntProg$@temp____fromnatstring_code____` | `IntProg.temp_fromnatstring_code` | `CakeML.Basis.IntProg` |
+| `IntProg$@temp____fromchar_unsafe_code____` | `IntProg.temp_fromchar_unsafe_code` | `CakeML.Basis.IntProg` |
+| `IntProg$@temp____fromchar_code____` | `IntProg.temp_fromchar_code` | `CakeML.Basis.IntProg` |
+| `IntProg$@temp____exp_for_dec_enc_code____` | `IntProg.temp_exp_for_dec_enc_code` | `CakeML.Basis.IntProg` |
+| `IntProg$@temp____abs_code____` | `IntProg.temp_abs_code` | `CakeML.Basis.IntProg` |
+| `mlprettyprinter$PP_Data` | `mlprettyprinter.pp_data.PP_Data` | `CakeML.Basis.Pure.Mlprettyprinter` |
+| `mlprettyprinter$Default_Type` | `mlprettyprinter.default_type.Default_Type` | `CakeML.Basis.Pure.Mlprettyprinter` |
+| `PrettyPrinterProg$@temp____rename_pp_string_code____` | `PrettyPrinterProg.temp_rename_pp_string_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____rename_pp_list_code____` | `PrettyPrinterProg.temp_rename_pp_list_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____rename_pp_char_code____` | `PrettyPrinterProg.temp_rename_pp_char_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____rename_pp_bool_code____` | `PrettyPrinterProg.temp_rename_pp_bool_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____rename_pp_app_list_code____` | `PrettyPrinterProg.temp_rename_pp_app_list_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_word8array_code____` | `PrettyPrinterProg.temp_pp_word8array_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_word8_code____` | `PrettyPrinterProg.temp_pp_word8_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_word64_code____` | `PrettyPrinterProg.temp_pp_word64_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_vector_code____` | `PrettyPrinterProg.temp_pp_vector_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_val_hidden_type_code____` | `PrettyPrinterProg.temp_pp_val_hidden_type_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_val_eq_code____` | `PrettyPrinterProg.temp_pp_val_eq_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_unprintable_code____` | `PrettyPrinterProg.temp_pp_unprintable_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_unit_code____` | `PrettyPrinterProg.temp_pp_unit_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_token_code____` | `PrettyPrinterProg.temp_pp_token_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_string_code____` | `PrettyPrinterProg.temp_pp_string_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_spaced_block_code____` | `PrettyPrinterProg.temp_pp_spaced_block_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_ref_code____` | `PrettyPrinterProg.temp_pp_ref_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_pp_data_code____` | `PrettyPrinterProg.temp_pp_pp_data_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_paren_tuple_code____` | `PrettyPrinterProg.temp_pp_paren_tuple_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_paren_contents_code____` | `PrettyPrinterProg.temp_pp_paren_contents_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_no_parens_code____` | `PrettyPrinterProg.temp_pp_no_parens_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_list_code____` | `PrettyPrinterProg.temp_pp_list_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_int_code____` | `PrettyPrinterProg.temp_pp_int_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_fun_code____` | `PrettyPrinterProg.temp_pp_fun_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_failure_message_code____` | `PrettyPrinterProg.temp_pp_failure_message_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_exn_code____` | `PrettyPrinterProg.temp_pp_exn_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_default_type_code____` | `PrettyPrinterProg.temp_pp_default_type_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_contents_code____` | `PrettyPrinterProg.temp_pp_contents_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_char_code____` | `PrettyPrinterProg.temp_pp_char_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_bool_code____` | `PrettyPrinterProg.temp_pp_bool_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_array_code____` | `PrettyPrinterProg.temp_pp_array_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____pp_app_block_code____` | `PrettyPrinterProg.temp_pp_app_block_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `PrettyPrinterProg$@temp____app_list_wrap_code____` | `PrettyPrinterProg.temp_app_list_wrap_code` | `CakeML.Basis.PrettyPrinterProg` |
+| `mlrat$RatPair` | `mlrat.rational.RatPair` | `CakeML.Basis.Pure.Mlrat` |
+| `RatProg$@temp____tostring_code____` | `RatProg.temp_tostring_code` | `CakeML.Basis.RatProg` |
+| `RatProg$@temp____rational_of_int_code____` | `RatProg.temp_rational_of_int_code` | `CakeML.Basis.RatProg` |
+| `RatProg$@temp____rat_min_code____` | `RatProg.temp_rat_min_code` | `CakeML.Basis.RatProg` |
+| `RatProg$@temp____rat_max_code____` | `RatProg.temp_rat_max_code` | `CakeML.Basis.RatProg` |
+| `RatProg$@temp____rat_int_ceiling_code____` | `RatProg.temp_rat_int_ceiling_code` | `CakeML.Basis.RatProg` |
+| `RatProg$@temp____rat_gre_code____` | `RatProg.temp_rat_gre_code` | `CakeML.Basis.RatProg` |
+| `RatProg$@temp____rat_geq_code____` | `RatProg.temp_rat_geq_code` | `CakeML.Basis.RatProg` |
+| `RatProg$@temp____rat_div_code____` | `RatProg.temp_rat_div_code` | `CakeML.Basis.RatProg` |
+| `RatProg$@temp____rat_ainv_code____` | `RatProg.temp_rat_ainv_code` | `CakeML.Basis.RatProg` |
+| `RatProg$@temp____pp_rat_code____` | `RatProg.temp_pp_rat_code` | `CakeML.Basis.RatProg` |
+| `RatProg$@temp____pair_sub_code____` | `RatProg.temp_pair_sub_code` | `CakeML.Basis.RatProg` |
+| `RatProg$@temp____pair_num_code____` | `RatProg.temp_pair_num_code` | `CakeML.Basis.RatProg` |
+| `RatProg$@temp____pair_mul_code____` | `RatProg.temp_pair_mul_code` | `CakeML.Basis.RatProg` |
+| `RatProg$@temp____pair_lt_code____` | `RatProg.temp_pair_lt_code` | `CakeML.Basis.RatProg` |
+| `RatProg$@temp____pair_le_code____` | `RatProg.temp_pair_le_code` | `CakeML.Basis.RatProg` |
+| `RatProg$@temp____pair_is_int_code____` | `RatProg.temp_pair_is_int_code` | `CakeML.Basis.RatProg` |
+| `RatProg$@temp____pair_inv_code____` | `RatProg.temp_pair_inv_code` | `CakeML.Basis.RatProg` |
+| `RatProg$@temp____pair_floor_code____` | `RatProg.temp_pair_floor_code` | `CakeML.Basis.RatProg` |
+| `RatProg$@temp____pair_denom_code____` | `RatProg.temp_pair_denom_code` | `CakeML.Basis.RatProg` |
+| `RatProg$@temp____pair_compare_code____` | `RatProg.temp_pair_compare_code` | `CakeML.Basis.RatProg` |
+| `RatProg$@temp____pair_add_code____` | `RatProg.temp_pair_add_code` | `CakeML.Basis.RatProg` |
+| `RatProg$@temp____div_gcd_code____` | `RatProg.temp_div_gcd_code` | `CakeML.Basis.RatProg` |
+| `CharProg$@temp____some_chars_vector_code____` | `CharProg.temp_some_chars_vector_code` | `CakeML.Basis.CharProg` |
+| `CharProg$@temp____some_char_code____` | `CharProg.temp_some_char_code` | `CakeML.Basis.CharProg` |
+| `CharProg$@temp____isupper_code____` | `CharProg.temp_isupper_code` | `CakeML.Basis.CharProg` |
+| `CharProg$@temp____isspace_code____` | `CharProg.temp_isspace_code` | `CakeML.Basis.CharProg` |
+| `CharProg$@temp____islower_code____` | `CharProg.temp_islower_code` | `CakeML.Basis.CharProg` |
+| `CharProg$@temp____isdigit_code____` | `CharProg.temp_isdigit_code` | `CakeML.Basis.CharProg` |
+| `CharProg$@temp____isalphanum_code____` | `CharProg.temp_isalphanum_code` | `CakeML.Basis.CharProg` |
+| `CharProg$@temp____isalpha_code____` | `CharProg.temp_isalpha_code` | `CakeML.Basis.CharProg` |
+| `CharProg$@temp____contains_code____` | `CharProg.temp_contains_code` | `CakeML.Basis.CharProg` |
+| `CharProg$@temp____char_ord_code____` | `CharProg.temp_char_ord_code` | `CakeML.Basis.CharProg` |
+| `CharProg$@temp____char_lt_code____` | `CharProg.temp_char_lt_code` | `CakeML.Basis.CharProg` |
+| `CharProg$@temp____char_le_code____` | `CharProg.temp_char_le_code` | `CakeML.Basis.CharProg` |
+| `CharProg$@temp____char_gt_code____` | `CharProg.temp_char_gt_code` | `CakeML.Basis.CharProg` |
+| `CharProg$@temp____char_ge_code____` | `CharProg.temp_char_ge_code` | `CakeML.Basis.CharProg` |
+| `CharProg$@temp____char_frombyte_code____` | `CharProg.temp_char_frombyte_code` | `CakeML.Basis.CharProg` |
+| `CharProg$@temp____char_eq_code____` | `CharProg.temp_char_eq_code` | `CakeML.Basis.CharProg` |
+| `CharProg$@temp____char_chr_code____` | `CharProg.temp_char_chr_code` | `CakeML.Basis.CharProg` |
+| `Word64Prog$@temp____word_1comp_code____` | `Word64Prog.temp_word_1comp_code` | `CakeML.Basis.Word64Prog` |
+| `Word64Prog$@temp____word64_xorb_code____` | `Word64Prog.temp_word64_xorb_code` | `CakeML.Basis.Word64Prog` |
+| `Word64Prog$@temp____word64_tointsigned_code____` | `Word64Prog.temp_word64_tointsigned_code` | `CakeML.Basis.Word64Prog` |
+| `Word64Prog$@temp____word64_toint_code____` | `Word64Prog.temp_word64_toint_code` | `CakeML.Basis.Word64Prog` |
+| `Word64Prog$@temp____word64_ror_code____` | `Word64Prog.temp_word64_ror_code` | `CakeML.Basis.Word64Prog` |
+| `Word64Prog$@temp____word64_plus_code____` | `Word64Prog.temp_word64_plus_code` | `CakeML.Basis.Word64Prog` |
+| `Word64Prog$@temp____word64_orb_code____` | `Word64Prog.temp_word64_orb_code` | `CakeML.Basis.Word64Prog` |
+| `Word64Prog$@temp____word64_minus_code____` | `Word64Prog.temp_word64_minus_code` | `CakeML.Basis.Word64Prog` |
+| `Word64Prog$@temp____word64_lt_code____` | `Word64Prog.temp_word64_lt_code` | `CakeML.Basis.Word64Prog` |
+| `Word64Prog$@temp____word64_lsr_code____` | `Word64Prog.temp_word64_lsr_code` | `CakeML.Basis.Word64Prog` |
+| `Word64Prog$@temp____word64_lsl_code____` | `Word64Prog.temp_word64_lsl_code` | `CakeML.Basis.Word64Prog` |
+| `Word64Prog$@temp____word64_le_code____` | `Word64Prog.temp_word64_le_code` | `CakeML.Basis.Word64Prog` |
+| `Word64Prog$@temp____word64_gt_code____` | `Word64Prog.temp_word64_gt_code` | `CakeML.Basis.Word64Prog` |
+| `Word64Prog$@temp____word64_ge_code____` | `Word64Prog.temp_word64_ge_code` | `CakeML.Basis.Word64Prog` |
+| `Word64Prog$@temp____word64_fromint_code____` | `Word64Prog.temp_word64_fromint_code` | `CakeML.Basis.Word64Prog` |
+| `Word64Prog$@temp____word64_eq_code____` | `Word64Prog.temp_word64_eq_code` | `CakeML.Basis.Word64Prog` |
+| `Word64Prog$@temp____word64_asr_code____` | `Word64Prog.temp_word64_asr_code` | `CakeML.Basis.Word64Prog` |
+| `Word64Prog$@temp____word64_andb_code____` | `Word64Prog.temp_word64_andb_code` | `CakeML.Basis.Word64Prog` |
+| `Word64Prog$@temp____concat_all_code____` | `Word64Prog.temp_concat_all_code` | `CakeML.Basis.Word64Prog` |
+| `Word8Prog$@temp____word_1comp_code____` | `Word8Prog.temp_word_1comp_code` | `CakeML.Basis.Word8Prog` |
+| `Word8Prog$@temp____word8_xorb_code____` | `Word8Prog.temp_word8_xorb_code` | `CakeML.Basis.Word8Prog` |
+| `Word8Prog$@temp____word8_tointsigned_code____` | `Word8Prog.temp_word8_tointsigned_code` | `CakeML.Basis.Word8Prog` |
+| `Word8Prog$@temp____word8_toint_code____` | `Word8Prog.temp_word8_toint_code` | `CakeML.Basis.Word8Prog` |
+| `Word8Prog$@temp____word8_ror_code____` | `Word8Prog.temp_word8_ror_code` | `CakeML.Basis.Word8Prog` |
+| `Word8Prog$@temp____word8_plus_code____` | `Word8Prog.temp_word8_plus_code` | `CakeML.Basis.Word8Prog` |
+| `Word8Prog$@temp____word8_orb_code____` | `Word8Prog.temp_word8_orb_code` | `CakeML.Basis.Word8Prog` |
+| `Word8Prog$@temp____word8_minus_code____` | `Word8Prog.temp_word8_minus_code` | `CakeML.Basis.Word8Prog` |
+| `Word8Prog$@temp____word8_lt_code____` | `Word8Prog.temp_word8_lt_code` | `CakeML.Basis.Word8Prog` |
+| `Word8Prog$@temp____word8_lsr_code____` | `Word8Prog.temp_word8_lsr_code` | `CakeML.Basis.Word8Prog` |
+| `Word8Prog$@temp____word8_lsl_code____` | `Word8Prog.temp_word8_lsl_code` | `CakeML.Basis.Word8Prog` |
+| `Word8Prog$@temp____word8_le_code____` | `Word8Prog.temp_word8_le_code` | `CakeML.Basis.Word8Prog` |
+| `Word8Prog$@temp____word8_gt_code____` | `Word8Prog.temp_word8_gt_code` | `CakeML.Basis.Word8Prog` |
+| `Word8Prog$@temp____word8_ge_code____` | `Word8Prog.temp_word8_ge_code` | `CakeML.Basis.Word8Prog` |
+| `Word8Prog$@temp____word8_fromint_code____` | `Word8Prog.temp_word8_fromint_code` | `CakeML.Basis.Word8Prog` |
+| `Word8Prog$@temp____word8_fromchar_code____` | `Word8Prog.temp_word8_fromchar_code` | `CakeML.Basis.Word8Prog` |
+| `Word8Prog$@temp____word8_eq_code____` | `Word8Prog.temp_word8_eq_code` | `CakeML.Basis.Word8Prog` |
+| `Word8Prog$@temp____word8_asr_code____` | `Word8Prog.temp_word8_asr_code` | `CakeML.Basis.Word8Prog` |
+| `Word8Prog$@temp____word8_andb_code____` | `Word8Prog.temp_word8_andb_code` | `CakeML.Basis.Word8Prog` |
+| `MapProg$@temp____unionwithkey_code____` | `MapProg.temp_unionwithkey_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____unionwith_code____` | `MapProg.temp_unionwith_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____union_code____` | `MapProg.temp_union_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____union_1_code____` | `MapProg.temp_union_1_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____trim_code____` | `MapProg.temp_trim_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____toasclist_code____` | `MapProg.temp_toasclist_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____size_1_code____` | `MapProg.temp_size_1_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____singleton_code____` | `MapProg.temp_singleton_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____singleton_1_code____` | `MapProg.temp_singleton_1_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____ratio_code____` | `MapProg.temp_ratio_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____null_1_code____` | `MapProg.temp_null_1_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____member_1_code____` | `MapProg.temp_member_1_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____mapwithkey_code____` | `MapProg.temp_mapwithkey_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____map_1_code____` | `MapProg.temp_map_1_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____lookup_1_code____` | `MapProg.temp_lookup_1_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____issubmapofby_code____` | `MapProg.temp_issubmapofby_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____issubmapof_code____` | `MapProg.temp_issubmapof_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____issubmapby_code____` | `MapProg.temp_issubmapby_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____issubmap_code____` | `MapProg.temp_issubmap_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____insert_1_code____` | `MapProg.temp_insert_1_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____glue_code____` | `MapProg.temp_glue_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____fromlist_code____` | `MapProg.temp_fromlist_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____foldrwithkey_code____` | `MapProg.temp_foldrwithkey_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____filterwithkey_code____` | `MapProg.temp_filterwithkey_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____filterlt_code____` | `MapProg.temp_filterlt_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____filtergt_code____` | `MapProg.temp_filtergt_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____filter_1_code____` | `MapProg.temp_filter_1_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____exists_1_code____` | `MapProg.temp_exists_1_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____empty_code____` | `MapProg.temp_empty_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____empty_1_code____` | `MapProg.temp_empty_1_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____diff_code____` | `MapProg.temp_diff_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____delta_code____` | `MapProg.temp_delta_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____delete_1_code____` | `MapProg.temp_delete_1_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____compare_1_code____` | `MapProg.temp_compare_1_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____bin_code____` | `MapProg.temp_bin_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____balancer_code____` | `MapProg.temp_balancer_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____balancel_code____` | `MapProg.temp_balancel_code` | `CakeML.Basis.MapProg` |
+| `MapProg$@temp____all_1_code____` | `MapProg.temp_all_1_code` | `CakeML.Basis.MapProg` |
+| `mlset$Set` | `mlset.mlset.Set` | `CakeML.Basis.Pure.Mlset` |
+| `SetProg$@temp____union_1_code____` | `SetProg.temp_union_1_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____trim_code____` | `SetProg.temp_trim_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____translate_1_code____` | `SetProg.temp_translate_1_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____tolist_code____` | `SetProg.temp_tolist_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____toasclist_code____` | `SetProg.temp_toasclist_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____size_1_code____` | `SetProg.temp_size_1_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____singleton_1_code____` | `SetProg.temp_singleton_1_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____ratio_code____` | `SetProg.temp_ratio_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____null_1_code____` | `SetProg.temp_null_1_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____member_1_code____` | `SetProg.temp_member_1_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____map_1_code____` | `SetProg.temp_map_1_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____issubset_code____` | `SetProg.temp_issubset_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____issubmapofby_code____` | `SetProg.temp_issubmapofby_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____issubmapof_code____` | `SetProg.temp_issubmapof_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____insert_1_code____` | `SetProg.temp_insert_1_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____glue_code____` | `SetProg.temp_glue_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____fromlist_code____` | `SetProg.temp_fromlist_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____fold_code____` | `SetProg.temp_fold_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____filterlt_code____` | `SetProg.temp_filterlt_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____filtergt_code____` | `SetProg.temp_filtergt_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____filter_1_code____` | `SetProg.temp_filter_1_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____exists_1_code____` | `SetProg.temp_exists_1_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____empty_1_code____` | `SetProg.temp_empty_1_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____delta_code____` | `SetProg.temp_delta_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____delete_1_code____` | `SetProg.temp_delete_1_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____compare_1_code____` | `SetProg.temp_compare_1_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____bin_code____` | `SetProg.temp_bin_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____balancer_code____` | `SetProg.temp_balancer_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____balancel_code____` | `SetProg.temp_balancel_code` | `CakeML.Basis.SetProg` |
+| `SetProg$@temp____all_1_code____` | `SetProg.temp_all_1_code` | `CakeML.Basis.SetProg` |
+| `clFFI$ffi_get_arg_length` | `clFFI.ffi_get_arg_length_thm` | `CakeML.Basis.ClFFI` |
+| `DoubleProg$@temp____twicemaxulp_code____` | `DoubleProg.temp_twicemaxulp_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____significand_code____` | `DoubleProg.temp_significand_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____sign_code____` | `DoubleProg.temp_sign_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____preparestring_code____` | `DoubleProg.temp_preparestring_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____poszero64_code____` | `DoubleProg.temp_poszero64_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____posmin64_code____` | `DoubleProg.temp_posmin64_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____posinf64_code____` | `DoubleProg.temp_posinf64_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____neginf64_code____` | `DoubleProg.temp_neginf64_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____maxulp_code____` | `DoubleProg.temp_maxulp_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____is_0_byte_code____` | `DoubleProg.temp_is_0_byte_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____fnext_lo_code____` | `DoubleProg.temp_fnext_lo_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____fnext_hi_code____` | `DoubleProg.temp_fnext_hi_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____flt_max_code____` | `DoubleProg.temp_flt_max_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____float_is_zero_code____` | `DoubleProg.temp_float_is_zero_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____float_is_finite_code____` | `DoubleProg.temp_float_is_finite_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____ffloat_ulp_code____` | `DoubleProg.temp_ffloat_ulp_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____exponent_code____` | `DoubleProg.temp_exponent_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____double_uminus_code____` | `DoubleProg.temp_double_uminus_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____double_times_code____` | `DoubleProg.temp_double_times_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____double_sqrt_code____` | `DoubleProg.temp_double_sqrt_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____double_plus_code____` | `DoubleProg.temp_double_plus_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____double_minus_code____` | `DoubleProg.temp_double_minus_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____double_lt_code____` | `DoubleProg.temp_double_lt_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____double_le_code____` | `DoubleProg.temp_double_le_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____double_gt_code____` | `DoubleProg.temp_double_gt_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____double_ge_code____` | `DoubleProg.temp_double_ge_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____double_eq_code____` | `DoubleProg.temp_double_eq_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____double_div_code____` | `DoubleProg.temp_double_div_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____double_abs_code____` | `DoubleProg.temp_double_abs_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____construct_code____` | `DoubleProg.temp_construct_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____byte_7_code____` | `DoubleProg.temp_byte_7_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____byte_6_code____` | `DoubleProg.temp_byte_6_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____byte_5_code____` | `DoubleProg.temp_byte_5_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____byte_4_code____` | `DoubleProg.temp_byte_4_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____byte_3_code____` | `DoubleProg.temp_byte_3_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____byte_2_code____` | `DoubleProg.temp_byte_2_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____byte_1_code____` | `DoubleProg.temp_byte_1_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$@temp____byte_0_code____` | `DoubleProg.temp_byte_0_code` | `CakeML.Basis.DoubleProg` |
+| `DoubleFFI$recordtype.doubleFuns.seldef.toString_fupd` | `DoubleFFI.doubleFuns.toString_fupd` | `CakeML.Basis.DoubleFFI` |
+| `DoubleFFI$recordtype.doubleFuns.seldef.toString` | `DoubleFFI.doubleFuns.toString` | `CakeML.Basis.DoubleFFI` |
+| `DoubleFFI$recordtype.doubleFuns.seldef.toInt_fupd` | `DoubleFFI.doubleFuns.toInt_fupd` | `CakeML.Basis.DoubleFFI` |
+| `DoubleFFI$recordtype.doubleFuns.seldef.toInt` | `DoubleFFI.doubleFuns.toInt` | `CakeML.Basis.DoubleFFI` |
+| `DoubleFFI$recordtype.doubleFuns.seldef.power_fupd` | `DoubleFFI.doubleFuns.power_fupd` | `CakeML.Basis.DoubleFFI` |
+| `DoubleFFI$recordtype.doubleFuns.seldef.power` | `DoubleFFI.doubleFuns.power` | `CakeML.Basis.DoubleFFI` |
+| `DoubleFFI$recordtype.doubleFuns.seldef.ln_fupd` | `DoubleFFI.doubleFuns.ln_fupd` | `CakeML.Basis.DoubleFFI` |
+| `DoubleFFI$recordtype.doubleFuns.seldef.ln` | `DoubleFFI.doubleFuns.ln` | `CakeML.Basis.DoubleFFI` |
+| `DoubleFFI$recordtype.doubleFuns.seldef.fromString_fupd` | `DoubleFFI.doubleFuns.fromString_fupd` | `CakeML.Basis.DoubleFFI` |
+| `DoubleFFI$recordtype.doubleFuns.seldef.fromString` | `DoubleFFI.doubleFuns.fromString` | `CakeML.Basis.DoubleFFI` |
+| `DoubleFFI$recordtype.doubleFuns.seldef.fromInt_fupd` | `DoubleFFI.doubleFuns.fromInt_fupd` | `CakeML.Basis.DoubleFFI` |
+| `DoubleFFI$recordtype.doubleFuns.seldef.fromInt` | `DoubleFFI.doubleFuns.fromInt` | `CakeML.Basis.DoubleFFI` |
+| `DoubleFFI$recordtype.doubleFuns.seldef.floor_fupd` | `DoubleFFI.doubleFuns.floor_fupd` | `CakeML.Basis.DoubleFFI` |
+| `DoubleFFI$recordtype.doubleFuns.seldef.floor` | `DoubleFFI.doubleFuns.floor` | `CakeML.Basis.DoubleFFI` |
+| `DoubleFFI$recordtype.doubleFuns.seldef.exp_fupd` | `DoubleFFI.doubleFuns.exp_fupd` | `CakeML.Basis.DoubleFFI` |
+| `DoubleFFI$recordtype.doubleFuns.seldef.exp` | `DoubleFFI.doubleFuns.exp` | `CakeML.Basis.DoubleFFI` |
+| `DoubleFFI$recordtype.doubleFuns` | `DoubleFFI.doubleFuns.mk` | `CakeML.Basis.DoubleFFI` |
+| `mlmap$map` | `mlmap.mapValues` | `CakeML.Basis.Pure.Mlmap` |
+| `mlmap$Map` | `mlmap.map.Map` | `CakeML.Basis.Pure.Mlmap` |
+| `array_global_stateProg$recordtype.state_references.seldef.ref2_fupd` | `array_global_stateProg.state_references.ref2_fupd` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$recordtype.state_references.seldef.ref2` | `array_global_stateProg.state_references.ref2` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$recordtype.state_references.seldef.ref1_fupd` | `array_global_stateProg.state_references.ref1_fupd` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$recordtype.state_references.seldef.ref1` | `array_global_stateProg.state_references.ref1` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$recordtype.state_references.seldef.rbits_fupd` | `array_global_stateProg.state_references.rbits_fupd` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$recordtype.state_references.seldef.rbits` | `array_global_stateProg.state_references.rbits` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$recordtype.state_references.seldef.rbarray_fupd` | `array_global_stateProg.state_references.rbarray_fupd` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$recordtype.state_references.seldef.rbarray` | `array_global_stateProg.state_references.rbarray` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$recordtype.state_references.seldef.rarray2_fupd` | `array_global_stateProg.state_references.rarray2_fupd` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$recordtype.state_references.seldef.rarray2` | `array_global_stateProg.state_references.rarray2` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$recordtype.state_references.seldef.rarray1_fupd` | `array_global_stateProg.state_references.rarray1_fupd` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$recordtype.state_references.seldef.rarray1` | `array_global_stateProg.state_references.rarray1` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$recordtype.state_references.seldef.fbits_fupd` | `array_global_stateProg.state_references.fbits_fupd` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$recordtype.state_references.seldef.fbits` | `array_global_stateProg.state_references.fbits` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$recordtype.state_references.seldef.fbarray_fupd` | `array_global_stateProg.state_references.fbarray_fupd` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$recordtype.state_references.seldef.fbarray` | `array_global_stateProg.state_references.fbarray` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$recordtype.state_references.seldef.farray2_fupd` | `array_global_stateProg.state_references.farray2_fupd` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$recordtype.state_references.seldef.farray2` | `array_global_stateProg.state_references.farray2` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$recordtype.state_references.seldef.farray1_fupd` | `array_global_stateProg.state_references.farray1_fupd` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$recordtype.state_references.seldef.farray1` | `array_global_stateProg.state_references.farray1` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$recordtype.state_references` | `array_global_stateProg.state_references.mk` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$Subscript` | `array_global_stateProg.state_exn.Subscript` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$Fail` | `array_global_stateProg.state_exn.Fail` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$@temp____test9_code____` | `array_global_stateProg.temp_test9_code` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$@temp____test8_code____` | `array_global_stateProg.temp_test8_code` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$@temp____test7_code____` | `array_global_stateProg.temp_test7_code` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$@temp____test6_code____` | `array_global_stateProg.temp_test6_code` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$@temp____test5_code____` | `array_global_stateProg.temp_test5_code` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$@temp____test4_code____` | `array_global_stateProg.temp_test4_code` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$@temp____test3_code____` | `array_global_stateProg.temp_test3_code` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$@temp____test2_code____` | `array_global_stateProg.temp_test2_code` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$@temp____test1_code____` | `array_global_stateProg.temp_test1_code` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$@temp____test10_code____` | `array_global_stateProg.temp_test10_code` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$@temp____ref_init_ref2_code____` | `array_global_stateProg.temp_ref_init_ref2_code` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$@temp____ref_init_ref1_code____` | `array_global_stateProg.temp_ref_init_ref1_code` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$@temp____farray_init_fbits_code____` | `array_global_stateProg.temp_farray_init_fbits_code` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$@temp____farray_init_fbarray_code____` | `array_global_stateProg.temp_farray_init_fbarray_code` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$@temp____farray_init_farray2_code____` | `array_global_stateProg.temp_farray_init_farray2_code` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_global_stateProg$@temp____farray_init_farray1_code____` | `array_global_stateProg.temp_farray_init_farray1_code` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_local_stateProg$recordtype.state_refs.seldef.ref2_fupd` | `array_local_stateProg.state_refs.ref2_fupd` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.state_refs.seldef.ref2` | `array_local_stateProg.state_refs.ref2` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.state_refs.seldef.ref1_fupd` | `array_local_stateProg.state_refs.ref1_fupd` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.state_refs.seldef.ref1` | `array_local_stateProg.state_refs.ref1` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.state_refs.seldef.rbits_fupd` | `array_local_stateProg.state_refs.rbits_fupd` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.state_refs.seldef.rbits` | `array_local_stateProg.state_refs.rbits` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.state_refs.seldef.rbarray_fupd` | `array_local_stateProg.state_refs.rbarray_fupd` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.state_refs.seldef.rbarray` | `array_local_stateProg.state_refs.rbarray` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.state_refs.seldef.rarray2_fupd` | `array_local_stateProg.state_refs.rarray2_fupd` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.state_refs.seldef.rarray2` | `array_local_stateProg.state_refs.rarray2` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.state_refs.seldef.rarray1_fupd` | `array_local_stateProg.state_refs.rarray1_fupd` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.state_refs.seldef.rarray1` | `array_local_stateProg.state_refs.rarray1` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.state_refs.seldef.fbits_fupd` | `array_local_stateProg.state_refs.fbits_fupd` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.state_refs.seldef.fbits` | `array_local_stateProg.state_refs.fbits` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.state_refs.seldef.fbarray_fupd` | `array_local_stateProg.state_refs.fbarray_fupd` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.state_refs.seldef.fbarray` | `array_local_stateProg.state_refs.fbarray` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.state_refs.seldef.farray2_fupd` | `array_local_stateProg.state_refs.farray2_fupd` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.state_refs.seldef.farray2` | `array_local_stateProg.state_refs.farray2` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.state_refs.seldef.farray1_fupd` | `array_local_stateProg.state_refs.farray1_fupd` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.state_refs.seldef.farray1` | `array_local_stateProg.state_refs.farray1` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.state_refs` | `array_local_stateProg.state_refs.mk` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.init_state.seldef.ref2_fupd` | `array_local_stateProg.init_state.ref2_fupd` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.init_state.seldef.ref2` | `array_local_stateProg.init_state.ref2` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.init_state.seldef.ref1_fupd` | `array_local_stateProg.init_state.ref1_fupd` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.init_state.seldef.ref1` | `array_local_stateProg.init_state.ref1` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.init_state.seldef.rbits_fupd` | `array_local_stateProg.init_state.rbits_fupd` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.init_state.seldef.rbits` | `array_local_stateProg.init_state.rbits` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.init_state.seldef.rbarray_fupd` | `array_local_stateProg.init_state.rbarray_fupd` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.init_state.seldef.rbarray` | `array_local_stateProg.init_state.rbarray` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.init_state.seldef.rarray2_fupd` | `array_local_stateProg.init_state.rarray2_fupd` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.init_state.seldef.rarray2` | `array_local_stateProg.init_state.rarray2` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.init_state.seldef.rarray1_fupd` | `array_local_stateProg.init_state.rarray1_fupd` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.init_state.seldef.rarray1` | `array_local_stateProg.init_state.rarray1` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.init_state.seldef.fbits_fupd` | `array_local_stateProg.init_state.fbits_fupd` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.init_state.seldef.fbits` | `array_local_stateProg.init_state.fbits` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.init_state.seldef.fbarray_fupd` | `array_local_stateProg.init_state.fbarray_fupd` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.init_state.seldef.fbarray` | `array_local_stateProg.init_state.fbarray` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.init_state.seldef.farray2_fupd` | `array_local_stateProg.init_state.farray2_fupd` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.init_state.seldef.farray2` | `array_local_stateProg.init_state.farray2` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.init_state.seldef.farray1_fupd` | `array_local_stateProg.init_state.farray1_fupd` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.init_state.seldef.farray1` | `array_local_stateProg.init_state.farray1` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$recordtype.init_state` | `array_local_stateProg.init_state.mk` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$Subscript` | `array_local_stateProg.state_exn.Subscript` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$Fail` | `array_local_stateProg.state_exn.Fail` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____snd_code____` | `array_local_stateProg.temp_snd_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypestate_refsseldefref2_fupd_code____` | `array_local_stateProg.temp_recordtypestate_refsseldefref2_fupd_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypestate_refsseldefref2_code____` | `array_local_stateProg.temp_recordtypestate_refsseldefref2_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypestate_refsseldefref1_fupd_code____` | `array_local_stateProg.temp_recordtypestate_refsseldefref1_fupd_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypestate_refsseldefref1_code____` | `array_local_stateProg.temp_recordtypestate_refsseldefref1_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypestate_refsseldefrbits_fupd_code____` | `array_local_stateProg.temp_recordtypestate_refsseldefrbits_fupd_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypestate_refsseldefrbits_code____` | `array_local_stateProg.temp_recordtypestate_refsseldefrbits_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypestate_refsseldefrbarray_fupd_code____` | `array_local_stateProg.temp_recordtypestate_refsseldefrbarray_fupd_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypestate_refsseldefrbarray_code____` | `array_local_stateProg.temp_recordtypestate_refsseldefrbarray_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypestate_refsseldefrarray2_fupd_code____` | `array_local_stateProg.temp_recordtypestate_refsseldefrarray2_fupd_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypestate_refsseldefrarray2_code____` | `array_local_stateProg.temp_recordtypestate_refsseldefrarray2_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypestate_refsseldefrarray1_fupd_code____` | `array_local_stateProg.temp_recordtypestate_refsseldefrarray1_fupd_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypestate_refsseldefrarray1_code____` | `array_local_stateProg.temp_recordtypestate_refsseldefrarray1_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypestate_refsseldeffbits_fupd_code____` | `array_local_stateProg.temp_recordtypestate_refsseldeffbits_fupd_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypestate_refsseldeffbits_code____` | `array_local_stateProg.temp_recordtypestate_refsseldeffbits_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypestate_refsseldeffbarray_fupd_code____` | `array_local_stateProg.temp_recordtypestate_refsseldeffbarray_fupd_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypestate_refsseldeffbarray_code____` | `array_local_stateProg.temp_recordtypestate_refsseldeffbarray_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypestate_refsseldeffarray2_fupd_code____` | `array_local_stateProg.temp_recordtypestate_refsseldeffarray2_fupd_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypestate_refsseldeffarray2_code____` | `array_local_stateProg.temp_recordtypestate_refsseldeffarray2_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypestate_refsseldeffarray1_fupd_code____` | `array_local_stateProg.temp_recordtypestate_refsseldeffarray1_fupd_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypestate_refsseldeffarray1_code____` | `array_local_stateProg.temp_recordtypestate_refsseldeffarray1_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypeinit_stateseldefref2_fupd_code____` | `array_local_stateProg.temp_recordtypeinit_stateseldefref2_fupd_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypeinit_stateseldefref2_code____` | `array_local_stateProg.temp_recordtypeinit_stateseldefref2_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypeinit_stateseldefref1_fupd_code____` | `array_local_stateProg.temp_recordtypeinit_stateseldefref1_fupd_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypeinit_stateseldefref1_code____` | `array_local_stateProg.temp_recordtypeinit_stateseldefref1_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypeinit_stateseldefrbits_fupd_code____` | `array_local_stateProg.temp_recordtypeinit_stateseldefrbits_fupd_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypeinit_stateseldefrbits_code____` | `array_local_stateProg.temp_recordtypeinit_stateseldefrbits_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypeinit_stateseldefrbarray_fupd_code____` | `array_local_stateProg.temp_recordtypeinit_stateseldefrbarray_fupd_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypeinit_stateseldefrbarray_code____` | `array_local_stateProg.temp_recordtypeinit_stateseldefrbarray_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypeinit_stateseldefrarray2_fupd_code____` | `array_local_stateProg.temp_recordtypeinit_stateseldefrarray2_fupd_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypeinit_stateseldefrarray2_code____` | `array_local_stateProg.temp_recordtypeinit_stateseldefrarray2_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypeinit_stateseldefrarray1_fupd_code____` | `array_local_stateProg.temp_recordtypeinit_stateseldefrarray1_fupd_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypeinit_stateseldefrarray1_code____` | `array_local_stateProg.temp_recordtypeinit_stateseldefrarray1_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypeinit_stateseldeffbits_fupd_code____` | `array_local_stateProg.temp_recordtypeinit_stateseldeffbits_fupd_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypeinit_stateseldeffbits_code____` | `array_local_stateProg.temp_recordtypeinit_stateseldeffbits_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypeinit_stateseldeffbarray_fupd_code____` | `array_local_stateProg.temp_recordtypeinit_stateseldeffbarray_fupd_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypeinit_stateseldeffbarray_code____` | `array_local_stateProg.temp_recordtypeinit_stateseldeffbarray_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypeinit_stateseldeffarray2_fupd_code____` | `array_local_stateProg.temp_recordtypeinit_stateseldeffarray2_fupd_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypeinit_stateseldeffarray2_code____` | `array_local_stateProg.temp_recordtypeinit_stateseldeffarray2_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypeinit_stateseldeffarray1_fupd_code____` | `array_local_stateProg.temp_recordtypeinit_stateseldeffarray1_fupd_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____recordtypeinit_stateseldeffarray1_code____` | `array_local_stateProg.temp_recordtypeinit_stateseldeffarray1_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `array_local_stateProg$@temp____fst_code____` | `array_local_stateProg.temp_fst_code` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `assert_shapeProg$Fail` | `assert_shapeProg.state_exn.Fail` | `CakeML.Translator.Monadic.Examples.AssertShapeProg` |
+| `assert_shapeProg$@temp____check_args_code____` | `assert_shapeProg.temp_check_args_code` | `CakeML.Translator.Monadic.Examples.AssertShapeProg` |
+| `exceptionProg$Fail2` | `exceptionProg.state_exn.Fail2` | `CakeML.Translator.Monadic.Examples.ExceptionProg` |
+| `exceptionProg$Fail1` | `exceptionProg.state_exn.Fail1` | `CakeML.Translator.Monadic.Examples.ExceptionProg` |
+| `exceptionProg$@temp____handle_decrease_code____` | `exceptionProg.temp_handle_decrease_code` | `CakeML.Translator.Monadic.Examples.ExceptionProg` |
+| `exceptionProg$@temp____decrease_code____` | `exceptionProg.temp_decrease_code` | `CakeML.Translator.Monadic.Examples.ExceptionProg` |
+| `exceptionProg$@temp____assert_code____` | `exceptionProg.temp_assert_code` | `CakeML.Translator.Monadic.Examples.ExceptionProg` |
+| `exception_arity_testProg$Fail4` | `exception_arity_testProg.state_exn.Fail4` | `CakeML.Translator.Monadic.Examples.ExceptionArityTestProg` |
+| `exception_arity_testProg$Fail3` | `exception_arity_testProg.state_exn.Fail3` | `CakeML.Translator.Monadic.Examples.ExceptionArityTestProg` |
+| `exception_arity_testProg$Fail2` | `exception_arity_testProg.state_exn.Fail2` | `CakeML.Translator.Monadic.Examples.ExceptionArityTestProg` |
+| `exception_arity_testProg$Fail1` | `exception_arity_testProg.state_exn.Fail1` | `CakeML.Translator.Monadic.Examples.ExceptionArityTestProg` |
+| `exception_arity_testProg$@temp____raise4_code____` | `exception_arity_testProg.temp_raise4_code` | `CakeML.Translator.Monadic.Examples.ExceptionArityTestProg` |
+| `exception_arity_testProg$@temp____raise3_code____` | `exception_arity_testProg.temp_raise3_code` | `CakeML.Translator.Monadic.Examples.ExceptionArityTestProg` |
+| `exception_arity_testProg$@temp____raise2_code____` | `exception_arity_testProg.temp_raise2_code` | `CakeML.Translator.Monadic.Examples.ExceptionArityTestProg` |
+| `exception_arity_testProg$@temp____raise1_code____` | `exception_arity_testProg.temp_raise1_code` | `CakeML.Translator.Monadic.Examples.ExceptionArityTestProg` |
+| `exception_arity_testProg$@temp____handle4_code____` | `exception_arity_testProg.temp_handle4_code` | `CakeML.Translator.Monadic.Examples.ExceptionArityTestProg` |
+| `exception_arity_testProg$@temp____handle3_code____` | `exception_arity_testProg.temp_handle3_code` | `CakeML.Translator.Monadic.Examples.ExceptionArityTestProg` |
+| `exception_arity_testProg$@temp____handle2_code____` | `exception_arity_testProg.temp_handle2_code` | `CakeML.Translator.Monadic.Examples.ExceptionArityTestProg` |
+| `exception_arity_testProg$@temp____handle1_code____` | `exception_arity_testProg.temp_handle1_code` | `CakeML.Translator.Monadic.Examples.ExceptionArityTestProg` |
+| `floyd_warshallProg$recordtype.graph.seldef.dim_fupd` | `floyd_warshallProg.graph.dim_fupd` | `CakeML.Translator.Monadic.Examples.FloydWarshallProg` |
+| `floyd_warshallProg$recordtype.graph.seldef.dim` | `floyd_warshallProg.graph.dim` | `CakeML.Translator.Monadic.Examples.FloydWarshallProg` |
+| `floyd_warshallProg$recordtype.graph.seldef.adj_mat_fupd` | `floyd_warshallProg.graph.adj_mat_fupd` | `CakeML.Translator.Monadic.Examples.FloydWarshallProg` |
+| `floyd_warshallProg$recordtype.graph.seldef.adj_mat` | `floyd_warshallProg.graph.adj_mat` | `CakeML.Translator.Monadic.Examples.FloydWarshallProg` |
+| `floyd_warshallProg$recordtype.graph` | `floyd_warshallProg.graph.mk` | `CakeML.Translator.Monadic.Examples.FloydWarshallProg` |
+| `floyd_warshallProg$Subscript` | `floyd_warshallProg.state_exn.Subscript` | `CakeML.Translator.Monadic.Examples.FloydWarshallProg` |
+| `floyd_warshallProg$Fail` | `floyd_warshallProg.state_exn.Fail` | `CakeML.Translator.Monadic.Examples.FloydWarshallProg` |
+| `floyd_warshallProg$@temp____set_weight_code____` | `floyd_warshallProg.temp_set_weight_code` | `CakeML.Translator.Monadic.Examples.FloydWarshallProg` |
+| `floyd_warshallProg$@temp____relax_code____` | `floyd_warshallProg.temp_relax_code` | `CakeML.Translator.Monadic.Examples.FloydWarshallProg` |
+| `floyd_warshallProg$@temp____reind_code____` | `floyd_warshallProg.temp_reind_code` | `CakeML.Translator.Monadic.Examples.FloydWarshallProg` |
+| `floyd_warshallProg$@temp____ref_init_dim_code____` | `floyd_warshallProg.temp_ref_init_dim_code` | `CakeML.Translator.Monadic.Examples.FloydWarshallProg` |
+| `floyd_warshallProg$@temp____mk_graph_code____` | `floyd_warshallProg.temp_mk_graph_code` | `CakeML.Translator.Monadic.Examples.FloydWarshallProg` |
+| `floyd_warshallProg$@temp____init_from_ls_code____` | `floyd_warshallProg.temp_init_from_ls_code` | `CakeML.Translator.Monadic.Examples.FloydWarshallProg` |
+| `floyd_warshallProg$@temp____init_diag_code____` | `floyd_warshallProg.temp_init_diag_code` | `CakeML.Translator.Monadic.Examples.FloydWarshallProg` |
+| `floyd_warshallProg$@temp____get_weight_code____` | `floyd_warshallProg.temp_get_weight_code` | `CakeML.Translator.Monadic.Examples.FloydWarshallProg` |
+| `floyd_warshallProg$@temp____floyd_warshall_code____` | `floyd_warshallProg.temp_floyd_warshall_code` | `CakeML.Translator.Monadic.Examples.FloydWarshallProg` |
+| `floyd_warshallProg$@temp____do_floyd_code____` | `floyd_warshallProg.temp_do_floyd_code` | `CakeML.Translator.Monadic.Examples.FloydWarshallProg` |
+| `monadic_array_searchProg$recordtype.state_array.seldef.arr_fupd` | `monadic_array_searchProg.state_array.arr_fupd` | `CakeML.Translator.Monadic.Examples.MonadicArraySearchProg` |
+| `monadic_array_searchProg$recordtype.state_array.seldef.arr` | `monadic_array_searchProg.state_array.arr` | `CakeML.Translator.Monadic.Examples.MonadicArraySearchProg` |
+| `monadic_array_searchProg$recordtype.state_array` | `monadic_array_searchProg.state_array.mk` | `CakeML.Translator.Monadic.Examples.MonadicArraySearchProg` |
+| `monadic_array_searchProg$Subscript` | `monadic_array_searchProg.state_exn.Subscript` | `CakeML.Translator.Monadic.Examples.MonadicArraySearchProg` |
+| `monadic_array_searchProg$@temp____linear_search_code____` | `monadic_array_searchProg.temp_linear_search_code` | `CakeML.Translator.Monadic.Examples.MonadicArraySearchProg` |
+| `monadic_array_searchProg$@temp____binary_search_code____` | `monadic_array_searchProg.temp_binary_search_code` | `CakeML.Translator.Monadic.Examples.MonadicArraySearchProg` |
+| `monadic_doubleArgProg$recordtype.state_num_refs.seldef.the_num_ref_fupd` | `monadic_doubleArgProg.state_num_refs.the_num_ref_fupd` | `CakeML.Translator.Monadic.Examples.MonadicDoubleArgProg` |
+| `monadic_doubleArgProg$recordtype.state_num_refs.seldef.the_num_ref` | `monadic_doubleArgProg.state_num_refs.the_num_ref` | `CakeML.Translator.Monadic.Examples.MonadicDoubleArgProg` |
+| `monadic_doubleArgProg$recordtype.state_num_refs` | `monadic_doubleArgProg.state_num_refs.mk` | `CakeML.Translator.Monadic.Examples.MonadicDoubleArgProg` |
+| `monadic_doubleArgProg$@temp____ref_init_the_num_ref_code____` | `monadic_doubleArgProg.temp_ref_init_the_num_ref_code` | `CakeML.Translator.Monadic.Examples.MonadicDoubleArgProg` |
+| `monadic_doubleArgProg$@temp____double_tail_rec_code____` | `monadic_doubleArgProg.temp_double_tail_rec_code` | `CakeML.Translator.Monadic.Examples.MonadicDoubleArgProg` |
+| `monadic_ptr_eq$recordtype.ptr_state.seldef.oracle_fupd` | `monadic_ptr_eq.ptr_state.oracle_fupd` | `CakeML.Translator.Monadic.Examples.MonadicPtrEq` |
+| `monadic_ptr_eq$recordtype.ptr_state.seldef.oracle` | `monadic_ptr_eq.ptr_state.oracle` | `CakeML.Translator.Monadic.Examples.MonadicPtrEq` |
+| `monadic_ptr_eq$recordtype.ptr_state.seldef.count_fupd` | `monadic_ptr_eq.ptr_state.count_fupd` | `CakeML.Translator.Monadic.Examples.MonadicPtrEq` |
+| `monadic_ptr_eq$recordtype.ptr_state.seldef.count` | `monadic_ptr_eq.ptr_state.count` | `CakeML.Translator.Monadic.Examples.MonadicPtrEq` |
+| `monadic_ptr_eq$recordtype.ptr_state` | `monadic_ptr_eq.ptr_state.mk` | `CakeML.Translator.Monadic.Examples.MonadicPtrEq` |
+| `poly_array_sortProg$recordtype.state_refs.seldef.arr_fupd` | `poly_array_sortProg.state_refs.arr_fupd` | `CakeML.Translator.Monadic.Examples.PolyArraySortProg` |
+| `poly_array_sortProg$recordtype.state_refs.seldef.arr` | `poly_array_sortProg.state_refs.arr` | `CakeML.Translator.Monadic.Examples.PolyArraySortProg` |
+| `poly_array_sortProg$recordtype.state_refs` | `poly_array_sortProg.state_refs.mk` | `CakeML.Translator.Monadic.Examples.PolyArraySortProg` |
+| `poly_array_sortProg$recordtype.init_state.seldef.arr_fupd` | `poly_array_sortProg.init_state.arr_fupd` | `CakeML.Translator.Monadic.Examples.PolyArraySortProg` |
+| `poly_array_sortProg$recordtype.init_state.seldef.arr` | `poly_array_sortProg.init_state.arr` | `CakeML.Translator.Monadic.Examples.PolyArraySortProg` |
+| `poly_array_sortProg$recordtype.init_state` | `poly_array_sortProg.init_state.mk` | `CakeML.Translator.Monadic.Examples.PolyArraySortProg` |
+| `poly_array_sortProg$Subscript` | `poly_array_sortProg.state_exn.Subscript` | `CakeML.Translator.Monadic.Examples.PolyArraySortProg` |
+| `poly_array_sortProg$Fail` | `poly_array_sortProg.state_exn.Fail` | `CakeML.Translator.Monadic.Examples.PolyArraySortProg` |
+| `poly_array_sortProg$@temp____snd_code____` | `poly_array_sortProg.temp_snd_code` | `CakeML.Translator.Monadic.Examples.PolyArraySortProg` |
+| `poly_array_sortProg$@temp____recordtypestate_refsseldefarr_fupd_code____` | `poly_array_sortProg.temp_recordtypestate_refsseldefarr_fupd_code` | `CakeML.Translator.Monadic.Examples.PolyArraySortProg` |
+| `poly_array_sortProg$@temp____recordtypestate_refsseldefarr_code____` | `poly_array_sortProg.temp_recordtypestate_refsseldefarr_code` | `CakeML.Translator.Monadic.Examples.PolyArraySortProg` |
+| `poly_array_sortProg$@temp____recordtypeinit_stateseldefarr_fupd_code____` | `poly_array_sortProg.temp_recordtypeinit_stateseldefarr_fupd_code` | `CakeML.Translator.Monadic.Examples.PolyArraySortProg` |
+| `poly_array_sortProg$@temp____recordtypeinit_stateseldefarr_code____` | `poly_array_sortProg.temp_recordtypeinit_stateseldefarr_code` | `CakeML.Translator.Monadic.Examples.PolyArraySortProg` |
+| `poly_array_sortProg$@temp____qsort_code____` | `poly_array_sortProg.temp_qsort_code` | `CakeML.Translator.Monadic.Examples.PolyArraySortProg` |
+| `poly_array_sortProg$@temp____fst_code____` | `poly_array_sortProg.temp_fst_code` | `CakeML.Translator.Monadic.Examples.PolyArraySortProg` |
+| `ref_stateProg$recordtype.state_refs.seldef.the_num_ref_fupd` | `ref_stateProg.state_refs.the_num_ref_fupd` | `CakeML.Translator.Monadic.Examples.RefStateProg` |
+| `ref_stateProg$recordtype.state_refs.seldef.the_num_ref` | `ref_stateProg.state_refs.the_num_ref` | `CakeML.Translator.Monadic.Examples.RefStateProg` |
+| `ref_stateProg$recordtype.state_refs` | `ref_stateProg.state_refs.mk` | `CakeML.Translator.Monadic.Examples.RefStateProg` |
+| `ref_stateProg$@temp____store_fun_code____` | `ref_stateProg.temp_store_fun_code` | `CakeML.Translator.Monadic.Examples.RefStateProg` |
+| `ref_stateProg$@temp____simple_fun_code____` | `ref_stateProg.temp_simple_fun_code` | `CakeML.Translator.Monadic.Examples.RefStateProg` |
+| `ref_stateProg$@temp____ref_init_the_num_ref_code____` | `ref_stateProg.temp_ref_init_the_num_ref_code` | `CakeML.Translator.Monadic.Examples.RefStateProg` |
+| `ref_stateProg$@temp____if_fun_code____` | `ref_stateProg.temp_if_fun_code` | `CakeML.Translator.Monadic.Examples.RefStateProg` |
+| `ref_stateProg$@temp____calling_fun_code____` | `ref_stateProg.temp_calling_fun_code` | `CakeML.Translator.Monadic.Examples.RefStateProg` |
+| `runProg$recordtype.state_references.seldef.the_num_fupd` | `runProg.state_references.the_num_fupd` | `CakeML.Translator.Monadic.Examples.RunProg` |
+| `runProg$recordtype.state_references.seldef.the_num` | `runProg.state_references.the_num` | `CakeML.Translator.Monadic.Examples.RunProg` |
+| `runProg$recordtype.state_references` | `runProg.state_references.mk` | `CakeML.Translator.Monadic.Examples.RunProg` |
+| `runProg$C2` | `runProg.data.C2` | `CakeML.Translator.Monadic.Examples.RunProg` |
+| `runProg$C1` | `runProg.data.C1` | `CakeML.Translator.Monadic.Examples.RunProg` |
+| `runProg$@temp____test3'_code____` | `runProg.temp_test3'_code` | `CakeML.Translator.Monadic.Examples.RunProg` |
+| `runProg$@temp____snd_code____` | `runProg.temp_snd_code` | `CakeML.Translator.Monadic.Examples.RunProg` |
+| `runProg$@temp____recordtypestate_referencesseldefthe_num_fupd_code____` | `runProg.temp_recordtypestate_referencesseldefthe_num_fupd_code` | `CakeML.Translator.Monadic.Examples.RunProg` |
+| `runProg$@temp____recordtypestate_referencesseldefthe_num_code____` | `runProg.temp_recordtypestate_referencesseldefthe_num_code` | `CakeML.Translator.Monadic.Examples.RunProg` |
+| `runProg$@temp____fst_code____` | `runProg.temp_fst_code` | `CakeML.Translator.Monadic.Examples.RunProg` |
+| `test_assumProg$recordtype.state_refs.seldef.the_string_fupd` | `test_assumProg.state_refs.the_string_fupd` | `CakeML.Translator.Monadic.Examples.TestAssumProg` |
+| `test_assumProg$recordtype.state_refs.seldef.the_string` | `test_assumProg.state_refs.the_string` | `CakeML.Translator.Monadic.Examples.TestAssumProg` |
+| `test_assumProg$recordtype.state_refs.seldef.the_num_fupd` | `test_assumProg.state_refs.the_num_fupd` | `CakeML.Translator.Monadic.Examples.TestAssumProg` |
+| `test_assumProg$recordtype.state_refs.seldef.the_num` | `test_assumProg.state_refs.the_num` | `CakeML.Translator.Monadic.Examples.TestAssumProg` |
+| `test_assumProg$recordtype.state_refs` | `test_assumProg.state_refs.mk` | `CakeML.Translator.Monadic.Examples.TestAssumProg` |
+| `test_assumProg$Subscript` | `test_assumProg.state_exn.Subscript` | `CakeML.Translator.Monadic.Examples.TestAssumProg` |
+| `test_assumProg$Fail` | `test_assumProg.state_exn.Fail` | `CakeML.Translator.Monadic.Examples.TestAssumProg` |
+| `test_assumProg$@temp____ref_init_the_string_code____` | `test_assumProg.temp_ref_init_the_string_code` | `CakeML.Translator.Monadic.Examples.TestAssumProg` |
+| `test_assumProg$@temp____ref_init_the_num_code____` | `test_assumProg.temp_ref_init_the_num_code` | `CakeML.Translator.Monadic.Examples.TestAssumProg` |
+| `test_assumProg$@temp____pf_code____` | `test_assumProg.temp_pf_code` | `CakeML.Translator.Monadic.Examples.TestAssumProg` |
+| `test_assumProg$@temp____mf_code____` | `test_assumProg.temp_mf_code` | `CakeML.Translator.Monadic.Examples.TestAssumProg` |
+| `test_assumProg$@temp____mf7_code____` | `test_assumProg.temp_mf7_code` | `CakeML.Translator.Monadic.Examples.TestAssumProg` |
+| `test_assumProg$@temp____mf6_code____` | `test_assumProg.temp_mf6_code` | `CakeML.Translator.Monadic.Examples.TestAssumProg` |
+| `test_assumProg$@temp____mf5_code____` | `test_assumProg.temp_mf5_code` | `CakeML.Translator.Monadic.Examples.TestAssumProg` |
+| `test_assumProg$@temp____mf4_code____` | `test_assumProg.temp_mf4_code` | `CakeML.Translator.Monadic.Examples.TestAssumProg` |
+| `test_assumProg$@temp____mf3_code____` | `test_assumProg.temp_mf3_code` | `CakeML.Translator.Monadic.Examples.TestAssumProg` |
+| `test_assumProg$@temp____mf2_code____` | `test_assumProg.temp_mf2_code` | `CakeML.Translator.Monadic.Examples.TestAssumProg` |
+| `test_precondProg$recordtype.state_refs.seldef.the_num_fupd` | `test_precondProg.state_refs.the_num_fupd` | `CakeML.Translator.Monadic.Examples.TestPrecondProg` |
+| `test_precondProg$recordtype.state_refs.seldef.the_num_array_fupd` | `test_precondProg.state_refs.the_num_array_fupd` | `CakeML.Translator.Monadic.Examples.TestPrecondProg` |
+| `test_precondProg$recordtype.state_refs.seldef.the_num_array` | `test_precondProg.state_refs.the_num_array` | `CakeML.Translator.Monadic.Examples.TestPrecondProg` |
+| `test_precondProg$recordtype.state_refs.seldef.the_num` | `test_precondProg.state_refs.the_num` | `CakeML.Translator.Monadic.Examples.TestPrecondProg` |
+| `test_precondProg$recordtype.state_refs.seldef.the_int_array_fupd` | `test_precondProg.state_refs.the_int_array_fupd` | `CakeML.Translator.Monadic.Examples.TestPrecondProg` |
+| `test_precondProg$recordtype.state_refs.seldef.the_int_array` | `test_precondProg.state_refs.the_int_array` | `CakeML.Translator.Monadic.Examples.TestPrecondProg` |
+| `test_precondProg$recordtype.state_refs` | `test_precondProg.state_refs.mk` | `CakeML.Translator.Monadic.Examples.TestPrecondProg` |
+| `test_precondProg$T2` | `test_precondProg.tree.T2` | `CakeML.Translator.Monadic.Examples.TestPrecondProg` |
+| `test_precondProg$T1` | `test_precondProg.tree.T1` | `CakeML.Translator.Monadic.Examples.TestPrecondProg` |
+| `test_precondProg$Subscript` | `test_precondProg.state_exn.Subscript` | `CakeML.Translator.Monadic.Examples.TestPrecondProg` |
+| `test_precondProg$Fail` | `test_precondProg.state_exn.Fail` | `CakeML.Translator.Monadic.Examples.TestPrecondProg` |
+| `test_precondProg$@temp____tl_code____` | `test_precondProg.temp_tl_code` | `CakeML.Translator.Monadic.Examples.TestPrecondProg` |
+| `test_precondProg$@temp____ref_init_the_num_code____` | `test_precondProg.temp_ref_init_the_num_code` | `CakeML.Translator.Monadic.Examples.TestPrecondProg` |
+| `test_precondProg$@temp____hd_code____` | `test_precondProg.temp_hd_code` | `CakeML.Translator.Monadic.Examples.TestPrecondProg` |
+| `test_precondProg$@temp____f7_code____` | `test_precondProg.temp_f7_code` | `CakeML.Translator.Monadic.Examples.TestPrecondProg` |
+| `test_precondProg$@temp____f6_code____` | `test_precondProg.temp_f6_code` | `CakeML.Translator.Monadic.Examples.TestPrecondProg` |
+| `test_precondProg$@temp____f5_code____` | `test_precondProg.temp_f5_code` | `CakeML.Translator.Monadic.Examples.TestPrecondProg` |
+| `test_precondProg$@temp____f4_code____` | `test_precondProg.temp_f4_code` | `CakeML.Translator.Monadic.Examples.TestPrecondProg` |
+| `test_precondProg$@temp____f3_code____` | `test_precondProg.temp_f3_code` | `CakeML.Translator.Monadic.Examples.TestPrecondProg` |
+| `test_precondProg$@temp____f2_code____` | `test_precondProg.temp_f2_code` | `CakeML.Translator.Monadic.Examples.TestPrecondProg` |
+| `test_precondProg$@temp____f1_code____` | `test_precondProg.temp_f1_code` | `CakeML.Translator.Monadic.Examples.TestPrecondProg` |
+| `test_precondProg$@temp____f12_code____` | `test_precondProg.temp_f12_code` | `CakeML.Translator.Monadic.Examples.TestPrecondProg` |
+| `test_precondProg$@temp____f10_code____` | `test_precondProg.temp_f10_code` | `CakeML.Translator.Monadic.Examples.TestPrecondProg` |
+| `test_run$recordtype.state_refs.seldef.the_num_fupd` | `test_run.state_refs.the_num_fupd` | `CakeML.Translator.Monadic.Examples.TestRun` |
+| `test_run$recordtype.state_refs.seldef.the_num` | `test_run.state_refs.the_num` | `CakeML.Translator.Monadic.Examples.TestRun` |
+| `test_run$recordtype.state_refs` | `test_run.state_refs.mk` | `CakeML.Translator.Monadic.Examples.TestRun` |
+| `test_run$T2` | `test_run.tree.T2` | `CakeML.Translator.Monadic.Examples.TestRun` |
+| `test_run$T1` | `test_run.tree.T1` | `CakeML.Translator.Monadic.Examples.TestRun` |
+| `test_run$Fail` | `test_run.state_exn.Fail` | `CakeML.Translator.Monadic.Examples.TestRun` |
+| `test_run$@temp____tl_code____` | `test_run.temp_tl_code` | `CakeML.Translator.Monadic.Examples.TestRun` |
+| `test_run$@temp____snd_code____` | `test_run.temp_snd_code` | `CakeML.Translator.Monadic.Examples.TestRun` |
+| `test_run$@temp____recordtypestate_refsseldefthe_num_fupd_code____` | `test_run.temp_recordtypestate_refsseldefthe_num_fupd_code` | `CakeML.Translator.Monadic.Examples.TestRun` |
+| `test_run$@temp____recordtypestate_refsseldefthe_num_code____` | `test_run.temp_recordtypestate_refsseldefthe_num_code` | `CakeML.Translator.Monadic.Examples.TestRun` |
+| `test_run$@temp____hd_code____` | `test_run.temp_hd_code` | `CakeML.Translator.Monadic.Examples.TestRun` |
+| `test_run$@temp____fst_code____` | `test_run.temp_fst_code` | `CakeML.Translator.Monadic.Examples.TestRun` |
+| `llist$LAPPEND` | `HOL.LAPPEND` | `CakeML.Prelude.LazyAppend` |
+| `rat$rat` | `HOL.rat` | `CakeML.Prelude.RatBasis` |
+| `rat$RATN` | `HOL.RATN` | `CakeML.Prelude.RatBasis` |
+| `rat$RATD` | `HOL.RATD` | `CakeML.Prelude.RatBasis` |
+| `rat$rat_of_int` | `HOL.rat_of_int` | `CakeML.Prelude.RatBasis` |
+| `rat$rat_of_num` | `HOL.rat_of_num` | `CakeML.Prelude.RatBasis` |
+| `rat$rat_minv` | `HOL.rat_minv` | `CakeML.Prelude.RatBasis` |
+| `rat$rat_div` | `HOL.rat_div` | `CakeML.Prelude.RatBasis` |
+| `integer$real_of_int` | `HOL.real_of_int` | `CakeML.Prelude.RatBasis` |
+| `integer$INT_FLOOR` | `HOL.INT_FLOOR` | `CakeML.Prelude.RatBasis` |
+| `integer$INT_CEILING` | `HOL.INT_CEILING` | `CakeML.Prelude.RatBasis` |
+| `frac$frac` | `HOL.frac` | `CakeML.Prelude.RatBasis` |
+| `rat$abs_rat` | `HOL.abs_rat` | `CakeML.Prelude.RatBasis` |
+| `integer$SGN` | `HOL.SGN` | `CakeML.Prelude.RatBasis` |
+| `integer$int_divides` | `HOL.int_divides` | `CakeML.Prelude.RatBasis` |
+| `gcd$coprime` | `HOL.coprime` | `CakeML.Prelude.RatBasis` |
+| `rat$rat_sgn` | `HOL.rat_sgn` | `CakeML.Prelude.RatBasis` |
+| `words$concat_word_list` | `HOL.concat_word_list` | `CakeML.Prelude.ConcatWords` |
+| `balanced_map$balanced_map` | `balanced_map.balanced_map` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$size` | `balanced_map.size` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$empty` | `balanced_map.empty` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$null` | `balanced_map.null` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$singleton` | `balanced_map.singleton` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$bin` | `balanced_map.bin` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$ratio` | `balanced_map.ratio` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$delta` | `balanced_map.delta` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$lookup` | `balanced_map.lookup` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$member` | `balanced_map.member` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$foldrWithKey` | `balanced_map.foldrWithKey` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$toAscList` | `balanced_map.toAscList` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$every` | `balanced_map.every` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$invariant` | `balanced_map.invariant` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$mapWithKey` | `balanced_map.mapWithKey` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$map` | `balanced_map.map` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$balanceL` | `balanced_map.balanceL` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$insertMin` | `balanced_map.insertMin` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$balanceR` | `balanced_map.balanceR` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$deleteFindMin` | `balanced_map.deleteFindMin` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$insertMax` | `balanced_map.insertMax` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$deleteFindMax` | `balanced_map.deleteFindMax` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$glue` | `balanced_map.glue` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$insert` | `balanced_map.insert` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$insertR` | `balanced_map.insertR` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$delete` | `balanced_map.delete` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$fromList` | `balanced_map.fromList` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$link` | `balanced_map.link` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$link2` | `balanced_map.link2` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$filterWithKey` | `balanced_map.filterWithKey` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$filter` | `balanced_map.filter` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$trim` | `balanced_map.trim` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$filterLt` | `balanced_map.filterLt` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$filterGt` | `balanced_map.filterGt` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$union` | `balanced_map.union` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$unionWithKey` | `balanced_map.unionWithKey` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$unionWith` | `balanced_map.unionWith` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$splitLookup` | `balanced_map.splitLookup` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$submap'` | `balanced_map.submap'` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$isSubmapOfBy` | `balanced_map.isSubmapOfBy` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$isSubmapOf` | `balanced_map.isSubmapOf` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$compare` | `balanced_map.compare` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$balanced_map_size` | `balanced_map.balanced_map_size` | `CakeML.Prelude.BalancedMap` |
+| `misc$app_list_size` | `misc.app_list_size` | `CakeML.Prelude.BasisSizes` |
+| `While$WHILE` | `HOL.WHILE` | `CakeML.Prelude.BasisOperations` |
+| `llist$LGENLIST` | `HOL.LGENLIST` | `CakeML.Prelude.BasisOperations` |
+| `llist$LREPEAT` | `HOL.LREPEAT` | `CakeML.Prelude.BasisOperations` |
+| `llist$every` | `HOL.llist.every` | `CakeML.Prelude.BasisOperations` |
+| `llist$LFLATTEN` | `HOL.LFLATTEN` | `CakeML.Prelude.BasisOperations` |
+| `finite_map$FMERGE_WITH_KEY` | `HOL.FMERGE_WITH_KEY` | `CakeML.Prelude.BasisOperations` |
+| `binary_ieee$next_hi` | `HOL.next_hi` | `CakeML.Prelude.BasisOperations` |
+| `binary_ieee$next_lo` | `HOL.next_lo` | `CakeML.Prelude.BasisOperations` |
+| `binary_ieee$ULP` | `HOL.ULP` | `CakeML.Prelude.BasisOperations` |
+| `binary_ieee$float_ulp` | `HOL.float_ulp` | `CakeML.Prelude.BasisOperations` |
+| `balanced_map$Tip` | `balanced_map.balanced_map.Tip` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$Bin` | `balanced_map.balanced_map.Bin` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$exists` | `balanced_map.exists` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$key_set` | `balanced_map.key_set` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$to_fmap` | `balanced_map.to_fmap` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$balanced_mapMAP` | `balanced_map.balanced_mapMAP` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$balanced_mapSET1` | `balanced_map.balanced_mapSET1` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$balanced_mapSET2` | `balanced_map.balanced_mapSET2` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$trim_help_greater` | `balanced_map.trim_help_greater` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$trim_help_lesser` | `balanced_map.trim_help_lesser` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$trim_help_middle` | `balanced_map.trim_help_middle` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$filterLt_help` | `balanced_map.filterLt_help` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$filterGt_help` | `balanced_map.filterGt_help` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$hedgeUnion` | `balanced_map.hedgeUnion` | `CakeML.Prelude.BalancedMap` |
+| `balanced_map$hedgeUnionWithKey` | `balanced_map.hedgeUnionWithKey` | `CakeML.Prelude.BalancedMap` |
+
+### Milestone 6 follow-up on map and array operations
+
+In `mlmap.to_fmap_thm`, write `balanced_map.to_fmap cmp t` on the left and `mlmap.to_fmap (mlmap.Map cmp t)` inside `HOL.MAP_KEYS` on the right. The former maps sets of keys to values. The latter maps individual keys to values. Both combine the subtrees with left-biased union before the root update. The key set uses `cmp k x = HOL.EQUAL` for membership of x in the class of k. The supplied statements constrain this direction only for a total order. The two comparators in `mlmap.diff` need not coincide. Lookup in the second tree uses the first comparator.
+
+In the MapProg closures, `filterGt` compares the lower bound to the key. Both `filterLt` and `trim` compare the key to the bound. Keep the types distinct when writing the heterogeneous forms. The three trim helpers specialize the optional bounds. The two hedge unions share recursion and differ in the handling of collisions and singleton trees. In the generated tree operations, MAP preserves cached sizes and tree shape. SET1 collects keys and SET2 collects values from every node.
+
+In `CakeML.Basis.Pure.Mlmap`, the representation bijections are chosen together over value types for each key type. The `natural` and `support` fields of `mlmap.Aux.mapFamily α` express compatibility with mapping and element sets on public constructors. In `CakeML.Translator.Monadic.Examples.PolyArraySortProg`, use the corresponding fields on `poly_array_sortProg.Aux.stateRefsFamily` and `poly_array_sortProg.Aux.initStateFamily`. The two records have separate choices. The witnesses for nonemptiness use the ordinary record constructor and projection. Choice leaves the actual bijections unspecified.
+
+The balanced-map library source is still unavailable. The stored MapProg and SetProg code checks the rotation branches, including the Tip results for missing nodes in the overweight case. The reconstruction assumes ratio 2 and delta 3. The exports give their translator relations without numeral equations. The invariant requires correct cached sizes, the weight inequalities except for at most one child node in total, recursively valid children and strict ordering of all keys on each side of the root. These assumptions, the key-set orientation outside total orders and full behavior on malformed trees remain unverified.
+
+For the monadic translator's spliced subscript terms use `semanticPrimitives.sub_exn_v` and `semanticPrimitives.subscript_stamp` from `CakeML.Semantics.SemanticPrimitives`. The float notation `ulpᶠ` means `HOL.float_ulp` from `CakeML.Prelude.BasisOperations`.
+
+### Milestone 6 follow-up on WHILE and polymorphic signatures
+
+In `CakeML.Prelude.BasisOperations`, use `(HOL.Aux.whileModel α).step` for the unfolding equation of `HOL.WHILE`. At type Nat, `(HOL.Aux.whileModel Nat).noExit rfl` identifies the all-true successor loop starting at zero with the frozen value of `HOL.LEAST (fun _ => False)`. This covers the case in which the search has no witness. The model chooses a whole function satisfying both requirements. Its existence witness uses a finite stopping index and does not specify a common result for divergent computations in the chosen model.
+
+The following signatures matter when instantiating the generated statements.
+
+* In `CakeML.Basis.StringProg`, `StringProg.translate_aux_side` takes a function from `HOL.char` to an arbitrary type. The outer `translate_side` specializes the output to `HOL.char`.
+* In `CakeML.Basis.ClFFI`, `clFFI.ffi_get_arg_count` preserves an arbitrary list of arguments. The FFI part uses ML strings. In `CakeML.Basis.DoubleFFI`, `DoubleFFI.into_bytes` accepts `HOL.word α` and emits low bytes first. The caller in `ffi_fromString` supplies a 64-bit word.
+* In `CakeML.Translator.Monadic.Examples.PolyArraySortProg`, both `state_refs.arr_fupd` and `init_state.arr_fupd` accept `List α → List β`. The setters `set_arr` and `alloc_arr` can take a state with elements of type α and return one with elements of type β. The usual monadic specialization has α = β.
+* In `CakeML.Translator.Monadic.Examples.RunProg`, `runProg.test3'` returns `ml_monadBase.exc Nat Unit`. The uncurried wrapper fixes the exception type of `run_test3`.
+* In `CakeML.Translator.Monadic.Examples.TestPrecondProg` and `CakeML.Translator.Monadic.Examples.TestRun`, use each module's own `state_refs` for the generated monadic side conditions, even when the underlying computation is polymorphic in the state. The state argument comes first for the f and tree functions and last for the r wrappers.
+
+### Rational arithmetic and source theory names
+
+In `CakeML.Prelude.RatBasis`, use the following source theory names in place of the four earlier integer-qualified entries for conversion, floor, ceiling and sign. The earlier rows remain in the append-only index. The operator rows use Lean core instances at `HOL.rat`. Division still uses `HOL.rat_div`, including at zero.
+
+| HOL4 | Lean | Module |
+|---|---|---|
+| `intreal$real_of_int` | `HOL.real_of_int` | CakeML.Prelude.RatBasis |
+| `intreal$INT_FLOOR` | `HOL.INT_FLOOR` | CakeML.Prelude.RatBasis |
+| `intreal$INT_CEILING` | `HOL.INT_CEILING` | CakeML.Prelude.RatBasis |
+| `intExtension$SGN` | `HOL.SGN` | CakeML.Prelude.RatBasis |
+| `intreal$is_int` | `HOL.is_int` | CakeML.Prelude.RatBasis |
+| `rat$rat_0` | `HOL.rat_0` | CakeML.Prelude.RatBasis |
+| `rat$rat_1` | `HOL.rat_1` | CakeML.Prelude.RatBasis |
+| `rat$rat_min` | `HOL.rat_min` | CakeML.Prelude.RatBasis |
+| `rat$rat_max` | `HOL.rat_max` | CakeML.Prelude.RatBasis |
+| `rat$rat_add` | `HAdd.hAdd` | Init |
+| `rat$rat_sub` | `HSub.hSub` | Init |
+| `rat$rat_mul` | `HMul.hMul` | Init |
+| `rat$rat_ainv`, `rat$numeric_negate` | `Neg.neg` | Init |
+| `rat$rat_les` | `LT.lt` | Init |
+| `rat$rat_leq` | `LE.le` | Init |
+| `rat$rat_gre` | `GT.gt` | Init |
+| `rat$rat_geq` | `GE.ge` | Init |
+
+### Milestone 6 overloads and local theorem names
+
+The 20 abbreviations below supplement the module counts above. The four final rows reserve local theorem names for stage 2. Each shares its HOL4 spelling with an existing constant, so use the kind column to distinguish them. The index contains 3,880 theory declarations and 809 theorem reservations.
+
+| HOL4 | Lean | Module |
+|---|---|---|
+| `Word8Prog$WORD8` | `Word8Prog.WORD8` | `CakeML.Basis.Word8Prog` |
+| `ml_monad_translator$monad_bind` | `ml_monad_translator.monad_bind` | `CakeML.Translator.Monadic.MlMonadTranslator` |
+| `ml_monad_translator$monad_ignore_bind` | `ml_monad_translator.monad_ignore_bind` | `CakeML.Translator.Monadic.MlMonadTranslator` |
+| `ml_monad_translator$monad_unitbind` | `ml_monad_translator.monad_unitbind` | `CakeML.Translator.Monadic.MlMonadTranslator` |
+| `ml_monad_translator$return` | `ml_monad_translator.«return»` | `CakeML.Translator.Monadic.MlMonadTranslator` |
+| `DoubleProg$float64` | `DoubleProg.float64` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$f2r` | `DoubleProg.f2r` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$nl` | `DoubleProg.nl` | `CakeML.Basis.DoubleProg` |
+| `DoubleProg$precision` | `DoubleProg.precision` | `CakeML.Basis.DoubleProg` |
+| `array_global_stateProg$failwith` | `array_global_stateProg.failwith` | `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` |
+| `array_local_stateProg$failwith` | `array_local_stateProg.failwith` | `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` |
+| `assert_shapeProg$failwith` | `assert_shapeProg.failwith` | `CakeML.Translator.Monadic.Examples.AssertShapeProg` |
+| `exceptionProg$failwith` | `exceptionProg.failwith` | `CakeML.Translator.Monadic.Examples.ExceptionProg` |
+| `exceptionProg$handle_fail` | `exceptionProg.handle_fail` | `CakeML.Translator.Monadic.Examples.ExceptionProg` |
+| `exception_arity_testProg$failwith` | `exception_arity_testProg.failwith` | `CakeML.Translator.Monadic.Examples.ExceptionArityTestProg` |
+| `exception_arity_testProg$handle_fail` | `exception_arity_testProg.handle_fail` | `CakeML.Translator.Monadic.Examples.ExceptionArityTestProg` |
+| `monadic_ptr_eq$same_ptr` | `monadic_ptr_eq.same_ptr` | `CakeML.Translator.Monadic.Examples.MonadicPtrEq` |
+| `test_assumProg$failwith` | `test_assumProg.failwith` | `CakeML.Translator.Monadic.Examples.TestAssumProg` |
+| `test_precondProg$failwith` | `test_precondProg.failwith` | `CakeML.Translator.Monadic.Examples.TestPrecondProg` |
+| `test_run$failwith` | `test_run.failwith` | `CakeML.Translator.Monadic.Examples.TestRun` |
+| `ListProg$mergesortn_tail_ind` | `ListProg.mergesortn_tail_ind_thm` | `CakeML.Basis.ListProg` |
+| `ListProg$mergesortn_tail_side` | `ListProg.mergesortn_tail_side_thm` | `CakeML.Basis.ListProg` |
+| `IntProg$num_to_chars_side` | `IntProg.num_to_chars_side_thm` | `CakeML.Basis.IntProg` |
+| `PrettyPrinterProg$escape_str_app_list_side` | `PrettyPrinterProg.escape_str_app_list_side_thm` | `CakeML.Basis.PrettyPrinterProg` |
+
+The monadic overloads expand to `ml_monadBase.st_ex_bind`, `st_ex_ignore_bind` for both sequencing forms, and `st_ex_return`. The oracle overload supplies the getter and setter of `ptr_state.oracle` to `Mptr_eq`. The exception examples differ in arity. In `exceptionProg` the exception carries a string and the handler takes that string. In `exception_arity_testProg` both the raising computation and recovery computation take no payload. The existing names `HOL.abs`, `ml_translator.CONTAINER`, `semanticPrimitives.state` and `ml_monadBase.M` remain directly usable.
+
+The following details supersede the earlier simplifications of generated side conditions. The list mergesort predicate follows both recursive calls with decreasing length parameter. Decimal conversion uses lexicographic order on the unprocessed high digits, current block and a final counter. When the high digits are zero, the final counter distinguishes a block reload from processing a digit. Escaping recurses on the remaining string length, with the index bounds in the predicate. Vector collation requires nonempty element types for both vectors. The vector and string wrappers, integer parsers, map and set glue, and test_run.f11_side retain their branch conditions or recursive calls.
+
+In `CakeML.Prelude.BalancedMap`, `balanced_map.compare` applies `HOL.list_compare` with `HOL.pair_compare` to the two ascending traversals, as in the saved MapProg closure. The ordering ignores cached sizes. The earlier source gap for the invariant, constants and behavior outside the invariant remains open.
+
+### Milestone 6 type instances and final counts
+
+The root import supplies `Nonempty` for each of the 35 mapped types, including the `float64` abbreviation. Keep `[Nonempty α]` for arbitrary HOL4 type variables where required by a term. For example, `HOL.EL i buckets` can now use the instance from `CakeML.Basis.Pure.Mlmap` directly. The instance is a proof of existence. It leaves the value of `HOL.ARB` and the behavior of out-of-range indexing unchanged.
+
+The table includes the additional overloads above. The first count covers definition, datatype and inductive blocks in TARGETS.tsv. The second covers constants, constructors and types in NAMES.tsv, including generated declarations. A module with zero in the second column of counts has only theorem targets. Lean instances do not add HOL4 names.
+
+| Module | Source blocks | Mapped declarations |
+|---|---:|---:|
+| `CakeML.Translator.StdPrelude` | 1 | 83 |
+| `CakeML.Characteristic.CfDiv` | 24 | 32 |
+| `CakeML.Basis.Pure.Mloption` | 6 | 6 |
+| `CakeML.Basis.RuntimeProg` | 3 | 23 |
+| `CakeML.Basis.OptionProg` | 0 | 38 |
+| `CakeML.Basis.ListProg` | 5 | 192 |
+| `CakeML.Basis.VectorProg` | 0 | 112 |
+| `CakeML.Basis.StringProg` | 0 | 169 |
+| `CakeML.Basis.MlbasicsProg` | 6 | 104 |
+| `CakeML.Basis.IntProg` | 0 | 127 |
+| `CakeML.Basis.Pure.Mlprettyprinter` | 35 | 46 |
+| `CakeML.Basis.PrettyPrinterProg` | 5 | 134 |
+| `CakeML.Basis.Pure.Mlrat` | 7 | 13 |
+| `CakeML.Basis.RatProg` | 19 | 93 |
+| `CakeML.Basis.CharProg` | 2 | 68 |
+| `CakeML.Basis.Word64Prog` | 1 | 76 |
+| `CakeML.Basis.Word8Prog` | 0 | 77 |
+| `CakeML.Basis.Word8ArrayProg` | 0 | 28 |
+| `CakeML.Basis.ArrayProg` | 0 | 94 |
+| `CakeML.Basis.Word8ArrayProof` | 1 | 1 |
+| `CakeML.Basis.ArrayProof` | 0 | 0 |
+| `CakeML.Basis.MapProg` | 1 | 205 |
+| `CakeML.Basis.Pure.Mlset` | 19 | 25 |
+| `CakeML.Basis.SetProg` | 0 | 172 |
+| `CakeML.Basis.HashtableProg` | 1 | 30 |
+| `CakeML.Basis.CommandLineProg` | 0 | 14 |
+| `CakeML.Characteristic.CfLetAuto` | 4 | 4 |
+| `CakeML.Characteristic.CfMain` | 1 | 1 |
+| `CakeML.Translator.Monadic.MlMonadTranslator` | 19 | 23 |
+| `CakeML.Translator.Monadic.CfMonad` | 0 | 0 |
+| `CakeML.Basis.ClFFI` | 6 | 7 |
+| `CakeML.Basis.CommandLineProof` | 4 | 4 |
+| `CakeML.Basis.DoubleProg` | 24 | 208 |
+| `CakeML.Basis.DoubleFFI` | 14 | 37 |
+| `CakeML.Basis.Pure.Mlmap` | 29 | 38 |
+| `CakeML.Basis.HashtableProof` | 10 | 10 |
+| `CakeML.Basis.ListProof` | 0 | 0 |
+| `CakeML.Basis.RuntimeFFI` | 4 | 4 |
+| `CakeML.Basis.RuntimeProof` | 1 | 1 |
+| `CakeML.Translator.Monadic.Examples.ArrayGlobalStateProg` | 12 | 229 |
+| `CakeML.Translator.Monadic.Examples.ArrayLocalStateProg` | 32 | 353 |
+| `CakeML.Translator.Monadic.Examples.AssertShapeProg` | 2 | 40 |
+| `CakeML.Translator.Monadic.Examples.ExceptionProg` | 4 | 39 |
+| `CakeML.Translator.Monadic.Examples.ExceptionArityTestProg` | 9 | 67 |
+| `CakeML.Translator.Monadic.Examples.FloydWarshallProg` | 14 | 99 |
+| `CakeML.Translator.Monadic.MlMonadOracle` | 5 | 5 |
+| `CakeML.Translator.Monadic.Examples.MonadicArraySearchProg` | 5 | 50 |
+| `CakeML.Translator.Monadic.Examples.MonadicDoubleArgProg` | 5 | 39 |
+| `CakeML.Translator.Monadic.Examples.MonadicPtrEq` | 4 | 25 |
+| `CakeML.Translator.Monadic.Examples.PolyArraySortProg` | 11 | 103 |
+| `CakeML.Translator.Monadic.Examples.RefStateProg` | 6 | 45 |
+| `CakeML.Translator.Monadic.Examples.RunProg` | 15 | 77 |
+| `CakeML.Translator.Monadic.Examples.TestAssumProg` | 11 | 99 |
+| `CakeML.Translator.Monadic.Examples.TestPrecondProg` | 18 | 162 |
+| `CakeML.Translator.Monadic.Examples.TestRun` | 32 | 149 |
+| **Total** | **437** | **3880** |
+
+The 105 library rows are counted separately. They cover `LazyAppend` (1), `RatBasis` and its arithmetic mappings (34), `ConcatWords` (1), `BalancedMap` (58), `BasisSizes` (1) and `BasisOperations` (10).
+
+The saved `MapProg` closures test the heavier cached size with strict greater-than against `delta` times the other size. Within the rotation, the test for a single rotation uses strict less-than against `ratio` times the outer size. In the two-nonempty-child branch a missing grandchild on the overweight side returns `Tip`. For `trim_help_middle`, the lower-bound test precedes the upper-bound test, including for overlapping exclusions. In `fromList` the right fold makes the first occurrence of a duplicate key win. These branch checks leave the earlier library source gap open.

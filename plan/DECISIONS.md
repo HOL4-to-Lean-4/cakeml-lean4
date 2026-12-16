@@ -801,3 +801,21 @@ The author gave the go on 10 December (03:57 UTC: "use SSS GPT KEY BACK and BACK
     *Insight:* V-C needs the closure of all saved theorems, not only the theorems that name the constant. Here the
     constant's value is fixed indirectly, through a closure that looks it up by name; Opus checked the direct theorems only.
     The review step caught it, which is the reason DECISIONS 14 asks a second model to review every accepted finding.
+80. **M6 merged audit, blind sample, proving, and `decide +kernel`.** Opus's merged audit (56 units, 4,488 declarations)
+    found no new error; its one finding repeated the stage-1 `SetProg.empty_1_v` V-C claim that Neon's review rejected
+    (DECISIONS 79), so it is rejected for the same reason. Neon's blind audit of the 11 sampled modules (915 declarations)
+    found nothing. So the merged translation is the repaired translation, and proving started without a second repair
+    round: raw first (19:17 UTC), repaired beside the last raw part (21:33 UTC). Both were proved in full (753 of 753, 0
+    refuted). The proved-phase scan then blocked `decide +kernel` (raw 68 uses, repaired 6), which `scan.py` counts with
+    `native_decide`; the prover brief names only `native_decide`. `#print axioms` on two of the theorems and
+    `Lean.collectAxioms` on every theorem of the M6 modules show only `propext`, `Classical.choice` and `Quot.sound`.
+    The scan rule was kept: one extra GPT-6.3 Astra round per affected part (raw B, raw C, repaired C; prompt
+    `runs/milestone6/prove/*/kernel_fix_prompt.md`) replaced every use, statements and definitions unchanged
+    (`check_proved.py`), and both libraries were re-merged, rebuilt and rescanned with 0 blocking.
+    *Why:* the scan rule is part of the frozen checks, and changing a check after the results are in would weaken it; a
+    kernel-checked proof with no extra axiom is sound, but replacing 74 tactic calls costs under US$3, so keeping the rule
+    is cheap. From M7 the prover brief names `decide +kernel` next to `native_decide`, so the prover knows the rule.
+    *Insight:* (1) the brief and the scan disagreed on a forbidden tactic, and the prover used the gap only where a
+    computation was large (balanced-tree `MapProg` lemmas, float constants in `DoubleProg`). (2) The raw translation was
+    again proved in full while keeping 4 counted errors and the 3 `balanced_map` errors: like M5 (F7), errors in generated
+    code constants (escape characters, an init value's type) keep every saved statement true.

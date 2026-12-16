@@ -1,0 +1,6 @@
+- **188 of 188 theorems translated** across 11 Lean files, each with `:= by sorry`. None omitted.
+- Verified all 188 `NAMES.tsv` mappings and recorded 188 `done` entries in `PROGRESS.tsv`. Used the reserved name `clFFI.ffi_get_arg_length_thm` to avoid a constant-name collision.
+- Added no definitions. Found no stage 1 definition errors or remaining known semantic discrepancies.
+- **Final `lake build` succeeded** with all 250 jobs completed.
+
+I followed the clean-room rules and rule 7. No HOL4 proof text was copied into the deliverables.

@@ -1,0 +1,25 @@
+**179 of 188 theorems proved.** The full project builds successfully, and all frozen declarations were preserved.
+
+- 177 proofs have no `sorry` dependencies.
+- `EvalM_name` and `EvalM_arguments` depend on their respective unfinished specifications.
+- All results are recorded in `lean/PROGRESS.tsv`.
+
+### Unproved theorems
+
+| Theorem | Remaining difficulty |
+|---|---|
+| `CommandLine_read16bit` | Array reads and numeric evaluation semantics. |
+| `CommandLine_write16bit` | Array updates and byte conversion semantics. |
+| `CommandLine_cloop_spec` | Recursive loop invariant over heaps and FFI events. |
+| `CommandLine_cline_spec` | Argument retrieval, allocation, and loop composition. |
+| `CommandLine_name_spec` | Composition with the generated list-head closure. |
+| `CommandLine_arguments_spec` | Composition with the generated list-tail closure. |
+| `ffloat_ulp_correct` | Exact rounding of floating-point subtraction. |
+| `app_spec` | List iteration with framed heap effects. |
+| `qsort_v_thm` | Establishing the generated closure’s `Arrow` relation. |
+
+**Refuted theorems:** None.
+
+**Suspected incorrect statements:** None identified.
+
+RUN COMPLETE

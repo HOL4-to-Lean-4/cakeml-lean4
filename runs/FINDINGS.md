@@ -112,3 +112,19 @@ other. The swaps repeat Astra's error class from F1 (the shape of a long formula
 newer model version, so F5's removal of one error does not mean the class is gone.
 
 Source: `runs/milestone5/RESULTS.md` (results 1-3).
+
+## F8. The audits carried M6; proving and the scan saw none of its errors (M6)
+
+In M6 GPT-6.3 Astra's 6 counted stage-1 errors were 3 wrong character literals in generated string-escape code
+(`StringProg`: the backslash where HOL4 has the double quote), 2 side conditions with an extra argument (`VectorProg`) and
+one `Int` for `num` (`array_local_stateProg`). Opus's full-depth audit found all 6, plus 3 errors in the `balanced_map`
+theory that Astra rebuilt from memory because the workspace lacked its source, and one false V-C claim that Neon's review
+rejected. The structural scan found none of them, and the raw translation, which keeps 4 of the 6 and all 3 `balanced_map`
+errors, was proved in full (753 of 753, 0 refuted). This repeats F7 on a second milestone: once most of a milestone is
+translator output (`*Prog` scripts: generated CakeML code and its refinement invariants), errors sit in code constants that
+no saved theorem pins down, so the audit is the only check that sees them. The character-literal errors also repeat
+Astra's error class of F1 and F7 (copying positions in long printed terms). Neon's blind sample of 11 modules (20% of 55,
+915 declarations) found no further error in the repaired translation; it bounds what the audits missed only weakly, because
+none of the 3 modules with errors fell in the sample.
+
+Source: `runs/milestone6/RESULTS.md` (results 1-3), DECISIONS 78-80.

@@ -1,0 +1,17 @@
+**All 189 assigned theorems proved.**
+
+| File | Proved |
+|---|---:|
+| `MlbasicsProg.lean` | 2 |
+| `MlMonadTranslator.lean` | 184 |
+| `TestAssumProg.lean` | 2 |
+| `TestRun.lean` | 1 |
+
+- Unproved theorems: none.
+- Refuted theorems: none.
+- Suspected incorrect statements: none.
+- Proofs depending on `sorry`: none.
+
+The full `lake build` succeeded with 251 jobs. All frozen statements and definitions were preserved, and all 189 results were recorded in `lean/PROGRESS.tsv`.
+
+RUN COMPLETE

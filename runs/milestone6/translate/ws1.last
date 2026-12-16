@@ -1,0 +1,71 @@
+## M6 stage 1 summary
+
+**Final `lake build` passed all 250 jobs.** All 55 theory modules are populated, with 3,860 mapped declarations and 75 library mappings. Lean verified that none depends on `sorryAx`.
+
+**One unresolved fidelity problem remains.** The supplied sources omit the `balanced_map` library script. I reconstructed its operations from exported CakeML closures and wrapper equations. The invariant and behavior on malformed trees remain unverified. This is recorded in `PROGRESS.tsv`.
+
+### Declaration counts
+
+Counts include generated constants, types, constructors and record operations.
+
+| Theory | Count | Theory | Count |
+|---|---:|---|---:|
+| std_prelude | 83 | cfDiv | 32 |
+| mloption | 6 | RuntimeProg | 23 |
+| OptionProg | 38 | ListProg | 192 |
+| VectorProg | 112 | StringProg | 169 |
+| mlbasicsProg | 104 | IntProg | 127 |
+| mlprettyprinter | 46 | PrettyPrinterProg | 134 |
+| mlrat | 13 | RatProg | 93 |
+| CharProg | 68 | Word64Prog | 76 |
+| Word8Prog | 76 | Word8ArrayProg | 28 |
+| ArrayProg | 94 | Word8ArrayProof | 1 |
+| ArrayProof | 0 | MapProg | 205 |
+| mlset | 25 | SetProg | 172 |
+| HashtableProg | 30 | CommandLineProg | 14 |
+| cfLetAuto | 4 | cfMain | 1 |
+| ml_monad_translator | 19 | cfMonad | 0 |
+| clFFI | 7 | CommandLineProof | 4 |
+| DoubleProg | 204 | DoubleFFI | 37 |
+| mlmap | 38 | HashtableProof | 10 |
+| ListProof | 0 | runtimeFFI | 4 |
+| RuntimeProof | 1 | array_global_stateProg | 228 |
+| array_local_stateProg | 352 | assert_shapeProg | 39 |
+| exceptionProg | 37 | exception_arity_testProg | 65 |
+| floyd_warshallProg | 99 | ml_monad_oracle | 5 |
+| monadic_array_searchProg | 50 | monadic_doubleArgProg | 39 |
+| monadic_ptr_eq | 24 | poly_array_sortProg | 103 |
+| ref_stateProg | 45 | runProg | 77 |
+| test_assumProg | 98 | test_precondProg | 161 |
+| test_run | 148 | | |
+
+| New Prelude module | Library mappings |
+|---|---:|
+| LazyAppend | 1 |
+| RatBasis | 16 |
+| ConcatWords | 1 |
+| BalancedMap | 46 |
+| BasisSizes | 1 |
+| BasisOperations | 10 |
+
+### Modelling decisions
+
+- Reused the frozen representations for sets, finite maps, characters, strings, ML strings, words, integer arithmetic and real numbers.
+- Used Lean `Rat` with separate HOL rational operations and an unspecified inverse at zero.
+- Retained the base `ARB` and partial-list conventions. Used classical choice for unspecified function cases, datatype representation bijections, generated temporary code, oracle functions and FFI decoders.
+- Used structural recursion and decreasing natural-number measures for searches, sorting, expression transformations and string escaping.
+- Simplified several generated side predicates to equivalent bounds or unconditional truth where applicable.
+- Brought the `mlmap` dependency forward because `MapProg` needs its datatype.
+
+The detailed conventions and name exceptions are in `lean/CONVENTIONS.md`.
+
+### Verification and compliance
+
+- **Definition `sorry`s:** 0.
+- **Missing template mappings:** 0.
+- **Recorded problems:** 1, concerning `balanced_map`.
+- **Stage 2:** 805 theorem names reserved. No theorem statements added.
+- **Final build:** successful, 250 jobs.
+- **Clean room and rule 8:** followed. No external sources, delegated agents or HOL4 proof text were used in the deliverables.
+
+The successful build and dependency checks establish Lean acceptance. Full V-P/V-C fidelity remains subject to audit, particularly for the reconstructed balanced-map library.

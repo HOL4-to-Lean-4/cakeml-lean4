@@ -1,0 +1,8 @@
+Replaced all six uses of `decide +kernel` across five proofs in `DoubleProg.lean`. Added two helper lemmas in `Aux.M6PartC`.
+
+- Verified all 11 assigned files contain no forbidden constructs.
+- Preserved every existing theorem statement and definition.
+- No assigned theorems remain unproved or refuted.
+- **`lake build` succeeded (253 jobs).**
+
+RUN COMPLETE

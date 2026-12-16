@@ -1,0 +1,39 @@
+**Stage 1 now builds successfully across all 55 theory modules.** The final `lake build` passed all 250 jobs.
+
+### Changes in this continuation
+
+| Module | Declarations added or corrected |
+|---|---:|
+| BasisOperations | 1 |
+| StringProg | 1 |
+| RatBasis | 5 |
+| ClFFI | 2 |
+| DoubleFFI | 1 |
+| PolyArraySortProg | 4 |
+| RunProg | 1 |
+| TestPrecondProg | 7 |
+| TestRun | 10 |
+
+### Validation
+
+- 3,860 theory declarations and 105 library mappings checked.
+- 805 theorem names reserved for stage 2.
+- All template names accounted for.
+- 16 focused Lean checks passed.
+- No `sorry` dependencies in the mapped definitions.
+
+### Faithfulness and outstanding issues
+
+Corrected the relationship between `WHILE` and `LEAST`, polymorphic word conversion, argument counting, type-changing array updates, exception types and generated state predicates.
+
+The existing conventions for sets, finite maps, characters, strings, division, choice, `ARB` and termination remain in effect. The additional modelling decisions are documented in `CONVENTIONS.md`.
+
+**One existing problem remains open.** The `balanced_map` source is absent. Its reconstructed invariant, malformed-tree behavior, ratio and delta constants, and key-set orientation outside total orders remain independently unverified.
+
+`NAMES.tsv`, `CONVENTIONS.md` and `PROGRESS.tsv` have been updated.
+
+### Clean-room compliance
+
+Rule 8 was followed. No HOL4 proof text was copied, no external sources were consulted, and no subagents were used.
+
+I violated the clean-room prohibition on Git by attempting `git status` before reading the brief. It failed immediately and made no changes.

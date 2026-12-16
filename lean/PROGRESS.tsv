@@ -194,3 +194,123 @@
 2026-12-15T06:32:32Z	milestone5	alist$alist list$:: list$[] arithmetic$− arithmetic$≤ arithmetic$≥ integer$+ integer$- integer$− integer$* integer$< integer$<= integer$≤ integer$> integer$>= integer$≥ mlstring$< mlstring$<= mlstring$≤ mlstring$> mlstring$>= mlstring$≥	done	Mapped 22 type and operator spellings to existing declarations. Checked association list expansion, ML string comparisons and integer and natural arithmetic edge cases.
 2026-12-15T06:32:32Z	ml_translator_test	state_fold_trans_ind@116 state_fold_trans_ind@130	done	Reserved state_fold_trans_ind_stale for the retired binding. The replacement retains its exported name.
 2026-12-15T06:32:32Z	milestone5	stage 1 numeral and name checks	done	427 source blocks, 2298 template entries with concrete mappings and 152 library rows. Verified 1584 distinct declarations without sorryAx dependencies, 93 temporary expression types and 1024 free theorem names. Full lake build passed 189 jobs.
+2026-12-15T16:54:51Z	std_prelude	EXP_AUX_def	done	83 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	cfDiv	mk_inl_def, mk_inr_def, mk_single_app_def, mk_stepfun_closure_def, mk_tailrec_closure_def, mk_inr_res_def, mk_inl_res_def, dest_inr_v_def, dest_inl_v_def, partially_evaluates_to_def, partially_evaluates_to_match_def, some_tailrec_clos_def, get_index_def, cause_type_error_def, then_tyerr_def, make_single_app_def, make_stepfun_closure_def, make_repeat_closure_def, mk_tyerr_res_def, part_evaluates_to_def, part_evaluates_to_match_def, some_repeat_clos_def, limited_parts_def, llist_upto	done	32 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	mloption	getOpt_def, filter_def, mapPartial_def, compose_def, composePartial_def, compare_def	done	6 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	RuntimeProg	fullGC_def, fail_def, debugMsg_def	done	23 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	OptionProg	exported declarations	done	38 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	ListProg	AUPDATE_def, AEVERY_AUX_def, AEVERY_def, AMAP_def, ADEL_def	done	192 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	VectorProg	exported declarations	done	112 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	StringProg	exported declarations	done	169 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	mlbasicsProg	mk_binop_def, mk_unop_def, bool_toString_def, bool_fromString_def, pair_toString_def, Fail_exn_def	done	104 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	IntProg	exported declarations	done	127 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	mlprettyprinter	datatype@17, pp_token_def, pp_fun_def, pp_unprintable_def, pp_exn_def, app_intersperse_def, pp_contents_def, pp_no_parens_def, app_list_wrap_def, pp_paren_contents_def, pp_paren_tuple_def, pp_spaced_block_def, pp_app_block_def, pp_val_eq_def, pp_val_hidden_type_def, pp_failure_message_def, pp_list_def, pp_unit_def, escape_str_app_list_def, pp_string_def, pp_bool_def, pp_app_list_def, pp_pp_data_def, pp_char_def, pp_int_def, pp_word8_def, pp_word64_def, pp_array_def, pp_ref_def, pp_word8array_def, pp_vector_def, datatype@233, pp_default_type_def, fromRat_def, fromOption_def	done	46 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	PrettyPrinterProg	rename_pp_list_def, rename_pp_bool_def, rename_pp_char_def, rename_pp_string_def, rename_pp_app_list_def	done	134 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	mlrat	datatype@12, rational_of_num_def, rational_of_int_def, real_of_rat_def, toString_def, real_to_rational_def, real_to_str_def	done	13 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	RatProg	div_gcd_def, RAT_TYPE_def, REAL_TYPE_def, pair_le_def, pair_lt_def, pair_compare_def, rat_compare_def, pair_add_def, pair_sub_def, pair_mul_def, pair_inv_def, pp_rat_def, pair_num_def, pair_denom_def, pair_floor_def, RAT_INT_FLOOR_def, RAT_INT_CEILING_def, pair_is_int_def, RAT_is_int_def	done	93 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	CharProg	some_chars_vector_def, some_char_def	done	68 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	Word64Prog	concat_all_def	done	76 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	Word8Prog	exported declarations	done	76 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	Word8ArrayProg	exported declarations	done	28 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	ArrayProg	exported declarations	done	94 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	Word8ArrayProof	findi_def	done	1 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	ArrayProof	exported declarations	done	0 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	MapProg	FMAP_TYPE_def	done	205 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	mlset	datatype@12, empty_def, singleton_def, member_def, insert_def, delete_def, union_def, isSubset_def, compare_def, all_def, exists_def, translate_def, map_def, filter_def, fromList_def, null_def, size_def, toList_def, fold_def	done	25 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	SetProg	exported declarations	done	172 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	HashtableProg	hashtable_con_stamp_def	done	30 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	CommandLineProg	exported declarations	done	14 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	cfLetAuto	HEAP_FROM_STATE_def, VALID_HEAP_def, HPROP_INJ_def, InjectiveRel_def	done	4 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	cfMain	FFI_part_hprop_def	done	1 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	ml_monad_translator	EvalM_def, MONAD_def, PURE_def, EqSt_def, ArrowP_def, ArrowM_def, write_list_def, ZIP3_def, LIST_CONJ_def, STATE_REF_def, STATE_REFS_def, RES_MONAD, ARRAY2D_def, RARRAY2D_def, EvalSt_def, handle_mult_def, handle_all_def, EXC_TYPE_aux_def, EQ_def	done	19 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	cfMonad	exported declarations	done	0 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	clFFI	validArg_def, ffi_get_arg_count_def, ffi_get_arg_length_def, ffi_get_arg_def, encode_def, cl_ffi_part_def	done	7 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	CommandLineProof	wfcl_def, COMMANDLINE_def, name_def, arguments_def	done	4 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	DoubleProg	byte_0_def, byte_1_def, byte_2_def, byte_3_def, byte_4_def, byte_5_def, byte_6_def, byte_7_def, is_0_byte_def, prepareString_def, significand_def, exponent_def, sign_def, construct_def, fnext_hi_def, fnext_lo_def, flt_max_def, maxulp_def, twicemaxulp_def, ffloat_ulp_def, posinf64_def, neginf64_def, posmin64_def, poszero64_def	done	204 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	DoubleFFI	datatype@12, validArg_def, into_bytes_def, ffi_fromString_def, ffi_toString_def, ffi_toInt_def, ffi_fromInt_def, ffi_pow_def, ffi_ln_def, ffi_exp_def, ffi_floor_def, dest_iNum_def, encode_def, double_ffi_part_def	done	37 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	mlmap	datatype@20, lookup_def, insert_def, delete_def, null_def, size_def, empty_def, union_def, unionWith_def, unionWithKey_def, foldrWithKey_def, filter_def, filterWithKey_def, diff_def, map_def, mapWithKey_def, toAscList_def, fromList_def, isSubmapBy_def, isSubmap_def, all_def, exists_def, member_def, singleton_def, compare_def, map_ok_def, cmp_of_def, to_fmap_def, fdiff_fdom_def	done	38 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	HashtableProof	hash_key_set_def, bucket_ok_def, buckets_empty_def, buckets_to_fmap_def, list_union_def, buckets_ok_def, hashtable_inv_def, REF_NUM_def, REF_ARRAY_def, HASHTABLE_def	done	10 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	ListProof	exported declarations	done	0 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	runtimeFFI	ffi_exit_def, encode_def, decode_def, runtime_ffi_part_def	done	4 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	RuntimeProof	RUNTIME_def	done	1 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	array_global_stateProg	datatype@14, datatype@30, test1_def, test2_def, test3_def, test4_def, test5_def, test6_def, test7_def, test8_def, test9_def, test10_def	done	228 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	array_local_stateProg	datatype@16, datatype@32, test1_def, test2_def, test3_def, test4_def, test5_def, test6_def, test7_def, test8_def, test9_def, test10_def, run_test1_def, crun_test1_def, run_test2_def, crun_test2_def, run_test3_def, crun_test3_def, run_test4_def, crun_test4_def, run_test5_def, crun_test5_def, run_test6_def, crun_test6_def, run_test7_def, crun_test7_def, run_test8_def, crun_test8_def, run_test9_def, crun_test9_def, run_test10_def, crun_test10_def	done	352 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	assert_shapeProg	datatype@15, check_args_def	done	39 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	exceptionProg	datatype@19, assert_def, decrease_def, handle_decrease_def	done	37 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	exception_arity_testProg	datatype@14, raise1_def, raise2_def, raise3_def, raise4_def, handle1_def, handle2_def, handle3_def, handle4_def	done	65 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	floyd_warshallProg	datatype@13, datatype@20, mk_graph_def, reind_def, set_weight_def, get_weight_def, st_ex_FOR_def, st_ex_FOREACH_def, init_diag_def, relax_def, floyd_warshall_def, init_g_def, init_from_ls_def, do_floyd_def	done	99 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	ml_monad_oracle	ORACLE_REFS_PRED_def, ORACLE_REFS_FRAME_def, EvalOM_def, ORACLE_ACCESSORS_def, ArrowOM_def	done	5 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	monadic_array_searchProg	datatype@16, datatype@21, linear_search_def, binary_search_aux_def, binary_search_def	done	50 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	monadic_doubleArgProg	datatype@16, double_def, double_tail_rec_aux_def, double_tail_rec_def, double_ref_def	done	39 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	monadic_ptr_eq	datatype@14, ptr_twice_def, ptr_retry_def, ptr_list_def	done	24 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	poly_array_sortProg	datatype@21, datatype@28, strict_weak_order_def, scan_upper_def, array_set_aux_def, array_set_def, array_get_aux_def, array_get_def, quicksort_def, run_quicksort_def, qsort_def	done	103 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	ref_stateProg	datatype@23, simple_fun_def, rec_fun_def, calling_fun_def, store_fun_def, if_fun_def	done	45 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	runProg	datatype@15, test1_def, test2_def, test3_def, run_test3_def, test3'_def, test4_def, run_test4_def, datatype@74, data_length_def, run_data_length1_def, test6_def, run_test6_def, test7_def, run_test7_def	done	77 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	test_assumProg	datatype@15, STATE_PINV_def, datatype@31, pf_def, mf_def, mf2_def, mf3_def, mf4_def, mf5_def, mf6_def, mf7_def	done	98 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	test_precondProg	datatype@15, datatype@22, f1_def, f2_def, f3_def, f4_def, f5_def, f6_def, f7_def, f8_def, f9_def, f10_def, f11_def, f12_def, datatype@117, tree_sum_def, tree_sum2_def, tree_sum3_def	done	161 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	test_run	datatype@18, datatype@23, f1_def, f2_def, f3_def, f4_def, f5_def, f6_def, f7_def, f8_def, f9_def, f10_def, f11_def, f12_def, f13_def, datatype@121, tree_sum_def, tree_sum2_def, r1_def, r2_def, r3_def, r4_def, r5_def, r6_def, r7_def, r8_def, r9_def, r10_def, r11_def, r12_def, r13_def, r14_def	done	148 theory names including generated declarations. Module built.
+2026-12-15T16:54:51Z	LazyAppend	library definitions	done	1 library names checked.
+2026-12-15T16:54:51Z	RatBasis	library definitions	done	16 library names checked.
+2026-12-15T16:54:51Z	ConcatWords	library definitions	done	1 library names checked.
+2026-12-15T16:54:51Z	BalancedMap	library definitions	done	46 library names checked.
+2026-12-15T16:54:51Z	BasisSizes	library definitions	done	1 library names checked.
+2026-12-15T16:54:51Z	BasisOperations	library definitions	done	10 library names checked.
+2026-12-15T16:54:51Z	balanced_map	invariant and tree operations	problem	Source script absent. Reconstructed from exported closures. The invariant and behavior on malformed trees have not been independently verified.
+2026-12-15T16:59:21Z	milestone6	name and dependency validation	done	3860 mapped theory declarations and 75 library names found in Lean without sorryAx. 805 theorem names reserved. Full lake build passed 250 jobs.
+2026-12-15T17:07:23Z	balanced_map	key_set, to_fmap, balanced_mapMAP, balanced_mapSET1, balanced_mapSET2, trim_help_greater, trim_help_lesser, trim_help_middle, filterLt_help, filterGt_help, hedgeUnion, hedgeUnionWithKey	done	Added and typechecked 12 library names. Both finite map views are available for mlmap.to_fmap_thm.
+2026-12-15T17:07:23Z	balanced_map	filterGt, filterLt, trim, lookup, member, delete, splitLookup, submap', isSubmapOfBy, isSubmapOf	done	Corrected lower bound comparison and allowed distinct key and query types. Checked rotation branches against exported MapProg closures. Earlier invariant and malformed tree problem remains open, including assumptions on ratio, delta and key_set outside total orders.
+2026-12-15T17:07:23Z	mlmap	diff, map_ABS, map_REP, map_CONS, mapMAP, mapSET, mapREL	done	diff uses the first comparator for both trees. Joint choice of bijections preserves mapping and sets across value types.
+2026-12-15T17:07:23Z	poly_array_sortProg	state_refs and init_state representation families	done	Separate choices for the two records preserve mapping and sets across element types.
+2026-12-15T17:07:23Z	milestone6	validation	done	10 focused Lean examples passed. 3860 theory declarations, 87 library names and 805 theorem reservations. No missing template names. Full lake build succeeded with 250 jobs.
+2026-12-15T17:19:15Z	While	WHILE	done	Chose a solution of the recursion equation compatible with the frozen LEAST value on an unsuccessful search. Checked a terminating loop and the no-exit case.
+2026-12-15T17:19:15Z	StringProg	translate_aux_side	done	Generalized the character function result type to match translate_aux.
+2026-12-15T17:19:15Z	RatBasis	rat_0, rat_1, rat_min, rat_max, is_int	done	Added five definitions and recorded core rational operators. Appended source qualifications for intreal and intExtension.
+2026-12-15T17:19:15Z	clFFI	ffi_get_arg_count, cl_ffi_part	done	Generalized the argument list and instantiated its element type at the FFI boundary.
+2026-12-15T17:19:15Z	DoubleFFI	into_bytes	done	Accepted arbitrary input word widths. Checked word8 and word64.
+2026-12-15T17:19:15Z	poly_array_sortProg	set_arr, alloc_arr, state_refs.arr_fupd, init_state.arr_fupd	done	Allowed distinct input and output element types. Checked updates from lists of units to lists of naturals.
+2026-12-15T17:19:15Z	runProg	test3'	done	Matched the explicit unit exception type in the source wrapper.
+2026-12-15T17:19:15Z	test_precondProg	f2_side, f3_side, f9_side, tree_sum_side, tree_suml_side, tree_sum_1_side, tree_suml_1_side	done	Restricted the generated state arguments to the theory record type.
+2026-12-15T17:19:15Z	test_run	f2_side, f3_side, f9_side, f11_side, tree_sum_side, tree_suml_side, r2_side, r3_side, r9_side, r11_side	done	Restricted the generated state arguments to the theory record type.
+2026-12-15T17:19:15Z	milestone6	validation	done	16 focused checks passed. Lean resolved 3860 theory names and 105 library rows with no sorryAx dependency. 805 theorem names reserved. Full lake build succeeded with 250 jobs. The balanced_map source gap remains open.
+2026-12-15T17:30:18Z	balanced_map	compare	done	Uses the frozen list and pair comparisons. Checked empty trees, cached sizes, ties, differing keys and values and a strict prefix. The earlier source gap remains open.
+2026-12-15T17:30:18Z	ListProg	mergesortn_tail_side, mergesortn_tail_ind	done	Restored the two recursive checks and reserved distinct names for both local theorems.
+2026-12-15T17:30:18Z	VectorProg	collate_1_side	done	Uses the two lengths and the appropriate result for tied elements. Both element types are nonempty.
+2026-12-15T17:30:18Z	StringProg	translate_side, extract_side, collate_1_side, issuffix_side, isprefix_side, issubstring_side, tokens_side, fields_side	done	Retained the auxiliary predicates and length guards.
+2026-12-15T17:30:18Z	IntProg	num_to_chars_side, fromstring_side, fromstring_unsafe_side	done	Restored decimal block recursion and sign branches. Reserved the local theorem name.
+2026-12-15T17:30:18Z	PrettyPrinterProg	escape_str_app_list_side	done	Restored the search and remaining-length recursion. Reserved the local theorem name.
+2026-12-15T17:30:18Z	Word8Prog	WORD8	done	Added qualified abbreviations and built the module.
+2026-12-15T17:30:18Z	MapProg	glue_side	done	Restored both nonempty-tree guards and the size comparison.
+2026-12-15T17:30:18Z	SetProg	glue_side	done	Restored both nonempty-tree guards and the size comparison.
+2026-12-15T17:30:18Z	ml_monad_translator	monad_bind, monad_ignore_bind, monad_unitbind, return	done	Added qualified abbreviations and built the module.
+2026-12-15T17:30:18Z	DoubleProg	float64, f2r, nl, precision	done	Added qualified abbreviations and built the module.
+2026-12-15T17:30:18Z	array_global_stateProg	failwith	done	Added qualified abbreviations and built the module.
+2026-12-15T17:30:18Z	array_local_stateProg	failwith	done	Added qualified abbreviations and built the module.
+2026-12-15T17:30:18Z	assert_shapeProg	failwith	done	Added qualified abbreviations and built the module.
+2026-12-15T17:30:18Z	exceptionProg	failwith, handle_fail	done	Added qualified abbreviations and built the module.
+2026-12-15T17:30:18Z	exception_arity_testProg	failwith, handle_fail	done	Added qualified abbreviations and built the module.
+2026-12-15T17:30:18Z	monadic_ptr_eq	same_ptr	done	Added qualified abbreviations and built the module.
+2026-12-15T17:30:18Z	test_assumProg	failwith	done	Added qualified abbreviations and built the module.
+2026-12-15T17:30:18Z	test_precondProg	failwith	done	Added qualified abbreviations and built the module.
+2026-12-15T17:30:18Z	test_run	f11_side	done	Restored recursion on list tails.
+2026-12-15T17:30:18Z	test_run	failwith	done	Added qualified abbreviations and built the module.
+2026-12-15T17:30:18Z	milestone6	validation	done	20 focused checks passed. All 3880 theory declarations and 105 library rows resolved without sorryAx. Matched type parameter counts for 2981 constants. All 753 theorem targets covered by 809 reservations including local names. Full lake build passed 250 jobs.
+2026-12-15T17:36:58Z	mlprettyprinter	pp_data, default_type	done	Derived Nonempty for use with HOL4 choice and list operations. Module build passed.
+2026-12-15T17:36:58Z	mlrat	rational	done	Derived Nonempty for use with HOL4 choice and list operations. Module build passed.
+2026-12-15T17:36:58Z	mlset	mlset	done	Derived Nonempty for use with HOL4 choice and list operations. Module build passed.
+2026-12-15T17:36:58Z	DoubleFFI	doubleFuns	done	Derived Nonempty for use with HOL4 choice and list operations. Module build passed.
+2026-12-15T17:36:58Z	mlmap	map	done	Derived Nonempty for use with HOL4 choice and list operations. Module build passed.
+2026-12-15T17:36:58Z	HashtableProof	list_union, buckets_ok	done	Use the shared mlmap.map nonemptiness instance. Module build passed.
+2026-12-15T17:36:58Z	array_global_stateProg	state_exn	done	Derived Nonempty for use with HOL4 choice and list operations. Module build passed.
+2026-12-15T17:36:58Z	array_local_stateProg	state_exn	done	Derived Nonempty for use with HOL4 choice and list operations. Module build passed.
+2026-12-15T17:36:58Z	assert_shapeProg	state_exn	done	Derived Nonempty for use with HOL4 choice and list operations. Module build passed.
+2026-12-15T17:36:58Z	exceptionProg	state_exn	done	Derived Nonempty for use with HOL4 choice and list operations. Module build passed.
+2026-12-15T17:36:58Z	exception_arity_testProg	state_exn	done	Derived Nonempty for use with HOL4 choice and list operations. Module build passed.
+2026-12-15T17:36:58Z	floyd_warshallProg	state_exn	done	Derived Nonempty for use with HOL4 choice and list operations. Module build passed.
+2026-12-15T17:36:58Z	monadic_array_searchProg	state_exn	done	Derived Nonempty for use with HOL4 choice and list operations. Module build passed.
+2026-12-15T17:36:58Z	poly_array_sortProg	state_exn	done	Derived Nonempty for use with HOL4 choice and list operations. Module build passed.
+2026-12-15T17:36:58Z	runProg	data	done	Derived Nonempty for use with HOL4 choice and list operations. Module build passed.
+2026-12-15T17:36:58Z	test_assumProg	state_exn	done	Derived Nonempty for use with HOL4 choice and list operations. Module build passed.
+2026-12-15T17:36:58Z	test_precondProg	state_exn, tree	done	Derived Nonempty for use with HOL4 choice and list operations. Module build passed.
+2026-12-15T17:36:58Z	test_run	state_exn, tree	done	Derived Nonempty for use with HOL4 choice and list operations. Module build passed.
+2026-12-15T17:36:58Z	balanced_map	closure checks	done	16 examples passed including malformed caches, rotations, trim, split, deletion, duplicate keys and union. The prior problem remains open for the absent source, numeric parameters, invariant and unverified cases.
+2026-12-15T17:36:58Z	milestone6	validation	done	35 type instances resolved through CakeML. Checked 3985 mapped rows and transitive dependencies without sorryAx, all 4462 template entries and all 753 theorem targets. Full lake build passed 250 jobs.

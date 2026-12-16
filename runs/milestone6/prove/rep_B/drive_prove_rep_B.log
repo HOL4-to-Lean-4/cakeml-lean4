@@ -1,0 +1,10 @@
+{"requested_model": "gpt-6.3-astra", "reported_model": "gpt-6.3-astra", "usage": {"input_tokens": 11583299, "cached_input_tokens": 10972182, "cache_write_input_tokens": 0, "output_tokens": 33599, "reasoning_output_tokens": 2730}, "seconds": 3516, "rc": 0}
+2026-12-15T22:31:58Z prove_rep_B: 45 sorry left before round k1
+{"requested_model": "gpt-6.3-astra", "reported_model": "gpt-6.3-astra", "usage": {"input_tokens": 13497283, "cached_input_tokens": 12853130, "cache_write_input_tokens": 0, "output_tokens": 33073, "reasoning_output_tokens": 3908}, "seconds": 1327, "rc": 0}
+2026-12-15T22:54:09Z round k1 changed 4 files
+2026-12-15T22:54:09Z prove_rep_B: 21 sorry left before round k2
+{"requested_model": "gpt-6.3-astra", "reported_model": "gpt-6.3-astra", "usage": {"input_tokens": 41503043, "cached_input_tokens": 40357281, "cache_write_input_tokens": 0, "output_tokens": 73816, "reasoning_output_tokens": 10599}, "seconds": 2851, "rc": 0}
+2026-12-15T23:41:44Z round k2 changed 5 files
+2026-12-15T23:41:44Z prove_rep_B: 0 sorry left before round k3
+2026-12-15T23:41:44Z prove_rep_B final: 0 sorry left
+2026-12-15T23:41:45Z prove_rep_B final build ok

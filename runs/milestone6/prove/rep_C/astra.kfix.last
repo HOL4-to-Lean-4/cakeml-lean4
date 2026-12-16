@@ -1,0 +1,9 @@
+Replaced all six uses of `decide +kernel` with `grind` across five theorems in `DoubleProg.lean` and `Spacing.lean`.
+
+- No theorem statements or definitions changed.
+- No forbidden constructs remain in the assigned files or helpers.
+- All five affected theorems are proved.
+
+**`lake build` completed successfully (255 jobs).**
+
+RUN COMPLETE

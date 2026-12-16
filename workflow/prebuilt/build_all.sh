@@ -52,29 +52,29 @@ fi
 # One Holmake over all directories first. Why: the row loop below runs one directory at a time and leaves most cores
 # idle (load 1.4 of 8 measured); in a single dependency graph, theories of different directories build side by side.
 # Two separate Holmake processes would race on shared dependencies, so it must be one process.
+# The helper folder must be inside cakeml/: Holmake finds holproject.toml, which links the directories, by walking up from
+# the current folder. From outside, it wrote .uo files without the dependencies in other directories (54 failures, 16 Dec).
 # PAR_J: one job per 8 GB of RAM, at most nproc, so several large theories at once do not run out of memory; the second
 # pass with 2 jobs retries what failed for lack of memory. The row loop then finds the rows built and records results.
 if [ "${SKIP_PAR:-0}" != 1 ] && [ ! -f "$W/.par-done" ]; then
   PAR_J=${PAR_J:-$(( $(free -g | awk '/Mem/{print $2}') / 8 ))}
   [ "$PAR_J" -gt "$J" ] && PAR_J=$J; [ "$PAR_J" -lt 1 ] && PAR_J=1
-  mkdir -p $U/par
-  python3 - "$HERE/build_targets.tsv" > $U/par/Holmakefile <<'P'
+  mkdir -p $U/cakeml/par
+  python3 - "$HERE/build_targets.tsv" > $U/cakeml/par/Holmakefile <<'P'
 import sys
-dirs, tgts = [], []
+tgts = []
 for l in list(open(sys.argv[1]))[1:]:
     m, d, ts = l.rstrip("\n").split("\t")
-    dirs.append("$(CAKEMLDIR)/" + d)
     tgts += ["$(CAKEMLDIR)/%s/%sTheory.uo" % (d, t) for t in ts.split()]
-print("INCLUDES = " + " ".join(dict.fromkeys(dirs)))
-print("\nall: " + " ".join(dict.fromkeys(tgts)) + "\n.PHONY: all")
+print("all: " + " ".join(dict.fromkeys(tgts)) + "\n.PHONY: all")
 P
   for k in "$PAR_J" 2; do
     s=$(date +%s); log "parallel pass start -j$k"
-    (cd $U/par && $U/HOL/bin/Holmake -k -j"$k" all > "$LOG/par_j$k.log" 2>&1); rc=$?
+    (cd $U/cakeml/par && $U/HOL/bin/Holmake -k -j"$k" all > "$LOG/par_j$k.log" 2>&1); rc=$?
     log "parallel pass -j$k rc=$rc $(( $(date +%s) - s ))s"
     [ $rc = 0 ] && break
   done
-  rm -rf $U/par; touch "$W/.par-done"
+  rm -rf $U/cakeml/par; touch "$W/.par-done"
 fi
 
 mkdir -p "$W/done"

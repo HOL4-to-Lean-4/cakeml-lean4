@@ -8,7 +8,7 @@
 set -euo pipefail
 N=${1:?number}; C=/root/ckpt; mkdir -p $C; touch $C/last.lst
 command -v zstd >/dev/null || apt-get install -y zstd >/dev/null
-find /root/upstream /root/prebuilt \( -name .git -o -path /root/upstream/polyml-src -o -path /root/upstream/par \
+find /root/upstream /root/prebuilt \( -name .git -o -path /root/upstream/polyml-src -o -path /root/upstream/cakeml/par \
   -o -path /root/prebuilt/release \) -prune -o \( -type f -o -type l \) -mmin +2 -printf '%p\t%s\t%T@\n' | LC_ALL=C sort > $C/now.lst
 [ "$N" = baseline ] && { mv $C/now.lst $C/last.lst; echo "baseline files=$(wc -l < $C/last.lst)"; exit 0; }
 LC_ALL=C comm -13 $C/last.lst $C/now.lst | cut -f1 > $C/files.lst

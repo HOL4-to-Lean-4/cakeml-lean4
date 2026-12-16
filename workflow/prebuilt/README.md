@@ -8,6 +8,7 @@ private raw repository `HOL4-to-Lean-4/candle-hol4-lean4-raw`.
 |---|---|
 | `build_targets.tsv` | every script of `manifest/milestone1..26/theories.tsv` (642 scripts, 182 directory rows) |
 | `build_all.sh` | builds Poly/ML, HOL4 and all targets at `/root/upstream`, exports M6-M26 statements, packs |
+| `snapshot.sh` | incremental snapshot of a running build (148 MB after 29 rows), so a reclaimed VM resumes instead of starting over |
 | `pack.sh` | zstd parts under 1.9 GB (GitHub's limit is 2 GB per file) + `SHA256SUMS` + `PREBUILT.json` |
 | `upload.sh` | creates the release and uploads the parts (`GH_TOKEN` needed) |
 | `restore_prebuilt.sh` | downloads, checks sums, unpacks to `/root/upstream`, checks poly and the HOL heap |
@@ -26,3 +27,11 @@ Restore in a cloud container (as root, gh logged in or `GH_TOKEN` set):
 
 The release also holds `exports-m6-m26.tar.zst` (the `statements.jsonl` export of milestones 6-26 from the same
 build, as `exports/milestone<N>/`) and `build-logs.tar.zst`.
+
+Parallel build: `build_all.sh` first runs one Holmake over all 104 directories in a single dependency graph. Why: running
+the rows one at a time kept only about 1.4 of 8 cores busy on Colab, because most theories of one directory depend on
+each other. It must be one process, since two Holmake processes would race on shared dependencies. `PAR_J` sets the jobs
+(default one per 8 GB of RAM, at most nproc); `SKIP_PAR=1` skips this pass.
+
+Resume: run `snapshot.sh N` regularly with N = 0, 1, 2, ... and copy `/root/ckpt/inc-N.tar.zst` off the VM. On a new VM,
+unpack them in order with `tar -C / -xpf` and start `build_all.sh`; file times are kept, so Holmake skips what is built.

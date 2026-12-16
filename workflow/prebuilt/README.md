@@ -10,6 +10,7 @@ private raw repository `HOL4-to-Lean-4/candle-hol4-lean4-raw`.
 | `build_all.sh` | builds Poly/ML, HOL4 and all targets at `/root/upstream`, exports M6-M26 statements, packs |
 | `snapshot.sh` | incremental snapshot of a running build (148 MB after 29 rows), so a reclaimed VM resumes instead of starting over |
 | `ckpt.py` | `push`: snapshot and upload to GitHub; `pull`: restore the snapshots on a new VM |
+| `memguard.sh` | started by `build_all.sh`: pauses small jobs when memory is short, so armv86aTheory (over 33 GB, needed by milestone 22) is not killed |
 | `pack.sh` | zstd parts under 1.9 GB (GitHub's limit is 2 GB per file) + `SHA256SUMS` + `PREBUILT.json` |
 | `upload.sh` | creates the release and uploads the parts (`GH_TOKEN` needed) |
 | `restore_prebuilt.sh` | downloads, checks sums, unpacks to `/root/upstream`, checks poly and the HOL heap |

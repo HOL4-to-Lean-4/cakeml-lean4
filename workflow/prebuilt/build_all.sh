@@ -68,6 +68,7 @@ for l in list(open(sys.argv[1]))[1:]:
     tgts += ["$(CAKEMLDIR)/%s/%sTheory.uo" % (d, t) for t in ts.split()]
 print("all: " + " ".join(dict.fromkeys(tgts)) + "\n.PHONY: all")
 P
+  pgrep -f "[m]emguard.sh" >/dev/null || { setsid nohup bash "$HERE/memguard.sh" > "$W/memguard.out" 2>&1 < /dev/null & }
   for k in "$PAR_J" 2; do
     s=$(date +%s); log "parallel pass start -j$k"
     (cd $U/cakeml/par && $U/HOL/bin/Holmake -k -j"$k" all > "$LOG/par_j$k.log" 2>&1); rc=$?

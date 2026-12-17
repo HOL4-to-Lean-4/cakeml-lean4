@@ -6,7 +6,9 @@ export_theories.sml). Fails (non-zero exit) on a record with a SML error, an ill
 statement that is not of type bool.
 A statement nested too deeply for Python's JSON reader (tables of compiled code, from milestone 16 on) gets a record with
 "deep": true and "concl": null in statements.jsonl; its complete raw record, term included, is in deep_statements.jsonl.
-Its type check here is skipped; the HOL4 kernel has already checked it."""
+Its type check here is skipped; the HOL4 kernel has already checked it.
+A statement above TERM_MAX nodes (export_theories.sml) has "oversize": <nodes> and "concl": null; its term is only in the
+built theory."""
 import collections, csv, hashlib, io, json, os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 sys.setrecursionlimit(200000)
@@ -136,7 +138,7 @@ for r in rows:
             for i in range(len(rec.tys)):
                 rec.tyi(i)
         try:
-            for t in [] if r.get("deep") else r["hyps"] + [r["concl"]]:
+            for t in [] if r.get("deep") or r.get("oversize") else r["hyps"] + [r["concl"]]:
                 ty, b = typeof_struct(rec, t)
                 assert ty == b, "statement is not of type bool"
         except AssertionError as e:
@@ -152,6 +154,8 @@ for r in rows:
                      "constants": sorted(rec.consts), "hyps": r["hyps"], "concl": r["concl"], "tys": r["tys"], "pretty": r["pretty"]})
         if r.get("deep"):
             recs[-1]["deep"] = True
+        if r.get("oversize"):
+            recs[-1]["oversize"] = r["oversize"]
     elif k == "constant":
         rec = Rec(r)
         rec.tyi(r["ty"])

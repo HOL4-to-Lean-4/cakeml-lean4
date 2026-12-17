@@ -4,7 +4,7 @@
 # usage: run_export.sh [MILESTONE] [OUT_DIR]   (defaults: milestone1, manifest/<MILESTONE>)
 # The load path holds the .hol/objs directory of every script directory of the milestone and of all its base
 # milestones (manifest/<m>/milestone.json "base"; derived from the theories.tsv files).
-# env: HOLDIR, CAKEMLDIR (defaults /root/upstream/...), POLYML_DIR
+# env: EXPORT_TIMEOUT (seconds for the HOL step, default 7200), HOLDIR, CAKEMLDIR (defaults /root/upstream/...), POLYML_DIR
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
@@ -46,7 +46,11 @@ LASTDIR="$(tail -n 1 "$TMP/dirs.txt")"
 # run inside the objs directory of the last theory's directory: HOL4's loader resolves the first module relative to
 # the working directory; all other directories are given by absolute path.
 cd "$CAKEMLDIR/$LASTDIR/.hol/objs"
-EXPORT_THYS="$TMP/thys.txt" EXPORT_OUT="$TMP/export.raw" "$HOLDIR/bin/hol" run "$TMP/run.sml" > "$TMP/hol.log" 2>&1 || { tail -30 "$TMP/hol.log"; exit 1; }
+# The bootstrap theories of milestone 26 load about 8 times faster from CakeML's compile heap with one GC thread
+# (ag32Bootstrap: 3.5 instead of 27 minutes). The timeout keeps one export from blocking a whole prebuilt release.
+HOLOPTS=(run); HEAP="$CAKEMLDIR/cv_translator/cake_compile_heap"
+[ "$MS" = milestone26 ] && [ -f "$HEAP" ] && HOLOPTS=(--gcthreads=1 run "--holstate=$HEAP")
+EXPORT_THYS="$TMP/thys.txt" EXPORT_OUT="$TMP/export.raw" timeout "${EXPORT_TIMEOUT:-7200}" "$HOLDIR/bin/hol" "${HOLOPTS[@]}" "$TMP/run.sml" > "$TMP/hol.log" 2>&1 || { tail -30 "$TMP/hol.log"; exit 1; }
 cd "$REPO"
 python3 -I "$HERE/postprocess.py" "$TMP/export.raw" "$TSV" "$CAKEMLDIR" "$OUT"
 rm -rf "$TMP"

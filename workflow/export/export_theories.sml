@@ -63,18 +63,22 @@ fun size t =
                   if is_comb t then let val (f, x) = dest_comb t in go f; go x end
                   else if is_abs t then go (#2 (dest_abs t)) else ())
   in go t; !n end;
-fun pretty th =
-  let val n = size (concl th)
-  in if n > PP_MAX then "<pretty text omitted: " ^ Int.toString n ^ " term nodes>" else thm_to_string th end;
+fun pretty n th = if n > PP_MAX then "<pretty text omitted: " ^ Int.toString n ^ " term nodes>" else thm_to_string th;
+(* Above TERM_MAX nodes the term is left out too ("concl": null, "oversize": nodes): only the definitions that list a whole
+   compiled compiler binary are that large (code_def and conf_def of milestone 26, 165 to 192 million nodes, several GB of
+   text each). Their exact terms stay in the theory .dat files of the prebuilt tree. *)
+val TERM_MAX = 100000000;
 fun tysjson () = "[" ^ String.concatWith "," (rev (!tys)) ^ "]";
 
 fun kind_of DB.Thm = "theorem" | kind_of DB.Def = "definition" | kind_of DB.Axm = "axiom";
 fun line_of (DB.Located {linenum, ...}) = Int.toString linenum | line_of _ = "0";
 fun thm_rec thy (((_, name), (th, {private, loc, class})) : DB.data) =
   (reset ();
-   let val hs = map tm (hyp th)
-       val c = tm (concl th)
-       val pp = pretty th
+   let val n = size (concl th)
+       val big = n > TERM_MAX
+       val hs = map tm (hyp th)
+       val c = if big then "null,\"oversize\":" ^ Int.toString n else tm (concl th)
+       val pp = pretty n th
    in out ("{\"thy\":" ^ q thy ^ ",\"name\":" ^ q name ^ ",\"kind\":" ^ q (kind_of class)
            ^ ",\"private\":" ^ Bool.toString private ^ ",\"line\":" ^ line_of loc
            ^ ",\"hyps\":[" ^ String.concatWith "," hs ^ "],\"concl\":" ^ c

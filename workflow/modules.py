@@ -33,6 +33,21 @@ def theories(milestone="milestone1"):
     return [r[0] for r in rows]
 
 
+_labels = {}
+
+
+def theory_label(script_path):
+    """Name of a theory in the exported statements. It is the HOL4 theory name, except that Candle's overloading copies
+    of theories that also exist elsewhere in the plan (holSyntax, holKernel, ...) get the prefix `overloading_`: HOL4
+    identifies constants as theory$name, so without it the two versions could not be told apart."""
+    if not _labels:
+        every = [s for m in milestones() for s in theories(m)]
+        name = {s: os.path.basename(s)[: -len("Script.sml")] for s in every}
+        other = {name[s] for s in every if not s.startswith("candle/overloading/")}
+        _labels.update({s: ("overloading_" if s.startswith("candle/overloading/") and name[s] in other else "") + name[s] for s in every})
+    return _labels.get(script_path) or os.path.basename(script_path)[: -len("Script.sml")]
+
+
 def milestones():
     return sorted((d for d in os.listdir(os.path.join(REPO, "manifest")) if d.startswith("milestone")),
                   key=lambda d: int(d[len("milestone"):] or 0))

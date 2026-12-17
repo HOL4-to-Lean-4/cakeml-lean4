@@ -123,3 +123,7 @@ Milestone 1 is done (`runs/milestone1/RESULTS.md`). Before milestone 2: write th
 (DECISIONS 17), and decide with the author whether Astra keeps proving (it proved the 52 theorems of the milestone 1
 test). Prover briefs must ask for helper names `Aux.Part<X>.*` (part B and A helpers clashed in milestone 1), and
 `mk_translate_ws.py` stage 2 must allow writing `PROGRESS.tsv`.
+
+## Milestone order and bases, corrected 17 Dec (DECISIONS 81, 82)
+Work order: M7-M14, **M24**, M15-M23, M25, M26. Bases and theory lists in `manifest/` are already updated. After any change to
+them run `python3 workflow/export/check_milestones.py` on a built CakeML tree; it must report 0 violations.

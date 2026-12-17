@@ -144,7 +144,7 @@ def main():
     else:                                   # milestones with at least one NAMES.tsv row for one of their theories
         seen_thy = {k.split("$")[0] for k in list(nm) + list(nmt) + list(nmth)}
         stfiles = modules.statements_files([m for m in modules.milestones()
-                                            if {os.path.basename(s)[:-len("Script.sml")] for s in modules.theories(m)} & seen_thy] or ["milestone1"])
+                                            if {modules.theory_label(s) for s in modules.theories(m)} & seen_thy] or ["milestone1"])
     stfiles = [p for p in stfiles if os.path.exists(p)]
     if (nm or nmth) and stfiles:
         recs = [json.loads(x) for p in stfiles for x in io.open(p, encoding="utf-8")]

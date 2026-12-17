@@ -1,8 +1,8 @@
 (* Typed kernel export of every stored theorem, definition and axiom of the milestone-1 theories,
    plus the constants and type operators each theory declares.
    Adapted from candle-hol4-lean4-study/tools/hol4_query/export_statements.sml.
-   Run with `hol run` from run_export.sh. Environment: EXPORT_THYS (file with one theory name per
-   line), EXPORT_OUT (output file). No proofs are read: the exporter only looks at the stored
+   Run with `hol run` from run_export.sh. Environment: EXPORT_THYS (file with one theory per
+   line: absolute path without Theory), EXPORT_OUT (output file). No proofs are read: the exporter only looks at the stored
    statement of each theory object.
    Terms are raw kernel terms with every type explicit, so no parser, overload or pretty-printer
    setting affects them. Encoding, per record:
@@ -18,6 +18,7 @@ val thys =
                     in go (if s = "" then acc else s :: acc) end
       val r = go [] in TextIO.closeIn f; r end;
 val _ = List.app (fn t => load (t ^ "Theory")) thys;
+val thys = map OS.Path.file thys;
 val _ = Globals.linewidth := 120;
 
 val outf = TextIO.openOut (valOf (OS.Process.getEnv "EXPORT_OUT"));

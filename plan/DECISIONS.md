@@ -819,3 +819,32 @@ The author gave the go on 10 December (03:57 UTC: "use SSS GPT KEY BACK and BACK
     computation was large (balanced-tree `MapProg` lemmas, float constants in `DoubleProg`). (2) The raw translation was
     again proved in full while keeping 4 counted errors and the 3 `balanced_map` errors: like M5 (F7), errors in generated
     code constants (escape characters, an init value's type) keep every saved statement true.
+81. **Milestone separation corrected before M7 (17 Dec).** `workflow/export/check_milestones.py` compared the plan with the
+    built CakeML tree: for every theory, the constants its saved statements use must come from its own milestone or a base
+    milestone. M14, M15, M16, M21, M22 and M24-M26 failed. Changes, none in a finished milestone (M1-M6):
+    (a) M2 is now a base of M14 and M24 (`setSpec`, `holSyntaxLib`, the standard `holSyntax`), and through them of M15, M16,
+    M21, M25 and M26. (b) **M24 (Candle standard kernel) is done before M15** and is a base of M15 and M16, because `compute*`
+    (M15) and the translated compiler (M16) state theorems about the standard `holKernel`. M24 itself needs only M1-M7.
+    (c) Ten theories move: from M25 to M16 `perms`, `compute_pmatch`, `print_thm`, `candle_prover_inv`, `candle_kernel_vals`,
+    `repl_decs_allowed` and Candle prover's `candle_kernelProg`; from M25 to M21 `repl_check_and_tweak` and `repl_init_types`;
+    from M16 to M15 the overloading `candle_kernelProg`. New sizes (theories/theorems): M15 20/1,049, M16 92/979,
+    M21 21/411, M25 15/389; M24 is unchanged (15/674). The check now reports 0 violations. Work order:
+    M7-M14, M24, M15-M23, M25, M26; the milestone numbers stay.
+    *Why:* a translator cannot state a theorem about a constant that is not in `lean/` yet. Reordering M24 was chosen over
+    moving its theories, because it repairs most cases without changing any milestone's size.
+    *Insight:* the plan's dependency list missed these links because most enter through HOL4 libraries, which the script
+    headers do not name; only the built files show them. Nine further links remain and are harmless: only HOL4's proof tools
+    need them, and no saved statement uses their constants.
+82. **Export: two Candle versions, and statements too large for nested JSON (17 Dec).** (a) Candle has 18 theories twice, under
+    the same names, in `candle/standard` (or `candle/prover`) and `candle/overloading`. HOL4 loads one theory per name, so the
+    export runs separate sessions (`workflow/export/sessions.py`), and the overloading version is labelled
+    `overloading_<theory>` in `statements.jsonl` (`modules.theory_label`), also inside terms. Before this, the M14 and M15
+    exports failed. (b) Statements above 100,000 term nodes or 900 levels are stored as a flat list of distinct subterms
+    (`nodes`); `workflow/terms.py` reads both forms.
+    *Why:* without labels `holSyntax$Var` would mean two different constants from M14 on. JSON readers refuse deep nesting
+    (Python near 1,000 levels), and a shared list keeps these statements complete.
+    *Insight:* the two deep statements found first (`backend_x64_eval.code_def` and `conf_def`, M16) hold the machine code that
+    the compiler produced for an empty program. Their depth comes from a long list literal, one level per element, and says
+    nothing about the dependencies between theories. M1-M6 exports are unaffected (M6 byte-identical).
+    *Open for M14:* Lean declarations need the same prefix (`overloading_holSyntax.…`), and `workflow/ground/ground.py` still
+    loads theories by bare name.

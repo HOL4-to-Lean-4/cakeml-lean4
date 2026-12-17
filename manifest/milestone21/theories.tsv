@@ -7,6 +7,8 @@ compiler/backend/semantics/target_itreePropsScript.sml	497	20	1
 compiler/backend/semantics/target_itreeEquivScript.sml	1148	37	2
 compiler/backend/proofs/backend_itreeProofScript.sml	647	14	4
 compiler/proofs/compilerProofScript.sml	368	10	4
+compiler/repl/repl_init_typesScript.sml	120	6	6
+compiler/repl/repl_check_and_tweakScript.sml	44	1	2
 compiler/bootstrap/translation/compiler_mainProgScript.sml	425	9	10
 compiler/printing/test/printingTestScript.sml	213	1	9
 profiler/profiler_testScript.sml	24	0	0

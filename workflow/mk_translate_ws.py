@@ -86,7 +86,7 @@ def declarations(cakeml, tsv_rows):
     rows = []
     for p in tsv_rows:
         t = hol4proof.strip_comments(io.open(os.path.join(cakeml, p), encoding="utf-8", errors="replace").read())
-        thy = os.path.basename(p)[: -len("Script.sml")]
+        thy = modules.theory_label(p)
         for m in KW.finditer(t):
             k, n, at = m.group(1), m.group(2) or "-", m.group(3).strip()
             kind = {"Theorem": "theorem", "Triviality": "theorem", "Definition": "definition", "Inductive": "inductive",

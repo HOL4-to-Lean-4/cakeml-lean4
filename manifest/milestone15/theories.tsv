@@ -18,3 +18,4 @@ candle/overloading/ml_kernel/ml_hol_kernelProgScript.sml	62	5	0
 candle/overloading/ml_checker/ml_cyclicityCheckerProgScript.sml	283	1	2
 candle/overloading/ml_kernel/ml_hol_initScript.sml	35	1	0
 candle/overloading/ml_kernel/ppKernelScript.sml	109	0	0
+candle/overloading/ml_kernel/candle_kernelProgScript.sml	67	5	1

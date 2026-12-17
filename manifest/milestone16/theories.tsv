@@ -5,7 +5,10 @@ compiler/encoders/ag32/ag32Script.sml	1033	0	0
 compiler/encoders/asm/asmSemScript.sml	270	0	24
 compiler/encoders/asm/asmPropsScript.sml	503	32	9
 compiler/encoders/ag32/ag32_targetScript.sml	289	2	13
-candle/overloading/ml_kernel/candle_kernelProgScript.sml	67	5	1
+basis/basis_ffiScript.sml	1249	39	12
+candle/prover/compute/compute_pmatchScript.sml	113	6	0
+candle/standard/ml_kernel/print_thmScript.sml	223	7	12
+candle/prover/candle_kernelProgScript.sml	165	7	0
 compiler/repl/repl_moduleProgScript.sml	289	12	3
 compiler/repl/repl_init_envProgScript.sml	31	1	0
 compiler/bootstrap/translation/hol_baseProgScript.sml	290	8	0
@@ -59,6 +62,10 @@ compiler/compiler_commonScript.sml	352	0	30
 compiler/bootstrap/translation/riscvProgScript.sml	460	6	0
 compiler/bootstrap/translation/mipsProgScript.sml	455	3	0
 compiler/bootstrap/translation/x64ProgScript.sml	607	19	0
+candle/prover/permsScript.sml	1103	25	5
+candle/prover/candle_kernel_valsScript.sml	1322	103	16
+candle/prover/candle_prover_invScript.sml	870	70	6
+compiler/repl/repl_decs_allowedScript.sml	44	2	1
 compiler/bootstrap/translation/decProgScript.sml	43	4	0
 compiler/bootstrap/translation/explorerProgScript.sml	116	3	0
 compiler/encoders/monadic_enc/monadic_encScript.sml	156	0	10
@@ -78,7 +85,6 @@ compiler/bootstrap/translation/parserProgScript.sml	274	13	1
 compiler/bootstrap/translation/inferProgScript.sml	748	36	2
 compiler/bootstrap/translation/decodeProgScript.sml	299	9	0
 compiler/bootstrap/translation/basis_defProgScript.sml	18	0	0
-basis/basis_ffiScript.sml	1249	39	12
 compiler/compilerScript.sml	314	0	11
 compiler/printing/printTweaksScript.sml	287	11	7
 compiler/bootstrap/translation/printingProgScript.sml	132	3	0

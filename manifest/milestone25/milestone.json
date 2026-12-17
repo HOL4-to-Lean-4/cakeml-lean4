@@ -1,6 +1,6 @@
 {
  "milestone": "milestone25",
- "target_script": "compiler/bootstrap/translation/proofs/compiler_replProofScript.sml, compiler/bootstrap/compilation/x64/proofs/replProofScript.sml, compiler/bootstrap/compilation/arm8/proofs/arm8ReplProofScript.sml, compiler/repl/repl_init_typesScript.sml",
+ "target_script": "compiler/bootstrap/translation/proofs/compiler_replProofScript.sml, compiler/bootstrap/compilation/x64/proofs/replProofScript.sml, compiler/bootstrap/compilation/arm8/proofs/arm8ReplProofScript.sml",
  "target_theorem": "-",
  "description": "plan v3.5 P10 milestone M25: REPL correctness (manifest prepared 15 Dec 2026; base and targets to be checked when the milestone starts)",
  "base": [

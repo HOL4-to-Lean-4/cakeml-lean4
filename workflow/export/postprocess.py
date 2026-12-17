@@ -9,9 +9,39 @@ indices into it); workflow/terms.py reads both forms."""
 import collections, csv, hashlib, io, json, os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 sys.setrecursionlimit(200000)
+import modules  # noqa: E402
 
 raw, tsv, cakeml, out = sys.argv[1:5]
-rows = [json.loads(l) for l in io.open(raw, encoding="utf-8") if l.strip()]
+
+
+def relabel(r, m):
+    """Rename the theories of one record (m: HOL4 theory name -> label) in its name, types and terms; no recursion."""
+    def f(x):
+        t, _, n = x.partition("$")
+        return m[t] + "$" + n if n and t in m else x
+    r["thy"] = m.get(r["thy"], r["thy"])
+    for t in r.get("tys", []):
+        if isinstance(t, list):
+            t[0] = f(t[0])
+    todo = list(r.get("nodes") or [x for x in r.get("hyps", []) + [r.get("concl")] if isinstance(x, list)])
+    while todo:
+        x = todo.pop()
+        if x[0] == "c":
+            x[1] = f(x[1])
+        else:
+            todo += [y for y in x[1:] if isinstance(y, list)]
+    return r
+
+
+# RAW may be several files (one per HOL4 session), separated by commas, each with a FILE.map.json of theory labels
+rows = []
+for p in raw.split(","):
+    m = json.load(io.open(p + ".map.json", encoding="utf-8")) if os.path.exists(p + ".map.json") else {}
+    for l in io.open(p, encoding="utf-8"):
+        if l.strip():
+            rows.append(relabel(json.loads(l), m) if m else json.loads(l))
+order = {modules.theory_label(l.split("\t")[0]): i for i, l in enumerate(list(io.open(tsv, encoding="utf-8"))[1:])}
+rows.sort(key=lambda r: order.get(r["thy"], -1))   # stable: theories in the order of theories.tsv
 errs = [r for r in rows if r["kind"] == "error"]
 BOOL, FUN = "min$bool", "min$fun"
 
@@ -104,7 +134,7 @@ KW = re.compile(r"^(Theorem|Triviality|Definition|Inductive|CoInductive|Datatype
 OLD = re.compile(r"(?:store_thm|save_thm|Q\.store_thm)\s*\(\s*\"([\w']+)\"")
 for p, *_ in tsvrows:
     t = strip_comments(io.open(os.path.join(cakeml, p), encoding="utf-8", errors="replace").read())
-    thy = os.path.basename(p)[: -len("Script.sml")]
+    thy = modules.theory_label(p)
     thms, defs, local = set(), set(), set()
     nblocks = collections.Counter()
     for m in KW.finditer(t):
@@ -170,7 +200,7 @@ hdr = ["theory", "tsv_theorems", "tsv_definitions", "script_theorems", "script_l
 lines = ["\t".join(hdr)]
 tot = collections.Counter()
 for p, ln, th, df in tsvrows:
-    thy = os.path.basename(p)[: -len("Script.sml")]
+    thy = modules.theory_label(p)
     s = stat[thy]
     thms, defs, local, nb = decl[thy]
     exported = {x["name"] for x in recs if x["thy"] == thy and x["kind"] in ("theorem", "definition", "axiom")}

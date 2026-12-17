@@ -17,40 +17,24 @@ OUT="${2:-$REPO/manifest/$MS}"
 TMP="$(mktemp -d)"
 TSV="$REPO/manifest/$MS/theories.tsv"
 [ -f "$TSV" ] || { echo "no $TSV"; exit 2; }
-# theory names, from script paths
-tail -n +2 "$TSV" | cut -f1 | while read -r p; do b="$(basename "$p")"; echo "${b%Script.sml}"; done > "$TMP/thys.txt"
-# script directories of the milestone and its bases (last line = directory of the last theory of $MS)
-python3 -I - "$REPO" "$MS" > "$TMP/dirs.txt" <<'PY'
-import sys, os
-sys.path.insert(0, os.path.join(sys.argv[1], "workflow"))
-import modules
-ms = modules.bases(sys.argv[2]) + [sys.argv[2]]
-seen = []
-for m in ms:
-    for s in modules.theories(m):
-        d = os.path.dirname(s)
-        if d in seen: seen.remove(d)
-        seen.append(d)
-last = os.path.dirname(modules.theories(sys.argv[2])[-1])
-seen.remove(last); seen.append(last)
-print("\n".join(seen))
-PY
-LASTDIR="$(tail -n 1 "$TMP/dirs.txt")"
+# which theories to load together, by absolute path (sessions.py says why there can be several sessions)
+python3 -I "$HERE/sessions.py" "$MS" "$TMP"
 { echo 'infix |> fun x |> f = f x;'
-  echo 'val C = OS.Process.getEnv "CAKEMLDIR" |> valOf;'
-  echo 'val _ = List.app (fn d => Meta.loadPath := (C ^ "/" ^ d ^ "/.hol/objs") :: !Meta.loadPath) ['
-  sed 's/.*/  "&"/' "$TMP/dirs.txt" | paste -sd, -
-  echo '];'
+  # candle/overloading is a HOL4 project of its own: its built files name it $(candle_overloading)
+  echo "val _ = holpathdb.extend_db {vname = \"CAKEMLDIR\", path = \"$CAKEMLDIR\"};"
+  echo "val _ = holpathdb.extend_db {vname = \"candle_overloading\", path = \"$CAKEMLDIR/candle/overloading\"};"
   echo "val _ = use \"$HERE/export_theories.sml\";"
 } > "$TMP/run.sml"
-# run inside the objs directory of the last theory's directory: HOL4's loader resolves the first module relative to
-# the working directory; all other directories are given by absolute path.
-cd "$CAKEMLDIR/$LASTDIR/.hol/objs"
+cd "$TMP"
 # The bootstrap theories of milestone 26 load about 8 times faster from CakeML's compile heap with one GC thread
 # (ag32Bootstrap: 3.5 instead of 27 minutes). The timeout keeps one export from blocking a whole prebuilt release.
 HOLOPTS=(run); HEAP="$CAKEMLDIR/cv_translator/cake_compile_heap"
 [ "$MS" = milestone26 ] && [ -f "$HEAP" ] && HOLOPTS=(--gcthreads=1 run "--holstate=$HEAP")
-EXPORT_THYS="$TMP/thys.txt" EXPORT_OUT="$TMP/export.raw" timeout "${EXPORT_TIMEOUT:-7200}" "$HOLDIR/bin/hol" "${HOLOPTS[@]}" "$TMP/run.sml" > "$TMP/hol.log" 2>&1 || { tail -30 "$TMP/hol.log"; exit 1; }
+RAW=""
+for t in "$TMP"/*.thys; do
+  r="${t%.thys}.raw"; RAW="$RAW${RAW:+,}$r"
+  EXPORT_THYS="$t" EXPORT_OUT="$r" timeout "${EXPORT_TIMEOUT:-7200}" "$HOLDIR/bin/hol" "${HOLOPTS[@]}" "$TMP/run.sml" > "$TMP/hol.log" 2>&1 || { tail -30 "$TMP/hol.log"; exit 1; }
+done
 cd "$REPO"
-python3 -I "$HERE/postprocess.py" "$TMP/export.raw" "$TSV" "$CAKEMLDIR" "$OUT"
+python3 -I "$HERE/postprocess.py" "$RAW" "$TSV" "$CAKEMLDIR" "$OUT"
 rm -rf "$TMP"

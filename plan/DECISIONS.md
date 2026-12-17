@@ -830,6 +830,7 @@ The author gave the go on 10 December (03:57 UTC: "use SSS GPT KEY BACK and BACK
     from M16 to M15 the overloading `candle_kernelProg`. New sizes (theories/theorems): M15 20/1,049, M16 92/979,
     M21 21/411, M25 15/389; M24 is unchanged (15/674). The check now reports 0 violations. Work order:
     M7-M14, M24, M15-M23, M25, M26; the milestone numbers stay.
+    *Approved:* the author kept this corrected split over the frozen plan v3.5 P10 split (17 Dec, 09:23 UTC).
     *Why:* a translator cannot state a theorem about a constant that is not in `lean/` yet. Reordering M24 was chosen over
     moving its theories, because it repairs most cases without changing any milestone's size.
     *Insight:* the plan's dependency list missed these links because most enter through HOL4 libraries, which the script

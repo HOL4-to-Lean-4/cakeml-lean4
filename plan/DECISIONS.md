@@ -848,3 +848,14 @@ The author gave the go on 10 December (03:57 UTC: "use SSS GPT KEY BACK and BACK
     nothing about the dependencies between theories. M1-M6 exports are unaffected (M6 byte-identical).
     *Open for M14:* Lean declarations need the same prefix (`overloading_holSyntax.…`), and `workflow/ground/ground.py` still
     loads theories by bare name.
+83. **Compiler-output constants are defined by the computation (author, 17 Dec).** A few definitions store the result of
+    running the verified compiler inside HOL4 (`eval_cake_compile_*`: `backend_x64_eval` in M16, the ag32/ARM8/x64
+    bootstrap constants in M25-M26), as one literal list of machine code (up to about 190 million term nodes). In Lean each
+    such constant is defined as the translated compiler applied to the same input (configuration and program), not as the
+    literal. The HOL4 equation `c = <literal>` is reported as its own class ("computed"), with counts in RESULTS, and is not
+    part of the proved-theorem count; theorems that only use the constant are translated and proved as usual.
+    *Why:* the literal adds no specification content (it is whatever the compiler produces) and at several GB it cannot be
+    given to a translator or elaborated by Lean; defining it by the computation keeps its meaning exactly, given the HOL4
+    theorem that the compiler returns it.
+    *Insight:* these constants are generated test and bootstrap data; the fidelity question for them is whether Lean's
+    compiler computes the same output, which is a computation check, not a translation check.

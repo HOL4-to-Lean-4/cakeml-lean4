@@ -3,3 +3,8 @@ __pycache__/
 # over GitHub's 100 MB limit; from the prebuilt release (workflow/prebuilt/README.md)
 manifest/milestone16/statements.jsonl
 manifest/milestone26/statements.jsonl
+# M7-M26 exports come with the prebuilt release (restore_prebuilt.sh copies them in); kept out of git because together
+# they are about 300 MB and are rebuilt identically from the pinned tree. Files already tracked are not affected.
+manifest/milestone*/statements.jsonl
+manifest/milestone*/deep_statements.jsonl
+manifest/milestone*/export_counts.tsv

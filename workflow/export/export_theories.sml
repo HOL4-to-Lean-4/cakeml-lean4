@@ -54,34 +54,88 @@ fun emit t =
            val (n, y) = dest_var b
        in put ("[\"l\"," ^ q n ^ "," ^ Int.toString (ty y) ^ ","); emit body; put "]" end;
 fun tm t = (buf := []; emit t; let val r = String.concat (rev (!buf)) in buf := []; r end);
-(* HOL's pretty printer runs out of memory (over 38 GB) on deeply nested statements of compiled code, such as
-   backend_x64_eval.conf_def. Above PP_MAX term nodes "pretty" is only a note; the exact term is always exported. *)
+(* Size and depth of a term. Two limits: above PP_MAX nodes HOL's pretty printer can run out of memory (over 38 GB on the
+   compiled code of backend_x64_eval), so "pretty" is only a note; above PP_MAX nodes or DEPTH_MAX levels the term is written
+   as a flat shared node list instead of nested JSON, because JSON readers refuse deep nesting (Python: about 1000 levels). *)
 val PP_MAX = 100000;
-fun size t =
+val DEPTH_MAX = 900;
+fun measure t =
   let val n = ref 0
       fun go t = (n := !n + 1;
-                  if is_comb t then let val (f, x) = dest_comb t in go f; go x end
-                  else if is_abs t then go (#2 (dest_abs t)) else ())
-  in go t; !n end;
+                  if is_comb t then let val (f, x) = dest_comb t val a = go f val b = go x in 1 + Int.max (a, b) end
+                  else if is_abs t then 1 + go (#2 (dest_abs t)) else 1)
+      val d = go t in (!n, d) end;
+
+(* Flat form: "nodes" lists every distinct subterm once, children before parents:
+     ["v",name,ty] ["c","thy$name",ty] ["a",f,x] ["l",name,ty,body]   (f, x, body = indices into "nodes"; ty into "tys")
+   and "hyps"/"concl" are indices into "nodes". Applications are found again through a hash table on (f, x). *)
+val nodes : string list ref = ref [];
+val nn = ref 0;
+fun add s = (nodes := s :: !nodes; nn := !nn + 1; !nn - 1);
+val atoms : (term, int) Redblackmap.dict ref = ref (Redblackmap.mkDict Term.compare);
+val absd : ((string * int * int), int) Redblackmap.dict ref =
+  ref (Redblackmap.mkDict (fn ((a, b, c), (x, y, z)) => case String.compare (a, x) of
+         EQUAL => (case Int.compare (b, y) of EQUAL => Int.compare (c, z) | r => r) | r => r));
+val hsize = ref 65536;
+val hf = ref (Array.array (65536, ~1)); val hx = ref (Array.array (65536, 0)); val hv = ref (Array.array (65536, 0));
+val hn = ref 0;
+fun slot (f, x) =
+  let val m = !hsize
+      fun go i = let val g = Array.sub (!hf, i)
+                 in if g = ~1 orelse (g = f andalso Array.sub (!hx, i) = x) then i else go (if i + 1 = m then 0 else i + 1) end
+  in go ((f * 1000003 + x * 7919) mod m) end;
+fun hput (f, x, v) = let val i = slot (f, x) in Array.update (!hf, i, f); Array.update (!hx, i, x); Array.update (!hv, i, v); hn := !hn + 1 end;
+fun grow () =
+  let val (a, b, c) = (!hf, !hx, !hv) val m = 2 * !hsize
+  in hsize := m; hf := Array.array (m, ~1); hx := Array.array (m, 0); hv := Array.array (m, 0); hn := 0;
+     Array.appi (fn (i, f) => if f = ~1 then () else hput (f, Array.sub (b, i), Array.sub (c, i))) a end;
+fun resetdag () =
+  (nodes := []; nn := 0; atoms := Redblackmap.mkDict Term.compare; hn := 0; hsize := 65536;
+   absd := Redblackmap.mkDict (fn ((a, b, c), (x, y, z)) => case String.compare (a, x) of
+         EQUAL => (case Int.compare (b, y) of EQUAL => Int.compare (c, z) | r => r) | r => r);
+   hf := Array.array (65536, ~1); hx := Array.array (65536, 0); hv := Array.array (65536, 0));
+fun dag t =
+  if is_comb t then
+    let val (g, y) = dest_comb t
+        val f = dag g val x = dag y
+        val i = slot (f, x)
+    in if Array.sub (!hf, i) <> ~1 then Array.sub (!hv, i)
+       else let val v = add ("[\"a\"," ^ Int.toString f ^ "," ^ Int.toString x ^ "]")
+            in hput (f, x, v); if 2 * !hn > !hsize then grow () else (); v end
+    end
+  else if is_abs t then
+    let val (b, body) = dest_abs t
+        val (n, y) = dest_var b
+        val yi = ty y val bi = dag body
+    in case Redblackmap.peek (!absd, (n, yi, bi)) of SOME i => i
+       | NONE => let val v = add ("[\"l\"," ^ q n ^ "," ^ Int.toString yi ^ "," ^ Int.toString bi ^ "]")
+                 in absd := Redblackmap.insert (!absd, (n, yi, bi), v); v end end
+  else case Redblackmap.peek (!atoms, t) of SOME i => i
+       | NONE => let val v = add (if is_var t then let val (n, y) = dest_var t in "[\"v\"," ^ q n ^ "," ^ Int.toString (ty y) ^ "]" end
+                                  else let val {Thy, Name, Ty} = dest_thy_const t in "[\"c\"," ^ q (Thy ^ "$" ^ Name) ^ "," ^ Int.toString (ty Ty) ^ "]" end)
+                 in atoms := Redblackmap.insert (!atoms, t, v); v end;
+val DAG_ALL = isSome (OS.Process.getEnv "EXPORT_DAG_ALL");   (* for the round-trip test in workflow/export/check_dag.py *)
+(* the JSON fields "hyps", "concl" (and "nodes"), and the node count of the conclusion *)
+fun terms_json th =
+  let val ts = hyp th @ [concl th]
+      val ms = map measure ts
+      val big = DAG_ALL orelse List.exists (fn (n, d) => n > PP_MAX orelse d > DEPTH_MAX) ms
+      val js = if big then (resetdag (); map (Int.toString o dag) ts) else map tm ts
+      val r = "\"hyps\":[" ^ String.concatWith "," (List.take (js, length js - 1)) ^ "],\"concl\":" ^ List.last js
+              ^ (if big then ",\"nodes\":[" ^ String.concatWith "," (rev (!nodes)) ^ "]" else "")
+  in if big then resetdag () else (); (r, #1 (List.last ms)) end;
 fun pretty n th = if n > PP_MAX then "<pretty text omitted: " ^ Int.toString n ^ " term nodes>" else thm_to_string th;
-(* Above TERM_MAX nodes the term is left out too ("concl": null, "oversize": nodes): only the definitions that list a whole
-   compiled compiler binary are that large (code_def and conf_def of milestone 26, 165 to 192 million nodes, several GB of
-   text each). Their exact terms stay in the theory .dat files of the prebuilt tree. *)
-val TERM_MAX = 100000000;
 fun tysjson () = "[" ^ String.concatWith "," (rev (!tys)) ^ "]";
 
 fun kind_of DB.Thm = "theorem" | kind_of DB.Def = "definition" | kind_of DB.Axm = "axiom";
 fun line_of (DB.Located {linenum, ...}) = Int.toString linenum | line_of _ = "0";
 fun thm_rec thy (((_, name), (th, {private, loc, class})) : DB.data) =
   (reset ();
-   let val n = size (concl th)
-       val big = n > TERM_MAX
-       val hs = map tm (hyp th)
-       val c = if big then "null,\"oversize\":" ^ Int.toString n else tm (concl th)
+   let val (ts, n) = terms_json th
        val pp = pretty n th
    in out ("{\"thy\":" ^ q thy ^ ",\"name\":" ^ q name ^ ",\"kind\":" ^ q (kind_of class)
            ^ ",\"private\":" ^ Bool.toString private ^ ",\"line\":" ^ line_of loc
-           ^ ",\"hyps\":[" ^ String.concatWith "," hs ^ "],\"concl\":" ^ c
+           ^ "," ^ ts
            ^ ",\"tys\":" ^ tysjson () ^ ",\"pretty\":" ^ q pp ^ "}\n") end)
   handle e => out ("{\"thy\":" ^ q thy ^ ",\"name\":" ^ q name ^ ",\"kind\":\"error\",\"err\":" ^ q (exnMessage e) ^ "}\n");
 fun const_rec thy c =

@@ -4,38 +4,14 @@ usage: postprocess.py RAW THEORIES_TSV CAKEMLDIR OUT_DIR
 Adapted from candle-hol4-lean4-study/tools/hol4_query/postprocess.py (new term encoding, see
 export_theories.sml). Fails (non-zero exit) on a record with a SML error, an ill-typed term or a
 statement that is not of type bool.
-A statement nested too deeply for Python's JSON reader (tables of compiled code, from milestone 16 on) gets a record with
-"deep": true and "concl": null in statements.jsonl; its complete raw record, term included, is in deep_statements.jsonl.
-Its type check here is skipped; the HOL4 kernel has already checked it.
-A statement above TERM_MAX nodes (export_theories.sml) has "oversize": <nodes> and "concl": null; its term is only in the
-built theory."""
+Very large or deeply nested statements come in the flat form of export_theories.sml ("nodes" present, "hyps"/"concl" are
+indices into it); workflow/terms.py reads both forms."""
 import collections, csv, hashlib, io, json, os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 sys.setrecursionlimit(200000)
 
 raw, tsv, cakeml, out = sys.argv[1:5]
-
-
-def deep_row(l):
-    """Record of a statement that is too deep to parse: the header fields, with the term left in deep_statements.jsonl."""
-    r = json.loads(l[:l.index(',"hyps":[')] + "}")
-    r.update(json.loads("{" + l[l.rindex(',"tys":[') + 1:]))
-    r.update(deep=True, hyps=None, concl=None, deep_consts=sorted(set(json.loads('"' + c + '"') for c in DEEPC.findall(l))))
-    return r
-
-
-DEEPC = re.compile(r'\["c","((?:[^"\\]|\\.)*)",')
-rows, deep_lines = [], {}
-for l in io.open(raw, encoding="utf-8"):
-    if not l.strip():
-        continue
-    try:
-        row = json.loads(l)
-        json.dumps(row)
-    except RecursionError:
-        row = deep_row(l)
-        deep_lines[(row["thy"], row["name"])] = l
-    rows.append(row)
+rows = [json.loads(l) for l in io.open(raw, encoding="utf-8") if l.strip()]
 errs = [r for r in rows if r["kind"] == "error"]
 BOOL, FUN = "min$bool", "min$fun"
 
@@ -94,7 +70,26 @@ def typeof_struct(rec, t):
         if k == "l":
             return cid(FUN, (struct(t[2]), go(t[3])))
         raise AssertionError(k)
-    return go(t), canon.get((BOOL, ()))
+    if rec.r.get("nodes") is None:
+        return go(t), canon.get((BOOL, ()))
+    # flat form (see export_theories.sml): types of all nodes bottom-up, no recursion
+    if not hasattr(rec, "nty"):
+        nty = rec.nty = []
+        for x in rec.r["nodes"]:
+            k = x[0]
+            if k == "v":
+                nty.append(struct(x[2]))
+            elif k == "c":
+                rec.consts.add(x[1])
+                nty.append(struct(x[2]))
+            elif k == "a":
+                n, args = inv[nty[x[1]]]
+                assert n == FUN and args[0] == nty[x[2]], "ill-typed application"
+                nty.append(args[1])
+            else:
+                assert k == "l", k
+                nty.append(cid(FUN, (struct(x[2]), nty[x[3]])))
+    return rec.nty[t], canon.get((BOOL, ()))
 
 
 # ---- names declared in the scripts (to tell script-level from generated theorems) ----
@@ -126,6 +121,7 @@ for p, *_ in tsvrows:
 
 recs, stat = [], collections.defaultdict(collections.Counter)
 bad = []
+nflat = 0
 seen = set()
 for r in rows:
     if r["kind"] == "error":
@@ -133,12 +129,8 @@ for r in rows:
     thy, k = r["thy"], r["kind"]
     if k in ("theorem", "definition", "axiom"):
         rec = Rec(r)
-        if r.get("deep"):
-            rec.consts = set(r["deep_consts"])
-            for i in range(len(rec.tys)):
-                rec.tyi(i)
         try:
-            for t in [] if r.get("deep") or r.get("oversize") else r["hyps"] + [r["concl"]]:
+            for t in r["hyps"] + [r["concl"]]:
                 ty, b = typeof_struct(rec, t)
                 assert ty == b, "statement is not of type bool"
         except AssertionError as e:
@@ -152,10 +144,9 @@ for r in rows:
         stat[thy][k + ":" + origin] += 1
         recs.append({"thy": thy, "name": r["name"], "kind": k, "origin": origin, "private": r["private"], "line": r["line"], "type_vars": sorted(rec.tv),
                      "constants": sorted(rec.consts), "hyps": r["hyps"], "concl": r["concl"], "tys": r["tys"], "pretty": r["pretty"]})
-        if r.get("deep"):
-            recs[-1]["deep"] = True
-        if r.get("oversize"):
-            recs[-1]["oversize"] = r["oversize"]
+        if "nodes" in r:
+            recs[-1]["nodes"] = r["nodes"]
+            nflat += 1
     elif k == "constant":
         rec = Rec(r)
         rec.tyi(r["ty"])
@@ -172,12 +163,6 @@ sp = os.path.join(out, "statements.jsonl")
 with io.open(sp, "w", encoding="utf-8", newline="\n") as f:
     for x in recs:
         f.write(json.dumps(x, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n")
-
-dp = os.path.join(out, "deep_statements.jsonl")
-if deep_lines:
-    io.open(dp, "w", encoding="utf-8", newline="\n").writelines(deep_lines.values())
-elif os.path.exists(dp):
-    os.remove(dp)
 
 # ---- counts vs theories.tsv ----
 hdr = ["theory", "tsv_theorems", "tsv_definitions", "script_theorems", "script_local", "script_definition_blocks",
@@ -200,7 +185,7 @@ lines.append("\t".join(["TOTAL"] + [str(tot[h]) for h in hdr[1:11]] + [""]))
 io.open(os.path.join(out, "export_counts.tsv"), "w", encoding="utf-8", newline="\n").write("\n".join(lines) + "\n")
 print("\n".join(lines))
 sha = hashlib.sha256(open(sp, "rb").read()).hexdigest()
-print("records", len(recs), "sml errors", len(errs), "ill-typed", len(bad), "deep", len(deep_lines), "size", os.path.getsize(sp), "sha256", sha)
+print("records", len(recs), "sml errors", len(errs), "ill-typed", len(bad), "flat", nflat, "size", os.path.getsize(sp), "sha256", sha)
 for e in errs[:20]:
     print("ERROR", e)
 for b in bad[:20]:

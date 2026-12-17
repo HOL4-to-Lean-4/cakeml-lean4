@@ -41,16 +41,19 @@ fun ty t =
   else let val {Thy, Tyop, Args} = dest_thy_type t
            val is = map ty Args
        in intern ("[" ^ String.concatWith "," (q (Thy ^ "$" ^ Tyop) :: map Int.toString is) ^ "]") end;
-fun tm t =
-  if is_var t then let val (n, y) = dest_var t in "[\"v\"," ^ q n ^ "," ^ Int.toString (ty y) ^ "]" end
+(* The text is collected as a list of pieces: joining strings at every level would copy the rest of the term each time,
+   which takes hours on the long nested code tables of the compiler bootstrap. *)
+val buf : string list ref = ref [];
+fun put s = buf := s :: !buf;
+fun emit t =
+  if is_var t then let val (n, y) = dest_var t in put ("[\"v\"," ^ q n ^ "," ^ Int.toString (ty y) ^ "]") end
   else if is_const t then let val {Thy, Name, Ty} = dest_thy_const t
-       in "[\"c\"," ^ q (Thy ^ "$" ^ Name) ^ "," ^ Int.toString (ty Ty) ^ "]" end
-  else if is_comb t then let val (f, x) = dest_comb t in let val a = tm f val b = tm x in "[\"a\"," ^ a ^ "," ^ b ^ "]" end end
+       in put ("[\"c\"," ^ q (Thy ^ "$" ^ Name) ^ "," ^ Int.toString (ty Ty) ^ "]") end
+  else if is_comb t then let val (f, x) = dest_comb t in put "[\"a\","; emit f; put ","; emit x; put "]" end
   else let val (b, body) = dest_abs t
            val (n, y) = dest_var b
-           val yi = ty y
-           val bs = tm body
-       in "[\"l\"," ^ q n ^ "," ^ Int.toString yi ^ "," ^ bs ^ "]" end;
+       in put ("[\"l\"," ^ q n ^ "," ^ Int.toString (ty y) ^ ","); emit body; put "]" end;
+fun tm t = (buf := []; emit t; let val r = String.concat (rev (!buf)) in buf := []; r end);
 (* HOL's pretty printer runs out of memory (over 38 GB) on deeply nested statements of compiled code, such as
    backend_x64_eval.conf_def. Above PP_MAX term nodes "pretty" is only a note; the exact term is always exported. *)
 val PP_MAX = 100000;

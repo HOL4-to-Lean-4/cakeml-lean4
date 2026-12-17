@@ -28,7 +28,13 @@ Restore in a cloud container (as root, gh logged in or `GH_TOKEN` set):
     bash workflow/prebuilt/check_nobuild.sh     # optional, confirms nothing rebuilds
 
 The release also holds `exports-m6-m26.tar.zst` (the `statements.jsonl` export of milestones 6-26 from the same
-build, as `exports/milestone<N>/`) and `build-logs.tar.zst`.
+build) and `build-logs.tar.zst`. The restore script unpacks the exports to `/root/upstream/exports/` and copies them into
+`manifest/milestone<N>/` where the file is missing, so `run_export.sh` need not run. The statements of M16 (127 MB) and
+M26 (1.1 GB) are in `.gitignore`, because GitHub refuses files over 100 MB.
+
+Building again: run the bootstrap theories of milestone 26 alone and with a heap cap (`Holmake -j1 --heap-size=30000` for
+`x64BootstrapTheory`, `40000` for `x64BootstrapProofTheory`). Without a cap, or next to other jobs, they were killed for lack of
+memory on 50 GB.
 
 Parallel build: `build_all.sh` first runs one Holmake over all 104 directories in a single dependency graph. Why: running
 the rows one at a time kept only about 1.4 of 8 cores busy on Colab, because most theories of one directory depend on

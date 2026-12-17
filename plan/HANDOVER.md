@@ -57,7 +57,9 @@ reset time; `drive_translate.sh` reads the reset time itself. A model is not nee
 
 ## Before the next milestones (17 Dec)
 - **Start from the prebuilt tree:** `bash workflow/prebuilt/restore_prebuilt.sh` (as root) instead of building HOL4 and
-  CakeML; see `workflow/prebuilt/README.md`. The release also holds the statement exports of M6-M26.
+  CakeML; see `workflow/prebuilt/README.md` (tested 17 Dec: 45 s on a 2-CPU Colab VM). It also copies the statements of M6-M26 into
+  `manifest/`, so step 1 (Manifest) and `allms_build_export.sh` are not needed. The statements of M16 and M26 exceed GitHub's
+  100 MB limit and are in `.gitignore`: do not commit them.
 - **Work order** (DECISIONS 81): M7-M14, M24, M15-M23, M25, M26.
 - **Before M9:** merge the GPT-6.3 Astra M4 translation into `lean/` (DECISIONS 84).
 - **M14 on:** Candle overloading theories are labelled `overloading_<theory>` (DECISIONS 82); Lean names need the same

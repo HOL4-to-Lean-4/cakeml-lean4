@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+# over GitHub's 100 MB limit; from the prebuilt release (workflow/prebuilt/README.md)
+manifest/milestone16/statements.jsonl
+manifest/milestone26/statements.jsonl

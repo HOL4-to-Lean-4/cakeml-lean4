@@ -47,4 +47,14 @@ poly -v | grep -q "5.9.2" || { echo "unexpected poly: $(poly -v)"; exit 1; }
 echo 'val _ = print ("HOL-OK\n");' | $U/HOL/bin/hol --noconfig 2>/dev/null | grep -q HOL-OK \
   || echo 'val _ = print ("HOL-OK\n");' | $U/HOL/bin/hol 2>/dev/null | grep -q HOL-OK || { echo "HOL heap does not load"; exit 1; }
 echo "restored: $(cat $U/PREBUILT.json | tr -d '\n')"
+# statements of milestones 6-26: put them where mk_translate_ws.py looks for them (files already in manifest/ are kept)
+if [ -f "$D/exports-m6-m26.tar.zst" ]; then
+  zstd -d -q -c "$D/exports-m6-m26.tar.zst" | tar -C $U -xf -
+  M="$(cd "$(dirname "$0")/../.." && pwd)/manifest"; n=0
+  for e in $U/exports/milestone*; do
+    t="$M/$(basename "$e")"; [ -d "$t" ] || continue
+    for f in statements.jsonl export_counts.tsv; do [ -e "$t/$f" ] || { cp "$e/$f" "$t/$f"; n=$((n+1)); }; done
+  done
+  echo "statements: $(ls -d $U/exports/milestone* | wc -l) milestones in $U/exports, $n files copied to manifest/"
+fi
 [ "${KEEP_DL:-0}" = 1 ] || rm -rf "$D"

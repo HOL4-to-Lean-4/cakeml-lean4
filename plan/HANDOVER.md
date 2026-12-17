@@ -55,6 +55,16 @@ reset time; `drive_translate.sh` reads the reset time itself. A model is not nee
   after idle periods and kill drivers (relaunch `drive_translate.sh ... FIRST_N` with the next resume number).
 - Weekly Claude limits stop runs for hours; the drivers sleep until the reset, but a container restart kills them.
 
+## Before the next milestones (17 Dec)
+- **Start from the prebuilt tree:** `bash workflow/prebuilt/restore_prebuilt.sh` (as root) instead of building HOL4 and
+  CakeML; see `workflow/prebuilt/README.md`. The release also holds the statement exports of M6-M26.
+- **Work order** (DECISIONS 81): M7-M14, M24, M15-M23, M25, M26.
+- **Before M9:** merge the GPT-6.3 Astra M4 translation into `lean/` (DECISIONS 84).
+- **M14 on:** Candle overloading theories are labelled `overloading_<theory>` (DECISIONS 82); Lean names need the same
+  prefix and `workflow/ground/ground.py` must load them by label.
+- **M16, M25, M26:** compiler-output constants are defined by the computation (DECISIONS 83); large statements are stored
+  as flat node lists, read them with `workflow/terms.py`.
+
 ## State at the end of milestone 6 (16 Dec), GPT-6.3 Astra-led
 Milestone 6 is done (`runs/milestone6/RESULTS.md`, DECISIONS 77-80, FINDINGS F8); `lean/` now holds M1-M3, M5 and M6.
 Practice from M6, to reuse:

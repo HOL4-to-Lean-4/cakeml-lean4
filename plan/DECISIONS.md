@@ -860,3 +860,9 @@ The author gave the go on 10 December (03:57 UTC: "use SSS GPT KEY BACK and BACK
     theorem that the compiler returns it.
     *Insight:* these constants are generated test and bootstrap data; the fidelity question for them is whether Lean's
     compiler computes the same output, which is a computation check, not a translation check.
+84. **M4 in `lean/`: the GPT-6.3 Astra translation (author, 17 Dec).** M4 was run as a comparison arm and is not in the
+    released `lean/` (M1-M3, M5, M6). M9-M13 list M4 as a base, so before M9 the translation of
+    `runs/milestone4_astra63/` (206 theorems, all proved without repairs, 0 audit errors) is merged into `lean/` as the M4
+    release, with `check_frozen.py`, `check_proved.py` and the scans; M7 and M8 do not need it.
+    *Why:* Astra GPT-6.3 holds every role from M5 (DECISIONS 65), so `lean/` keeps one translator line from M5 on; its M4
+    arm needed no repair.

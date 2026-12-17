@@ -51,6 +51,18 @@ fun tm t =
            val yi = ty y
            val bs = tm body
        in "[\"l\"," ^ q n ^ "," ^ Int.toString yi ^ "," ^ bs ^ "]" end;
+(* HOL's pretty printer runs out of memory (over 38 GB) on deeply nested statements of compiled code, such as
+   backend_x64_eval.conf_def. Above PP_MAX term nodes "pretty" is only a note; the exact term is always exported. *)
+val PP_MAX = 100000;
+fun size t =
+  let val n = ref 0
+      fun go t = (n := !n + 1;
+                  if is_comb t then let val (f, x) = dest_comb t in go f; go x end
+                  else if is_abs t then go (#2 (dest_abs t)) else ())
+  in go t; !n end;
+fun pretty th =
+  let val n = size (concl th)
+  in if n > PP_MAX then "<pretty text omitted: " ^ Int.toString n ^ " term nodes>" else thm_to_string th end;
 fun tysjson () = "[" ^ String.concatWith "," (rev (!tys)) ^ "]";
 
 fun kind_of DB.Thm = "theorem" | kind_of DB.Def = "definition" | kind_of DB.Axm = "axiom";
@@ -59,7 +71,7 @@ fun thm_rec thy (((_, name), (th, {private, loc, class})) : DB.data) =
   (reset ();
    let val hs = map tm (hyp th)
        val c = tm (concl th)
-       val pp = thm_to_string th
+       val pp = pretty th
    in out ("{\"thy\":" ^ q thy ^ ",\"name\":" ^ q name ^ ",\"kind\":" ^ q (kind_of class)
            ^ ",\"private\":" ^ Bool.toString private ^ ",\"line\":" ^ line_of loc
            ^ ",\"hyps\":[" ^ String.concatWith "," hs ^ "],\"concl\":" ^ c

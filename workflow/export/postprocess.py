@@ -3,13 +3,37 @@ export_counts.tsv, check every statement, and compare with theories.tsv.
 usage: postprocess.py RAW THEORIES_TSV CAKEMLDIR OUT_DIR
 Adapted from candle-hol4-lean4-study/tools/hol4_query/postprocess.py (new term encoding, see
 export_theories.sml). Fails (non-zero exit) on a record with a SML error, an ill-typed term or a
-statement that is not of type bool."""
+statement that is not of type bool.
+A statement nested too deeply for Python's JSON reader (tables of compiled code, from milestone 16 on) gets a record with
+"deep": true and "concl": null in statements.jsonl; its complete raw record, term included, is in deep_statements.jsonl.
+Its type check here is skipped; the HOL4 kernel has already checked it."""
 import collections, csv, hashlib, io, json, os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 sys.setrecursionlimit(200000)
 
 raw, tsv, cakeml, out = sys.argv[1:5]
-rows = [json.loads(l) for l in io.open(raw, encoding="utf-8") if l.strip()]
+
+
+def deep_row(l):
+    """Record of a statement that is too deep to parse: the header fields, with the term left in deep_statements.jsonl."""
+    r = json.loads(l[:l.index(',"hyps":[')] + "}")
+    r.update(json.loads("{" + l[l.rindex(',"tys":[') + 1:]))
+    r.update(deep=True, hyps=None, concl=None, deep_consts=sorted(set(json.loads('"' + c + '"') for c in DEEPC.findall(l))))
+    return r
+
+
+DEEPC = re.compile(r'\["c","((?:[^"\\]|\\.)*)",')
+rows, deep_lines = [], {}
+for l in io.open(raw, encoding="utf-8"):
+    if not l.strip():
+        continue
+    try:
+        row = json.loads(l)
+        json.dumps(row)
+    except RecursionError:
+        row = deep_row(l)
+        deep_lines[(row["thy"], row["name"])] = l
+    rows.append(row)
 errs = [r for r in rows if r["kind"] == "error"]
 BOOL, FUN = "min$bool", "min$fun"
 
@@ -107,8 +131,12 @@ for r in rows:
     thy, k = r["thy"], r["kind"]
     if k in ("theorem", "definition", "axiom"):
         rec = Rec(r)
+        if r.get("deep"):
+            rec.consts = set(r["deep_consts"])
+            for i in range(len(rec.tys)):
+                rec.tyi(i)
         try:
-            for t in r["hyps"] + [r["concl"]]:
+            for t in [] if r.get("deep") else r["hyps"] + [r["concl"]]:
                 ty, b = typeof_struct(rec, t)
                 assert ty == b, "statement is not of type bool"
         except AssertionError as e:
@@ -122,6 +150,8 @@ for r in rows:
         stat[thy][k + ":" + origin] += 1
         recs.append({"thy": thy, "name": r["name"], "kind": k, "origin": origin, "private": r["private"], "line": r["line"], "type_vars": sorted(rec.tv),
                      "constants": sorted(rec.consts), "hyps": r["hyps"], "concl": r["concl"], "tys": r["tys"], "pretty": r["pretty"]})
+        if r.get("deep"):
+            recs[-1]["deep"] = True
     elif k == "constant":
         rec = Rec(r)
         rec.tyi(r["ty"])
@@ -138,6 +168,12 @@ sp = os.path.join(out, "statements.jsonl")
 with io.open(sp, "w", encoding="utf-8", newline="\n") as f:
     for x in recs:
         f.write(json.dumps(x, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n")
+
+dp = os.path.join(out, "deep_statements.jsonl")
+if deep_lines:
+    io.open(dp, "w", encoding="utf-8", newline="\n").writelines(deep_lines.values())
+elif os.path.exists(dp):
+    os.remove(dp)
 
 # ---- counts vs theories.tsv ----
 hdr = ["theory", "tsv_theorems", "tsv_definitions", "script_theorems", "script_local", "script_definition_blocks",
@@ -160,7 +196,7 @@ lines.append("\t".join(["TOTAL"] + [str(tot[h]) for h in hdr[1:11]] + [""]))
 io.open(os.path.join(out, "export_counts.tsv"), "w", encoding="utf-8", newline="\n").write("\n".join(lines) + "\n")
 print("\n".join(lines))
 sha = hashlib.sha256(open(sp, "rb").read()).hexdigest()
-print("records", len(recs), "sml errors", len(errs), "ill-typed", len(bad), "size", os.path.getsize(sp), "sha256", sha)
+print("records", len(recs), "sml errors", len(errs), "ill-typed", len(bad), "deep", len(deep_lines), "size", os.path.getsize(sp), "sha256", sha)
 for e in errs[:20]:
     print("ERROR", e)
 for b in bad[:20]:
